@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -56,3 +56,9 @@ Choosing relevant memories and distilling a lesson from a PR thread are small, b
 - Harvesting changes closed without a docket agent present (hand-merged PRs closed by the sweep, shell-typed kills) or a finalize run that crashed before the harvest.
 - Automatic promotion and merging existing memories; both stay human.
 - Any further change to what `memory.record` / `memory.update` accept.
+
+## Reconcile log
+
+### 2026-12-16
+
+Unchanged against main d3ba02159: #596 has landed (memoryNotice still carries the deferred-harvest text, 17 agents in agents/). One scope note: docs/reference/skills-and-agents.md also states the seventeen-agent count and is updated with the other count sites.
