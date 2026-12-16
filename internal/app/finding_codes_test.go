@@ -232,6 +232,7 @@ func TestShapeValidatorCodesAreRegistered(t *testing.T) {
 	emitted = append(emitted, validateADRReplaceShape(ADRReplaceRequest{Target: ADRTarget{ID: 0}, Successor: adrContent})...)
 	emitted = append(emitted, validateMemoryRecordShape(MemoryRecordRequest{Topics: []string{""}})...)
 	emitted = append(emitted, validateMemoryRecordShape(MemoryRecordRequest{PromotionState: "promoted"})...)
+	emitted = append(emitted, validateMemoryRecordShape(MemoryRecordRequest{Hook: "a\nb"})...)
 	emitted = append(emitted, validateChangeGroomShape(ChangeGroomRequest{Outcome: GroomSpec})...)
 	emitted = append(emitted, validateChangeGroomShape(ChangeGroomRequest{Outcome: GroomRevise})...)
 	emitted = append(emitted, validateChangeGroomShape(ChangeGroomRequest{Outcome: GroomRevise, SpecMarkdown: "# x\n"})...)
@@ -270,7 +271,7 @@ func TestShapeValidatorCodesAreRegistered(t *testing.T) {
 		FCEmptyContext, FCEmptyDecision, FCEmptyConsequences, FCEmptyAlternatives,
 		FCInvalidChangeDotID, FCEmptyChangePath, FCEmptyChangeRevision,
 		FCInvalidTargetID, FCEmptyTargetPath, FCEmptyTargetRevision,
-		FCEmptyHook, FCEmptyApply, FCEmptyWarStory, FCInvalidTopics,
+		FCEmptyHook, FCInvalidHook, FCEmptyApply, FCEmptyWarStory, FCInvalidTopics,
 		FCEmptySpecMarkdown, FCEmptySpecRevision, FCInvalidSpecRevision, FCInvalidOutcome,
 		FCInvalidSpecSectionHeading, FCEmptyReconcileLogEntry,
 		FCEmptyBlockedNote, FCInvalidBlockedNote, FCInvalidSections,
