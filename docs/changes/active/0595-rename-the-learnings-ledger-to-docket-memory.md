@@ -12,7 +12,7 @@ depends_on: []
 stacked_on:
 related: [6, 67, 372]
 discovered_from: []
-adrs: [129, 41]
+adrs: [129, 41, 166]
 spec: 'docs/superpowers/specs/2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md'
 plan: 'docs/superpowers/plans/2026-12-15-rename-the-learnings-ledger-to-docket-memory.md'
 results:
@@ -35,7 +35,7 @@ reconciled: true
 |---|---|
 | Spec | [2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md](../../superpowers/specs/2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md) |
 | Plan | [2026-12-15-rename-the-learnings-ledger-to-docket-memory.md](../../superpowers/plans/2026-12-15-rename-the-learnings-ledger-to-docket-memory.md) |
-| ADRs | [ADR-0129](../../adrs/0129-collision-free-docket-vocabulary.md), [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md) |
+| ADRs | [ADR-0129](../../adrs/0129-collision-free-docket-vocabulary.md), [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md), [ADR-0166](../../adrs/0166-config-keys-may-be-renamed-behind-an-obsolete-tombstone.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
