@@ -18,7 +18,7 @@ import (
 // on one wedged connection. Healthy remote ops (ls-remote, a GraphQL PR batch,
 // an integration fetch) were measured at ~0.5s; 30s read and 60s write are
 // generous ceilings well above that, tight enough to fail a hung connection fast
-// yet loose enough never to clip a slow-but-live operation (learnings:
+// yet loose enough never to clip a slow-but-live operation (memories:
 // tolerance-constant-calibrated-on-one-machine — these are ceilings, not tuned
 // thresholds, so a slower machine stays comfortably under them). Sweep-only: no
 // other command carries these deadlines.

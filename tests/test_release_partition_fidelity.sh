@@ -54,7 +54,7 @@ assert "go test -tags integration -list succeeds for internal/release" \
 dlist="$(grep -E -e '^Test' <<<"$dout" | LC_ALL=C sort -u)"
 ilist="$(grep -E -e '^Test' <<<"$iout" | LC_ALL=C sort -u)"
 
-# The floor, both directions (learning correspondence-guard-runs-one-way):
+# The floor, both directions (memory correspondence-guard-runs-one-way):
 # (a) every mapped name is alive in its declared corpus;
 missing=""
 while IFS=$'\t' read -r old new corpus; do

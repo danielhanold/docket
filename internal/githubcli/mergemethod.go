@@ -14,7 +14,7 @@ import (
 // squash, else unavailable". There is deliberately NO configuration surface —
 // the preference order is product policy. Repository permissions and branch
 // rules compose by intersection; unobservable or malformed policy fails closed
-// (three-outcome discipline; learnings: probe-error-is-not-clean-absence). The
+// (three-outcome discipline; memories: probe-error-is-not-clean-absence). The
 // one exception is GitHub's plan-gate answer to the branch-rules read, which
 // means the branch has no rules.
 

@@ -22,7 +22,7 @@ import (
 // the pure classifier decides over. Its single discipline is the three-valued
 // probe contract: every probe error lands as reposetup.PresenceUnknown WITH the
 // error retained in the returned diagnostics, and is NEVER collapsed into
-// absence (learning probe-error-is-not-clean-absence). A Git behavior that
+// absence (memory probe-error-is-not-clean-absence). A Git behavior that
 // needs shell assembly or CLI-text parsing lives in a gitcli method, never here.
 
 // setupRemote is the ONE spelling site of the product's remote name for the
@@ -63,7 +63,7 @@ type SetupDeps struct {
 // reconcileResumeSeed, between the fresh re-read of the published seed and the
 // owned-lease push that updates it — the seam a MetadataLeaseLoss contention
 // fixture advances the remote docket branch through, so the exact-lease push
-// (keyed on the fresh re-read, learning cas-re-read-fresh-origin) loses to the
+// (keyed on the fresh re-read, memory cas-re-read-fresh-origin) loses to the
 // foreign advance and the migration contends without a force or an overwrite.
 // beforeLocalFinish fires after BOTH remote postconditions are
 // published and re-read and before the local finish — the seam the
@@ -569,7 +569,7 @@ const (
 // worktree removal, and owned-ref existence/removal. *gitcli.Client satisfies
 // it; a package test injects a fake to force the enumeration probe to error and
 // prove the sweep RETAINS debris rather than reading an errored probe as a clean
-// absence (learning probe-error-is-not-clean-absence).
+// absence (memory probe-error-is-not-clean-absence).
 type debrisProber interface {
 	ListWorktrees(ctx context.Context, repo gitcli.Repository) ([]gitcli.WorktreeInfo, error)
 	RemoveWorktree(ctx context.Context, repo gitcli.Repository, path string) error

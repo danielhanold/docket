@@ -598,7 +598,7 @@ func TestRepositoryPrepareContextFieldsTyped(t *testing.T) {
 		t.Errorf("metadata_tracking_ref = %q, want refs/remotes/origin/docket", c.MetadataTrackingRef)
 	}
 	// A non-default (private) layout arrives field-for-field: no metadata field
-	// is a shared-spelling default (learning defaulted-param-hides-caller-wiring).
+	// is a shared-spelling default (memory defaulted-param-hides-caller-wiring).
 	priv := layout.PrivateLayout("/repo/.git", "/repo", "/d", "o-r")
 	psc := sc
 	psc.layout = priv
@@ -739,7 +739,7 @@ func TestRepositoryPrepareBuildMaxAttempts(t *testing.T) {
 // TestRepositoryPrepareRepairMaxAttempts asserts finalize.repair_max_attempts
 // (change 0419) is mirrored into the prepare context's finalize block: a repo
 // configured with a non-default value surfaces it (proving the leaf is wired
-// through rather than defaulted, learnings: defaulted-param-hides-caller-wiring),
+// through rather than defaulted, memories: defaulted-param-hides-caller-wiring),
 // and a default repo surfaces the built-in 6.
 func TestRepositoryPrepareRepairMaxAttempts(t *testing.T) {
 	// Resolved non-default value proves the wiring, not just the default.

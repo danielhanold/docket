@@ -55,7 +55,7 @@ func TestMaintenanceSweepAssetIndependent(t *testing.T) {
 // TestMaintenanceSweepScopeFlag: the closed --scope flag is registered with
 // full as its omitted default, and the RESOLVED scope is echoed in the
 // envelope — asserting the non-default value proves the wiring, since a
-// defaulted parameter hides a dropped argument (learnings:
+// defaulted parameter hides a dropped argument (memories:
 // defaulted-param-hides-caller-wiring).
 func TestMaintenanceSweepScopeFlag(t *testing.T) {
 	root := captureTree(t)
@@ -103,7 +103,7 @@ func TestMaintenanceSweepScopeRefusedBeforeWork(t *testing.T) {
 // TestSweepDepsCarrySweepNetworkPolicies proves the sweep-only dependency
 // builder resolves the non-default 30s read / 60s write network deadlines onto
 // its real Git and GitHub clients. It reads the RESOLVED accessor value, not the
-// argument (learnings: defaulted-param-hides-caller-wiring) — a dropped option
+// argument (memories: defaulted-param-hides-caller-wiring) — a dropped option
 // would leave the five-minute default here and pass a shallower argument check.
 func TestSweepDepsCarrySweepNetworkPolicies(t *testing.T) {
 	// Pin the policy's absolute values, then assert every seam resolves to them:

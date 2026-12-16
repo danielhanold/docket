@@ -166,7 +166,7 @@ func TestGatherSetupFactsAbsentHarnessesDoNotAuthorize(t *testing.T) {
 
 // TestGatherSetupFactsThreadsResolvedLayout proves the gatherer resolves the
 // layout from state and threads a NON-default one through every metadata probe
-// (learning defaulted-param-hides-caller-wiring): with a <common>/dckt directory
+// (memory defaulted-param-hides-caller-wiring): with a <common>/dckt directory
 // the metadata branch is probed on the dckt remote, the worktree fact names the
 // private checkout, and setupContext carries the private layout.
 func TestGatherSetupFactsThreadsResolvedLayout(t *testing.T) {

@@ -20,10 +20,10 @@ package repoguard
 //      a merge.
 //
 // Guard shape: each claim is bound to its subject with a single bounded gap
-// over whitespace-collapsed section slices (learnings:
+// over whitespace-collapsed section slices (memories:
 // prose-guard-binds-phrase-to-claim, phrase-grep-over-wrapped-prose). Every
 // slice has a named start anchor and a named terminator, both asserted to
-// exist (learnings: section-slice-needs-a-named-terminator,
+// exist (memories: section-slice-needs-a-named-terminator,
 // marker-scoped-guard-needs-a-population-floor). Ordering is asserted by
 // index comparison, not adjacency. Embedded copies are NOT read here —
 // internal/assets' drift guard owns authored-vs-embedded equality.
@@ -152,7 +152,7 @@ func TestFinalizeRebuildContract(t *testing.T) {
 	})
 
 	// The distributed skill body must not hard-code this repo's source path
-	// (learnings: distributed-body-has-no-local-repo).
+	// (memories: distributed-body-has-no-local-repo).
 	if strings.Contains(sec, "/Users/homer/dev/docket") {
 		t.Errorf("%s: the shipped skill hard-codes a repo-local source path", finalizeSkillRel)
 	}

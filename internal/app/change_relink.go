@@ -29,7 +29,7 @@ import (
 // that moved, a PR head that no longer matches, a PR number that no longer
 // names the approved pull request — each loses the race and is refused as
 // stale-evidence rather than applied on stale facts. Two external truths gate
-// the write and are read fail-closed (learning probe-error-is-not-clean-absence):
+// the write and are read fail-closed (memory probe-error-is-not-clean-absence):
 // the exact PR is read by its recorded number (a view error is pr-unknown, never
 // a laundered clean absence), and the candidate branch the record will carry
 // must be proven present on the remote before it is adopted (an absent OR

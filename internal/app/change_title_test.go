@@ -5,7 +5,7 @@ import "testing"
 // TestValidateTitle pins the one title-shape rule change.create and change.groom
 // share (change 0461): non-empty after trimming, a single line, and no rune the
 // frontmatter writer itself refuses — so the request layer never admits a title
-// the writer would reject at Apply (learning validator-must-match-the-reader-it-feeds).
+// the writer would reject at Apply (memory validator-must-match-the-reader-it-feeds).
 func TestValidateTitle(t *testing.T) {
 	cases := []struct {
 		name  string

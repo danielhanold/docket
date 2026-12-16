@@ -557,7 +557,7 @@ func TestContextImplementationStackedParentBranchAbsent(t *testing.T) {
 // TestContextImplementationBranchFactsFailure: a failed facts lookup is a
 // typed operation failure through classifyStatusError, never an empty fact
 // set — an observation failure must not be misreported as proven branch
-// absence (learning probe-error-is-not-clean-absence). No partial bundle.
+// absence (memory probe-error-is-not-clean-absence). No partial bundle.
 func TestContextImplementationBranchFactsFailure(t *testing.T) {
 	pin := docketPin(t)
 	specPath := "docs/changes/specs/spec-child.md"

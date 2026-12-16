@@ -43,7 +43,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	// Name every missing required flag at once, rather than one build at a time
-	// (learning validate-the-whole-input-set-first). fs.Visit reports only the
+	// (memory validate-the-whole-input-set-first). fs.Visit reports only the
 	// flags actually present on the command line.
 	seen := map[string]bool{}
 	fs.Visit(func(f *flag.Flag) { seen[f.Name] = true })

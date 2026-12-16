@@ -11,7 +11,7 @@ package workspace
 // The read is strictly three-outcome (found / cleanly absent / error): a
 // not-exist on the exact receipt path is the only clean absence; a decode or
 // validation failure, or any other read error, is an error — a corrupt or
-// unreadable receipt NEVER reads as a clean absence (learnings:
+// unreadable receipt NEVER reads as a clean absence (memories:
 // probe-error-is-not-clean-absence). The write is crash-safe: a same-directory
 // temp file, fsync, chmod, atomic rename, and directory fsync, mirroring
 // writeManifest's discipline so the receipt lands whole or not at all and never
@@ -305,7 +305,7 @@ func (s *Service) WriteRebaseReceipt(ctx context.Context, dir string, r RebaseRe
 //   - (zero, false, err) anything else: unreadable, truncated, undecodable, or
 //     any field violation.
 //
-// A corrupt or unreadable receipt NEVER reads as absent (learnings:
+// A corrupt or unreadable receipt NEVER reads as absent (memories:
 // probe-error-is-not-clean-absence): only a not-exist error on the receipt path
 // is clean absence; a permission error, a decode error, or a validation failure
 // is an error.

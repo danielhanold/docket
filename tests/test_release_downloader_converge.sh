@@ -13,7 +13,7 @@
 #     record-publish `mv -f "$record_tmp" "$record"` (interrupt AFTER rename, BEFORE the record is
 #     published). The copy is written by dl_doctor at the test's write boundary, and dl_doctor
 #     REFUSES unless the doctoring changed exactly one line — a silent no-op doctoring would make
-#     every interruption case vacuously run the happy path (learning assert-detects-removal-not-
+#     every interruption case vacuously run the happy path (memory assert-detects-removal-not-
 #     replacement). Case (F) proves that refusal reddens.
 #
 # The convergence claim in each interruption case is: the interrupted run leaves the prior state
@@ -220,7 +220,7 @@ cv_mk_release_member(){
 # $stage/$dest/$record_tmp, every one of which is regex-significant to sed. Returns 0 ONLY if exactly
 # one line matched AND the copy differs from the original by exactly that one line: a one-line
 # replacement yields exactly one `<` and one `>` in diff, so a diff of 2 marker lines is the proof
-# the mutation landed and is not a silent no-op (learning assert-detects-removal-not-replacement).
+# the mutation landed and is not a silent no-op (memory assert-detects-removal-not-replacement).
 # Emits no ok/nok of its own; every caller asserts on the return status, so case (F) can exercise the
 # refusal path without tripping a failure.
 dl_doctor(){

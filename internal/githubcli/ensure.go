@@ -27,7 +27,7 @@ package githubcli
 //
 // The idempotency key is the exact open PR on GitHub, re-derived from a fresh
 // authoritative probe on every retry — never a local proxy, a process exit, or a
-// cached response (learnings: idempotency-keying, cas-re-read-fresh-origin,
+// cached response (memories: idempotency-keying, cas-re-read-fresh-origin,
 // decide-and-act-on-the-same-copy). There is NO automatic compensating close,
 // reopen, body rollback, base rollback, or second create. The adapter refuses to
 // create or update whenever GitHub reports a head commit other than ExpectedHead
@@ -213,7 +213,7 @@ func (c *Client) verifyPostMutation(ctx context.Context, req EnsurePullRequestRe
 
 // probeByHead lists ALL states of PRs for the explicit repository and exact head
 // branch. A launch/timeout/cancel Failure and a non-zero exit are both external
-// probe failures — an errored probe is never read as clean absence (learnings:
+// probe failures — an errored probe is never read as clean absence (memories:
 // probe-error-is-not-clean-absence). Decoding validates every element.
 func (c *Client) probeByHead(ctx context.Context, req EnsurePullRequestRequest) ([]PullRequest, error) {
 	res, f := c.run(ctx, runRequest{

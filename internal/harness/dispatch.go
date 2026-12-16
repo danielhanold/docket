@@ -26,7 +26,7 @@ const DispatchHeading = "## Docket agents — dispatch, don't run inline"
 // the list also retired the one deliberate Go/shell emitter variance — the
 // shell mirror used to interpolate HD_SHIPPED_HARNESSES here where this constant
 // stated the equivalent quantified claim, so the two generators emitted subtly
-// different prose (learnings: consolidation-flattens-caller-variance — the
+// different prose (memories: consolidation-flattens-caller-variance — the
 // divergence was deliberate and was retired, not overlooked).
 //
 // Change 0371 made this Go emitter the single canonical dispatch policy and

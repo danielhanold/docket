@@ -25,7 +25,7 @@ import (
 // or remote-ref reads: the remote inventory is gathered once and shared, and a
 // FAILED shared input yields UNKNOWN for the legs that depend on it, never a
 // clean absence and never a fan-out into individual probes
-// (learning probe-error-is-not-clean-absence).
+// (memory probe-error-is-not-clean-absence).
 //
 // Every actionable record still flows through the normal fresh prepare +
 // FinalizeCleanup with every live proof (Task 7): the assessment only DECLINES to

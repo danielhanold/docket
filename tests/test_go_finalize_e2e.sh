@@ -92,7 +92,7 @@ vet_rc=$?
 assert "go vet -tags e2e ./internal/app/ passes" '[ "$vet_rc" -eq 0 ] || { printf "%s\n" "$vet_out" >&2; false; }'
 
 # The matrix itself. -count=1 defeats the test cache so a mutated tree is never
-# served a stale green (learning cached-runner-serves-a-mutated-tree). -v so the
+# served a stale green (memory cached-runner-serves-a-mutated-tree). -v so the
 # per-test PASS markers can be counted, catching a vacuous `-run` filter that
 # matched nothing.
 test_out="$(go test -tags e2e $go_conc_args -run "TestE2E" -count=1 -v ./internal/app/ 2>&1)"

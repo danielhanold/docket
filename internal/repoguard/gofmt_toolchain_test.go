@@ -12,7 +12,7 @@ package repoguard
 // inside a temp fixture whose PATH serves fake `go` and `gofmt` tools. The
 // fakes log every invocation and their observed GOTOOLCHAIN, so the asserts
 // pin the MECHANISM (which binary ran, with which toolchain selection), not
-// only the marker outcome (learning: assert-pins-outcome-not-mechanism).
+// only the marker outcome (memory assert-pins-outcome-not-mechanism).
 // The fakes stub go vet / go test to exit 0 so the regression never runs
 // the real suite or downloads a toolchain.
 //
@@ -54,7 +54,7 @@ type gofmtGateFixture struct {
 }
 
 // writeToolScript writes an executable fake tool. The explicit Chmod matters:
-// a create-time mode is masked by the process umask (learning:
+// a create-time mode is masked by the process umask (memory
 // promised-file-mode-needs-explicit-chmod).
 func writeToolScript(t *testing.T, path, body string) {
 	t.Helper()
@@ -277,7 +277,7 @@ func TestGofmtToolchainNameDerivesFromGoMod(t *testing.T) {
 
 // TestGofmtGorootStderrChatterDoesNotContaminatePath: a cold toolchain
 // resolution writes download chatter to stderr and still succeeds; the
-// captured path must stay pure (learning: captured-stderr-becomes-arguments).
+// captured path must stay pure (memory captured-stderr-becomes-arguments).
 func TestGofmtGorootStderrChatterDoesNotContaminatePath(t *testing.T) {
 	f := newGofmtGateFixture(t)
 	f.setenv("FAKE_GOROOT_CHATTER=1")
@@ -365,10 +365,10 @@ func TestGofmtToolchainDirectiveMustBeExactlyOne(t *testing.T) {
 }
 
 // mutateWrapper rewrites the FIXTURE's wrapper copy (never the repo file —
-// learning: mutation-restore-needs-a-backup-copy) by replacing old with new,
+// memory mutation-restore-needs-a-backup-copy) by replacing old with new,
 // and fails the test if the anchor does not occur exactly once: a vanished
 // anchor means the wrapper's spelling drifted and this mutation proof went
-// vacuous (learning: assert-detects-removal-not-replacement).
+// vacuous (memory assert-detects-removal-not-replacement).
 func mutateWrapper(t *testing.T, f *gofmtGateFixture, old, new string) {
 	t.Helper()
 	b, err := os.ReadFile(f.wrapper)

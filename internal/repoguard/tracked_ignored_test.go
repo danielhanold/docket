@@ -5,7 +5,7 @@ package repoguard
 // still matches it is in the index only because of a one-time `git add -f`; a
 // sibling added later is silently skipped. The durable form is a committed
 // negation in a nested .gitignore beside the files, outside the managed docket
-// block (learning gitignore-guarantee-must-be-committed). The live instance is
+// block (memory gitignore-guarantee-must-be-committed). The live instance is
 // the testdata/repositories/.gitignore negation that keeps the frozen
 // .docket.local.yml fixtures committable.
 //

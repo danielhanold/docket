@@ -222,7 +222,7 @@ func TestChangeReconcileRequiresLogEntry(t *testing.T) {
 // Testing bullet 4). Each row corrupts the fixture so a guard MUST refuse
 // without planning any file:
 //   - a duplicate ## Reconcile log heading has no single named terminator for
-//     the slice (learning section-slice-needs-a-named-terminator);
+//     the slice (memory section-slice-needs-a-named-terminator);
 //   - an authored entry that injects a managed-block marker line would corrupt
 //     the artifact block, so the reparse guard refuses.
 //

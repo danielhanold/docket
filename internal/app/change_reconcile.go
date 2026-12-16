@@ -388,7 +388,7 @@ func (o changeReconcileOp) Plan(ctx context.Context, st transaction.AttemptState
 	}
 
 	// 2. Append the dated reconcile-log entry, locating the section by a named
-	//    terminator (learning section-slice-needs-a-named-terminator).
+	//    terminator (memory section-slice-needs-a-named-terminator).
 	edited, err = appendReconcileLog(edited, o.clock.Now().UTC().Format("2006-01-02"), o.req.ReconcileLogEntry)
 	if err != nil {
 		return refuseReconcile("reconcile-log-append-failed", err.Error())
@@ -544,7 +544,7 @@ func reconcileSectionEdits(sections map[string]string) []render.SectionEdit {
 // uniqueness (a duplicate ## Reconcile log heading refuses the whole edit). The
 // old body is sliced between the heading and its NAMED terminator (the next
 // top-level heading, or EOF): a slice keyed on a generic terminator would run
-// past the section (learning section-slice-needs-a-named-terminator), so the
+// past the section (memory section-slice-needs-a-named-terminator), so the
 // terminator is resolved from the same fence-aware heading scan the splice uses.
 func appendReconcileLog(src []byte, date, entryBody string) ([]byte, error) {
 	entry := "### " + date + "\n\n" + strings.TrimRight(entryBody, "\r\n")

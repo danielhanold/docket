@@ -712,7 +712,7 @@ func TestConfigInspectionHumanTextNamesFileLine(t *testing.T) {
 // diagnostics surface reports finalize.resolver_max_attempts (change 0349) on
 // both its halves — the auto-reflected `effective` JSON (config.Effective) and
 // the hand-maintained `effective (winning layer)` human block (effectiveLines).
-// It asserts the resolved value, not mere presence (learnings:
+// It asserts the resolved value, not mere presence (memories:
 // defaulted-param-hides-caller-wiring): the default surfaces 10, an explicit
 // repository-layer setting surfaces 4.
 func TestConfigDiagnosticsResolverMaxAttemptsSurface(t *testing.T) {
@@ -751,7 +751,7 @@ func TestConfigDiagnosticsResolverMaxAttemptsSurface(t *testing.T) {
 // diagnostics surface reports finalize.repair_max_attempts (change 0419) on both
 // its halves — the auto-reflected `effective` JSON (config.Effective) and the
 // hand-maintained `effective (winning layer)` human block (effectiveLines). It
-// asserts the resolved value, not mere presence (learnings:
+// asserts the resolved value, not mere presence (memories:
 // defaulted-param-hides-caller-wiring): the default surfaces 6, an explicit
 // repository-layer setting surfaces 9.
 func TestConfigDiagnosticsRepairMaxAttemptsSurface(t *testing.T) {
@@ -849,7 +849,7 @@ func TestConfigDiagnosticsAttemptLimitsSurface(t *testing.T) {
 // TestConfigDiagnosticsOpenArtifactsSurface pins that the effective-config
 // diagnostics surface reports open.artifacts on both halves — the
 // auto-reflected `effective` JSON and the hand-maintained human block — and
-// asserts the resolved value, not mere presence (learnings:
+// asserts the resolved value, not mere presence (memories:
 // defaulted-param-hides-caller-wiring).
 func TestConfigDiagnosticsOpenArtifactsSurface(t *testing.T) {
 	src := []config.Source{{Layer: config.LayerRepository, Name: ".docket.yml", Data: []byte("open:\n  artifacts: local\n")}}

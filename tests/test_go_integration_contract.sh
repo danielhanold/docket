@@ -15,7 +15,7 @@
 #       is shape-valid AND a live `go list ./...` module member)
 #   (4) every tagged test matches EXACTLY ONE runner (same package, name-prefix)
 #   (5) TestRaceIntegration… tests match a race runner and TestIntegration… tests
-#       never do — both directions (learning correspondence-guard-runs-one-way)
+#       never do — both directions (memory correspondence-guard-runs-one-way)
 #   (6) no integration-prefixed test is visible to the default-tag corpus
 #   (7) every runner selects at least one test (a stale runner cannot no-op)
 #   (8) go vet -tags integration passes for every discovered integration package
@@ -23,12 +23,12 @@
 #       to go test and a mode=normal shard does not. (4)/(5) prove the label
 #       correspondence; (9) proves the shard actually instruments, so a regression
 #       that dropped -race cannot let the concurrency corpus pass vacuously
-#       (learning guards-are-code). The inspected race= value is the SAME one the
+#       (memory guards-are-code). The inspected race= value is the SAME one the
 #       executor passes to go test — a single source (shard_race_flag).
 #   (10) bidirectional package-level set correspondence: the discovered
 #        tagged-package set equals the runner-declared package set (both directions
 #        reported — a tagged package with no runner, and a runner whose package has
-#        no tagged file). Learning correspondence-guard-runs-one-way.
+#        no tagged file). Memory correspondence-guard-runs-one-way.
 #   (11) internal/app's integration-tagged binary refuses an unfiltered run at go
 #        test's default 10m timeout and names the supported forms (change 0479).
 #        The probe passes -skip . so a broken or unwired guard runs zero tests and
@@ -77,7 +77,7 @@ TAB=$'\t'
 NL=$'\n'
 
 # Packages are DISCOVERED from the repository's own *_integration_test.go files —
-# never a hand-maintained list (learning enumerated-floor / backstop-must-compute-not-
+# never a hand-maintained list (memory enumerated-floor / backstop-must-compute-not-
 # reenumerate): the package someone forgets to enumerate is the one that leaks.
 # git ls-files is the census: tracked files only, no .git/.worktrees noise, and a
 # tagged file someone forgot to `git add` cannot certify anything anyway.
@@ -199,7 +199,7 @@ done <<<"$runners"
 assert "every runner inspects to a well-formed declaration" \
   '[ -z "$bad_decl" ] || { echo "  malformed:$bad_decl" >&2; false; }'
 
-# (10) bidirectional package-level set correspondence (learning correspondence-guard-
+# (10) bidirectional package-level set correspondence (memory correspondence-guard-
 # runs-one-way): the DISCOVERED tagged-package set (dirs of *_integration_test.go, =
 # PKGS) and the RUNNER-DECLARED package set (field 2 of every well-formed declaration)
 # must be EQUAL. comm of the two sorted sets is empty in each direction, reported
@@ -244,7 +244,7 @@ assert "race-prefixed tests run in race shards, and only they do" \
 # value the shard both inspects (race= line) and passes to `go test`, so a race
 # shard must carry -race and a normal shard must not. If the executor stops passing
 # -race for a race shard, that value empties and this reddens — the guard cannot
-# pass vacuously the way the concurrency corpus itself can (learning guards-are-code).
+# pass vacuously the way the concurrency corpus itself can (memory guards-are-code).
 raceviol=""
 while IFS="$TAB" read -r r rp rx rm rf; do
   [ -n "$r" ] || continue
@@ -291,7 +291,7 @@ assert "go vet -tags integration passes for every discovered integration package
 # No -run (the shape the guard refuses) plus -skip . (so with the guard or its
 # TestMain call removed, every test is skipped and the run passes quickly, which
 # reddens this assert rather than starting the whole corpus). The assert pins the
-# MECHANISM, not just a non-zero exit (learning assert-pins-outcome-not-mechanism):
+# MECHANISM, not just a non-zero exit (memory assert-pins-outcome-not-mechanism):
 # a compile failure also exits non-zero, but it does not print the remedy.
 guard_out="$(go test -tags integration -count=1 -skip . ./internal/app/ 2>&1)"; guard_rc=$?
 assert "an unfiltered integration-tagged internal/app run is refused with the remedy (change 0479)" \

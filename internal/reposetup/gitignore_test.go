@@ -15,7 +15,7 @@ import (
 // inclusive, LF endings). It is the drift anchor for canonicalBlockBytes in
 // gitignore.go, which is the block's single owner: TestGitignoreBlockCanonical
 // byte-compares the two, so any edit to the emitted block must be mirrored
-// here on purpose (learning frozen-copy-needs-a-drift-assert).
+// here on purpose (memory frozen-copy-needs-a-drift-assert).
 const canonicalGitignoreBlock = "# docket:start (managed by docket — do not hand-edit)\n" +
 	".docket/\n" +
 	".worktrees/\n" +
@@ -351,7 +351,7 @@ func TestExplainGitignoreBlockNonCanonical(t *testing.T) {
 
 // TestCommittedIgnoreOutcome maps the probe's three raw results to
 // (Presence, IgnoreDetail). A read error is Unknown+Unreadable, never a
-// clean absence (learning probe-error-is-not-clean-absence).
+// clean absence (memory probe-error-is-not-clean-absence).
 func TestCommittedIgnoreOutcome(t *testing.T) {
 	p, d := CommittedIgnoreOutcome(nil, false, errors.New("boom"))
 	if p != PresenceUnknown || d.Defect != IgnoreDefectUnreadable {

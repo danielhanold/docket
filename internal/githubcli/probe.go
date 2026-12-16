@@ -10,7 +10,7 @@ package githubcli
 //
 // An errored probe is never read as clean absence: a launch/timeout/cancel
 // Failure and any non-zero exit are external probe failures, not "no PR here"
-// (learning probe-error-is-not-clean-absence). Every decoded element is
+// (memory probe-error-is-not-clean-absence). Every decoded element is
 // validated with the same required-field rules as a single view.
 
 import (

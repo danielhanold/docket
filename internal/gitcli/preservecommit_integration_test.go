@@ -311,7 +311,7 @@ func gitHashObject(t *testing.T, dir, content string) string {
 
 // assertProof pins the full outcome of a ProvePreserved verdict — Outcome, Kind,
 // Detail, and membership of every wanted diagnostic path — never a bare
-// "not proven" (learning assert-pins-outcome-not-mechanism). Kind is asserted
+// "not proven" (memory assert-pins-outcome-not-mechanism). Kind is asserted
 // even when unproven ("" — set only on a proven verdict), and every wantPath
 // must appear in Paths.
 func assertProof(t *testing.T, got PreservationCheck, outcome PreservationOutcome, kind PreservationKind, detail string, wantPaths ...RepoPath) {

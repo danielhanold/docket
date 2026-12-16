@@ -12,7 +12,7 @@
 #
 # -count=1 IS MANDATORY on the executing run: correctness, completeness, and
 # performance evidence must never be served from Go's test-result cache
-# (learning cached-runner-serves-a-mutated-tree). This helper never converts a
+# (memory cached-runner-serves-a-mutated-tree). This helper never converts a
 # failed go test into an empty success: output is captured and replayed on the
 # failure path, and an empty selection is a red assert, not a no-op.
 #
@@ -24,7 +24,7 @@
 # line (shard_inspect_maybe) and the executed `go test` invocation
 # (run_integration_shard) read THIS value — never a second copy — so a regression
 # that drops -race here empties both at once and the contract's race-direction
-# check reddens (learning guards-are-code / correspondence-guard-runs-one-way: the
+# check reddens (memory guards-are-code / correspondence-guard-runs-one-way: the
 # label correspondence proved a race test is ASSIGNED to a race runner; this proves
 # the runner actually instruments). The value IS the literal `go test` argument:
 # `-race` for a race shard, the empty string for a normal one (no flag added). This

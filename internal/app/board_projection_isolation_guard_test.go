@@ -58,7 +58,7 @@ import (
 // matches none of these shapes and is named. TestProjectionIsolationGuardIsFalsifiable
 // mutation-tests every arm.
 //
-// FLOOR (learning marker-scoped-guard-needs-a-population-floor): the walk must
+// FLOOR (memory marker-scoped-guard-needs-a-population-floor): the walk must
 // visit a non-zero file count AND find `boardPresentation(` in the allowed set at
 // least once — an empty or mis-rooted walk finds neither and cannot go vacuously
 // green.

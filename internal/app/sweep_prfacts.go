@@ -19,7 +19,7 @@ import (
 //
 // A batch that fails — including the single identity resolution, which fails once
 // for the whole invocation — reports its numbers as UNKNOWN (never a clean
-// absence: learning probe-error-is-not-clean-absence) and surfaces exactly one
+// absence: memory probe-error-is-not-clean-absence) and surfaces exactly one
 // finding for the batch, so the omission is visible rather than silent.
 
 // SweepPRBatchReader reads exact-number PR facts in deterministic batches for
@@ -130,7 +130,7 @@ func (r *sweepPRBatchReader) ProbePRSet(ctx context.Context, repoDir string, num
 		res, err := r.gh.ViewPullRequestsBatch(ctx, repo, chunk)
 		if err != nil {
 			// A failed batch is UNKNOWN for its whole chunk — never shrunk to
-			// per-PR reads (learning probe-error-is-not-clean-absence).
+			// per-PR reads (memory probe-error-is-not-clean-absence).
 			failures = append(failures, SweepPRBatchFailure{Numbers: chunk, Message: err.Error()})
 			continue
 		}

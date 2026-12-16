@@ -19,7 +19,7 @@ import (
 // advancing an authoritative remote branch through a hook boundary — no real
 // goroutines here (the -race concurrency lives in the reposetup_race shard). It
 // proves the exact-lease pushes key on the FRESH re-read of the moved remote
-// (learning cas-re-read-fresh-origin): a foreign advance loses the operation to a
+// (memory cas-re-read-fresh-origin): a foreign advance loses the operation to a
 // clean `contended` with no force and no overwrite, a non-planning advance rebuilds
 // atop the fresh tip, and a concurrent `repository check` sees only the resumable
 // `partial` classification, never a torn one.
@@ -41,7 +41,7 @@ func (r *initRepo) advanceRemoteDocketChild(t *testing.T, message string) string
 // moved on since the seed was published, so its planning bytes changed), a second
 // writer that advances the remote docket branch between the fresh re-read and the
 // owned-lease push loses the migration to a clean `contended`: the exact lease is
-// keyed on the fresh re-read (learning cas-re-read-fresh-origin), so it never
+// keyed on the fresh re-read (memory cas-re-read-fresh-origin), so it never
 // force-overwrites the foreign advance, which stays intact.
 func TestIntegrationRepoContentionMetadataLeaseLoss(t *testing.T) {
 	r := newInitRepo(t, legacyDocketYML, cleanLegacyFiles())
@@ -93,7 +93,7 @@ func TestIntegrationRepoContentionMetadataLeaseLoss(t *testing.T) {
 // second writer advanced integration with non-planning bytes), the resuming
 // migration rebuilds the prune atop the FRESH re-read of the integration tip: the
 // prune's parent is exactly the advanced tip (the lease value is the fresh
-// re-read, learning cas-re-read-fresh-origin), the non-planning bytes survive, and
+// re-read, memory cas-re-read-fresh-origin), the non-planning bytes survive, and
 // the active surface is pruned.
 func TestIntegrationRepoContentionIntegrationLeaseLoss(t *testing.T) {
 	r := newInitRepo(t, legacyDocketYML, cleanLegacyFiles())

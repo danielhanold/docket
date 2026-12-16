@@ -102,7 +102,7 @@ var proseContracts = []proseContract{
 	// change 0396 — the WAITING re-entry route: bound to re-running the identical
 	// finalize.rebase invocation, with the gate-drive-advance misuse named as the
 	// prohibition (the phrase is bound to its claim in one sentence, not floating;
-	// learnings: prose-guard-binds-phrase-to-claim).
+	// memories: prose-guard-binds-phrase-to-claim).
 	{sentinel: "test_finalize_gate_waiting", file: "skills/docket-finalize-change/SKILL.md",
 		present: []string{
 			"`waiting` with `reason: gate-waiting`",

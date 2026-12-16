@@ -374,7 +374,7 @@ func TestLegacyReproducer_DispatchBlock(t *testing.T) {
 // broken/unbalanced marker, or a changed Target kind. Every dimension is bound
 // on the PROPERTY "adoption is refused" (DispositionConflict, with the reason
 // ManagedBlockInvalid where markers are the cause), never on a byte-spelling of
-// what the refusal looks like (learning byte-pattern-guard-matches-a-spelling).
+// what the refusal looks like (memory byte-pattern-guard-matches-a-spelling).
 //
 // Each row is non-vacuous: it first proves the UNMUTATED artifact IS adopted
 // (DispositionUpdate) with the same reproducer, so a row that always refused —

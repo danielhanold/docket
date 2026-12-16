@@ -14,7 +14,7 @@ import (
 // EnsurePullRequest drives every idempotent probe→act→verify path through the
 // protocol-faithful fake gh. Each test asserts BOTH the returned disposition and
 // the witness log — which gh calls happened and which did not — so a green
-// result can never hide an unexercised or an extra external mutation (learnings:
+// result can never hide an unexercised or an extra external mutation (memories:
 // green-suite-untested-branch). The authored body must travel only on stdin.
 //
 // The ens* fixture constants (ensRepoSpec, ensHead, …) live in the untagged

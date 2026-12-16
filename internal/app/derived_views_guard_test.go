@@ -59,11 +59,11 @@ import (
 // FileMutation (CHANGE-PATH or CANDIDATE shape) and do not own the ADR index.
 //   - FORWARD (the teeth): every function in CR reaches includeBoard. Strip the
 //     includeBoard call from any board op and the offender is named.
-//   - REVERSE (learning correspondence-guard-runs-one-way): every record writer
+//   - REVERSE (memory correspondence-guard-runs-one-way): every record writer
 //     that reaches includeBoard is in CR — the board is never emitted by an
 //     operation that is not a change-record mutator. Together the two directions
 //     assert CR == the includeBoard-reaching record writers exactly.
-//   - FLOOR (learning marker-scoped-guard-needs-a-population-floor,
+//   - FLOOR (memory marker-scoped-guard-needs-a-population-floor,
 //     backstop-must-compute-not-reenumerate): |CR| is at least a floor computed
 //     from the maintained product shape — the count of change_*.go operation
 //     files — and the scan visited a non-zero file count. An empty package

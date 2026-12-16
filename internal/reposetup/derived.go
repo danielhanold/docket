@@ -51,7 +51,7 @@ const (
 	CodeArtifactBacklinkShared    = "artifact-backlink-shared"
 	// CodeCorpusUnreadable names a corpus read failure: the check could not read
 	// the metadata corpus, so it reports an error rather than fabricating a clean
-	// absence (learning probe-error-is-not-clean-absence).
+	// absence (memory probe-error-is-not-clean-absence).
 	CodeCorpusUnreadable = "corpus-unreadable"
 )
 

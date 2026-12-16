@@ -19,7 +19,7 @@ import (
 // The concurrency properties these tests pin cannot be faked: an independent
 // writer must ACTUALLY diverge the contended path on the origin between the
 // context read and the mutation, so the operation's own fresh-origin re-read is
-// what discovers the divergence (learnings green-suite-untested-branch and
+// what discovers the divergence (memories green-suite-untested-branch and
 // cas-re-read-fresh-origin). Every "loser" assertion therefore reads the bare
 // origin, never the invocation clone's stale local tree.
 

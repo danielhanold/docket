@@ -43,7 +43,7 @@ func hashFileHex(path string) (string, error) {
 // compatible) per file, sorted bytewise by filename. names must be exactly the
 // distributable set; a missing file fails. The manifest is written to a temp
 // file in dir and renamed into place, so a reader never observes a partial
-// manifest (learning atomic-generated-write).
+// manifest (memory atomic-generated-write).
 func WriteChecksums(dir string, names []string) error {
 	// Sort a copy so the caller's slice is left untouched. Go's string
 	// comparison is bytewise, which is exactly the required ordering.
@@ -103,7 +103,7 @@ func atomicWriteManifest(dir, content string) error {
 //   - Reverse: every expected name has exactly one manifest line.
 //
 // A one-way guard would pass a manifest that silently dropped an artifact
-// (learning correspondence-guard-runs-one-way); both directions are required.
+// (memory correspondence-guard-runs-one-way); both directions are required.
 func ValidateChecksums(dir string, expected []string) error {
 	raw, err := os.ReadFile(filepath.Join(dir, checksumsFile))
 	if err != nil {

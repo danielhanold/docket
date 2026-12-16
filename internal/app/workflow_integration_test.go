@@ -383,8 +383,8 @@ func TestIntegrationWorkflowRepoChangeAttachResultsFeatureHeadNeverConsulted(t *
 // the exact SAME revision are a safe replay, never a contention — the genuinely
 // contended path is only reached when an independent writer diverges the record
 // on the remote between a claimant's context read and its claim, leaving that
-// claimant's revision stale (learning green-suite-untested-branch: the contended
-// path must actually diverge on the remote; learning cas-re-read-fresh-origin:
+// claimant's revision stale (memory green-suite-untested-branch: the contended
+// path must actually diverge on the remote; memory cas-re-read-fresh-origin:
 // the loser's stale local tree is never trusted).
 func TestIntegrationWorkflowRepoClaimRaceLosesCleanly(t *testing.T) {
 	requireRealGit(t)

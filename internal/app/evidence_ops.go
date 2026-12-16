@@ -20,7 +20,7 @@ import (
 //     equals the current feature head. A failed, running, stopped, signalled, or
 //     vanished run produces no record, and a probe error — a run dir the process
 //     layer cannot read or parse — is its own typed failure, NEVER folded into
-//     the clean "vanished" absence (learning probe-error-is-not-clean-absence).
+//     the clean "vanished" absence (memory probe-error-is-not-clean-absence).
 //   - The recorded command is the OBSERVED gate command: the owner's resolved
 //     test_command (build.test_command or finalize.test_command), read from
 //     authoritative config. There is no agent-supplied command and no
@@ -274,7 +274,7 @@ func EvidenceRecord(ctx context.Context, deps PlanningDeps, wdeps WorkspaceDeps,
 // the gate-off skipped path (change 0374). A mismatch means a fix moved HEAD
 // since the gate, so the run no longer certifies this commit. Extracting it
 // keeps the two callers from duplicating the predicate
-// (learning duplicated-gate-copies-the-whole-predicate). It returns a typed
+// (memory duplicated-gate-copies-the-whole-predicate). It returns a typed
 // refusal and false when the workspace cannot be inspected or the head moved.
 func verifyFeatureHead(ctx context.Context, deps PlanningDeps, wdeps WorkspaceDeps, repoDir string, req EvidenceRecordRequest) (EvidenceOpResult, bool) {
 	insp := WorkspaceInspect(ctx, deps, wdeps, repoDir, WorkspaceIDRequest{ID: req.ID})

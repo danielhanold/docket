@@ -134,7 +134,7 @@ func findingCounts(findings []reposetup.Finding) string {
 // contract via reposetup.CheckExit. CheckExit reads only the state and whether
 // any findings exist, so it is reconstructed from the result's own fields — 1
 // (diagnosed action required) is not a hard failure and JSON consumers read
-// findings, never the exit code (learning exit-code-encodes-a-non-failure).
+// findings, never the exit code (memory exit-code-encodes-a-non-failure).
 func (r RepositoryCheckResult) CheckExitCode() int {
 	return reposetup.CheckExit(reposetup.Classification{State: reposetup.State(r.RepositoryState)}, r.Findings)
 }
@@ -598,7 +598,7 @@ type corpusFile struct {
 // classified change/ADR/spec records, the inline board, the ADR index, and the
 // origin-derived link context. It never writes. A read error is RETURNED, never
 // swallowed into a clean absence — the caller surfaces it as an error finding so
-// the check never fabricates absence (learning probe-error-is-not-clean-absence).
+// the check never fabricates absence (memory probe-error-is-not-clean-absence).
 func readCheckCorpus(ctx context.Context, git *gitcli.Client, sc setupContext) (checkCorpus, error) {
 	var corpus checkCorpus
 	// Repair reads this corpus only past repairPreflight, which admits only a

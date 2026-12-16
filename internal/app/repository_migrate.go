@@ -21,11 +21,11 @@ import (
 // authorized conversion of a legacy single-branch Bash-era repository onto the
 // docket topology. The remote migration is a two-commit publication sequence
 // under create-only / exact-lease protection, decided and acted on the ONE
-// pinned integration revision (learning decide-and-act-on-the-same-copy): a
+// pinned integration revision (memory decide-and-act-on-the-same-copy): a
 // parentless seed commit copies the whole changes/ADR/specs corpus onto the
 // orphan metadata branch, then an integration descendant prunes the legacy
 // planning surface. Every branch change keys on a re-read remote postcondition,
-// never a local proxy (learning idempotency-keying), and no forbidden Git effect
+// never a local proxy (memory idempotency-keying), and no forbidden Git effect
 // (force-push, foreign-ref deletion, published-branch rollback) is ever emitted.
 
 // OperationRepositoryMigrate is the operation key `repository migrate` records.
@@ -101,7 +101,7 @@ func (r RepositoryMigrateResult) HumanText() string {
 
 // SourceRev exposes the pinned integration OID a preview showed, so the CLI's
 // interactive confirm flow can re-invoke the service with ExpectedSource set to
-// exactly the copy the human saw (learning decide-and-act-on-the-same-copy).
+// exactly the copy the human saw (memory decide-and-act-on-the-same-copy).
 func (r RepositoryMigrateResult) SourceRev() string { return r.SourceRevision }
 
 // migratePhase is the routing verdict over the gathered remote postconditions.
@@ -190,7 +190,7 @@ func migratePhaseDispatch(ctx context.Context, d SetupDeps, o MigrateOptions, fa
 	}
 	// The test-discovery tree reads the SAME pinned source revision the plan's
 	// ConfigBytes, the preview, and the commit all act on — decide-and-act on one
-	// copy (learning decide-and-act-on-the-same-copy).
+	// copy (memory decide-and-act-on-the-same-copy).
 	srcTree, terr := d.Git.OpenObjectSource(ctx, sc.repo, gitcli.Revision{Commit: gitcli.ObjectID(sourceRevision)})
 	if terr != nil {
 		return migrateExternalFailure(reposetup.StateLegacy, "opening the pinned source tree for test discovery", terr)
@@ -369,7 +369,7 @@ type migrationRepairs struct {
 }
 
 // gatherMigrationRepairs reads every active/archived change record (and the ADR
-// and learnings records the snapshot validates alongside them) from the pinned
+// and docket memory records the snapshot validates alongside them) from the pinned
 // source tree, plans the closed frontmatter repairs per change record, and
 // applies the repairable ones in memory. It never writes and never touches a
 // branch.
@@ -599,7 +599,7 @@ func migrateExecute(ctx context.Context, git *gitcli.Client, hooks setupHooks, f
 
 	// Publish the integration descendant under an exact source-revision lease: it
 	// applies only if the remote integration tip is still exactly the pinned
-	// source (learning cas-re-read-fresh-origin). A moved tip is contention, never
+	// source (memory cas-re-read-fresh-origin). A moved tip is contention, never
 	// an overwrite.
 	pushOut, err := git.PushLease(ctx, sc.repo, setupRemote(), integrationRef, pruneCommit, sourceOID)
 	if err != nil {
@@ -726,7 +726,7 @@ func reconcileResumeSeed(ctx context.Context, git *gitcli.Client, hooks setupHoo
 		return "", &r
 	}
 	// The owned-lease push keys on metadataTip — the FRESH re-read of the published
-	// seed above (learning cas-re-read-fresh-origin). A second writer that advances
+	// seed above (memory cas-re-read-fresh-origin). A second writer that advances
 	// remote docket through this seam loses the lease here, never an overwrite: the
 	// migration contends and the foreign advance stays intact.
 	if err := fire(hooks.beforeMetadataLeasePush); err != nil {
