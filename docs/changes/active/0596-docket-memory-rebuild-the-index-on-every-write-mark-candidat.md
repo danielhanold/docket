@@ -2,7 +2,7 @@
 id: 596
 slug: 'docket-memory-rebuild-the-index-on-every-write-mark-candidat'
 title: 'Docket memory: rebuild the index on every write, mark candidates, and show pending promotions'
-status: 'proposed'
+status: 'in-progress'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'feat/docket-memory-rebuild-the-index-on-every-write-mark-candidat'
 pr:
 ticket_provider:
 ticket_id:

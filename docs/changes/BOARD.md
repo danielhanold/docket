@@ -1,12 +1,12 @@
 # Backlog
 
-**599 changes** — 🟣 1 groomed · 🟡 7 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
+**599 changes** — 🟢 1 in progress · 🟡 7 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
 
-## 🟣 Groomed (1)
+## 🟢 In progress (1)
 
-| # | Title | Priority | Type | Spec | Readiness |
-|---|-------|----------|------|------|-----------|
-| [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) | build-ready |
+| # | Title | Priority | Type | Spec | Branch | State |
+|---|-------|----------|------|------|--------|-------|
+| [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) | `feat/docket-memory-rebuild-the-index-on-every-write-mark-candidat` | building |
 
 ## 🟡 Proposed (7)
 
