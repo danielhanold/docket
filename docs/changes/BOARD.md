@@ -1,6 +1,6 @@
 # Backlog
 
-**598 changes** — 🟣 1 groomed · 🟡 6 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
+**599 changes** — 🟣 1 groomed · 🟡 7 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
 
 ## 🟣 Groomed (1)
 
@@ -8,10 +8,11 @@
 |---|-------|----------|------|------|-----------|
 | [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) | build-ready |
 
-## 🟡 Proposed (6)
+## 🟡 Proposed (7)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | needs-grooming |
 | [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | needs-grooming |
 | [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | ⏳ waiting on #596 — not yet built |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
@@ -63,6 +64,7 @@ graph TD
   0595 --> 0596
   0596 --> 0597
   0598
+  0599
   0192:::done
   0544:::done
   0595:::done
