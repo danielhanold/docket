@@ -42,7 +42,7 @@ func crossAdapters(t *testing.T) map[string]harness.Adapter {
 
 // runnerEraTokens are the retired Bash delegation spellings. Zero occurrences
 // in ANY dispatch surface and ANY rendered adapter target. The list is a ban on
-// spellings, not the property itself (memories: byte-pattern-guard-matches-a-
+// spellings, not the property itself (memory byte-pattern-guard-matches-a-
 // spelling) — the property "no shell/cross-harness fallback" is carried by the
 // never-fall-back clause assert below plus TestNoCrossHarnessDelegation's shape
 // guard.
@@ -93,7 +93,7 @@ func TestNativeDispatchSurfaceRunnerFree(t *testing.T) {
 			t.Errorf("%s lost the never-fall-back clause", label)
 		}
 	}
-	// Population floor (memories: marker-scoped-guard-needs-a-population-floor):
+	// Population floor (memory marker-scoped-guard-needs-a-population-floor):
 	// at least one producer still renders a dispatch surface, or every
 	// per-surface assert above quietly iterated zero times.
 	if dispatchSurfaces == 0 {

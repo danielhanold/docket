@@ -54,7 +54,7 @@ func TestIntegrationRepoProbeRemoteBranchAbsent(t *testing.T) {
 // TestProbeRemoteBranchUnconfiguredRemoteErrorsNotAbsent proves an unconfigured
 // remote name is an error (remote-unavailable), NEVER a clean absence — an
 // errored probe must never share a branch with clean absence
-// (memories: probe-error-is-not-clean-absence).
+// (memory probe-error-is-not-clean-absence).
 func TestIntegrationRepoProbeRemoteBranchUnconfiguredRemoteErrorsNotAbsent(t *testing.T) {
 	requireGit(t)
 	ctx := context.Background()

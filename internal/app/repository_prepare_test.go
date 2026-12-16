@@ -739,7 +739,7 @@ func TestRepositoryPrepareBuildMaxAttempts(t *testing.T) {
 // TestRepositoryPrepareRepairMaxAttempts asserts finalize.repair_max_attempts
 // (change 0419) is mirrored into the prepare context's finalize block: a repo
 // configured with a non-default value surfaces it (proving the leaf is wired
-// through rather than defaulted, memories: defaulted-param-hides-caller-wiring),
+// through rather than defaulted, memory defaulted-param-hides-caller-wiring),
 // and a default repo surfaces the built-in 6.
 func TestRepositoryPrepareRepairMaxAttempts(t *testing.T) {
 	// Resolved non-default value proves the wiring, not just the default.

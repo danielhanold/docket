@@ -338,7 +338,7 @@ func TestIntegrationWorkspaceLifecycleCleanupBlockedMatrix(t *testing.T) {
 // TestIntegrationWorkspaceLifecycleCleanupProbeFailureIsFailedNotClean injects a git that fails `worktree`
 // during cleanup, so ListWorktrees errors. An errored registration probe is a
 // `failed` error, NEVER a false already-clean, and the workspace is fully intact
-// (memories: probe-error-is-not-clean-absence — the 0309 review's defect class).
+// (memory probe-error-is-not-clean-absence — the 0309 review's defect class).
 func TestIntegrationWorkspaceLifecycleCleanupProbeFailureIsFailedNotClean(t *testing.T) {
 	r := mainModeRepo(t)
 	svc, repo := r.newService(t)

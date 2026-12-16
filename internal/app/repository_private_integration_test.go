@@ -676,7 +676,7 @@ func TestIntegrationPrivateRepoSetupInitRefusesBesideLocalConfig(t *testing.T) {
 	// primary worktree reads clean.
 	r, data := newPrivateInitRepo(t, map[string]string{".gitignore": ".docket.local.yml\n"})
 	local := filepath.Join(r.invocation, ".docket.local.yml")
-	if err := os.WriteFile(local, []byte("learnings: {cap: 250}\n"), 0o644); err != nil {
+	if err := os.WriteFile(local, []byte("memory: {enabled: true}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	gitDir := r.gitDir(t)

@@ -31,7 +31,7 @@ func (n CloseoutNotes) Empty() bool {
 }
 
 // normalizeCloseoutNotes trims each entry and validates the whole input set
-// before anything acts on any of it (memories: validate-the-whole-input-set-
+// before anything acts on any of it (memory validate-the-whole-input-set-
 // first). An entry empty after trimming is invalid, never silently dropped;
 // entries carrying C0 control characters other than '\n' and '\t' (or DEL),
 // or reserved managed-marker text, are rejected; each entry and the rendered
@@ -89,7 +89,7 @@ func invalidNoteText(t string) string {
 
 // closeoutNotesDigest keys the promise being made: the exact rendered section
 // body. Empty notes digest to "" so a no-notes receipt is byte-identical to a
-// pre-notes-era receipt (memories: idempotency-keying — key on the promised
+// pre-notes-era receipt (memory idempotency-keying — key on the promised
 // state, never a proxy).
 func closeoutNotesDigest(n CloseoutNotes) string {
 	if n.Empty() {

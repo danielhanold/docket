@@ -8,7 +8,7 @@
 # specified-but-unreachable). Whitespace is collapsed into a per-file variable
 # first, then matched with a here-string — never a `producer | grep -q` pipe,
 # which takes SIGPIPE under pipefail (AGENTS.md Shell). Every ERE carries at
-# most ONE bounded gap (memories: stacked-gap-regex-hangs-instead-of-failing)
+# most ONE bounded gap (memory stacked-gap-regex-hangs-instead-of-failing)
 # and every bound stays <= 200 so it survives /usr/bin/grep's 255 interval cap
 # (PATH grep is ugrep and would mask the breach). Freshness of the embedded
 # copies is NOT asserted here — internal/assets' TestEmbeddedMatchesAuthored

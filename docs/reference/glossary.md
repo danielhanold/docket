@@ -2097,7 +2097,7 @@ any other layer. The warning's code is `shared-setting-ignored`. Each key's **sc
 `memory record` and `memory update` refuse, and readers perform zero docket memory reads.
 
 **Used for:** switching docket memory off. `false` is never a purge: files stay byte-untouched and
-re-enabling resumes from them. Docket never merges, promotes, or counts findings on its own.
+re-enabling resumes from them. Docket never merges, promotes, or counts memories on its own.
 
 ### Global config
 

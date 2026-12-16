@@ -48,9 +48,9 @@ Each line is a pointer: the command, what its verbs govern, and where to read th
   verified unreferenced installed version trees. Verbs: `docket install --help`.
 - **`docket leak`** — check files bound for outsiders against the leak check's rules (read-only).
   Verbs: `docket leak --help`.
-- **`docket memory`** — record and update docket memories. Verbs: `docket memory --help`.
 - **`docket maintenance`** — close out merged changes and retry close-out cleanup in one pass
   (`docket status` stays read-only). Verbs: `docket maintenance --help`.
+- **`docket memory`** — record and update docket memories. Verbs: `docket memory --help`.
 - **`docket open`** — open the board, or a change's record, spec, plan, results, or pull request,
   as a GitHub page or from the local metadata checkout. Without an id it opens the change whose
   branch is checked out. Details: `docket open --help`.

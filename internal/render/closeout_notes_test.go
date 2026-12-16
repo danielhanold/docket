@@ -55,7 +55,7 @@ func TestCloseoutNotesBody(t *testing.T) {
 
 // TestCloseoutNotesBodySpliceRoundTrip proves the rendered section survives
 // ApplySectionEdits and lands as the FINAL section: the writer's own reader
-// accepts what it emits (memories: validator-must-match-the-reader-it-feeds).
+// accepts what it emits (memory validator-must-match-the-reader-it-feeds).
 func TestCloseoutNotesBodySpliceRoundTrip(t *testing.T) {
 	src := []byte("---\nid: 5\n---\n\n## Why\n\nBecause.\n")
 	body := CloseoutNotesBody([]string{"ok\n## fake"}, nil)

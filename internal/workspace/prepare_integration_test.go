@@ -709,7 +709,7 @@ func TestIntegrationWorkspaceSetupPrepareFreshBlockedByStaleRegistration(t *test
 // inventory probe used by no earlier Prepare step, so identity discovery, base
 // fetch, and the local-ref probe all still succeed and the failure lands exactly
 // at ProbeRemoteBranch). An errored probe is an external failure, NEVER clean
-// absence, so nothing is created (memories: probe-error-is-not-clean-absence).
+// absence, so nothing is created (memory probe-error-is-not-clean-absence).
 func TestIntegrationWorkspaceSetupPrepareProbeFailureCreatesNothing(t *testing.T) {
 	r := mainModeRepo(t)
 	fakeGit := writeFailingGit(t, "ls-remote")

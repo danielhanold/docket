@@ -103,7 +103,7 @@ func TestMaintenanceSweepScopeRefusedBeforeWork(t *testing.T) {
 // TestSweepDepsCarrySweepNetworkPolicies proves the sweep-only dependency
 // builder resolves the non-default 30s read / 60s write network deadlines onto
 // its real Git and GitHub clients. It reads the RESOLVED accessor value, not the
-// argument (memories: defaulted-param-hides-caller-wiring) — a dropped option
+// argument (memory defaulted-param-hides-caller-wiring) — a dropped option
 // would leave the five-minute default here and pass a shallower argument check.
 func TestSweepDepsCarrySweepNetworkPolicies(t *testing.T) {
 	// Pin the policy's absolute values, then assert every seam resolves to them:
