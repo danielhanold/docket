@@ -41,14 +41,14 @@ gate-evidence references do not apply.
 
 ## 4. Review
 
-Re-read the learnings index `<changes_dir>/learnings/README.md` first and pull the hooks relevant
+Re-read docket memory's index `<changes_dir>/memory/README.md` first and pull the hooks relevant
 to the work (skipped when `memory.enabled` is `false`). The reviewer touches no docket metadata,
 so everything it reads travels inline.
 
 <!-- docket:feature-dispatch:start targets=docket-review-standard -->
 Dispatch `docket-review-standard` foreground — the default tier when there is no build record — and tell it to review in its results-artifact mode, then stop. Its dispatch payload contains:
 Feature worktree: <absolute canonical feature-worktree root>
-It also contains, inline, the spec body, the results artifact's text, the change title and scope, and the relevant learnings hooks. When the `docket-review` skill is missing, apply the convention's missing-skill rule: review the results inline against the same checks, warning prominently, and dispatch no reviewer. An undispatchable review tier — established only per the convention's *Dispatch-capability resolution* — makes the run **`halt`**.
+It also contains, inline, the spec body, the results artifact's text, the change title and scope, and the relevant memory hooks. When the `docket-review` skill is missing, apply the convention's missing-skill rule: review the results inline against the same checks, warning prominently, and dispatch no reviewer. An undispatchable review tier — established only per the convention's *Dispatch-capability resolution* — makes the run **`halt`**.
 <!-- docket:feature-dispatch:end -->
 
 ## 5. Fix pass

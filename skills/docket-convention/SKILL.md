@@ -144,9 +144,8 @@ docket's workflow steps are **roles**, each done by one fixed skill:
   archive/                # the two final outcomes:       <YYYY-MM-DD>-<id>-<slug>.md
   BOARD.md                # generated board (NEVER hand-edited); spans active + archive
   README.md               # small static blurb linking to BOARD.md (NOT generated)
-  LEARNINGS.md            # pointer stub → learnings/
-  learnings/              # curated findings from builds; written by learning.record / learning.update (see "Learnings ledger")
-    <slug>.md             # one finding per lesson/family — living files, extended on re-hit
+  memory/                 # docket memory: curated lessons from builds; written by memory.record / memory.update (see "Docket memory")
+    <slug>.md             # one memory per file, per lesson/family — living files, extended on re-hit
     README.md             # derived index; no operation refreshes it, never hand-edited
 <adrs_dir>/               # default docs/adrs/  — flat; ADRs are NEVER archived
   <NNNN>-<slug>.md        # immutable once Accepted (only its status: line ever changes)
@@ -159,7 +158,7 @@ The `archive/` filename date prefix is **UTC**: the merge date for a merged chan
 
 All of the above lives on the metadata branch, written through the persistent **metadata worktree**: `<primary>/.docket/` in a shared repository (gitignored, deliberately not under `.worktrees/` — slug collisions, prune blast radius), or a checkout outside the clone in a private one; skills always use `metadata_worktree_path` (see *Branch model*).
 
-**Results artifact shape and lifecycle.** The results file is a required close-out artifact for every implemented change. Its template opens with a required `**Human action:**` statement immediately after the title (a settled assessment at finalization) and carries a required `## Outcome` section plus the conditional sections `## Human actions and testing` (items labeled Important or Optional; optional walkthroughs may cover automated behavior), `## Verification performed`, and `## Known issues and follow-ups` — omit any conditional section, subsections and all, when it would hold no substantive content, and never pad one with `None`/`N/A` filler. The results **file** lives on the metadata branch at `<results_dir>/<YYYY-MM-DD>-<slug>-results.md`; the `change.attach-results` operation writes the file and the `results:` **field** together, in one commit. The coordinator captures findings at defined checkpoints during implementation (docket-implement-next's Step 6.5 is normative), not in a single final pass. Follow-ups recorded here hold out-of-scope work for human triage — the run checks proposed and deferred changes and names any match, but never mints a change, issue, ADR, or learning automatically.
+**Results artifact shape and lifecycle.** The results file is a required close-out artifact for every implemented change. Its template opens with a required `**Human action:**` statement immediately after the title (a settled assessment at finalization) and carries a required `## Outcome` section plus the conditional sections `## Human actions and testing` (items labeled Important or Optional; optional walkthroughs may cover automated behavior), `## Verification performed`, and `## Known issues and follow-ups` — omit any conditional section, subsections and all, when it would hold no substantive content, and never pad one with `None`/`N/A` filler. The results **file** lives on the metadata branch at `<results_dir>/<YYYY-MM-DD>-<slug>-results.md`; the `change.attach-results` operation writes the file and the `results:` **field** together, in one commit. The coordinator captures findings at defined checkpoints during implementation (docket-implement-next's Step 6.5 is normative), not in a single final pass. Follow-ups recorded here hold out-of-scope work for human triage — the run checks proposed and deferred changes and names any match, but never mints a change, issue, ADR, or memory automatically.
 
 ### Change manifest (frontmatter at the top of each change file)
 
@@ -323,24 +322,23 @@ A read that does not return `result: applied` costs one report line, `Ticket upd
 Work an autonomous skill discovers mid-run is **reported in the run's final report, never silently
 minted or discarded** — a human captures reported work deliberately with `docket change create`.
 
-### Learnings ledger
+### Docket memory
 
-`<changes_dir>/learnings/` — the project's **learnings ledger**: one curated finding per file,
-on the metadata branch only, never published to the integration branch. `LEARNINGS.md` remains as a
-pointer stub to the earlier single-file ledger. The finding files are written by the
-`learning.record` and `learning.update` operations; the index (`learnings/README.md`) is a
+`<changes_dir>/memory/` — the project's **docket memory**: one curated memory per file,
+on the metadata branch only, never published to the integration branch. The memory files are written by the
+`memory.record` and `memory.update` operations; the index (`memory/README.md`) is a
 **derived view** that no operation refreshes, and its recorded bytes are what readers consult.
 
-**Full mechanics — finding-file frontmatter, recording (create/extend), promotion, and the
+**Full mechanics — memory-file frontmatter, recording (create/extend), promotion, and the
 off-switch — are in [references/memory.md](references/memory.md); read it before
-recording, promoting, or curating findings.**
+recording, promoting, or curating memories.**
 
 **Read contract — read on demand.** Gated on `memory.enabled`; when `false`, readers perform
-**zero** learnings reads:
-1. Load `learnings/README.md` (the index) always — a small, grouped hint surface.
-2. Read only the finding files whose index line (hook + topics) bears on the change at hand.
+**zero** reads of docket memory:
+1. Load `memory/README.md` (the index) always — a small, grouped hint surface.
+2. Read only the memory files whose index line (hook + topics) bears on the change at hand.
 
-**Readers:** `docket-implement-next` at plan time and at review; `docket-groom-next` before a brainstorm; `docket-auto-groom` before its self-brainstorm. **Writers:** the `learning.record` operation creates a finding and the `learning.update` operation extends one, both gated on `memory.enabled`; neither merges two distinct findings.
+**Readers:** `docket-implement-next` at plan time and at review; `docket-groom-next` before a brainstorm; `docket-auto-groom` before its self-brainstorm. **Writers:** the `memory.record` operation creates a memory and the `memory.update` operation extends one, both gated on `memory.enabled`; neither merges two distinct memories.
 
 Compressed rules (detail in the reference): the promotion tiering criterion is
 *"will the agent know to search for this?"* — a rule that must fire unprompted graduates

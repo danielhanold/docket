@@ -184,7 +184,7 @@ open:
 # ═══ memory — docket memory ═══════════════════════════════════════════════════════════════
 
 memory:
-  # enabled — true (default): `docket learning record` and `docket learning update` write
+  # enabled — true (default): `docket memory record` and `docket memory update` write
   # memories, and grooming, planning, and review read them. false: those writes are refused and
   # nothing reads docket memory. Existing memories are left in place.
   # scope: any layer

@@ -37,7 +37,7 @@ your repo/
   │                                                            │
   └── .docket/   (metadata worktree, checked out on the metadata branch)
            ├── <changes_dir>/   one markdown file per change, plus
-           │                    the learnings ledger (default docs/changes)
+           │                    docket memory (default docs/changes)
            ├── <adrs_dir>/      one file per decision (default docs/adrs)
            └── BOARD.md         the generated board
 ```
@@ -47,7 +47,7 @@ markdown file — and its **spec**, the design document a change links to, writt
 before building, live under `.docket/` on the metadata branch. So does every
 **ADR**, an architecture decision record: one file per decision, immutable once
 accepted; the **board**, the generated overview of every change and its state,
-never edited by hand; and the **learnings**, the learnings ledger of lessons from
+never edited by hand; and **docket memory**, the lessons from
 past builds, curated by a human. Where changes and ADRs sit inside `.docket/`
 follows the `changes_dir` and `adrs_dir` settings. The implementation plan, the
 results file, and the build evidence a build produces are written there too.
@@ -75,7 +75,7 @@ directory you happen to be standing in when you invoke a command.
   and no record is copied from one to the other.
 - A repository with no metadata branch is refused, with
   `docket repository init` as the remedy, rather than left half-initialized.
-- Backlog, spec, ADR, board, and learnings edits commit to the metadata worktree
+- Backlog, spec, ADR, board, and docket memory edits commit to the metadata worktree
   at `.docket/`, never to your code checkout.
 - Bookkeeping commits in the metadata worktree skip the repository's shared git
   hooks, so a code-side pre-commit hook never fires on a backlog edit.

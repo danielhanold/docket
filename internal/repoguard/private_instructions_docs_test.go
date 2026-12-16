@@ -23,7 +23,7 @@ var privateInstructionsDocContracts = []docSectionContract{
 		absent: []string{".cursor/rules/dckt-dispatch.mdc"}},
 }
 
-// privatePromotionSection bounds the learnings promotion rule.
+// privatePromotionSection bounds the docket memory promotion rule.
 var privatePromotionSection = docSectionContract{
 	change: "private_instructions_promotion", file: "skills/docket-convention/references/memory.md",
 	section: "## Promotion — the shrink valve", terminator: "## Off switch",

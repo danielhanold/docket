@@ -65,7 +65,7 @@ fail-closed operations. In return docket has depth the playbook never mentions.
 | Plan committed before code | Plan-mode interview; `plan.md` committed. | `docket-plan-writer` authors via the `plan` role and attaches it on the metadata branch through `change attach-plan`; the parent verifies from git facts. | Both |
 | Human approves the plan | The engineer validates before code. | Deliberately absent; the human's checkpoint is the PR. | Playbook only (by design) |
 | Refresh a stale change before planning | Not described. | The reconcile pass after claim, before the worktree: re-reads against related/archived changes, ADRs, and code; rewrites scope; `## Reconcile log`; kills obsolete, halts invalidated. | docket only |
-| Institutional knowledge file | `CLAUDE.md`; mistake twice → into the file. | `AGENTS.md` is the promotion destination for learnings; criterion *will the agent know to search for this?*; human-gated. | Both |
+| Institutional knowledge file | `CLAUDE.md`; mistake twice → into the file. | `AGENTS.md` is the promotion destination for docket memory; criterion *will the agent know to search for this?*; human-gated. | Both |
 | Skills as institutional knowledge | Policy skills, centrally owned. | docket is a skill set plus a pluggable `skills:` map; workflow skills, not policy skills. | Both (workflow vs policy) |
 | Deterministic hooks as guardrails | Protected paths, formatters, credential checks. | None; docket disables git hooks on its metadata worktree; its own guards are tests. | Playbook only |
 | Parallel work in worktrees | Multiple instances in separate worktrees. | `.worktrees/<slug>` per change; conflict-checked claim; `/loop` drains. | Both |
@@ -98,7 +98,7 @@ fail-closed operations. In return docket has depth the playbook never mentions.
 | Review policy as a versioned file | `REVIEW.md` by the tech lead. | The review contract is docket's skill; `skills.review` is rebindable. | Playbook only (rebindable) |
 | Review tier chosen by rule | Not described. | Lean / standard / deep from the highest build tier; bumped above 1500 changed lines; refuses without green evidence at HEAD. | docket only |
 | Findings fixed by the agent | `@claude` on a PR comment pushes a fix. | Fixed before the PR opens by the fix loop (`review.min_fix_severity`, `review.max_fix_tasks`, blockers always); no PR-comment loop. | Both (pre-PR vs on-PR) |
-| Findings feed institutional memory | Into `CLAUDE.md`. | Learnings findings with promotion to `AGENTS.md`; harvest and index are human curation today. | docket · deferred |
+| Findings feed institutional memory | Into `CLAUDE.md`. | Docket memory with promotion to `AGENTS.md`; harvest and index are human curation today. | docket · deferred |
 | PR handoff | Code owner approves. | The implementer never merges; finalize merges only when authorised; branch-protection recipe. | Both |
 | Rebase-and-retest before merge | Not described. | `finalize.gate` local / ci / both / off; evidence-based skip only on a no-op rebase. | docket only |
 | Conflict and repair agents at the gate | Not described. | `docket-rebase-resolver` (≤2), `docket-integration-repair` (bounded by `finalize.repair_max_attempts`); a repair that greens the suite merges, named in the closeout notes. | docket only |
@@ -133,7 +133,7 @@ fail-closed operations. In return docket has depth the playbook never mentions.
 | 3 | `plan.md` + the diff | `## Reconcile log` and `reconciled: true`; plan on the metadata branch (frozen once closed out); one verified commit per task. |
 | 4 | PR with test results | Build-evidence record in the change record; results file; review disposition table in the PR body. |
 | 5 | Merged PR / commit | Merge proven reachable; change archived as `archive/<date>-<id>-<slug>.md` with optional `## Closeout notes`; branch and worktree cleaned; board re-rendered. |
-| 6 | Incident record → new `intent.md` | ADRs; learnings findings; discovered work in the run report → human-filed change. Nothing from production. |
+| 6 | Incident record → new `intent.md` | ADRs; docket memory; discovered work in the run report → human-filed change. Nothing from production. |
 
 The reconcile step is docket's one addition to the chain itself: the playbook assumes the spec
 is current when build starts; docket assumes it is not.
@@ -143,7 +143,7 @@ is current when build starts; docket assumes it is not.
 | Principle | Playbook | docket | Status |
 |---|---|---|---|
 | Governance as configuration | Skills, hooks, managed settings; `CLAUDE.md` and `REVIEW.md` reviewed like code. | Four config layers per key; shared-setting guard; every key documented in `.docket.example.yml` or the suite fails; the capability catalog is the only hard-coded CLI spelling. | Both (different content) |
-| Human judgement points | Intent, plan approval, design review, PR approval, findings triage, policy changes. | Change creation and grooming, the PR merge, finalize confirmations, learnings promotion, filing discovered work, abstained stubs. Plan approval deliberately not a human point. | Both |
+| Human judgement points | Intent, plan approval, design review, PR approval, findings triage, policy changes. | Change creation and grooming, the PR merge, finalize confirmations, memory promotion, filing discovered work, abstained stubs. Plan approval deliberately not a human point. | Both |
 | Audit trail | Git history; logged hook decisions; incident conversations. | Every transition a metadata commit; marker sections; receipts; frozen plan/results records; ADR supersessions as new files. | Both |
 | Legacy tracker integration | One system of record per artifact. | One-way GitHub Issues mirror; Projects v2 guarded but unwired. | Both (GitHub issues only) |
 | Autonomy without a human channel | Scoped subagents; gates ask a human. | Abort-and-report wrappers; autonomy precedence; forked children never yield; four dispositions drive any loop. | docket only |
@@ -169,7 +169,7 @@ no-test-edits guard during repair; an intake path from production or scanner fin
 | Reviewing before the human does | 5 | Reviewer contract and tiers; fix loop and disposition table; why the suite runs in the build gate | docket-review section, fix-loop reference |
 | Landing changes safely | 5 | Finalize end to end; blocked and relink; branch protection; /loop finalize | Closing out hands-free, hands-off finalize |
 | Keeping the backlog honest | 6 | Status vs sweep; health codes; halted recovery | docket-status |
-| Remembering why | 6 | ADRs; learnings and promotion; what is human-curated today | Learnings, docket-adr |
+| Remembering why | 6 | ADRs; docket memory and promotion; what is human-curated today | Docket memory, docket-adr |
 | Governing through configuration | cross | Layers and the shared-setting guard; every config block by purpose; skills map; capability catalog; dummy_mode | Configuration, convention config |
 | Running on your harness | cross | Install and update; model pins; invocation paths; Cursor/Codex/opencode; runner delegation | Install, Updating, Tuning, Runner delegation, docs/* |
 | Where the metadata lives | cross | Two-branch model; artifact locations; GitFlow; migration and bootstrap guard; hooks; terminal_publish | docket-mode, Migration, Status |

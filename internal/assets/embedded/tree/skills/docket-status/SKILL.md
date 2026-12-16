@@ -77,7 +77,7 @@ The report is **self-evidencing**: it always states what it did, so you never ha
 
 - **no board** — when `board_surfaces` is empty there is deliberately **no board**. This is a configuration, not a failure. Rendering is disabled, so the pass renders and commits nothing to `BOARD.md`; a pre-existing `BOARD.md` is left untouched — disabled rendering never authorizes deleting a board. Summarize from the structured report, not the file.
 - **the backlog digest** — the `status` payload's `summary` counts, its `changes` array (one entry per displayed change, each carrying `id`, `status`, `readiness`, `unmet_dependencies`, and `ready`), and the ordered `ready` id array — present in **every** configuration. **This is your backlog-state channel.** On a full pass the read is taken **after** the sweep, so it already accounts for everything closed out: an archived change drops out of `active_changes` and `changes` (still counted in `total_changes`). Never report a swept change as still awaiting merge. `ready` is the build-ready queue in selection order (priority → created → id), an empty array when nothing is ready.
-- **learnings** — the pass emits no learnings lines; it reads nothing and writes nothing under `learnings/`. See *Learnings* below.
+- **docket memory** — the pass emits no lines about docket memory; it reads nothing and writes nothing under `memory/`. See *Docket memory* below.
 - **the envelope `result`** — the top-level protocol-v1 disposition (`applied` for the read, or the sweep's terminal disposition) tells you the operation ran to completion. Key on it, never a trailing text line.
 
 Two rules follow, and they are not optional:
@@ -114,9 +114,9 @@ The finalize gate lives in `docket-finalize-change`'s merge step and is **finali
 
 **Sweep posture:** the read (`status`) never repairs — only the explicit `maintenance.sweep` mutation closes changes out, and only for what already merged. Judge a sweep by its **terminal envelope** (per *Completion barrier* above), then by its individual **`entries`**: a top-level `applied` means some work applied, not that every entry succeeded, so inspect each entry's `disposition` and `reason` even under it. A per-change failure **logs its entry and continues**; one item's `blocked` / `failed` / `unknown` never stops the independent items. **Preserve `unknown`:** never treat it as done, and never run a destructive follow-up behind it. **Surface, don't repair:** report the `blocked` / `failed` / `unknown` entries and any `findings` a human must see, take no unsolicited action, and read any retry advice off that entry's own schema-owned `reason`. One drift self-heals: a stale `## Artifacts` block surfaces later as an `artifact-links-stale` finding that the authorized `repository.repair` operation re-renders (resolve argv from the capability catalog). Sweep recovery stays **distinct from `docket-finalize-change`'s merge authorization** — the sweep only archives already-merged PRs, never merges, and never overrides approval. This log-and-continue posture is **deliberately divergent from `docket-finalize-change`'s** abort-and-report posture — the close-out sequence is shared, the failure posture is not.
 
-### Learnings
+### Docket memory
 
-The pass reads nothing and writes nothing under `learnings/`, and nothing refreshes `learnings/README.md`. Findings are written by the `learning.record` and `learning.update` operations, gated on `memory.enabled`; promotion and consolidation are human acts.
+The pass reads nothing and writes nothing under `memory/`, and nothing refreshes `memory/README.md`. Memories are written by the `memory.record` and `memory.update` operations, gated on `memory.enabled`; promotion and consolidation are human acts.
 
 ### Findings
 

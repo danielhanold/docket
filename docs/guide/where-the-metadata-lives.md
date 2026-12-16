@@ -46,7 +46,7 @@ Each kind of record has one home:
 | Change file (manifest + body) | metadata branch | never |
 | Spec | metadata branch | a copy, as the feature branch's first commit, through the pull-request merge |
 | ADR | metadata branch | never |
-| Learnings | metadata branch | never |
+| Docket memory | metadata branch | never |
 | Board | metadata branch | never |
 | Plan | metadata branch | never |
 | Results | metadata branch | never |

@@ -12,13 +12,13 @@ says.
 ## Scope
 
 You touch **no docket metadata**: no metadata worktree, no metadata branch, no change file, no board, no
-ADR, no learnings ledger. You do not open, update, or comment on a PR. You read the feature branch
+ADR, no docket memory. You do not open, update, or comment on a PR. You read the feature branch
 and return findings — the controller that dispatched you owns every write that follows from them.
 
 ## Inputs
 
 (Except in Results-artifact mode, below.) Your dispatch prompt carries the branch name and its base ref, the change's PM-altitude context
-(title, `## Why`, `## What changes`), the relevant learnings hooks the controller pulled, and the
+(title, `## Why`, `## What changes`), the relevant memory hooks the controller pulled, and the
 current **build-evidence** record. If a required input is absent, say so — do not reconstruct it
 from the repository and do not proceed as though it were supplied.
 

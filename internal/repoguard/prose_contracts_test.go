@@ -114,9 +114,9 @@ var proseContracts = []proseContract{
 	// tests/test_groom_recap.sh — recap-then-groom Step 3.
 	{sentinel: "test_groom_recap", file: "skills/docket-groom-next/SKILL.md",
 		present: []string{"### Step 3 — Recap, then groom with the human"}},
-	// tests/test_learnings_ledger.sh — ledger section + tiering criterion.
-	{sentinel: "test_learnings_ledger", file: "skills/docket-convention/SKILL.md",
-		present: []string{"### Learnings ledger", "will the agent know to search for this?"}},
+	// The retired docket-memory section sentinel — the section + tiering criterion.
+	{sentinel: "test_docket_memory", file: "skills/docket-convention/SKILL.md",
+		present: []string{"### Docket memory", "will the agent know to search for this?"}},
 	// tests/test_loop_continuation.sh — the run-does-not-end / aborted-run rule.
 	{sentinel: "test_loop_continuation", file: "skills/docket-implement-next/SKILL.md",
 		present: []string{"the run does not end until", "is by construction an aborted run"}},
@@ -1099,7 +1099,7 @@ var followUpBacklogMatchDocContracts = []docSectionContract{
 	{change: "change_0510_convention_backlog_match", file: "skills/docket-convention/SKILL.md",
 		section: "### Directory layout (paths relative to the configured knobs)", terminator: "### Change manifest (frontmatter at the top of each change file)",
 		present: []string{
-			"the run checks proposed and deferred changes and names any match, but never mints a change, issue, ADR, or learning automatically",
+			"the run checks proposed and deferred changes and names any match, but never mints a change, issue, ADR, or memory automatically",
 		},
 		absent: []string{"link an existing change when one is known"}},
 }
@@ -1312,16 +1312,16 @@ var alignmentContracts = []proseContract{
 	{sentinel: "align_0502_no_phantom_exports", file: "skills/docket-implement-next/references/fix-pass.md",
 		present: []string{"`diagnostic.config`"},
 		absent:  []string{"REVIEW_MIN_FIX_SEVERITY", "REVIEW_MAX_FIX_TASKS"}},
-	// 0502: no terminal publish, no learnings cap, no repository auto_groom default.
-	{sentinel: "align_0502_publish_learnings_groom", file: "skills/docket-convention/SKILL.md",
-		present: []string{"`learning.record`", "`learning.update`", "### Learnings ledger", "will the agent know to search for this?"},
+	// 0502: no terminal publish, no memory cap, no repository auto_groom default.
+	{sentinel: "align_0502_publish_memory_groom", file: "skills/docket-convention/SKILL.md",
+		present: []string{"`memory.record`", "`memory.update`", "### Docket memory", "will the agent know to search for this?"},
 		absent:  []string{"human curation only", "terminal publish", "Terminal publication", "learnings.cap", "memory.cap", "repo's `auto_groom`"}},
-	{sentinel: "align_0502_publish_learnings_groom", file: "skills/docket-convention/references/close-out.md",
+	{sentinel: "align_0502_publish_memory_groom", file: "skills/docket-convention/references/close-out.md",
 		absent: []string{"terminal publish", "Terminal publication", "terminal_publish"}},
-	{sentinel: "align_0502_publish_learnings_groom", file: "skills/docket-convention/references/memory.md",
-		present: []string{"`learning.record`"},
+	{sentinel: "align_0502_publish_memory_groom", file: "skills/docket-convention/references/memory.md",
+		present: []string{"`memory.record`"},
 		absent:  []string{"learnings.cap", "memory.cap", "## Capacity", "human curation"}},
-	{sentinel: "align_0502_publish_learnings_groom", file: "skills/docket-adr/SKILL.md",
+	{sentinel: "align_0502_publish_memory_groom", file: "skills/docket-adr/SKILL.md",
 		absent: []string{"(deferred)", "terminal publish"}},
 	// 0502: the docket-review skill never dispatches (its own "never dispatches"
 	// rule); the review tier fan-out is the controller's own dispatch.

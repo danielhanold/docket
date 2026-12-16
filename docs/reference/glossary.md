@@ -268,7 +268,7 @@ docket change create --request new-change.json  # usually driven by docket-new-c
 The exact id of a pinned state. Docket uses the word in one sense only:
 
 - **Record revision:** the git blob object id of a record a typed operation can mutate: a change,
-  an ADR, a learning finding, or a linked spec. Spelled `--revision` on a flag, `revision` in a
+  an ADR, a memory, or a linked spec. Spelled `--revision` on a flag, `revision` in a
   request or read (`docket status --json` carries one per change), `spec_revision` for a groom's
   linked spec, `target.revision` for the ADR a supersede/reverse flips, and `change.revision` for
   an ADR's producing change.
@@ -339,45 +339,46 @@ Branches carry the slug, not the id.
 docket status --json | jq '.changes[] | {id, slug, path}'
 ```
 
-### Learnings / finding / promotion
+### Docket memory / memory / promotion
 
-Learnings are the learnings ledger: lessons from past builds, curated by a human. Each lesson is a
-**finding** file under `<changes_dir>/learnings/`. **Promotion** moves a finding into the
+**Docket memory** holds the lessons from past builds, curated by a human. Each lesson is a
+**memory**: one file under `<changes_dir>/memory/`. **Promotion** moves a memory into the
 always-in-context rules (`AGENTS.md`) when the answer to *"will the agent know to search for
 this?"* is no.
 
-**Used for:** not repeating a mistake. Readers pull only the findings whose index line is relevant;
+**Used for:** not repeating a mistake. Readers pull only the memories whose index line is relevant;
 promotion is always a human act.
 
 ```sh
-docket learning record --request finding.json
-docket learning update --request finding-update.json
+docket memory record --request memory.json
+docket memory update --request memory-update.json
 ```
 
-### Learnings index / read on demand
+### Memory index / read on demand
 
-The **index** is `learnings/README.md`, a small grouped list of one line per finding (hook plus
-topics). **Read on demand** is the read rule: always load the index, then open only the findings
+The **memory index** is `memory/README.md`, a small grouped list of one line per memory (hook plus
+topics). **Read on demand** is the read rule: always load the index, then open only the memories
 whose index line bears on the change at hand.
 
-**Used for:** a memory that grows without growing every run's context. Readers are implement-next
-(at plan and review time), groom-next, and auto-groom, and all are gated by `memory.enabled`.
-Docket never regenerates the index: `learning record` and `learning update` write only the finding,
-so the index is kept by hand.
+**Used for:** a docket memory that grows without growing every run's context. Readers are
+implement-next (at plan and review time), groom-next, and auto-groom, and all are gated by
+`memory.enabled`. Docket never regenerates the index: `memory record` and `memory update` write
+only the memory, so the index is kept by hand.
 
-### Learnings ledger / war story / `promotion_state`
+### Memory directory / war story / `promotion_state`
 
-The **ledger** is `<changes_dir>/learnings/`: one curated finding per file, on the metadata branch
-only. Each finding has an `## Apply` rule and dated `## War story` entries. A **war story** records
-what happened on one change. `promotion_state` is `retained` (default), `candidate`, or `promoted`.
+The **memory directory** is `<changes_dir>/memory/`: one curated memory per file, on the metadata
+branch only. Each memory has an `## Apply` rule and dated `## War story` entries. A **war story**
+records what happened on one change. `promotion_state` is `retained` (default), `candidate`, or
+`promoted`.
 
 **Used for:** keeping lessons without loading them all into every run. A record either creates a
-finding or extends one (a new war-story entry, the change id added to `changes:`). It never merges
-two findings. A promoted file is kept as the rule's receipt.
+memory or extends one (a new war-story entry, the change id added to `changes:`). It never merges
+two memories. A promoted file is kept as the rule's receipt.
 
 ```sh
-docket learning record --request finding.json          # {request_id, slug, hook, topics, changes, apply, war_story}
-docket learning update --request finding-update.json   # {path, revision, hook, topics, changes, sections}
+docket memory record --request memory.json          # {request_id, slug, hook, topics, changes, apply, war_story}
+docket memory update --request memory-update.json   # {path, revision, hook, topics, changes, sections}
 ```
 
 ### Manifest
@@ -2093,9 +2094,9 @@ any other layer. The warning's code is `shared-setting-ignored`. Each key's **sc
 ### `memory.enabled`
 
 `memory.enabled` (default `true`) turns docket memory on or off. With `false`,
-`learning record` and `learning update` refuse, and readers perform zero learnings reads.
+`memory record` and `memory update` refuse, and readers perform zero docket memory reads.
 
-**Used for:** switching the memory off. `false` is never a purge: files stay byte-untouched and
+**Used for:** switching docket memory off. `false` is never a purge: files stay byte-untouched and
 re-enabling resumes from them. Docket never merges, promotes, or counts findings on its own.
 
 ### Global config
@@ -2296,7 +2297,7 @@ operation-specific fields and `findings`.
 ### `request_id` / `replayed` (idempotent replay)
 
 `request_id` is a caller-chosen idempotency key on the create-style operations (`change.create`,
-`adr.record`, `adr.supersede`, `adr.reverse`, `learning.record`). Retrying with the same key after a
+`adr.record`, `adr.supersede`, `adr.reverse`, `memory.record`). Retrying with the same key after a
 lost response returns the original result with `replayed: true` rather than creating a duplicate.
 
 **Used for:** safe retries when you cannot tell whether the first attempt landed. Pick one stable key
@@ -2409,6 +2410,7 @@ docket development install --source ~/dev/docket
 - [DIRECTED to: marker](#directed-to-marker)
 - [Dispatch](#dispatch)
 - [Dispatch fallbacks](#dispatch-fallbacks)
+- [Docket memory / memory / promotion](#docket-memory--memory--promotion)
 - [docket-adr](#docket-adr)
 - [docket-auto-groom](#docket-auto-groom)
 - [docket-brainstorm](#docket-brainstorm)
@@ -2465,14 +2467,13 @@ docket development install --source ~/dev/docket
 - [Keeping docket current](#keeping-docket-current)
 - [Launch-then-observe / detached run](#launch-then-observe--detached-run)
 - [Leak check](#leak-check)
-- [Learnings / finding / promotion](#learnings--finding--promotion)
-- [Learnings index / read on demand](#learnings-index--read-on-demand)
-- [Learnings ledger / war story / promotion_state](#learnings-ledger--war-story--promotion_state)
 - [Liveness probe / moved to background](#liveness-probe--moved-to-background)
 - [Managed dispatch block (docket:dispatch)](#managed-dispatch-block-docketdispatch)
 - [Manifest](#manifest)
 - [Mark implemented](#mark-implemented)
 - [Marker section](#marker-section)
+- [Memory directory / war story / promotion_state](#memory-directory--war-story--promotion_state)
+- [Memory index / read on demand](#memory-index--read-on-demand)
 - [memory.enabled](#memoryenabled)
 - [Merge policy / branch protection](#merge-policy--branch-protection)
 - [Metadata branch](#metadata-branch)

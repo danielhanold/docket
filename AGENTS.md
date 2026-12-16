@@ -92,8 +92,8 @@ the existing agent (or re-dispatches with the change id and continuation id) as 
 
 These rules must fire unprompted — they guide ad hoc agent actions before any repository test
 could catch a mistake. Promotion into this file is a human decision; detailed history lives in
-the learnings ledger on the `docket` branch, and the docket-convention skill's *Learnings
-ledger* section owns the promotion mechanics.
+docket memory (on the `docket` branch), and the docket-convention skill's *Docket memory*
+section owns the promotion mechanics.
 
 
 ## Guidelines for Grooming and Auto-Grooming
