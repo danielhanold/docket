@@ -480,3 +480,54 @@ func TestDerivedViewFindingsAcceptsNoticeBearingADRIndex(t *testing.T) {
 		t.Error("an ADR index silently omitting the unparseable record is not reported stale")
 	}
 }
+
+// TestIncludeMemoryIndexDeclaresOnlyWhenChanged pins includeMemoryIndex's
+// declare-only-when-changed shape: a create when the index is absent, a replace
+// when it differs, nothing when it already matches (the engine refuses a
+// declared path that is not an actual change), and no append on a probe error.
+func TestIncludeMemoryIndexDeclaresOnlyWhenChanged(t *testing.T) {
+	const indexPath = "docs/changes/memory/README.md"
+	memories := []domain.Memory{domain.NewMemory(domain.MemorySpec{Slug: "s", Hook: "h", Topics: []string{"a"}})}
+	want := render.MemoryIndex(memories)
+	cases := []struct {
+		name     string
+		tree     map[string]string
+		wantKind transaction.MutationKind // "" means no append
+	}{
+		{"absent", map[string]string{}, transaction.MutationCreate},
+		{"present and different", map[string]string{indexPath: "# ledger\n"}, transaction.MutationReplace},
+		{"present and equal", map[string]string{indexPath: string(want)}, ""},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			var files []transaction.FileMutation
+			if err := includeMemoryIndex(context.Background(), newFakeTree(c.tree), indexPath, memories, &files); err != nil {
+				t.Fatalf("includeMemoryIndex: %v", err)
+			}
+			if c.wantKind == "" {
+				if len(files) != 0 {
+					t.Fatalf("declared an unchanged index: %v", files)
+				}
+				return
+			}
+			if len(files) != 1 {
+				t.Fatalf("files len = %d, want 1", len(files))
+			}
+			if string(files[0].Path) != indexPath || files[0].Kind != c.wantKind {
+				t.Errorf("mutation = %s %q, want %s %q", files[0].Kind, files[0].Path, c.wantKind, indexPath)
+			}
+			if !bytes.Equal(files[0].Bytes, want) {
+				t.Errorf("index bytes != direct render.MemoryIndex bytes")
+			}
+		})
+	}
+	t.Run("probe error", func(t *testing.T) {
+		var files []transaction.FileMutation
+		if err := includeMemoryIndex(context.Background(), errReadTree{}, indexPath, memories, &files); err == nil {
+			t.Fatal("want an error from the failing probe")
+		}
+		if len(files) != 0 {
+			t.Errorf("probe error still appended: %v", files)
+		}
+	})
+}

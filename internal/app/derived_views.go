@@ -16,8 +16,8 @@ import (
 )
 
 // derived_views.go is the one shared app-layer inclusion path for the derived
-// views — the board, the ADR index, and (via render.ArtifactBlockContent) the
-// per-record artifact-links block. It keeps a single call site of each pure
+// views — the board, the ADR index, the docket memory index, and (via
+// render.ArtifactBlockContent) the per-record artifact-links block. It keeps a single call site of each pure
 // renderer inside internal/app so a board-authoritative mutation cannot smuggle
 // in a private copy of board grouping/ordering/readiness logic (spec
 // §Derived-view ownership). The mutation-shape guard in
@@ -236,6 +236,46 @@ func includeADRIndex(ctx context.Context, tree transaction.Tree, candidate domai
 	*files = append(*files, transaction.FileMutation{
 		Path: gitcli.RepoPath(indexPath), Kind: kind, Bytes: indexBytes,
 	})
+	return nil
+}
+
+// memoryIndexPath is the docket memory index — README.md inside the memory
+// directory.
+func memoryIndexPath(eff config.Effective) string {
+	return path.Join(memoryDir(eff), "README.md")
+}
+
+// includeMemoryIndex renders the after-state memory list through the canonical
+// memory-index renderer and appends the index to files — but ONLY when the
+// rendered bytes differ from the base tree's, exactly as includeBoard does: a
+// memory edit the index cannot see (a war story, an apply section, changes)
+// renders a byte-identical index, and the transaction engine refuses a declared
+// path that is not an actual change. It is a create when the index is absent
+// and a replace when it differs. This is the only call site of
+// render.MemoryIndex in internal/app.
+//
+// memories is the caller's after-state list, built in memory from the attempt
+// snapshot plus the request — never through repository.BuildSnapshot, so the
+// memory operations stay outside the derived-views guard's change-record
+// population. On a probe error the function returns the error and leaves files
+// unmodified.
+func includeMemoryIndex(ctx context.Context, tree transaction.Tree, indexPath string, memories []domain.Memory, files *[]transaction.FileMutation) error {
+	indexBytes := render.MemoryIndex(memories)
+	results, err := tree.ReadBlobs(ctx, []gitcli.RepoPath{gitcli.RepoPath(indexPath)})
+	if err != nil {
+		return fmt.Errorf("probing memory index path: %w", err)
+	}
+	existing := len(results) == 1 && results[0].Found
+	switch {
+	case !existing:
+		*files = append(*files, transaction.FileMutation{
+			Path: gitcli.RepoPath(indexPath), Kind: transaction.MutationCreate, Bytes: indexBytes,
+		})
+	case !bytes.Equal(results[0].Blob.Bytes, indexBytes):
+		*files = append(*files, transaction.FileMutation{
+			Path: gitcli.RepoPath(indexPath), Kind: transaction.MutationReplace, Bytes: indexBytes,
+		})
+	}
 	return nil
 }
 

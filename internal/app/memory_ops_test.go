@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"github.com/danielhanold/docket/internal/config"
 	"github.com/danielhanold/docket/internal/domain"
+	"github.com/danielhanold/docket/internal/render"
 	"github.com/danielhanold/docket/internal/repository/transaction"
 	"strings"
 	"testing"
@@ -261,23 +262,60 @@ func memoryRecordPlanFor(t *testing.T, files map[string]string, op memoryRecordO
 	return plan, opRes
 }
 
-func TestMemoryRecordPlanFileSetExcludesIndex(t *testing.T) {
+func TestMemoryRecordPlanFileSetIncludesIndex(t *testing.T) {
 	files := map[string]string{
 		"docs/changes/active/0003-three.md": fixtureChange(3, "three"),
-		// A pre-existing index and a sibling memory must be left untouched.
-		"docs/changes/memory/README.md": "# ledger\n",
-		"docs/changes/memory/other.md":  fixtureMemory("other"),
+		// A stale pre-existing index is re-rendered; a sibling memory is untouched.
+		memoryIndexTestPath:            "# ledger\n",
+		"docs/changes/memory/other.md": fixtureMemory("other"),
 	}
 	plan, opRes := memoryRecordPlanFor(t, files, baseMemoryRecordOp())
 	if opRes.Refused {
 		t.Fatalf("unexpected refusal: %v", opRes.Findings)
 	}
-	// The plan touches EXACTLY the new memory record — never the index.
+	// The plan touches the new memory record and the re-rendered index only.
 	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
 		memoryPath("a-lesson"): transaction.MutationCreate,
+		memoryIndexTestPath:    transaction.MutationReplace,
 	})
 	if plan.CommitSubject != "memory a-lesson recorded" {
 		t.Errorf("commit subject = %q, want %q", plan.CommitSubject, "memory a-lesson recorded")
+	}
+	idx := planFileBytes(t, plan, memoryIndexTestPath)
+	want := "## shell\n\n- [a-lesson](a-lesson.md) — when the widget spins, check the bearing · also: git\n- [other](other.md) — the original hook\n"
+	if !strings.Contains(idx, want) {
+		t.Errorf("index missing %q:\n%s", want, idx)
+	}
+}
+
+// TestMemoryRecordPlanCreatesIndexWhenAbsent pins the first write into a store
+// with no README.md: the index is created, never a failure.
+func TestMemoryRecordPlanCreatesIndexWhenAbsent(t *testing.T) {
+	files := map[string]string{"docs/changes/active/0003-three.md": fixtureChange(3, "three")}
+	plan, opRes := memoryRecordPlanFor(t, files, baseMemoryRecordOp())
+	if opRes.Refused {
+		t.Fatalf("unexpected refusal: %v", opRes.Findings)
+	}
+	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
+		memoryPath("a-lesson"): transaction.MutationCreate,
+		memoryIndexTestPath:    transaction.MutationCreate,
+	})
+	if got, want := planFileBytes(t, plan, memoryIndexTestPath), currentIndex(domain.NewMemory(domain.MemorySpec{
+		Slug: "a-lesson", Hook: "when the widget spins, check the bearing", Topics: []string{"shell", "git"}, Promotion: domain.PromotionRetained,
+	})); got != want {
+		t.Errorf("created index = %q, want %q", got, want)
+	}
+}
+
+func TestMemoryRecordPlanIndexMarksCandidate(t *testing.T) {
+	files := map[string]string{"docs/changes/active/0003-three.md": fixtureChange(3, "three")}
+	op := baseMemoryRecordOp()
+	op.req.PromotionState = "candidate"
+	plan, _ := memoryRecordPlanFor(t, files, op)
+	idx := planFileBytes(t, plan, memoryIndexTestPath)
+	want := "- [a-lesson](a-lesson.md) — when the widget spins, check the bearing · also: git ⟨needs promotion⟩\n"
+	if !strings.Contains(idx, want) {
+		t.Errorf("index missing %q:\n%s", want, idx)
 	}
 }
 
@@ -353,16 +391,17 @@ func memoryUpdatePlanFor(t *testing.T, files map[string]string, op memoryUpdateO
 
 func TestMemoryUpdatePlanFileSetAndPreservation(t *testing.T) {
 	files := map[string]string{
-		memoryPath("a-lesson"):          fixtureMemory("a-lesson"),
-		"docs/changes/memory/README.md": "# ledger\n",
+		memoryPath("a-lesson"): fixtureMemory("a-lesson"),
+		memoryIndexTestPath:    "# ledger\n",
 	}
 	plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(validMemoryUpdateRequest()))
 	if opRes.Refused {
 		t.Fatalf("unexpected refusal: %v", opRes.Findings)
 	}
-	// The plan touches EXACTLY the memory record — never the index.
+	// The plan touches the memory record and the (stale) index it re-renders.
 	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
 		memoryPath("a-lesson"): transaction.MutationReplace,
+		memoryIndexTestPath:    transaction.MutationReplace,
 	})
 
 	if plan.CommitSubject != "memory a-lesson updated" {
@@ -389,6 +428,100 @@ func TestMemoryUpdatePlanFileSetAndPreservation(t *testing.T) {
 		if !strings.Contains(rec, want) {
 			t.Errorf("expected preserved bytes %q missing:\n%s", want, rec)
 		}
+	}
+}
+
+// memoryIndexTestPath is the memory index path under planningTestConfig.
+const memoryIndexTestPath = "docs/changes/memory/README.md"
+
+// currentIndex is the byte-current index over memories, for seeding a README
+// the op must leave alone.
+func currentIndex(memories ...domain.Memory) string {
+	return string(render.MemoryIndex(memories))
+}
+
+// fixtureMemoryAsDecoded is fixtureMemory("a-lesson") as the snapshot carries
+// it — the fields the index renders.
+func fixtureMemoryAsDecoded() domain.Memory {
+	return domain.NewMemory(domain.MemorySpec{
+		Slug: "a-lesson", Hook: "the original hook", Topics: []string{"shell"}, Promotion: domain.PromotionRetained,
+	})
+}
+
+// TestMemoryUpdatePlanWarStoryOnlyLeavesIndex pins the verify-delta rule: an
+// edit the index cannot see, over a byte-current index, declares only the
+// memory file — declaring an unchanged README would be refused by the engine.
+func TestMemoryUpdatePlanWarStoryOnlyLeavesIndex(t *testing.T) {
+	files := map[string]string{
+		memoryPath("a-lesson"): fixtureMemory("a-lesson"),
+		memoryIndexTestPath:    currentIndex(fixtureMemoryAsDecoded()),
+	}
+	req := MemoryUpdateRequest{
+		Path: memoryPath("a-lesson"), Revision: blobV,
+		Sections: []SectionEditRequest{{Heading: "## War story", Intent: "replace", Markdown: "A longer war story.\n"}},
+	}
+	plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
+	if opRes.Refused {
+		t.Fatalf("unexpected refusal: %v", opRes.Findings)
+	}
+	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
+		memoryPath("a-lesson"): transaction.MutationReplace,
+	})
+}
+
+// TestMemoryUpdatePlanIndexFollowsEdit pins that the index renders the
+// after-state: each index-visible edit re-renders the row it changes.
+func TestMemoryUpdatePlanIndexFollowsEdit(t *testing.T) {
+	cases := []struct {
+		name string
+		edit func(*MemoryUpdateRequest)
+		want string
+	}{
+		{"hook", func(r *MemoryUpdateRequest) { r.Hook = "a revised hook" }, "- [a-lesson](a-lesson.md) — a revised hook\n"},
+		{"topics", func(r *MemoryUpdateRequest) { r.Topics = []string{"shell", "portability"} }, "- [a-lesson](a-lesson.md) — the original hook · also: portability\n"},
+		{"promotion", func(r *MemoryUpdateRequest) { r.PromotionState = "candidate" }, "- [a-lesson](a-lesson.md) — the original hook ⟨needs promotion⟩\n"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			files := map[string]string{
+				memoryPath("a-lesson"): fixtureMemory("a-lesson"),
+				memoryIndexTestPath:    currentIndex(fixtureMemoryAsDecoded()),
+			}
+			req := MemoryUpdateRequest{Path: memoryPath("a-lesson"), Revision: blobV}
+			c.edit(&req)
+			plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
+			if opRes.Refused {
+				t.Fatalf("unexpected refusal: %v", opRes.Findings)
+			}
+			assertPlanPaths(t, plan, map[string]transaction.MutationKind{
+				memoryPath("a-lesson"): transaction.MutationReplace,
+				memoryIndexTestPath:    transaction.MutationReplace,
+			})
+			if idx := planFileBytes(t, plan, memoryIndexTestPath); !strings.Contains(idx, c.want) {
+				t.Errorf("index missing %q:\n%s", c.want, idx)
+			}
+		})
+	}
+}
+
+// TestMemoryUpdatePlanRewritesStaleIndex pins that a stale or hand-edited
+// index is re-rendered even by an edit the index cannot see.
+func TestMemoryUpdatePlanRewritesStaleIndex(t *testing.T) {
+	files := map[string]string{
+		memoryPath("a-lesson"): fixtureMemory("a-lesson"),
+		memoryIndexTestPath:    "# ledger\n",
+	}
+	req := MemoryUpdateRequest{
+		Path: memoryPath("a-lesson"), Revision: blobV,
+		Sections: []SectionEditRequest{{Heading: "## War story", Intent: "replace", Markdown: "A longer war story.\n"}},
+	}
+	plan, _ := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
+	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
+		memoryPath("a-lesson"): transaction.MutationReplace,
+		memoryIndexTestPath:    transaction.MutationReplace,
+	})
+	if got, want := planFileBytes(t, plan, memoryIndexTestPath), currentIndex(fixtureMemoryAsDecoded()); got != want {
+		t.Errorf("stale index re-rendered as %q, want %q", got, want)
 	}
 }
 
