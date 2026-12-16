@@ -1,19 +1,18 @@
 # Backlog
 
-**597 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
+**597 changes** — 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
 
-## 🔵 Built (1)
+## 🟣 Groomed (1)
 
-| # | Title | Priority | Type | PR | State |
-|---|-------|----------|------|----|-------|
-| [0595](active/0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | `medium` | `refactor` | [#460](https://github.com/danielhanold/docket/pull/460) | awaiting merge |
+| # | Title | Priority | Type | Spec | Readiness |
+|---|-------|----------|------|------|-----------|
+| [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) | build-ready |
 
-## 🟡 Proposed (6)
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
 | [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | ⏳ waiting on #596 — not yet built |
-| [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | ⏳ waiting on #595 — needs your merge |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
@@ -60,18 +59,19 @@ graph TD
   0576
   0590
   0593
-  0595
   0595 --> 0596
   0596 --> 0597
   0192:::done
   0544:::done
+  0595:::done
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (575)</summary>
+<details><summary>✅🗑️ Archive — done + killed (576)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
+| [0595](archive/2026-12-16-0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | 2026-12-16 |
 | [0588](archive/2026-11-27-0588-update-tickets-automatically-in-a-private-repository.md) | Update tickets automatically in a private repository | 2026-11-27 |
 | [0594](archive/2026-11-21-0594-export-as-pdf-alongside-markdown-docket-export-format.md) | Export as PDF alongside Markdown: docket export --format | 2026-11-21 |
 | [0592](archive/2026-11-11-0592-layer-the-tickets-config-keys-at-every-normal-level-not-just.md) | Layer the tickets.* config keys at every normal level, not just the repo | 2026-11-11 |
@@ -87,7 +87,6 @@ graph TD
 | [0514](archive/2026-11-08-0514-retire-the-saved-bash-upgrade-test-cases-when-stable-v1-0-0.md) | Retire the saved Bash upgrade test cases when stable v1.0.0 ships | 2026-11-08 |
 | [0273](archive/2026-11-08-0273-put-runtime-budgets-on-a-host-relative-basis-and-re-seed-the.md) | Put runtime budgets on a host-relative basis and re-seed the table | 2026-11-08 |
 | [0580](archive/2026-10-28-0580-release-v1-0-0-stable-release-with-version-free-install-docs.md) | Release v1.0.0: stable release with version-free install docs | 2026-10-28 |
-| [0579](archive/2026-10-23-0579-release-v1-0-0-rc-2-the-changes-since-rc-1-published-as-the.md) | Release v1.0.0-rc.2: the changes since rc.1, published as the build to test | 2026-10-23 |
 | [0564](archive/2026-10-17-0564-check-groom-patch-overlap-on-records-without-updated-or-auto.md) | Check groom patch overlap on records without updated or auto_groomable | 2026-10-17 |
 | [0541](archive/2026-10-17-0541-the-implement-next-child-can-claim-without-run-context-so-a.md) | The implement-next child can claim without --run-context, so a tracked run loses attribution | 2026-10-17 |
 | [0345](archive/2026-10-16-0345-slash-command-implement-dispatch-attribution-gap.md) | Slash-command implement dispatch isn't agent-owned — attribution gap forces human-in-the-loop | 2026-10-16 |
@@ -237,7 +236,7 @@ graph TD
 
 | Month | Done |
 |-------|------|
-| [2026-10](archive/) | 87 done |
+| [2026-10](archive/) | 88 done |
 | [2026-09](archive/) | 92 done |
 | [2026-08](archive/) | 118 done |
 | [2026-07](archive/) | 86 done |

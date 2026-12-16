@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0595 — Rename the learnings ledger to docket memory](../../changes/active/0595-rename-the-learnings-ledger-to-docket-memory.md)**
+> ↩ **[Change 0595 — Rename the learnings ledger to docket memory](../../changes/archive/2026-12-16-0595-rename-the-learnings-ledger-to-docket-memory.md)**
 <!-- docket:backlink:end -->
 
 # Rename "learnings" to "docket memory"
