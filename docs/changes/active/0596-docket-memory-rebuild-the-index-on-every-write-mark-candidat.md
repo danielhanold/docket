@@ -15,7 +15,7 @@ discovered_from: []
 adrs: [41, 12, 32]
 spec: 'docs/superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md'
 plan: 'docs/superpowers/plans/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md'
-results:
+results: 'docs/results/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-results.md'
 auto_groomable:
 hold:
 branch_prefix:
@@ -35,6 +35,7 @@ reconciled: true
 |---|---|
 | Spec | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md](../../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) |
 | Plan | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md](../../superpowers/plans/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) |
+| Results | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-results.md](../../results/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-results.md) |
 | ADRs | [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md), [ADR-0012](../../adrs/0012-docket-status-script-vs-model-boundary.md), [ADR-0032](../../adrs/0032-positive-off-state-empty-is-a-wiring-bug.md) |
 <!-- docket:artifacts:end -->
 
