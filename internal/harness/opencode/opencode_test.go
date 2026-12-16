@@ -310,6 +310,8 @@ func TestOpencodeGoldenAgents(t *testing.T) {
 		{"docket-adr.md", "", ""},                   // inherit / auto sentinels
 		{"docket-review-lean.md", "", ""},           // no table entry at all
 		{"docket-brainstorm-consultant.md", "", ""}, // no table entry, no skills
+		{"docket-memory-reader.md", "", ""},         // no table entry, no skills
+		{"docket-memory-writer.md", "", ""},         // no table entry, no skills
 	}
 	for _, tc := range cases {
 		t.Run(tc.file, func(t *testing.T) {

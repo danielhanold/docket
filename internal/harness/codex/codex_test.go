@@ -287,6 +287,8 @@ func TestCodexAgentPinCases(t *testing.T) {
 		{"docket-adr.toml", "", ""},                   // inherit / auto sentinels
 		{"docket-review-lean.toml", "", ""},           // no table entry at all
 		{"docket-brainstorm-consultant.toml", "", ""}, // no table entry, no skills
+		{"docket-memory-reader.toml", "", ""},         // no table entry, no skills
+		{"docket-memory-writer.toml", "", ""},         // no table entry, no skills
 	}
 	for _, tc := range cases {
 		t.Run(tc.file, func(t *testing.T) {

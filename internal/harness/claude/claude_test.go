@@ -298,6 +298,8 @@ func TestClaudeAgentPinCases(t *testing.T) {
 		{"docket-implement-next.md", "claude-opus-5", "medium", "1h", true, true, true},
 		{"docket-review-lean.md", "", "", "", false, false, false},           // no table entry at all
 		{"docket-brainstorm-consultant.md", "", "", "", false, false, false}, // no table entry, no skills
+		{"docket-memory-reader.md", "", "", "", false, false, false},         // no table entry, no skills
+		{"docket-memory-writer.md", "", "", "", false, false, false},         // no table entry, no skills
 	}
 	for _, tc := range cases {
 		t.Run(tc.file, func(t *testing.T) {
