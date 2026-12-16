@@ -95,6 +95,21 @@ var memoryContracts = []memoryContract{
 		absent: []string{"relevant memory hooks"}},
 	{file: "cursor-rules/dispatch/docket-plan-writer.md",
 		absent: []string{"memory index path"}},
+	{file: "skills/docket-groom-next/SKILL.md",
+		present: []string{"dispatch `docket-memory-reader` on the stub"},
+		absent:  []string{"plus docket memory's index"}},
+	{file: "skills/docket-auto-groom/SKILL.md",
+		present: []string{"dispatch `docket-memory-reader` on the stub"},
+		absent:  []string{"Read docket memory's index"}},
+	{file: "skills/docket-brainstorm/SKILL.md",
+		present: []string{"the memory digest"},
+		absent:  []string{"drawn from docket memory's index"}},
+	{file: "agents/docket-brainstorm-consultant.md",
+		present: []string{"the memory digest"},
+		absent:  []string{"drawn from docket memory's index"}},
+	{file: "cursor-rules/dispatch/docket-brainstorm-consultant.md",
+		present: []string{"the memory digest"},
+		absent:  []string{"drawn from docket memory's index"}},
 }
 
 // memoryContractViolations returns one message per missing present phrase and
@@ -134,7 +149,7 @@ func TestMemoryAgentContracts(t *testing.T) {
 		}
 	})
 
-	const floor = 40
+	const floor = 50
 	checks := 0
 	for _, c := range memoryContracts {
 		body := readRepoFile(t, c.file)
@@ -160,6 +175,8 @@ var memoryDispatchSites = map[string]string{
 	"skills/docket-new-change/SKILL.md":                     "writer",
 	"skills/docket-implement-next/references/edge-paths.md": "writer",
 	"skills/docket-implement-next/SKILL.md":                 "reader",
+	"skills/docket-groom-next/SKILL.md":                     "reader",
+	"skills/docket-auto-groom/SKILL.md":                     "reader",
 }
 
 // memorySiteRe recognizes a dispatch of a docket memory agent within one
