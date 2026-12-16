@@ -13,7 +13,7 @@ stacked_on:
 related: [6, 67, 372]
 discovered_from: []
 adrs: [129, 41]
-spec:
+spec: 'docs/superpowers/specs/2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md'
 plan:
 results:
 auto_groomable:
@@ -33,6 +33,7 @@ reconciled: false
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
 | Artifact | Link |
 |---|---|
+| Spec | [2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md](../../superpowers/specs/2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md) |
 | ADRs | [ADR-0129](../../adrs/0129-collision-free-docket-vocabulary.md), [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md) |
 <!-- docket:artifacts:end -->
 
