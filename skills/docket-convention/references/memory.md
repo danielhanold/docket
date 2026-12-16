@@ -1,12 +1,13 @@
 # Docket memory — full mechanics
 
 Deep mechanics behind the convention's *Docket memory* section (which owns docket memory's
-identity and the read contract). This reference owns the record side: memory-file shape,
-recording, promotion, and the off switch.
+identity, readers, and the best-effort rule). This reference owns the record side: memory-file shape,
+recording, the harvest, promotion, and the off switch.
 
 - [Structure — index + detail](#structure--index--detail)
 - [Memory-file frontmatter](#memory-file-frontmatter)
 - [Recording a memory — create / extend, never merge](#recording-a-memory--create--extend-never-merge)
+- [Harvest — submitting the writer's proposals](#harvest--submitting-the-writers-proposals)
 - [Promotion — the shrink valve](#promotion--the-shrink-valve)
 - [Off switch](#off-switch)
 
@@ -45,7 +46,32 @@ The `memory.record` operation **creates** a new memory (`slug`, `hook`, `topics`
 operation **extends** an existing one, pinned by its exact record revision (append a dated
 `## War story` entry, add the change id to `changes:`). Both write only the one memory file and its index on the metadata branch and refuse
 when `memory.enabled` is not `true`. Neither **merges two distinct memories** — that is a human
-act. Zero memories is normal; kills are not recorded.
+act. Zero memories is normal; a kill applied by a docket workflow is harvested like a merge.
+
+## Harvest — submitting the writer's proposals
+
+The parent that dispatched `docket-memory-writer` submits its proposals; every failure here is
+one line under the convention's *Docket memory* best-effort rule.
+
+1. **Payload.** Every path is absolute under `metadata_worktree_path`. The change file is the
+   result's `archive_path` — for `stacked-merged`, the record's path from `status --records --json`.
+   Add the record's `spec:`, its `results:` when merged, the index, and the memory directory.
+2. **PR thread (merged only).** One read-only `gh` call (e.g. `gh pr view <pr> --json comments,reviews`)
+   into a scratch file outside both worktrees. A failed fetch marks the file unavailable in the
+   payload; the writer still runs.
+3. **Parse.** The text between `MEMORY_PROPOSALS` and `END_MEMORY_PROPOSALS` must be a JSON array
+   of `create`/`extend` elements; anything else is one best-effort line.
+4. **`create`.** Write a request file `{"request_id":"harvest-<id>-<slug>", "slug", "hook", "topics",
+   "changes":[<id>], "apply", "war_story", "promotion_state"}` — the key is `harvest-<id>-<slug>` —
+   and run `memory.record --request <file>`.
+5. **`extend`.** Look up the memory's `path` and `revision` (`kind: memory`, `identity: <slug>`) in
+   `status --records --json` and read the file. Run `memory.update` with that `path` and `revision`,
+   `changes` = existing ∪ {id}, `sections: [{"heading":"## War story","intent":"replace","markdown":
+   <existing body + "\n" + new entry>}]`, and `promotion_state` when given.
+6. **One at a time.** each element is submitted on its own: a refusal or a missing slug is one
+   `Memory not written for #<id>: <reason>` line, then the next element.
+7. **Report.** One line per submitted memory — `Memory recorded for #<id>: <slug>` or
+   `Memory extended for #<id>: <slug>` — or `No memories for #<id>.`
 
 ## Promotion — the shrink valve
 
