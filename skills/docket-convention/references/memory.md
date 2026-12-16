@@ -1,24 +1,23 @@
-# Learnings ledger — full mechanics
+# Docket memory — full mechanics
 
-Deep mechanics behind the convention's *Learnings ledger* section (which owns the ledger's
-identity and the read contract). This reference owns the record side: finding-file shape,
+Deep mechanics behind the convention's *Docket memory* section (which owns docket memory's
+identity and the read contract). This reference owns the record side: memory-file shape,
 recording, promotion, and the off switch.
 
 - [Structure — index + detail](#structure--index--detail)
-- [Finding-file frontmatter](#finding-file-frontmatter)
-- [Recording a finding — create / extend, never merge](#recording-a-finding--create--extend-never-merge)
+- [Memory-file frontmatter](#memory-file-frontmatter)
+- [Recording a memory — create / extend, never merge](#recording-a-memory--create--extend-never-merge)
 - [Promotion — the shrink valve](#promotion--the-shrink-valve)
 - [Off switch](#off-switch)
 
 ## Structure — index + detail
 
-A **finding** is one lesson or one consolidated family. The finding *files* are curated prose,
-written by the `learning.record` and `learning.update` operations — **never regenerated**. The
-*index* (`learnings/README.md`) is a derived view that no operation refreshes. That split is the
-whole design: readers pay for a small hint surface, not for history. `LEARNINGS.md` remains as a
-pointer stub to the earlier single-file ledger.
+A **memory** is one lesson or one consolidated family. The memory *files* are curated prose,
+written by the `memory.record` and `memory.update` operations — **never regenerated**. The
+*index* (`memory/README.md`) is a derived view that no operation refreshes. That split is the
+whole design: readers pay for a small hint surface, not for history.
 
-## Finding-file frontmatter
+## Memory-file frontmatter
 
 ```yaml
 ---
@@ -39,14 +38,14 @@ promoted_to:                        # set only when promoted: the agent-instruct
 - 2026-07-14 — <what happened>. …
 ```
 
-## Recording a finding — create / extend, never merge
+## Recording a memory — create / extend, never merge
 
-The `learning.record` operation **creates** a new finding (`slug`, `hook`, `topics`, `changes`,
-`## Apply`, `## War story`) under its `request_id` idempotency key; the `learning.update`
+The `memory.record` operation **creates** a new memory (`slug`, `hook`, `topics`, `changes`,
+`## Apply`, `## War story`) under its `request_id` idempotency key; the `memory.update`
 operation **extends** an existing one, pinned by its exact record revision (append a dated
-`## War story` entry, add the change id to `changes:`). Both write only the one finding file on the metadata branch and refuse
-when `memory.enabled` is not `true`. Neither **merges two distinct findings** — that is a human
-act. Zero findings is normal; kills are not recorded.
+`## War story` entry, add the change id to `changes:`). Both write only the one memory file on the metadata branch and refuse
+when `memory.enabled` is not `true`. Neither **merges two distinct memories** — that is a human
+act. Zero memories is normal; kills are not recorded.
 
 ## Promotion — the shrink valve
 
@@ -58,12 +57,12 @@ Tiering criterion: *"will the agent know to search for this?"* A rule that must 
 exists) and flips `promoted` + `promoted_to:`. In a private repository the graduation lands
 instead in the private instructions file `.git/dckt/AGENTS.md`, outside its managed
 `docket:dispatch` block, since a private repository carries no agent-instructions file in its
-tree. A promoted finding leaves the topic groups for a
-compressed `## Promoted` appendix — but its file is **kept**, never deleted: it is the graduated rule's receipt, the dedup memory against
+tree. A promoted memory leaves the topic groups for a
+compressed `## Promoted` appendix — but its file is **kept**, never deleted: it is the graduated rule's receipt, the dedup record against
 re-recording a duplicate, and a one-line-reversible demotion path.
 
 ## Off switch
 
 `memory.enabled: false` makes the whole subsystem a no-op **read/write gate, never a purge**:
-readers skip. Existing `learnings/` files are left byte-untouched, and re-enabling resumes from
+readers skip. Existing `memory/` files are left byte-untouched, and re-enabling resumes from
 them.

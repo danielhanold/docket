@@ -142,7 +142,7 @@ deliberately.
 - **Where discovered work goes.** The autonomous build — during its reconcile step (a check at
   build time that the change is still worth doing and its assumptions still hold, before any code
   is written) and its review — and the close-out pass surface genuine follow-up work **in the
-  run's final report**. Lessons from builds go to the [learnings ledger](./remembering-why.md),
+  run's final report**. Lessons from builds go to [docket memory](./remembering-why.md),
   curated by a human; drift inside the change currently being built goes to that change's own
   reconcile log — see [Building without supervision](./building-without-supervision.md).
 - **How you file it.** Capture reported work with the `docket-new-change` skill, exactly as you

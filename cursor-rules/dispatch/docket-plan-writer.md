@@ -7,7 +7,7 @@ dispatch it.
 Dispatch to the subagent `docket-plan-writer`, foreground, using this mode's subagent-launch
 mechanism. The prompt must include the change id, title, exact record revision, and synchronized
 change-file path, the synchronized spec path, the resolved plan and build skill names, the
-learnings index path when learnings are enabled, and the feature worktree the branch is checked out
+memory index path when `memory.enabled` is true, and the feature worktree the branch is checked out
 in together with its pre-dispatch HEAD — this agent is feature-scoped, and a delegated dispatch that
 names no worktree is refused. The agent writes the plan artifact with its backlink on the metadata
 branch through its one docket operation, `change.attach-plan`, writes nothing in either worktree,

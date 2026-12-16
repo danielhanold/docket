@@ -7,8 +7,8 @@ concerns. Dispatch it rather than reviewing inline.
 
 Dispatch to the subagent `docket-brainstorm-consultant`, foreground, using this
 mode's subagent-launch mechanism. The prompt must include the stub/idea,
-neighbouring changes, relevant ADRs, and relevant learnings findings, drawn from
-the learnings index, the consultant needs to author or critique.
+neighbouring changes, relevant ADRs, and relevant memories, drawn from
+docket memory's index, the consultant needs to author or critique.
 
 It performs zero docket operations — no git, no file writes, no board updates — and
 returns prose in-context only.

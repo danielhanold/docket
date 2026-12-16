@@ -1,4 +1,4 @@
-# ADRs and learnings: Remembering why
+# ADRs and docket memory: Remembering why
 
 By the end of this page you will know where docket keeps the two kinds of institutional memory a
 project accumulates — the decisions it made and the lessons it learned — why they are kept apart,
@@ -32,35 +32,35 @@ Recording decisions, handling supersessions and reversals, and keeping the ADR i
 the job of the `docket-adr` skill — a **skill** being a named, reusable instruction set an agent
 loads for one job.
 
-## The learnings ledger
+## Docket memory
 
-The repo gets smarter as changes ship — when someone writes the lesson down. Each lesson in the
-ledger is a **finding** that records what a build taught you: *on this change, this bit us, and
-here is what we did.* Findings are written deliberately, by you or by an agent you ask:
-`docket learning record` adds a new finding and `docket learning update` edits an existing one,
-each from a JSON request. Findings are never written for you when a change closes out, so a change
+The repo gets smarter as changes ship — when someone writes the lesson down. Each lesson in
+docket memory is a **memory** that records what a build taught you: *on this change, this bit us,
+and here is what we did.* Memories are written deliberately, by you or by an agent you ask:
+`docket memory record` adds a new memory and `docket memory update` edits an existing one,
+each from a JSON request. Memories are never written for you when a change closes out, so a change
 that taught nothing worth keeping simply adds none.
 
-- **One file per finding.** Each finding is one file under the learnings directory on the `docket`
+- **One file per memory.** Each memory is one file under the `memory` directory on the `docket`
   branch (where the backlog, specs, and decisions are stored, separate from the code). A
-  hand-maintained index file there, `learnings/README.md`, lists them; docket never rewrites it,
-  so keep it current when you add a finding you want found.
+  hand-maintained index file there, `memory/README.md`, lists them; docket never rewrites it,
+  so keep it current when you add a memory you want found.
 - **Read on demand.** The design, planning, and review steps load only the *index* — a small
-  hint surface — and pull the full text of just the findings that bear on the change at hand.
-  Nobody pays to re-read the whole history on every run; the index is how a growing memory stays
-  cheap to carry.
-- **One switch.** `memory.enabled: false` turns the ledger off: `docket learning record` and
-  `docket learning update` refuse, and the workflows stop reading findings. It is a gate, never a
-  purge — your existing findings stay untouched, and turning it back on resumes where you left off.
+  hint surface — and pull the full text of just the memories that bear on the change at hand.
+  Nobody pays to re-read the whole history on every run; the index is how a growing docket memory
+  stays cheap to carry.
+- **One switch.** `memory.enabled: false` turns docket memory off: `docket memory record` and
+  `docket memory update` refuse, and the workflows stop reading memories. It is a gate, never a
+  purge — your existing memories stay untouched, and turning it back on resumes where you left off.
 
 ## War story or rule
 
-Most findings stay war stories, pulled in by relevance when a similar change comes along. But some
+Most memories stay war stories, pulled in by relevance when a similar change comes along. But some
 lessons are not war stories at all — they are **rules** that must fire *unprompted*, on every run,
 whether or not anyone thought to look them up.
 
 The test is one question: **will the agent know to search for this?** If it would — the lesson is
-discoverable exactly when it is relevant — it stays a finding, pulled by relevance. If it would
+discoverable exactly when it is relevant — it stays a memory, pulled by relevance. If it would
 not — the agent has to already know it to avoid the mistake — it belongs in the project's
 always-in-context instructions (the `AGENTS.md` / `CLAUDE.md` file the agent loads on every run).
 

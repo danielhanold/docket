@@ -26,8 +26,8 @@ for whatever step you are on. Installing docket and configuring it is its own se
 - [Status: Keeping the backlog honest](keeping-the-backlog-honest.md) — tell whether your backlog
   still reflects reality, and fix it when it does not: the read-only status report, the maintenance
   sweep, and recovering a halted run.
-- [ADRs and learnings: Remembering why](remembering-why.md) — where docket keeps the decisions it
-  made and the lessons it learned, how you record a finding, and when a lesson belongs in your
+- [ADRs and docket memory: Remembering why](remembering-why.md) — where docket keeps the decisions it
+  made and the lessons it learned, how you record a memory, and when a lesson belongs in your
   always-in-context instructions instead.
 - [Metadata branch: Where the metadata lives](where-the-metadata-lives.md) — where docket keeps its
   planning records and why they sit apart from your code, and the commands that set a repository

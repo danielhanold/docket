@@ -22,7 +22,7 @@ parts, the invariants, and the decisions behind it.
   whether a launched build really finished and may be retried.
 - [Finalize as a sequencer](./finalize-sequencer.md) — close-out as an ordered
   chain of gated steps: rebase, retest, publish, merge, archive, clean up.
-- [Learnings and ADRs as memory](./memory.md) — the two records docket keeps of
+- [Docket memory and ADRs](./memory.md) — the two records docket keeps of
   why a decision was made and what a build taught.
 - [Tickets](./tickets.md) — how a change links to a ticket in your team's
   ticket system, and what docket posts there.

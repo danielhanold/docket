@@ -33,7 +33,7 @@ No claim is taken — see *Concurrency — no claim* below.
 
 ### Step 2 — Scan related context
 
-BEFORE the brainstorm, read the neighbouring `active/` changes, recently archived changes, and the ADR index, plus the learnings index `<changes_dir>/learnings/README.md` and any findings whose hook bears on the stub (skipped when `memory.enabled` is `false`). Record the resulting `related:`/`depends_on:`/`adrs:` updates after the design settles.
+BEFORE the brainstorm, read the neighbouring `active/` changes, recently archived changes, and the ADR index, plus docket memory's index `<changes_dir>/memory/README.md` and any memories whose hook bears on the stub (skipped when `memory.enabled` is `false`). Record the resulting `related:`/`depends_on:`/`adrs:` updates after the design settles.
 
 ### Step 3 — Recap, then groom with the human
 
