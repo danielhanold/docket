@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:05b1699caa17bc70ccd73277d6600f10f351a92b499241809615f5cebe5eb026",
+  "asset_set_id": "sha256:3c0d8fd81a11b73f5da33cdbbe517e9be68baf473084db9dcf938f01c9186907",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -35,8 +35,8 @@
       "path": "agents/docket-brainstorm-consultant.md",
       "role": "agent-source",
       "mode": 420,
-      "size": 1271,
-      "sha256": "b4e2b73baf0faa68f04b81223b990db1cf253bcf98621dac0744c755a4aa965e"
+      "size": 1257,
+      "sha256": "c694b89be9874eede3784e76118a9cbcf7bd434a7756bfbbc5a16776e5bb1e76"
     },
     {
       "path": "agents/docket-build-economy.md",
@@ -182,8 +182,8 @@
       "path": "cursor-rules/dispatch/docket-brainstorm-consultant.md",
       "role": "dispatch",
       "mode": 420,
-      "size": 1011,
-      "sha256": "146613f2a3224037001995159fb5343dbbfbb8b40b1a9df6b58cd98d7861ca72"
+      "size": 1002,
+      "sha256": "b79cb4fbdb0f6a6adcc790ef8fa62f5569049abfd7608f4fc6c59af496844684"
     },
     {
       "path": "cursor-rules/dispatch/docket-build-economy.md",
@@ -294,15 +294,15 @@
       "path": "skills/docket-auto-groom/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 11497,
-      "sha256": "e35ecaeedefdbfa624a343dcb11c305a89449739d29bdfccea3267c7fd629ca2"
+      "size": 11480,
+      "sha256": "0f0997b19fcf8937d1de9ac68a1fb4a5609bd37274ede6416bfe68a142e3c687"
     },
     {
       "path": "skills/docket-brainstorm/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 4761,
-      "sha256": "bc232f1071e6546e801973de22d6fa969c457e6ad2f359e03a2e8e88d300d201"
+      "size": 4747,
+      "sha256": "d416fd4565730fe9541267c02b987abf2e7e2af7289f35baccebdcda4e6df557"
     },
     {
       "path": "skills/docket-build-task/SKILL.md",
@@ -392,8 +392,8 @@
       "path": "skills/docket-groom-next/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 16368,
-      "sha256": "5ca0b32cbcc8d9cfdcf1c647bd4963b3d2eae22477b01f4f884a8e64a7f84192"
+      "size": 16411,
+      "sha256": "780923f55da674ecf1181b923e596bb15847663fe02c7e3118574a17ea96d3e9"
     },
     {
       "path": "skills/docket-implement-next/SKILL.md",
