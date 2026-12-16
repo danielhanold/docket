@@ -32,7 +32,7 @@ func TestRetiredRevisionRequestKeysRefused(t *testing.T) {
 		{"change.revive", `{"version":"x"}`, "version", "revision", []string{"change", "revive", "--request", "-"}},
 		{"change.unblock", `{"version":"x"}`, "version", "revision", []string{"change", "unblock", "--request", "-"}},
 		{"change.reconcile", `{"version":"x"}`, "version", "revision", []string{"change", "reconcile", "--input", "-"}},
-		{"learning.update", `{"version":"x"}`, "version", "revision", []string{"learning", "update", "--request", "-"}},
+		{"memory.update", `{"version":"x"}`, "version", "revision", []string{"memory", "update", "--request", "-"}},
 		{"change.groom version", `{"version":"x"}`, "version", "revision", []string{"change", "groom", "--request", "-"}},
 		{"change.groom spec_version", `{"spec_version":"x"}`, "spec_version", "spec_revision", []string{"change", "groom", "--request", "-"}},
 		{"adr.supersede target.version", `{"target":{"version":"x"}}`, "version", "", []string{"adr", "supersede", "--request", "-"}},

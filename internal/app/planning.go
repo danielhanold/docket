@@ -20,7 +20,7 @@ import (
 // production transaction.StateLoader over the config-derived corpus, the
 // request-content digest, the board-surface preflight check, and the fold from
 // a transaction outcome into the protocol-v1 result taxonomy. It decides no
-// per-operation policy; each mutation task (change/learning/adr) supplies its
+// per-operation policy; each mutation task (change/memory/adr) supplies its
 // own validation, plan closure, and result struct on top of these seams.
 
 // PlanningDeps is every seam a planning operation needs; tests inject fakes.

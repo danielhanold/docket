@@ -43,11 +43,11 @@ func TestRequiredTagMatchesValidator(t *testing.T) {
 		{"change.complete", ChangeCompleteRequest{}, func() []StatusFinding {
 			return ChangeComplete(context.Background(), PlanningDeps{}, "", ChangeCompleteRequest{}).Findings
 		}},
-		{"learning.record", LearningRecordRequest{}, func() []StatusFinding {
-			return LearningRecordOp(context.Background(), PlanningDeps{}, "", LearningRecordRequest{}).Findings
+		{"memory.record", MemoryRecordRequest{}, func() []StatusFinding {
+			return MemoryRecordOp(context.Background(), PlanningDeps{}, "", MemoryRecordRequest{}).Findings
 		}},
-		{"learning.update", LearningUpdateRequest{}, func() []StatusFinding {
-			return LearningUpdate(context.Background(), PlanningDeps{}, "", LearningUpdateRequest{}).Findings
+		{"memory.update", MemoryUpdateRequest{}, func() []StatusFinding {
+			return MemoryUpdate(context.Background(), PlanningDeps{}, "", MemoryUpdateRequest{}).Findings
 		}},
 		{"change.block", ChangeBlockRequest{}, func() []StatusFinding {
 			return ChangeBlock(context.Background(), PlanningDeps{}, "", ChangeBlockRequest{}).Findings
@@ -212,14 +212,14 @@ func TestNestedRequiredTagMatchesValidator(t *testing.T) {
 					Children: v.(RetargetChildrenInput).Children})
 			},
 		},
-		"learning.update": {
+		"memory.update": {
 			valid: func() any {
-				return LearningUpdateRequest{Path: "p", Revision: "r", Topics: []string{"testing"},
+				return MemoryUpdateRequest{Path: "p", Revision: "r", Topics: []string{"testing"},
 					Changes:  []int{1},
 					Sections: []SectionEditRequest{{Heading: "## Apply", Intent: "replace", Markdown: "Body."}}}
 			},
 			validate: func(v any) []StatusFinding {
-				return validateLearningUpdateShape(v.(LearningUpdateRequest))
+				return validateMemoryUpdateShape(v.(MemoryUpdateRequest))
 			},
 		},
 	}

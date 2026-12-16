@@ -1657,10 +1657,10 @@ func TestIntegrationChangeAuthoringKillRefusedMapsInvalidState(t *testing.T) {
 	}
 }
 
-func TestIntegrationChangeAuthoringLearningRecordAppliedResult(t *testing.T) {
+func TestIntegrationChangeAuthoringMemoryRecordAppliedResult(t *testing.T) {
 	repoDir := newWorkingRepo(t, nil).invocation
-	receipt := mustMarshal(t, learningReceipt{
-		Op: OperationLearningRecord, Path: learningPath("a-lesson"), Slug: "a-lesson",
+	receipt := mustMarshal(t, memoryReceipt{
+		Op: OperationMemoryRecord, Path: memoryPath("a-lesson"), Slug: "a-lesson",
 	})
 	engine := &recordingEngine{result: transaction.Result{
 		Disposition:   transaction.DispositionApplied,
@@ -1670,12 +1670,12 @@ func TestIntegrationChangeAuthoringLearningRecordAppliedResult(t *testing.T) {
 	reader := &fakeChangeReader{pin: mainModePin([]string{})}
 	deps := PlanningDeps{Client: newGitClient(t), Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningRecordOp(context.Background(), deps, repoDir, validLearningRecordRequest())
+	res := MemoryRecordOp(context.Background(), deps, repoDir, validMemoryRecordRequest())
 
 	if res.Result != ResultApplied {
 		t.Fatalf("result = %q, want applied", res.Result)
 	}
-	if res.Slug != "a-lesson" || res.Path != learningPath("a-lesson") {
+	if res.Slug != "a-lesson" || res.Path != memoryPath("a-lesson") {
 		t.Errorf("identity from receipt = (%q, %q)", res.Slug, res.Path)
 	}
 	if res.Revision != "cafebabecafebabecafebabecafebabecafebabe" {
@@ -1684,15 +1684,15 @@ func TestIntegrationChangeAuthoringLearningRecordAppliedResult(t *testing.T) {
 	if res.Replayed {
 		t.Errorf("Replayed = true on a fresh apply")
 	}
-	if res.Operation != OperationLearningRecord {
-		t.Errorf("operation = %q, want %q", res.Operation, OperationLearningRecord)
+	if res.Operation != OperationMemoryRecord {
+		t.Errorf("operation = %q, want %q", res.Operation, OperationMemoryRecord)
 	}
 
 	if len(engine.calls) != 1 {
 		t.Fatalf("engine calls = %d, want 1", len(engine.calls))
 	}
 	req := engine.calls[0]
-	if req.Operation.Key() != OperationLearningRecord {
+	if req.Operation.Key() != OperationMemoryRecord {
 		t.Errorf("operation key = %q", req.Operation.Key())
 	}
 	if req.TargetRef != "refs/heads/docket" {
@@ -1706,13 +1706,13 @@ func TestIntegrationChangeAuthoringLearningRecordAppliedResult(t *testing.T) {
 	}
 }
 
-func TestIntegrationChangeAuthoringLearningRecordRefusedMapsInvalidInput(t *testing.T) {
+func TestIntegrationChangeAuthoringMemoryRecordRefusedMapsInvalidInput(t *testing.T) {
 	repoDir := newWorkingRepo(t, nil).invocation
 	engine := &recordingEngine{result: transaction.Result{Disposition: transaction.DispositionRefused}}
 	reader := &fakeChangeReader{pin: mainModePin([]string{})}
 	deps := PlanningDeps{Client: newGitClient(t), Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningRecordOp(context.Background(), deps, repoDir, validLearningRecordRequest())
+	res := MemoryRecordOp(context.Background(), deps, repoDir, validMemoryRecordRequest())
 
 	if res.Result != ResultInvalidInput {
 		t.Fatalf("refused disposition mapped to %q, want invalid-input", res.Result)
@@ -1722,10 +1722,10 @@ func TestIntegrationChangeAuthoringLearningRecordRefusedMapsInvalidInput(t *test
 	}
 }
 
-func TestIntegrationChangeAuthoringLearningRecordReplayResult(t *testing.T) {
+func TestIntegrationChangeAuthoringMemoryRecordReplayResult(t *testing.T) {
 	repoDir := newWorkingRepo(t, nil).invocation
-	receipt := mustMarshal(t, learningReceipt{
-		Op: OperationLearningRecord, Path: learningPath("a-lesson"), Slug: "a-lesson",
+	receipt := mustMarshal(t, memoryReceipt{
+		Op: OperationMemoryRecord, Path: memoryPath("a-lesson"), Slug: "a-lesson",
 	})
 	engine := &recordingEngine{result: transaction.Result{
 		Disposition:   transaction.DispositionAlreadyApplied,
@@ -1735,7 +1735,7 @@ func TestIntegrationChangeAuthoringLearningRecordReplayResult(t *testing.T) {
 	reader := &fakeChangeReader{pin: mainModePin([]string{})}
 	deps := PlanningDeps{Client: newGitClient(t), Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningRecordOp(context.Background(), deps, repoDir, validLearningRecordRequest())
+	res := MemoryRecordOp(context.Background(), deps, repoDir, validMemoryRecordRequest())
 
 	if res.Result != ResultApplied {
 		t.Fatalf("result = %q, want applied", res.Result)
@@ -1748,10 +1748,10 @@ func TestIntegrationChangeAuthoringLearningRecordReplayResult(t *testing.T) {
 	}
 }
 
-func TestIntegrationChangeAuthoringLearningUpdateAppliedResultCarriesExactRevision(t *testing.T) {
+func TestIntegrationChangeAuthoringMemoryUpdateAppliedResultCarriesExactRevision(t *testing.T) {
 	repoDir := newWorkingRepo(t, nil).invocation
-	receipt := mustMarshal(t, learningReceipt{
-		Op: OperationLearningUpdate, Path: learningPath("a-lesson"), Slug: "a-lesson",
+	receipt := mustMarshal(t, memoryReceipt{
+		Op: OperationMemoryUpdate, Path: memoryPath("a-lesson"), Slug: "a-lesson",
 	})
 	engine := &recordingEngine{result: transaction.Result{
 		Disposition:   transaction.DispositionApplied,
@@ -1761,12 +1761,12 @@ func TestIntegrationChangeAuthoringLearningUpdateAppliedResultCarriesExactRevisi
 	reader := &fakeChangeReader{pin: mainModePin([]string{})}
 	deps := PlanningDeps{Client: newGitClient(t), Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningUpdate(context.Background(), deps, repoDir, validLearningUpdateRequest())
+	res := MemoryUpdate(context.Background(), deps, repoDir, validMemoryUpdateRequest())
 
 	if res.Result != ResultApplied {
 		t.Fatalf("result = %q, want applied", res.Result)
 	}
-	if res.Slug != "a-lesson" || res.Operation != OperationLearningUpdate {
+	if res.Slug != "a-lesson" || res.Operation != OperationMemoryUpdate {
 		t.Errorf("result = (%q, %q)", res.Slug, res.Operation)
 	}
 	req := engine.calls[0]
@@ -1777,7 +1777,7 @@ func TestIntegrationChangeAuthoringLearningUpdateAppliedResultCarriesExactRevisi
 		t.Fatalf("expected 1 entity expectation, got %d", len(req.Expected))
 	}
 	exp := req.Expected[0]
-	if string(exp.Path) != learningPath("a-lesson") {
+	if string(exp.Path) != memoryPath("a-lesson") {
 		t.Errorf("expectation path = %q", exp.Path)
 	}
 	if exp.Revision.Kind != transaction.RevisionBlob || string(exp.Revision.ObjectID) != blobV {
@@ -1785,13 +1785,13 @@ func TestIntegrationChangeAuthoringLearningUpdateAppliedResultCarriesExactRevisi
 	}
 }
 
-func TestIntegrationChangeAuthoringLearningUpdateContendedResult(t *testing.T) {
+func TestIntegrationChangeAuthoringMemoryUpdateContendedResult(t *testing.T) {
 	repoDir := newWorkingRepo(t, nil).invocation
 	engine := &recordingEngine{result: transaction.Result{Disposition: transaction.DispositionContended}}
 	reader := &fakeChangeReader{pin: mainModePin([]string{})}
 	deps := PlanningDeps{Client: newGitClient(t), Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningUpdate(context.Background(), deps, repoDir, validLearningUpdateRequest())
+	res := MemoryUpdate(context.Background(), deps, repoDir, validMemoryUpdateRequest())
 
 	if res.Result != ResultContended {
 		t.Fatalf("result = %q, want contended", res.Result)

@@ -441,7 +441,7 @@ func changeIDRevisionSubcommand(verb, short string, run func(c *cobra.Command, d
 // failure classified as an argument error, exactly like the request-decode
 // failures.
 //
-// group is the command's parent group ("change", "learning", or "adr"); the
+// group is the command's parent group ("change", "memory", or "adr"); the
 // capability id is the dotted command path group+"."+verb, and the effects are
 // declared by the caller — never a name→effects lookup inside the helper.
 func changeSubcommand[T any](group, verb, short string, run func(c *cobra.Command, deps app.PlanningDeps, repoDir string, req T), effects ...Effect) *cobra.Command {

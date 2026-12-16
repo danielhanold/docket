@@ -103,7 +103,7 @@ func corpusConfig(t *testing.T, docketYML []byte) (config.Snapshot, []config.Dia
 //
 // The corpus is the v0.9.3 tag's tree (docket's `main`-branch content), which
 // carries only ARCHIVED records: 9 archived changes and 5 Accepted ADRs, no
-// active changes and no learnings. It therefore exercises the complete-corpus
+// active changes and no memories. It therefore exercises the complete-corpus
 // inventory and the health/validation path with an empty active projection;
 // readiness and ready-queue semantics over active changes are covered by the
 // fake-reader unit tests in status_test.go, because this tag's tree has none.
@@ -170,8 +170,8 @@ func TestStatusCorpusFrozenSemantics(t *testing.T) {
 	if got.Summary.ADRs != 5 {
 		t.Errorf("ADRs = %d, want 5 (ADRs 1..5)", got.Summary.ADRs)
 	}
-	if got.Summary.Learnings != 0 {
-		t.Errorf("Learnings = %d, want 0 (the tag's tree carries no learnings ledger)", got.Summary.Learnings)
+	if got.Summary.Memories != 0 {
+		t.Errorf("Memories = %d, want 0 (the tag's tree carries no docket memory)", got.Summary.Memories)
 	}
 	// Error tally: 2 deferred-capability config errors + change 36's dangling
 	// depends_on:[35]. Warning tally: the committed .docket.yml's obsolete

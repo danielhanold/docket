@@ -14,7 +14,7 @@ import (
 
 // planningTestConfig builds a resolved configuration carrying the leaves the
 // planning loader and board-surface check consult: the corpus directories, the change
-// type set the fixtures use, learnings enabled, and the board surfaces.
+// type set the fixtures use, docket memory enabled, and the board surfaces.
 func planningTestConfig(surfaces []string) config.Effective {
 	var eff config.Effective
 	eff.ChangesDir.Value = "docs/changes"
@@ -303,7 +303,7 @@ func TestCanonicalDigestDiffersOnAnyChange(t *testing.T) {
 		{"title", "change.create", digestPayload{Title: "y", Priority: "high", Deps: []int{1, 2}}},
 		{"priority", "change.create", digestPayload{Title: "x", Priority: "low", Deps: []int{1, 2}}},
 		{"deps", "change.create", digestPayload{Title: "x", Priority: "high", Deps: []int{1, 3}}},
-		{"operation", "learning.record", base},
+		{"operation", "memory.record", base},
 	}
 	for _, c := range cases {
 		d, _ := canonicalDigest(c.op, c.p)

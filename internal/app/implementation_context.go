@@ -14,7 +14,7 @@ import (
 // internally consistent snapshot — either a typed no-candidate/absence outcome
 // or a bundle carrying the selected change, its spec, readiness and claim
 // eligibility, the resolved effective base, the accepted-ADR and enabled-
-// learning index views, and the supported workflow configuration. It decides no
+// memory index views, and the supported workflow configuration. It decides no
 // lifecycle policy of its own: selection, readiness, claim eligibility, and base
 // resolution are the domain's; this layer only presents their results. It never
 // mutates and never opens a transaction, so an unsupported/deferred capability
@@ -125,8 +125,8 @@ type ContextADREntry struct {
 	Status string `json:"status"`
 }
 
-// ContextLearningEntry is one enabled-learning index entry.
-type ContextLearningEntry struct {
+// ContextMemoryEntry is one memory index entry, surfaced when docket memory is enabled.
+type ContextMemoryEntry struct {
 	Slug string `json:"slug"`
 	Hook string `json:"hook,omitempty"`
 }
@@ -172,7 +172,7 @@ type ImplementationContext struct {
 	Halt           ContextHalt            `json:"halt"`
 	EffectiveBase  ContextBase            `json:"effective_base"`
 	ADRs           []ContextADREntry      `json:"adrs"`
-	Learnings      []ContextLearningEntry `json:"learnings"`
+	Memories       []ContextMemoryEntry   `json:"memories"`
 	Workflow       ContextWorkflow        `json:"workflow"`
 	Warnings       []string               `json:"warnings"`
 }
@@ -224,8 +224,8 @@ func newContextResult(result Result, reason, message string, bundle *Implementat
 		if bundle.ADRs == nil {
 			bundle.ADRs = []ContextADREntry{}
 		}
-		if bundle.Learnings == nil {
-			bundle.Learnings = []ContextLearningEntry{}
+		if bundle.Memories == nil {
+			bundle.Memories = []ContextMemoryEntry{}
 		}
 		if bundle.Warnings == nil {
 			bundle.Warnings = []string{}
@@ -359,7 +359,7 @@ func ContextImplementation(ctx context.Context, deps PlanningDeps, repoDir strin
 			FeatureBranch:     contextFeatureBranch(selected),
 		},
 	}
-	bundle.Learnings, bundle.Warnings = learningEntries(snap)
+	bundle.Memories, bundle.Warnings = memoryEntries(snap)
 
 	return newContextResult(ResultApplied, "", "", bundle)
 }
@@ -496,19 +496,19 @@ func acceptedADRs(snap domain.Snapshot) []ContextADREntry {
 	return out
 }
 
-// learningEntries is the enabled-learning index view. With the learnings
-// capability disabled it returns no entries and an explicit warning naming the
+// memoryEntries is the memory index view. With docket memory
+// disabled it returns no entries and an explicit warning naming the
 // capability, so a caller can tell "off" from "none matched".
-func learningEntries(snap domain.Snapshot) ([]ContextLearningEntry, []string) {
+func memoryEntries(snap domain.Snapshot) ([]ContextMemoryEntry, []string) {
 	catalog := domain.MemoryCandidates(snap)
 	if catalog.Disabled {
-		return []ContextLearningEntry{}, []string{
-			"the learnings capability is disabled in policy; no learning index entries are surfaced",
+		return []ContextMemoryEntry{}, []string{
+			"docket memory is disabled in policy; no memory index entries are surfaced",
 		}
 	}
-	out := make([]ContextLearningEntry, 0, len(catalog.Memories))
+	out := make([]ContextMemoryEntry, 0, len(catalog.Memories))
 	for _, l := range catalog.Memories {
-		out = append(out, ContextLearningEntry{Slug: l.Slug(), Hook: l.Hook()})
+		out = append(out, ContextMemoryEntry{Slug: l.Slug(), Hook: l.Hook()})
 	}
 	return out, []string{}
 }

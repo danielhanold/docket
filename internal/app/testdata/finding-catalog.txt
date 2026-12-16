@@ -275,48 +275,48 @@ docket skips that entry and keeps the rest of the list.
 remedy: In `.docket/docs/changes/active/0263-x.md`, fix or remove that entry in `related:`; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-filename-mismatch — mismatch (error)
-The learning file `pipe.md` doesn't match its `slug: shell-pipe`.
+The memory file `pipe.md` doesn't match its `slug: shell-pipe`.
 Links that build the file name from the slug lead nowhere.
 remedy: In `.docket/docs/changes/memory/pipe.md`, rename the file to `shell-pipe.md` or fix `slug:` to match the file name; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-promotion-destination-invalid — error (error)
-The learning `shell-pipe` is marked promoted, but `promoted_to:` is empty.
+The memory `shell-pipe` is marked promoted, but `promoted_to:` is empty.
 Nobody can tell which instructions file the rule was promoted into.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, set `promoted_to:` to the file it was promoted into, or change `promotion_state:`; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-promotion-destination-invalid — warning (warning)
-The learning `shell-pipe` names `promoted_to: AGENTS.md`, but its `promotion_state` is `candidate`, not promoted.
-It's harmless: docket ignores `promoted_to:` unless the learning is promoted.
+The memory `shell-pipe` names `promoted_to: AGENTS.md`, but its `promotion_state` is `candidate`, not promoted.
+It's harmless: docket ignores `promoted_to:` unless the memory is promoted.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, clear `promoted_to:`, or set `promotion_state: promoted` if it really was promoted; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-promotion-unknown — state (error)
-The learning record `docs/changes/memory/shell-pipe.md` has `promotion_state: graduated`, which isn't a promotion state.
-docket can't tell whether the learning was promoted, so the learnings index can't place it.
+The memory record `docs/changes/memory/shell-pipe.md` has `promotion_state: graduated`, which isn't a promotion state.
+docket can't tell whether the memory was promoted, so the memory index can't place it.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, set `promotion_state:` to `retained`, `candidate`, or `promoted`; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-reference-dangling — absent (warning)
-The learning `shell-pipe` lists change 0172 under `changes`, but no change 0172 exists.
+The memory `shell-pipe` lists change 0172 under `changes`, but no change 0172 exists.
 It's harmless: the link just leads nowhere, and nothing waits on it.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, remove `172` from `changes:` or correct it to the right number; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-slug-duplicate — two (error)
-The learning `shell-pipe`'s slug is also used by 1 other record.
+The memory `shell-pipe`'s slug is also used by 1 other record.
 docket can't tell them apart, so references to this one are ambiguous.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, give one of them an unused `slug:` and rename its file to match; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-slug-invalid — bad (error)
-The learning `Shell_Pipe` has `slug: Shell_Pipe`, which isn't lowercase letters and digits in words joined by single hyphens.
-The learnings index can't link the learning by its slug.
+The memory `Shell_Pipe` has `slug: Shell_Pipe`, which isn't lowercase letters and digits in words joined by single hyphens.
+The memory index can't link the memory by its slug.
 remedy: In `.docket/docs/changes/memory/Shell_Pipe.md`, set `slug:` to lowercase letters and digits in words joined by single hyphens, and rename the file to match; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-topic-invalid — topic (error)
-The learning `shell-pipe` lists a topic, `Shell`, which isn't lowercase letters and digits in words joined by single hyphens.
-The learnings index can't group the learning under that topic.
+The memory `shell-pipe` lists a topic, `Shell`, which isn't lowercase letters and digits in words joined by single hyphens.
+The memory index can't group the memory under that topic.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, fix or remove that entry in `topics:`; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### memory-topic-invalid — raw empty (error)
-The learning `shell-pipe` lists a topic, an empty value, which isn't lowercase letters and digits in words joined by single hyphens.
-The learnings index can't group the learning under that topic.
+The memory `shell-pipe` lists a topic, an empty value, which isn't lowercase letters and digits in words joined by single hyphens.
+The memory index can't group the memory under that topic.
 remedy: In `.docket/docs/changes/memory/shell-pipe.md`, fix or remove that entry in `topics:`; then commit and push it from `.docket`, and run `docket repository repair` so the board and link blocks catch up.
 
 ### record-path-duplicate — dup (error)

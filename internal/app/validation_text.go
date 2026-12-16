@@ -72,9 +72,9 @@ func subjectOf(e domain.EntityRef) string {
 		return unnumbered("ADR", e.Path)
 	case domain.EntityMemory:
 		if e.Slug != "" {
-			return "The learning `" + e.Slug + "`"
+			return "The memory `" + e.Slug + "`"
 		}
-		return unnumbered("learning", e.Path)
+		return unnumbered("memory", e.Path)
 	}
 	if e.Path != "" {
 		return "`" + e.Path + "`"
@@ -201,7 +201,7 @@ func suppliedAsNoun(kind string) string {
 	case domain.EntityADR:
 		return "an ADR record"
 	case domain.EntityMemory:
-		return "a learning record"
+		return "a memory record"
 	case domain.EntityDerived:
 		return "a generated file such as the board"
 	}
@@ -244,7 +244,7 @@ func idInvalidMessage(f domain.Finding, noun string) string {
 	return fmt.Sprintf("%s has no valid `id:` (it is missing, zero, or not a number), so it has no usable %s number.", subjectOf(f.Entity), noun)
 }
 
-// slugInvalid builds the change/ADR/learning slug-invalid text.
+// slugInvalid builds the change/ADR/memory slug-invalid text.
 func slugInvalid(impact string) validationExplainer {
 	return func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		return findingText{
@@ -265,7 +265,7 @@ func filenameMismatch(f domain.Finding, loc reposetup.RecordLocator) findingText
 	}
 }
 
-// numberDuplicate builds the change/ADR id-duplicate and learning
+// numberDuplicate builds the change/ADR id-duplicate and memory
 // slug-duplicate text.
 func numberDuplicate(identity, field, impact string) validationExplainer {
 	return func(f domain.Finding, loc reposetup.RecordLocator) findingText {
@@ -388,7 +388,7 @@ var validationTexts = map[string]validationExplainer{
 	repository.CodeMemoryPromotionUnknown: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		return findingText{
 			Message: fmt.Sprintf("%s has %s, which isn't a promotion state.", subjectOf(f.Entity), fieldValue("promotion_state", f.Detail["raw"])),
-			Impact:  "docket can't tell whether the learning was promoted, so the learnings index can't place it.",
+			Impact:  "docket can't tell whether the memory was promoted, so the memory index can't place it.",
 			Remedy:  handEdit(f, loc, "set `promotion_state:` to `retained`, `candidate`, or `promoted`"),
 		}
 	},
@@ -401,7 +401,7 @@ var validationTexts = map[string]validationExplainer{
 	repository.CodeADRSlugInvalid: slugInvalid(
 		"The ADR's file name and links can't be built from its slug."),
 	repository.CodeMemorySlugInvalid: slugInvalid(
-		"The learnings index can't link the learning by its slug."),
+		"The memory index can't link the memory by its slug."),
 	repository.CodeChangeStatusUnknown: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		msg := fmt.Sprintf("%s has `status: %s`, which isn't a change status.", subjectOf(f.Entity), f.Detail["raw"])
 		if f.Detail["raw"] == "" {
@@ -541,7 +541,7 @@ var validationTexts = map[string]validationExplainer{
 	repository.CodeMemoryFilenameMismatch: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		slug := f.Detail["slug"]
 		return findingText{
-			Message: fmt.Sprintf("The learning file `%s` doesn't match its %s.", f.Detail["base"], fieldValue("slug", slug)),
+			Message: fmt.Sprintf("The memory file `%s` doesn't match its %s.", f.Detail["base"], fieldValue("slug", slug)),
 			Impact:  "Links that build the file name from the slug lead nowhere.",
 			Remedy:  handEdit(f, loc, "rename the file to `"+slug+".md` or fix `slug:` to match the file name"),
 		}
@@ -549,7 +549,7 @@ var validationTexts = map[string]validationExplainer{
 	repository.CodeMemoryTopicInvalid: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		return findingText{
 			Message: fmt.Sprintf("%s lists a topic, %s, which isn't %s.", subjectOf(f.Entity), rawValue(f.Detail["raw"]), slugRule),
-			Impact:  "The learnings index can't group the learning under that topic.",
+			Impact:  "The memory index can't group the memory under that topic.",
 			Remedy:  handEdit(f, loc, "fix or remove that entry in `topics:`"),
 		}
 	},
@@ -567,7 +567,7 @@ var validationTexts = map[string]validationExplainer{
 		}
 		return findingText{
 			Message: fmt.Sprintf("%s names `promoted_to: %s`, but its `promotion_state` %s, not promoted.", subjectOf(f.Entity), f.Detail["raw"], state),
-			Impact:  "It's harmless: docket ignores `promoted_to:` unless the learning is promoted.",
+			Impact:  "It's harmless: docket ignores `promoted_to:` unless the memory is promoted.",
 			Remedy:  handEdit(f, loc, "clear `promoted_to:`, or set `promotion_state: promoted` if it really was promoted"),
 		}
 	},

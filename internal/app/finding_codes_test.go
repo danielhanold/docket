@@ -39,9 +39,9 @@ import (
 //     and the domain policy-reason tokens forwarded through fail.Reason.
 //
 //   Request-shape validator mints (change 0399, review): the change-create,
-//   adr.record, learning.record, change-groom, change-reconcile, and finalize
+//   adr.record, memory.record, change-groom, change-reconcile, and finalize
 //   block/clear-block validators mint through addShape closures / adrFinding /
-//   learningFinding, each now fed a registry FindingCode constant (never a
+//   memoryFinding, each now fed a registry FindingCode constant (never a
 //   literal). ctorLit lists those constructor names, so a literal-first argument
 //   reddens the guard; their concrete codes — including the enumerated
 //   empty-<field> expansions — are registered FindingCode constants folded into
@@ -78,7 +78,7 @@ func appPackageDir(t *testing.T) string {
 // The constructor pattern enumerates the finding-constructor NAMES (a closed set
 // this package owns): lifecycleFinding, refuseLifecycle, the *Refusal helpers,
 // and the request-shape validators' addShape closures / adrFinding /
-// learningFinding all take a FindingCode / message pair whose first argument must
+// memoryFinding all take a FindingCode / message pair whose first argument must
 // be a registry constant, never a literal. A NEW finding-constructor with a
 // literal-first code argument MUST be added to this pattern. Two shape backstops
 // catch a constructor this list misses: the Code: pattern (a new constructor's
@@ -90,7 +90,7 @@ func appPackageDir(t *testing.T) string {
 func TestNoInlineFindingCodeLiterals(t *testing.T) {
 	codeLit := regexp.MustCompile(`Code:\s*"[^"]*"`)
 	convLit := regexp.MustCompile(`FindingCode\(\s*"`)
-	ctorLit := regexp.MustCompile(`(?:lifecycleFinding|refuseLifecycle|attachRefusal|haltRefusal|implementedRefusal|relinkRefusal|closeoutRefusal|mergeRefusal|maintenanceRefusal|prRefusal|backlinkRefusal|addShape|adrFinding|learningFinding)\(\s*"`)
+	ctorLit := regexp.MustCompile(`(?:lifecycleFinding|refuseLifecycle|attachRefusal|haltRefusal|implementedRefusal|relinkRefusal|closeoutRefusal|mergeRefusal|maintenanceRefusal|prRefusal|backlinkRefusal|addShape|adrFinding|memoryFinding)\(\s*"`)
 	root := appPackageDir(t)
 	var violations []string
 	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
@@ -206,7 +206,7 @@ func TestFindingCodeRegistryIntegrity(t *testing.T) {
 // TestShapeValidatorCodesAreRegistered drives the request-shape validators with
 // empty/invalid requests and asserts every finding code they emit is a member of
 // AllFindingCodes — the closed finding_codes vocabulary the schema publishes.
-// This exercises the real addShape/adrFinding/learningFinding mint paths (change
+// This exercises the real addShape/adrFinding/memoryFinding mint paths (change
 // 0399, review): a code minted but never registered would surface here, not only
 // in the syntactic guard. It also asserts a floor set of the newly-registered
 // concrete codes is actually reached, so a regression that stops emitting one is
@@ -230,7 +230,7 @@ func TestShapeValidatorCodesAreRegistered(t *testing.T) {
 	emitted = append(emitted, validateChangeCreateShape(ChangeCreateRequest{TicketProvider: "JIRA", TicketID: " ", TicketURL: "x"})...)
 	emitted = append(emitted, validateADRRecordShape(adrContent)...)
 	emitted = append(emitted, validateADRReplaceShape(ADRReplaceRequest{Target: ADRTarget{ID: 0}, Successor: adrContent})...)
-	emitted = append(emitted, validateLearningRecordShape(LearningRecordRequest{Topics: []string{""}})...)
+	emitted = append(emitted, validateMemoryRecordShape(MemoryRecordRequest{Topics: []string{""}})...)
 	emitted = append(emitted, validateChangeGroomShape(ChangeGroomRequest{Outcome: GroomSpec})...)
 	emitted = append(emitted, validateChangeGroomShape(ChangeGroomRequest{Outcome: GroomRevise})...)
 	emitted = append(emitted, validateChangeGroomShape(ChangeGroomRequest{Outcome: GroomRevise, SpecMarkdown: "# x\n"})...)

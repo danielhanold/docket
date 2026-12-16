@@ -16,8 +16,8 @@ import (
 
 // --- fixtures -------------------------------------------------------------
 
-// learningBlob builds an active (retained) learning record from real bytes.
-func learningBlob(slug string) StatusBlob {
+// memoryBlob builds an active (retained) memory record from real bytes.
+func memoryBlob(slug string) StatusBlob {
 	fm := fmt.Sprintf("---\nslug: %s\ntitle: Lesson %s\nhook: 'when %s appears do the thing'\npromotion_state: retained\n---\n\nBody of %s.\n",
 		slug, slug, slug, slug)
 	return StatusBlob{
@@ -339,29 +339,37 @@ func TestContextImplementationTypedAbsence(t *testing.T) {
 	}
 }
 
-// TestContextImplementationLearningsCapability: disabled => an explicit warning
+// TestContextImplementationMemoryCapability: disabled => an explicit warning
 // and no entries; enabled => the index entries are present.
-func TestContextImplementationLearningsCapability(t *testing.T) {
+func TestContextImplementationMemoryCapability(t *testing.T) {
 	specPath := "docs/changes/specs/spec-a.md"
 	art := map[string]StatusArtifact{sourceMetadata + "|" + specPath: {Found: true, Data: []byte("spec\n")}}
 	newCorpus := func() []StatusBlob {
 		return []StatusBlob{
 			changeBlob(11, "alpha", "feat", "high", "spec: "+specPath+"\n"),
-			learningBlob("some-lesson"),
+			memoryBlob("some-lesson"),
 		}
 	}
 
 	t.Run("disabled", func(t *testing.T) {
-		fake := &fakeReader{pin: learningsDisabledPin(), corpus: newCorpus(), artifactData: art}
+		fake := &fakeReader{pin: memoryDisabledPin(), corpus: newCorpus(), artifactData: art}
 		got := ContextImplementation(context.Background(), contextDeps(fake), "", ImplementationContextRequest{})
 		if got.Result != ResultApplied || got.Context == nil {
 			t.Fatalf("result=%q reason=%q", got.Result, got.Reason)
 		}
-		if len(got.Context.Learnings) != 0 {
-			t.Errorf("learnings listed while capability disabled: %+v", got.Context.Learnings)
+		if len(got.Context.Memories) != 0 {
+			t.Errorf("memories listed while docket memory disabled: %+v", got.Context.Memories)
 		}
-		if !warnsAboutLearnings(got.Context.Warnings) {
-			t.Errorf("no learnings-capability warning: %+v", got.Context.Warnings)
+		const wantWarning = "docket memory is disabled in policy; no memory index entries are surfaced"
+		if len(got.Context.Warnings) != 1 || got.Context.Warnings[0] != wantWarning {
+			t.Errorf("warnings = %q, want exactly [%q]", got.Context.Warnings, wantWarning)
+		}
+		raw, err := json.Marshal(got.Context)
+		if err != nil {
+			t.Fatalf("marshal context: %v", err)
+		}
+		if !strings.Contains(string(raw), `"memories":[]`) || strings.Contains(string(raw), `"learnings"`) {
+			t.Errorf("context JSON must carry an empty memories key and no learnings key: %s", raw)
 		}
 	})
 
@@ -371,21 +379,21 @@ func TestContextImplementationLearningsCapability(t *testing.T) {
 		if got.Result != ResultApplied || got.Context == nil {
 			t.Fatalf("result=%q reason=%q", got.Result, got.Reason)
 		}
-		if len(got.Context.Learnings) == 0 {
-			t.Fatalf("no learning entries surfaced while enabled")
+		if len(got.Context.Memories) == 0 {
+			t.Fatalf("no memory entries surfaced while enabled")
 		}
-		if got.Context.Learnings[0].Slug != "some-lesson" {
-			t.Errorf("learning entry = %+v, want slug some-lesson", got.Context.Learnings[0])
+		if got.Context.Memories[0].Slug != "some-lesson" {
+			t.Errorf("memory entry = %+v, want slug some-lesson", got.Context.Memories[0])
 		}
-		if warnsAboutLearnings(got.Context.Warnings) {
-			t.Errorf("learnings warning present while capability enabled: %+v", got.Context.Warnings)
+		if warnsAboutMemory(got.Context.Warnings) {
+			t.Errorf("docket memory warning present while enabled: %+v", got.Context.Warnings)
 		}
 	})
 }
 
-func warnsAboutLearnings(warnings []string) bool {
+func warnsAboutMemory(warnings []string) bool {
 	for _, w := range warnings {
-		if strings.Contains(strings.ToLower(w), "learning") {
+		if strings.Contains(strings.ToLower(w), "memory") {
 			return true
 		}
 	}

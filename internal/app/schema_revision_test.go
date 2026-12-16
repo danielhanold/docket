@@ -48,7 +48,7 @@ func TestSchemaRevisionKeys(t *testing.T) {
 		"context.implementation RES context.change.revision", "context.implementation RES context.spec.revision",
 		"finalize.merge RES merge.pr_revision",
 		"finalize.retarget-children REQ children.pr_revision",
-		"learning.update REQ revision",
+		"memory.update REQ revision",
 		"status RES changes.revision", "status RES records.revision",
 	} {
 		if !keys[p] {

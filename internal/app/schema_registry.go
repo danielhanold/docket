@@ -100,10 +100,10 @@ var operationBindings = []OperationBinding{
 	{ID: "install.collect", Request: nil, Result: InstallResult{}},                                         // RunInstallCollect
 	{ID: "instructions", Request: nil, Result: InstructionsResult{}},                                       // Instructions
 	{ID: "leak.check", Request: nil, Result: LeakCheckResult{}},                                            // LeakCheck
-	{ID: "learning.record", Request: LearningRecordRequest{}, Result: LearningResult{}},                    // LearningRecordOp
-	{ID: "learning.update", Request: LearningUpdateRequest{}, Result: LearningResult{}},                    // LearningUpdate
 	{ID: "maintenance.preflight", Request: nil, Result: MaintenancePreflightResult{}},                      // MaintenancePreflight
 	{ID: "maintenance.sweep", Request: nil, Result: MaintenanceResult{}},                                   // MaintenanceSweep
+	{ID: "memory.record", Request: MemoryRecordRequest{}, Result: MemoryResult{}},                          // MemoryRecordOp
+	{ID: "memory.update", Request: MemoryUpdateRequest{}, Result: MemoryResult{}},                          // MemoryUpdate
 	{ID: "open", Request: nil, Result: OpenResult{}},                                                       // Open
 	{ID: "pr.publish", Request: PRPublishInput{}, Result: PRPublishResult{}},                               // PRPublish
 	{ID: "repository.check", Request: nil, Result: RepositoryCheckResult{}},                                // RunRepositoryCheck

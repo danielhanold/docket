@@ -50,7 +50,7 @@ func cleanLegacyFiles() map[string]string {
 		"docs/changes/active/stray-note.txt":        "an unknown stray file that must be loss-preserved into the seed\n",
 		// Archive (an archived record; the archive is retained on integration).
 		"docs/changes/archive/2026-01-02-0003-archived-change.md": migArchivedRecord(3, "archived-change", "done", ""),
-		// Learnings dir present as a stray (an authored learning would add its own
+		// Memory dir present as a stray (an authored memory would add its own
 		// filename grammar; the whole prefix is copied either way).
 		"docs/changes/memory/notes.txt": "loss-preserved learnings note\n",
 		"docs/changes/BOARD.md":         "# Board\n\nlegacy board content\n",
