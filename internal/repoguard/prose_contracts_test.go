@@ -1099,9 +1099,9 @@ var followUpBacklogMatchDocContracts = []docSectionContract{
 	{change: "change_0510_convention_backlog_match", file: "skills/docket-convention/SKILL.md",
 		section: "### Directory layout (paths relative to the configured knobs)", terminator: "### Change manifest (frontmatter at the top of each change file)",
 		present: []string{
-			"the run checks proposed and deferred changes and names any match, but never mints a change, issue, ADR, or memory automatically",
+			"the run checks proposed and deferred changes and names any match, but never mints a change, issue, or ADR automatically",
 		},
-		absent: []string{"link an existing change when one is known"}},
+		absent: []string{"link an existing change when one is known", "never mints a change, issue, ADR, or memory automatically"}},
 }
 
 // docFileClauseContract pins clauses that live in a file's LAST section, which
