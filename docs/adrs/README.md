@@ -7,7 +7,6 @@ Immutable, numbered record of *why*. ADRs are never archived or rewritten; once 
 - [ADR-0001](0001-docket-metadata-branch-model.md) — Planning metadata on an orphan docket branch; publish terminal records by copy, not merge (Accepted) ← change #2
 - [ADR-0003](0003-convention-reference-loading.md) — The docket convention is reference-loaded from a docket-convention skill, not embedded per skill (Accepted) ← change #5 · relates to ADR-0002
 - [ADR-0004](0004-grooming-takes-no-claim.md) — Grooming takes no claim — final-push CAS suffices for human-attended sessions (Accepted) ← change #12 · relates to ADR-0001
-- [ADR-0005](0005-close-out-only-harvest.md) — Learnings are harvested only at close-out — one writer, one moment, ledger unpublished (Accepted) ← change #6 · relates to ADR-0001, ADR-0003
 - [ADR-0007](0007-github-board-mirror-boundary.md) — GitHub board mirror — one-way, change-files-authoritative, driven by a deterministic script (Accepted) ← change #11 · relates to ADR-0001
 - [ADR-0008](0008-agent-layer-generated-subagents.md) — Agent layer — generated subagent wrappers from layered config (Accepted) ← change #16 · relates to ADR-0001, ADR-0003
 - [ADR-0009](0009-auto-groom-critic-isolation.md) — Auto-groom critic isolation — the adversary loads only the convention (Accepted) ← change #17 · relates to ADR-0008
@@ -148,10 +147,12 @@ Immutable, numbered record of *why*. ADRs are never archived or rewritten; once 
 - [ADR-0164](0164-render-pdf-exports-in-process-with-a-docket-owned-goldmark-f.md) — Render PDF exports in-process with a docket-owned goldmark + fpdf renderer and embedded fonts (Accepted) ← change #594
 - [ADR-0165](0165-unattended-private-ticket-updates-post-only-on-a-clean-final.md) — Unattended private ticket updates post only on a clean final leak check (Accepted) ← change #588 · relates to ADR-0144, ADR-0163, ADR-0162, ADR-0044
 - [ADR-0166](0166-config-keys-may-be-renamed-behind-an-obsolete-tombstone.md) — Config keys may be renamed behind an obsolete tombstone (Accepted) ← change #595 · relates to ADR-0129, ADR-0041
+- [ADR-0167](0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md) — Memory harvest at fresh closeout and workflow kills, run by cheap reader and writer agents (Accepted) ← change #597 → supersedes ADR-0005 · relates to ADR-0041, ADR-0045, ADR-0012
 
 ## Superseded / Reversed
 
 - [ADR-0002](0002-docket-mode-default-and-bootstrap.md) — docket-mode is the default; refuse-and-migrate bootstrap; terminal-publish single-sourced in finalize (Superseded by ADR-99) ← change #2 · relates to ADR-0001
+- [ADR-0005](0005-close-out-only-harvest.md) — Learnings are harvested only at close-out — one writer, one moment, ledger unpublished (Superseded by ADR-0167) ← change #6 · relates to ADR-0001, ADR-0003
 - [ADR-0006](0006-autonomous-grooming-bounds.md) — Autonomous grooming bounds — critic gates every build-ready exit; kill/defer never autonomous (Superseded by ADR-0155) ← change #14 · relates to ADR-0004
 - [ADR-0017](0017-cursor-dispatch-rule-full-agent-set.md) — Per-repo agent generation goes always-full-set, opt-in, with a Cursor dispatch rule (Superseded by ADR-20) ← change #48 · relates to ADR-0015, ADR-0016
 - [ADR-0023](0023-configurable-sdd-build-model.md) — Configurable SDD build models — a `build:` surface of per-role direct model IDs (Superseded by ADR-63) ← change #44 · relates to ADR-0015, ADR-0016, ADR-0018

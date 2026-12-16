@@ -2,7 +2,7 @@
 id: 5
 slug: close-out-only-harvest
 title: Learnings are harvested only at close-out — one writer, one moment, ledger unpublished
-status: Accepted
+status: 'Superseded by ADR-0167'
 date: 2026-06-12
 supersedes: []
 reverses: []
