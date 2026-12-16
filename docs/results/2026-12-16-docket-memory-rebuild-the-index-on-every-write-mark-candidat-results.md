@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0596 — Docket memory: rebuild the index on every write, mark candidates, and show pending promotions](../changes/active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md)**
+> ↩ **[Change 0596 — Docket memory: rebuild the index on every write, mark candidates, and show pending promotions](../changes/archive/2026-12-16-0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md)**
 <!-- docket:backlink:end -->
 
 # Results: Docket memory index on every write, candidate marking, pending promotions

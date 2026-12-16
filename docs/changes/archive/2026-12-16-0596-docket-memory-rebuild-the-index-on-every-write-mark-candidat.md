@@ -2,7 +2,7 @@
 id: 596
 slug: 'docket-memory-rebuild-the-index-on-every-write-mark-candidat'
 title: 'Docket memory: rebuild the index on every write, mark candidates, and show pending promotions'
-status: 'implemented'
+status: 'done'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md](../../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) |
+| Spec (merged) | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) |
 | Plan | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md](../../superpowers/plans/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) |
 | Results | [2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-results.md](../../results/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-results.md) |
 | ADRs | [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md), [ADR-0012](../../adrs/0012-docket-status-script-vs-model-boundary.md), [ADR-0032](../../adrs/0032-positive-off-state-empty-is-a-wiring-bug.md) |
