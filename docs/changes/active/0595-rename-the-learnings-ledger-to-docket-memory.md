@@ -2,7 +2,7 @@
 id: 595
 slug: 'rename-the-learnings-ledger-to-docket-memory'
 title: 'Rename the learnings ledger to docket memory'
-status: 'in-progress'
+status: 'implemented'
 priority: 'medium'
 type: 'refactor'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'refactor/rename-the-learnings-ledger-to-docket-memory'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/460'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -65,3 +65,12 @@ The new names: the store is **docket memory** ("docket's memory store"), and one
 ### 2026-12-16
 
 Unchanged against main 52759996c. The rename targets (learning_ops.go, cli/learning.go, domain/learning.go, references/learnings.md) are all still present; the recent leak-check and ticket-update commits add no conflicting scope. The build re-derives the site list from a whole-repo grep, which also catches any learnings tokens those commits introduced.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: fc051e259bd9ce697bd49a1e2fc1e55d78f38ffb
+ran_at:   2026-12-16T04:04:59Z
+<!-- docket:build-evidence:end -->
