@@ -108,9 +108,10 @@ dispatch payload. Both run autonomously: an unmet precondition is a returned dia
 
 **Harness rows.** One row per agent under each of `claude`, `cursor`, `codex`, `opencode` in
 `agents/harness-defaults.yml`, reusing each harness's existing `status` pin (its cheap model):
-claude `claude-haiku-5-5` / `medium`; cursor `claude-haiku-5-5-thinking-medium` / `auto`; codex
+claude `claude-haiku-5-5` / `xhigh`; cursor `claude-haiku-5-5-thinking-medium` / `auto`; codex
 `gpt-5.6-luna` / `xhigh`; opencode `openrouter/deepseek/deepseek-v4-flash-0731` / `low`. Copied from
-`status` unchanged, codex's `xhigh` included. Mirror the rows in `internal/config/defaults.go:builtinAgentDefaults`, add the short names to
+`status` unchanged (codex's `xhigh` included), except claude's effort, raised from `status`'s `medium` to
+`xhigh` for both memory agents. Mirror the rows in `internal/config/defaults.go:builtinAgentDefaults`, add the short names to
 `internal/config/schema.go:agentShortNames`, and update the count everywhere it is stated (17 → 19):
 the YAML header comment, `defaults.go` comment, `schema.go` comment, `schema_test.go:TestNameSets`
 (`wantAgents` and the length check), `defaults_test.go:TestBuiltinAgentsShape` comment,
