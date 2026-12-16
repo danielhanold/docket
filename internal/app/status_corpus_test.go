@@ -81,9 +81,9 @@ func loadCorpusBlobs(t *testing.T) (blobs []StatusBlob, docketYML []byte) {
 // way PinContext would, and returns the snapshot together with the diagnostics
 // the resolver raised. The frozen production config is faithful, not synthetic:
 // it requests two capabilities Go v1 has not implemented (build.checkpoint,
-// terminal_publish), one deferred setting (memory.enabled), and two obsolete
-// settings (metadata_branch, finalize.skip_results_only_delta), so `docket
-// status` over this repo surfaces those five diagnostics as findings. Threading them is what makes the corpus the oracle
+// terminal_publish) and two obsolete settings (metadata_branch,
+// finalize.skip_results_only_delta), so `docket status` over this repo
+// surfaces those four diagnostics as findings. Threading them is what makes the corpus the oracle
 // for the operation's REAL output on this tree, not a substitute config.
 func corpusConfig(t *testing.T, docketYML []byte) (config.Snapshot, []config.Diagnostic) {
 	t.Helper()
@@ -116,11 +116,10 @@ func corpusConfig(t *testing.T, docketYML []byte) (config.Snapshot, []config.Dia
 //     36, whose depends_on:[35] and related:[35] both name change 35, which is
 //     deliberately excluded. That yields exactly one error and one warning.
 //
-// On top of the two record findings, the frozen config contributes five
-// findings (see corpusConfig): two deferred-capability ERRORS, two
-// obsolete-setting WARNINGS, and one deferred-setting NOTICE. Findings are
-// assembled config-first, so the full health tally is 3 errors + 3 warnings +
-// 1 notice = 7 findings.
+// On top of the two record findings, the frozen config contributes four
+// findings (see corpusConfig): two deferred-capability ERRORS and two
+// obsolete-setting WARNINGS. Findings are assembled config-first, so the full
+// health tally is 3 errors + 3 warnings = 6 findings.
 func TestStatusCorpusFrozenSemantics(t *testing.T) {
 	blobs, docketYML := loadCorpusBlobs(t)
 	if docketYML == nil {
@@ -176,8 +175,7 @@ func TestStatusCorpusFrozenSemantics(t *testing.T) {
 	// Error tally: 2 deferred-capability config errors + change 36's dangling
 	// depends_on:[35]. Warning tally: the committed .docket.yml's obsolete
 	// metadata_branch and finalize.skip_results_only_delta keys + change 36's
-	// dangling related:[35]. (The deferred-setting memory.enabled diagnostic
-	// is a NOTICE, counted in neither tally.)
+	// dangling related:[35].
 	if got.Summary.ErrorFindings != 3 {
 		t.Errorf("ErrorFindings = %d, want 3 (2 deferred-capability config errors + change 36 depends_on:[35])", got.Summary.ErrorFindings)
 	}
@@ -229,12 +227,10 @@ func TestStatusCorpusFrozenSemantics(t *testing.T) {
 	// ordering while still pinning the exact set.
 	type findKey struct{ code, severity, field, identity string }
 	wantFindings := map[findKey]bool{
-		// Config layer: two deferred capabilities (errors) + one deferred
-		// setting (notice). Identity is empty — a config diagnostic names a
-		// setting path, not a repository entity.
+		// Config layer: two deferred capabilities (errors). Identity is empty —
+		// a config diagnostic names a setting path, not a repository entity.
 		{"deferred-capability-requested", "error", "build.checkpoint", ""}: false,
 		{"deferred-capability-requested", "error", "terminal_publish", ""}: false,
-		{"deferred-setting", "notice", "memory.enabled", ""}:               false,
 		// The committed .docket.yml still carries metadata_branch and
 		// finalize.skip_results_only_delta, both obsolete tombstones: one
 		// warning-severity obsolete-setting finding each.

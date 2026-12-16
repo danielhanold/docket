@@ -405,13 +405,13 @@ func TestClassifyMultiBlockerCompleteSet(t *testing.T) {
 	}
 }
 
-// TestClassifyNonBlockingNotices pins the three informational codes: an
-// explicitly disabled deferred switch, an explicit historical setting, and the
-// standing docket memory notice.
+// TestClassifyNonBlockingNotices pins the informational codes: an explicitly
+// disabled deferred switch and an explicit historical setting. A default
+// configuration carries neither.
 func TestClassifyNonBlockingNotices(t *testing.T) {
 	t.Run("explicit inactive deferred leaf", func(t *testing.T) {
 		snap := mustSnapshot(t, srcR("auto_groom: false\n"))
-		if got := diagPathsWithCode(snap, CodeDeferredSetting); !reflect.DeepEqual(got, []string{"auto_groom", "memory.enabled"}) {
+		if got := diagPathsWithCode(snap, CodeDeferredSetting); !reflect.DeepEqual(got, []string{"auto_groom"}) {
 			t.Errorf("deferred-setting paths = %v", got)
 		}
 		for _, d := range snap.Diagnostics {
@@ -436,21 +436,13 @@ func TestClassifyNonBlockingNotices(t *testing.T) {
 		}
 	})
 
-	t.Run("docket memory enabled carries one standing notice", func(t *testing.T) {
+	t.Run("default configuration carries no notice", func(t *testing.T) {
 		snap := mustSnapshot(t)
-		got := diagPathsWithCode(snap, CodeDeferredSetting)
-		if !reflect.DeepEqual(got, []string{"memory.enabled"}) {
-			t.Fatalf("deferred-setting paths = %v, want exactly the docket memory notice", got)
+		if got := diagPathsWithCode(snap, CodeDeferredSetting); len(got) != 0 {
+			t.Errorf("deferred-setting paths = %v, want none", got)
 		}
 		if len(snap.Capabilities) != 0 {
 			t.Errorf("a default configuration declares nothing, so it classifies to nothing; got %+v", snap.Capabilities)
-		}
-	})
-
-	t.Run("docket memory disabled drops the notice", func(t *testing.T) {
-		snap := mustSnapshot(t, srcR("memory:\n  enabled: false\n"))
-		if got := diagPathsWithCode(snap, CodeDeferredSetting); len(got) != 0 {
-			t.Errorf("deferred-setting paths = %v, want none", got)
 		}
 	})
 }
