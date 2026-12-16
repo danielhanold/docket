@@ -628,11 +628,6 @@ func TestFixtureDeferredPairs(t *testing.T) {
 		}
 	}
 
-	// The standing docket memory notice rides on the EFFECTIVE value, so it is
-	// present even though this fixture never mentions memory.
-	if !notices["memory.enabled"] {
-		t.Errorf("no deferred-setting notice for memory.enabled; diagnostics: %s", formatDiags(snap.Diagnostics))
-	}
 	for _, d := range snap.Diagnostics {
 		if d.Code == CodeDeferredSetting && d.Severity != SeverityInfo {
 			t.Errorf("%s: deferred-setting severity %q, want info", d.Path, d.Severity)

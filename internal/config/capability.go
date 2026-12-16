@@ -27,7 +27,6 @@ func classify(res *resolution) ([]Capability, []Diagnostic) {
 	for _, path := range sortedPaths(res.declared) {
 		c.declaration(res.declared[path])
 	}
-	c.memoryNotice()
 
 	sort.SliceStable(c.caps, func(i, j int) bool { return c.caps[i].Path < c.caps[j].Path })
 	return c.caps, c.diags
@@ -179,28 +178,6 @@ func (c *classifier) obsoleteCapabilities() {
 		seen[d.Path] = len(c.caps)
 		c.caps = append(c.caps, entry)
 	}
-}
-
-// memoryNotice is the standing exception in the matrix: docket memory itself is
-// supported and every write re-renders the memory index, but automatic harvest
-// is not, and a reader whose docket memory is on deserves to be told which half
-// they are getting. It keys on the
-// EFFECTIVE value, so it appears for the built-in default too.
-func (c *classifier) memoryNotice() {
-	enabled := c.res.effective.Memory.Enabled
-	if !enabled.Value {
-		return
-	}
-	prov := enabled.Provenance
-	c.diags = append(c.diags, Diagnostic{
-		Code:           CodeDeferredSetting,
-		Severity:       SeverityInfo,
-		Path:           "memory.enabled",
-		Classification: Deferred,
-		Provenance:     &prov,
-		Message: "docket memory is enabled: manual reads and explicit record/update of memories are supported " +
-			"and every write re-renders the memory index, but automatic harvest is deferred in Go v1",
-	})
 }
 
 // companionActive applies the aggregate activation rules by SHAPE rather than

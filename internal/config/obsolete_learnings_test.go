@@ -138,40 +138,21 @@ func TestEffectiveJSONNamesMemory(t *testing.T) {
 	}
 }
 
-// TestMemoryNotice: docket memory itself is supported but its automation is
-// deferred, so an effective true carries one standing notice on memory.enabled
-// and an explicit false carries none.
-func TestMemoryNotice(t *testing.T) {
-	t.Run("built-in true carries the notice", func(t *testing.T) {
-		snap := mustSnapshot(t)
-		var got []Diagnostic
-		for _, d := range snap.Diagnostics {
-			if d.Code == CodeDeferredSetting {
-				got = append(got, d)
+// TestNoMemoryNotice: docket memory is fully supported, harvest included, so
+// neither an effective true nor an explicit false carries a deferred-setting
+// notice on memory.enabled.
+func TestNoMemoryNotice(t *testing.T) {
+	for name, srcs := range map[string][]Source{
+		"built-in true":        nil,
+		"memory.enabled false": {srcR("memory:\n  enabled: false\n")},
+	} {
+		t.Run(name, func(t *testing.T) {
+			snap := mustSnapshot(t, srcs...)
+			for _, d := range snap.Diagnostics {
+				if d.Path == "memory.enabled" && d.Code == CodeDeferredSetting {
+					t.Errorf("unexpected deferred-setting notice on memory.enabled: %+v", d)
+				}
 			}
-		}
-		if len(got) != 1 || got[0].Path != "memory.enabled" {
-			t.Fatalf("deferred-setting notices = %+v, want exactly one on memory.enabled", got)
-		}
-		for _, want := range []string{
-			"docket memory", "memories", "automatic harvest",
-		} {
-			if !strings.Contains(got[0].Message, want) {
-				t.Errorf("notice message = %q, want it to contain %q", got[0].Message, want)
-			}
-		}
-		for _, banned := range []string{"index rendering", "capacity checks", "promotion"} {
-			if strings.Contains(got[0].Message, banned) {
-				t.Errorf("notice message = %q, must not contain %q", got[0].Message, banned)
-			}
-		}
-	})
-	t.Run("memory.enabled false drops the notice", func(t *testing.T) {
-		snap := mustSnapshot(t, srcR("memory:\n  enabled: false\n"))
-		for _, d := range snap.Diagnostics {
-			if d.Code == CodeDeferredSetting {
-				t.Errorf("unexpected deferred-setting notice with docket memory off: %+v", d)
-			}
-		}
-	})
+		})
+	}
 }

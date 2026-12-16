@@ -63,16 +63,15 @@ Derived **by hand from the frozen records**, asserted in
   are evaluated over active changes, of which this tree has none.
 - **Record inventory (14):** the 9 changes by ascending id (location
   `archive`), then the 5 ADRs by ascending id (location `ledger`).
-- **Health findings (6):**
+- **Health findings (5):**
   - three `deferred-capability-requested` **errors** — the frozen config
     requests `build.checkpoint`, `finalize.skip_results_only_delta`, and
     `terminal_publish`, capabilities the Go v1 config resolver defers;
-  - one `deferred-setting` **notice** — `learnings.enabled`;
   - one `change-reference-dangling` **error** — change `36` `depends_on: [35]`;
   - one `change-reference-dangling` **warning** — change `36` `related: [35]`.
-  - Error tally `4`, warning tally `1` (the notice is counted in neither).
+  - Error tally `4`, warning tally `1`.
 
-The four config diagnostics reflect Go v1's implemented-capability set at
+The three config diagnostics reflect Go v1's implemented-capability set at
 capture time. If the port later implements one of those capabilities, this
 corpus's expected outcomes must be **re-derived by hand** (the frozen bytes do
 not change; the resolver's verdict over them does) — that reconciliation is the
