@@ -841,6 +841,12 @@ func summarize(snap domain.Snapshot, changes []StatusChange, ready []int, findin
 			warns++
 		}
 	}
+	pending := 0
+	for _, m := range snap.Memories() {
+		if m.Promotion() == domain.PromotionCandidate {
+			pending++
+		}
+	}
 	return StatusSummary{
 		TotalChanges:     total,
 		ActiveChanges:    active,
@@ -848,6 +854,8 @@ func summarize(snap domain.Snapshot, changes []StatusChange, ready []int, findin
 		ReadyChanges:     len(ready),
 		ADRs:             len(snap.ADRs()),
 		Memories:         len(snap.Memories()),
+		MemoryEnabled:    snap.Policy().MemoryEnabled,
+		PromotionPending: pending,
 		ErrorFindings:    errs,
 		WarningFindings:  warns,
 	}

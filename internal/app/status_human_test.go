@@ -26,6 +26,7 @@ func healthyStatusResult() StatusResult {
 		Summary: StatusSummary{
 			TotalChanges: 5, ActiveChanges: 3, DisplayedChanges: 3,
 			ReadyChanges: 2, ADRs: 4, Memories: 2,
+			MemoryEnabled: true, PromotionPending: 1,
 		},
 		Changes: []StatusChange{
 			{ID: 7, Title: "Alpha change", Readiness: "build-ready", Ready: true},
@@ -43,7 +44,7 @@ func TestStatusHumanTextHealthy(t *testing.T) {
 		"metadata branch: docket @ c3d4e5f6a1b2\n" +
 		"\n" +
 		"changes: 5 total, 3 active, 3 displayed\n" +
-		"records: 4 adrs, 2 memories\n" +
+		"records: 4 adrs, 2 memories (1 awaiting promotion)\n" +
 		"\n" +
 		"ready queue: 7, 12\n" +
 		"\n" +
@@ -86,7 +87,7 @@ func TestStatusHumanTextUnhealthy(t *testing.T) {
 		"integration branch: main @ dddddddddddd\n" +
 		"\n" +
 		"changes: 3 total, 2 active, 2 displayed\n" +
-		"records: 1 adrs, 0 memories\n" +
+		"records: 1 adrs, memory off\n" +
 		"\n" +
 		"ready queue: 9\n" +
 		"\n" +
@@ -122,6 +123,7 @@ func TestStatusHumanTextFilteredEmptyProjection(t *testing.T) {
 		Summary: StatusSummary{
 			TotalChanges: 4, ActiveChanges: 3, DisplayedChanges: 0,
 			ReadyChanges: 0, ADRs: 2, Memories: 1, ErrorFindings: 1,
+			MemoryEnabled: true,
 		},
 		Findings: []StatusFinding{
 			{Code: "parse-error", Severity: "error", Entity: "change", Identity: "0042", Message: "frontmatter decode failed"},
@@ -134,7 +136,7 @@ func TestStatusHumanTextFilteredEmptyProjection(t *testing.T) {
 		"metadata branch: docket @ b2b2b2b2b2b2\n" +
 		"\n" +
 		"changes: 4 total, 3 active, 0 displayed\n" +
-		"records: 2 adrs, 1 memories\n" +
+		"records: 2 adrs, 1 memories (0 awaiting promotion)\n" +
 		"\n" +
 		"ready queue: (empty)\n" +
 		"\n" +
@@ -173,7 +175,7 @@ func TestStatusHumanTextEmptyReady(t *testing.T) {
 		"integration branch: main @ 999999999999\n" +
 		"\n" +
 		"changes: 2 total, 2 active, 2 displayed\n" +
-		"records: 0 adrs, 0 memories\n" +
+		"records: 0 adrs, memory off\n" +
 		"\n" +
 		"ready queue: (empty)\n" +
 		"\n" +
@@ -225,7 +227,7 @@ func TestStatusHumanTextNoticesOnlyHealthy(t *testing.T) {
 		"integration branch: main @ 111111111111\n" +
 		"\n" +
 		"changes: 1 total, 1 active, 1 displayed\n" +
-		"records: 0 adrs, 0 memories\n" +
+		"records: 0 adrs, memory off\n" +
 		"\n" +
 		"ready queue: 1\n" +
 		"\n" +
@@ -292,7 +294,7 @@ func TestStatusHumanTextGroupOrderInterleaved(t *testing.T) {
 		"integration branch: main @ 333333333333\n" +
 		"\n" +
 		"changes: 0 total, 0 active, 0 displayed\n" +
-		"records: 0 adrs, 0 memories\n" +
+		"records: 0 adrs, memory off\n" +
 		"\n" +
 		"ready queue: (empty)\n" +
 		"\n" +
@@ -344,7 +346,7 @@ func TestStatusHumanTextRemedies(t *testing.T) {
 		"integration branch: main @ 444444444444\n" +
 		"\n" +
 		"changes: 0 total, 0 active, 0 displayed\n" +
-		"records: 0 adrs, 0 memories\n" +
+		"records: 0 adrs, memory off\n" +
 		"\n" +
 		"ready queue: (empty)\n" +
 		"\n" +
