@@ -67,6 +67,34 @@ var memoryContracts = []memoryContract{
 			"dispatch `docket-memory-writer` with outcome `killed`",
 			"returned `applied`",
 		}},
+	{file: "skills/docket-implement-next/SKILL.md",
+		present: []string{
+			"dispatch `docket-memory-reader` once",
+			"the memory digest",
+			"a run that reaches review without a digest (a resumed run) dispatches `docket-memory-reader` once there",
+		},
+		absent: []string{
+			"Re-read docket memory's index",
+			"the `memory.enabled` value plus (when true)",
+			"issue, ADR, or memory automatically",
+		}},
+	{file: "skills/docket-implement-next/references/results-artifact.md",
+		present: []string{"the memory digest"},
+		absent:  []string{"Re-read docket memory's index", "relevant memory hooks"}},
+	{file: "agents/docket-plan-writer.md",
+		present: []string{"the memory digest"},
+		absent:  []string{"Selecting the relevant memories is your judgment", "docket memory's index, then the memory files"}},
+	{file: "skills/docket-review/SKILL.md",
+		present: []string{"the memory digest"},
+		absent:  []string{"relevant memory hooks the controller pulled"}},
+	{file: "cursor-rules/dispatch/docket-review-lean.md",
+		absent: []string{"relevant memory hooks"}},
+	{file: "cursor-rules/dispatch/docket-review-standard.md",
+		absent: []string{"relevant memory hooks"}},
+	{file: "cursor-rules/dispatch/docket-review-deep.md",
+		absent: []string{"relevant memory hooks"}},
+	{file: "cursor-rules/dispatch/docket-plan-writer.md",
+		absent: []string{"memory index path"}},
 }
 
 // memoryContractViolations returns one message per missing present phrase and
@@ -106,7 +134,7 @@ func TestMemoryAgentContracts(t *testing.T) {
 		}
 	})
 
-	const floor = 23
+	const floor = 40
 	checks := 0
 	for _, c := range memoryContracts {
 		body := readRepoFile(t, c.file)
@@ -131,6 +159,7 @@ var memoryDispatchSites = map[string]string{
 	"skills/docket-finalize-change/SKILL.md":                "writer",
 	"skills/docket-new-change/SKILL.md":                     "writer",
 	"skills/docket-implement-next/references/edge-paths.md": "writer",
+	"skills/docket-implement-next/SKILL.md":                 "reader",
 }
 
 // memorySiteRe recognizes a dispatch of a docket memory agent within one

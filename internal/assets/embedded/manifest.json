@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:962df900ca34de9155af5723ed66b5152ee0ed070b1a48c5c5dbab2b80414398",
+  "asset_set_id": "sha256:05b1699caa17bc70ccd73277d6600f10f351a92b499241809615f5cebe5eb026",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -105,8 +105,8 @@
       "path": "agents/docket-plan-writer.md",
       "role": "agent-source",
       "mode": 420,
-      "size": 3312,
-      "sha256": "f987281c1f0f50fe548cadf47a0cf6d9ed5fb5b9f8d95f904d7a579e3815a9fe"
+      "size": 3168,
+      "sha256": "4883a07087cfdcd296b364d0a0ad62be7a44e86dcee90c5ea54c1de77a3f372f"
     },
     {
       "path": "agents/docket-rebase-resolver.md",
@@ -238,8 +238,8 @@
       "path": "cursor-rules/dispatch/docket-plan-writer.md",
       "role": "dispatch",
       "mode": 420,
-      "size": 1295,
-      "sha256": "5d46095405cb98cc883593b08c22e042c0feaf200d10f33f9ba95960a4984456"
+      "size": 1283,
+      "sha256": "d398fff264fefed5ab3628373b4eafcf9edccfbf84ed80559d4ae758c1f965a5"
     },
     {
       "path": "cursor-rules/dispatch/docket-rebase-resolver.md",
@@ -252,22 +252,22 @@
       "path": "cursor-rules/dispatch/docket-review-deep.md",
       "role": "dispatch",
       "mode": 420,
-      "size": 1114,
-      "sha256": "d65addbaf9575e0d411b0960e89040d0816198dee5a60e25724e8a37eb3b63e1"
+      "size": 1106,
+      "sha256": "124be7f7e6fd0b3ffe378844aea8fd79389962a23ce90073a5de3279252c6113"
     },
     {
       "path": "cursor-rules/dispatch/docket-review-lean.md",
       "role": "dispatch",
       "mode": 420,
-      "size": 1063,
-      "sha256": "ce6d46d1ca877c3f79173e4600ee687e6141d92319ad441c29f5f78182b4b8b7"
+      "size": 1055,
+      "sha256": "12ddb133860bc2bed594a0999acbb1d68dd612cbc5ebae7003063e4b0048823d"
     },
     {
       "path": "cursor-rules/dispatch/docket-review-standard.md",
       "role": "dispatch",
       "mode": 420,
-      "size": 1103,
-      "sha256": "fa0869b7cab2d8202265b5abac5c399cf99f3df5fac0e1c9d5ded006e126860f"
+      "size": 1095,
+      "sha256": "5206ea727eacdc3138db973de989933066d1c84b37e3a68b4e405577735c7b36"
     },
     {
       "path": "cursor-rules/dispatch/docket-status.md",
@@ -399,8 +399,8 @@
       "path": "skills/docket-implement-next/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 61090,
-      "sha256": "71dc95c8c46772398f207ec5b83969e4706eb22b38bc50913ed2f9e48be4390a"
+      "size": 61455,
+      "sha256": "fe0bb3318708b9cd09255706e4e040dd594448051ae848548f2cbea8877cd071"
     },
     {
       "path": "skills/docket-implement-next/references/edge-paths.md",
@@ -420,8 +420,8 @@
       "path": "skills/docket-implement-next/references/results-artifact.md",
       "role": "skill",
       "mode": 420,
-      "size": 5403,
-      "sha256": "4a9433cc4d357ab6ee88a0d541da0bb1b85606e3ca1ef53b0c8e79813714ca09"
+      "size": 5293,
+      "sha256": "65afe60f649b76769edbb5a027423ff8f2e0830d71e167b0ade028b3119d7b98"
     },
     {
       "path": "skills/docket-implement-next/results-template.md",
@@ -462,8 +462,8 @@
       "path": "skills/docket-review/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 6454,
-      "sha256": "f03b0d0a8dcb0dd740349415aae4b4e5a153af632d73350ec7928be0b3e11444"
+      "size": 6457,
+      "sha256": "c53f1c57b25a3c34d2d97a1353363df65f76a2c3d9dec5231d3818f17dc68067"
     },
     {
       "path": "skills/docket-status/SKILL.md",
