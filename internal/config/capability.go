@@ -182,8 +182,9 @@ func (c *classifier) obsoleteCapabilities() {
 }
 
 // memoryNotice is the standing exception in the matrix: docket memory itself is
-// supported, but the automation around it is not, and a reader whose docket
-// memory is on deserves to be told which half they are getting. It keys on the
+// supported and every write re-renders the memory index, but automatic harvest
+// is not, and a reader whose docket memory is on deserves to be told which half
+// they are getting. It keys on the
 // EFFECTIVE value, so it appears for the built-in default too.
 func (c *classifier) memoryNotice() {
 	enabled := c.res.effective.Memory.Enabled
@@ -197,8 +198,8 @@ func (c *classifier) memoryNotice() {
 		Path:           "memory.enabled",
 		Classification: Deferred,
 		Provenance:     &prov,
-		Message: "docket memory is enabled: manual reads and explicit record/update of memories are supported, " +
-			"but automatic harvest, index rendering, capacity checks, and promotion are deferred in Go v1",
+		Message: "docket memory is enabled: manual reads and explicit record/update of memories are supported " +
+			"and every write re-renders the memory index, but automatic harvest is deferred in Go v1",
 	})
 }
 

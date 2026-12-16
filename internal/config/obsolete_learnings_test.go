@@ -154,11 +154,15 @@ func TestMemoryNotice(t *testing.T) {
 			t.Fatalf("deferred-setting notices = %+v, want exactly one on memory.enabled", got)
 		}
 		for _, want := range []string{
-			"docket memory", "memories",
-			"automatic harvest", "index rendering", "capacity checks", "promotion",
+			"docket memory", "memories", "automatic harvest",
 		} {
 			if !strings.Contains(got[0].Message, want) {
 				t.Errorf("notice message = %q, want it to contain %q", got[0].Message, want)
+			}
+		}
+		for _, banned := range []string{"index rendering", "capacity checks", "promotion"} {
+			if strings.Contains(got[0].Message, banned) {
+				t.Errorf("notice message = %q, must not contain %q", got[0].Message, banned)
 			}
 		}
 	})
