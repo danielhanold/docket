@@ -14,7 +14,7 @@ related: [6, 67, 576]
 discovered_from: []
 adrs: [5, 41, 45, 12]
 spec: 'docs/superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md'
-plan:
+plan: 'docs/superpowers/plans/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md'
 results:
 auto_groomable:
 hold:
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md](../../superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md) |
+| Plan | [2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md](../../superpowers/plans/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) |
 | ADRs | [ADR-0005](../../adrs/0005-close-out-only-harvest.md), [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md), [ADR-0045](../../adrs/0045-auto-capture-is-best-effort.md), [ADR-0012](../../adrs/0012-docket-status-script-vs-model-boundary.md) |
 <!-- docket:artifacts:end -->
 
