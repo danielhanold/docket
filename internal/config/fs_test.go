@@ -32,7 +32,7 @@ func TestLoadAllThreeLayers(t *testing.T) {
 	repo := t.TempDir()
 
 	globalPath := filepath.Join(xdg, "docket", "config.yml")
-	writeFile(t, globalPath, "learnings: {enabled: true}\n")
+	writeFile(t, globalPath, "memory: {enabled: true}\n")
 	writeFile(t, filepath.Join(repo, ".docket.yml"), "metadata_branch: docket\n")
 	writeFile(t, filepath.Join(repo, ".docket.local.yml"), "finalize: {gate: off}\n")
 
@@ -48,7 +48,7 @@ func TestLoadAllThreeLayers(t *testing.T) {
 		name  string
 		data  string
 	}{
-		{LayerGlobal, globalPath, "learnings: {enabled: true}\n"},
+		{LayerGlobal, globalPath, "memory: {enabled: true}\n"},
 		{LayerRepository, ".docket.yml", "metadata_branch: docket\n"},
 		{LayerRepositoryLocal, ".docket.local.yml", "finalize: {gate: off}\n"},
 	}
@@ -203,7 +203,7 @@ func TestLoadRelativeRepoDirCleaned(t *testing.T) {
 func TestLoadGlobalSourceOnly(t *testing.T) {
 	xdg := pinEnv(t)
 	globalPath := filepath.Join(xdg, "docket", "config.yml")
-	writeFile(t, globalPath, "learnings: {enabled: true}\n")
+	writeFile(t, globalPath, "memory: {enabled: true}\n")
 
 	cwd := t.TempDir()
 	writeFile(t, filepath.Join(cwd, ".docket.yml"), "metadata_branch: docket\n")
@@ -219,7 +219,7 @@ func TestLoadGlobalSourceOnly(t *testing.T) {
 	if got[0].Layer != LayerGlobal || got[0].Name != globalPath {
 		t.Errorf("source = %q/%q, want the global layer at %q", got[0].Layer, got[0].Name, globalPath)
 	}
-	if string(got[0].Data) != "learnings: {enabled: true}\n" {
+	if string(got[0].Data) != "memory: {enabled: true}\n" {
 		t.Errorf("data = %q", got[0].Data)
 	}
 }

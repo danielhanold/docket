@@ -49,7 +49,7 @@ that taught nothing worth keeping simply adds none.
   hint surface — and pull the full text of just the findings that bear on the change at hand.
   Nobody pays to re-read the whole history on every run; the index is how a growing memory stays
   cheap to carry.
-- **One switch.** `learnings.enabled: false` turns the ledger off: `docket learning record` and
+- **One switch.** `memory.enabled: false` turns the ledger off: `docket learning record` and
   `docket learning update` refuse, and the workflows stop reading findings. It is a gate, never a
   purge — your existing findings stay untouched, and turning it back on resumes where you left off.
 

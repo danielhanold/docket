@@ -50,7 +50,7 @@ Each key has one scope:
 | `run.max_consecutive_halts` | `2` | any layer | halts in a row, on changes a loop picked from the queue, before the loop stops |
 | `review.min_fix_severity` | `minor` | any layer | the lowest review-finding severity the fix pass repairs |
 | `review.max_fix_tasks` | `10` | any layer | the most non-blocker fix tasks one fix pass dispatches |
-| `learnings.enabled` | `true` | any layer | whether learnings are written and read |
+| `memory.enabled` | `true` | any layer | whether docket memory is written and read |
 | `open.artifacts` | `github` | any layer | where `docket open` shows a shared repository's board and change artifacts: `github` pages, or the `local` metadata checkout's files |
 | `gate_observation_budget` | `30` | any layer | minutes docket waits for a test-suite run it started to finish |
 | `board_surfaces` | `[inline]` | any layer | which board views to render; `[]` renders none |

@@ -14,7 +14,7 @@ import (
 // disabled (every other leaf as planningTestConfig).
 func learningsDisabledPin() StatusPin {
 	eff := planningTestConfig([]string{})
-	eff.Learnings.Enabled.Value = false
+	eff.Memory.Enabled.Value = false
 	return StatusPin{
 		DefaultBranch: "main",
 		Config:        config.Snapshot{Effective: eff},

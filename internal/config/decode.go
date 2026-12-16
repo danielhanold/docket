@@ -188,6 +188,28 @@ func (d *layerDecoder) decodeLeaf(path string, spec *pathSpec, key, val *yaml.No
 		diag.Remedy = "remove " + spec.path + " from " + d.src.Name
 		d.diags = append(d.diags, diag)
 		return
+	case "learnings.enabled":
+		// Obsolete in EVERY layer: the switch was renamed to memory.enabled. The
+		// old value is dropped, never carried over, so the warning says plainly
+		// that docket memory is on unless the new key turns it off.
+		diag := leafDiag(d.src, path, CodeObsoleteSetting, key,
+			"was renamed to `memory.enabled` and is ignored; docket memory is on unless you set `memory.enabled: false`")
+		diag.Severity = SeverityWarning
+		diag.Classification = Obsolete
+		diag.Remedy = "rename learnings.enabled to memory.enabled in " + d.src.Name
+		d.diags = append(d.diags, diag)
+		return
+	case "learnings.cap":
+		// Obsolete in EVERY layer: the capacity was never enforced, and docket
+		// memory has no capacity setting. A malformed value already failed its
+		// type check above.
+		diag := leafDiag(d.src, path, CodeObsoleteSetting, key,
+			"set a capacity docket never enforced, and docket memory has no capacity setting; it is ignored")
+		diag.Severity = SeverityWarning
+		diag.Classification = Obsolete
+		diag.Remedy = "remove learnings.cap from " + d.src.Name
+		d.diags = append(d.diags, diag)
+		return
 	case "board_surfaces":
 		value = d.keepKnownSurfaces(path, val, value.([]string))
 	case "board.section_order":

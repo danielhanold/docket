@@ -42,7 +42,7 @@ import (
 //     `# terminal_publish:`, `#   # terminal_publish:`), or — inside a block
 //     that also holds supported keys — an unsupported leaf key at a line start
 //     (commented or nested-commented) or inside a flow mapping (`checkpoint:`,
-//     `cap:`, `{ …, runner: … }`). The shapes come from
+//     `{ …, runner: … }`). The shapes come from
 //     config.UnsupportedKeyShapes, shared with the example-config guard. A bare
 //     mention without the dot or colon (`terminal_publish` in prose) is not
 //     matched, and a wrapper's own `skills` frontmatter field must be described
@@ -152,7 +152,7 @@ func TestLivingDocsAlignment(t *testing.T) {
 		for _, s := range []string{
 			"auto_groomable: true", "two kinds of skills: workflow and worker",
 			"finalize.gate: local", "board_surfaces: [inline]", "agents.claude.status.model",
-			"learnings.enabled", "enabled: true", "docs/install/codex.md", "the skills.",
+			"memory.enabled", "enabled: true", "docs/install/codex.md", "the skills.",
 			"see docket-skills.md", "plan: docs/superpowers/plans/x.md",
 			"build:\n  gate: local\n", "review:\n  max_fix_tasks: 10\n", "types: [feat]",
 		} {

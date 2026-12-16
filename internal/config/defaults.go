@@ -43,7 +43,7 @@ func builtinEffective() Effective {
 			MaxAttempts: builtinValue(4),
 		},
 		Run:       Run{MaxAttempts: builtinValue(2), MaxConsecutiveHalts: builtinValue(2)},
-		Learnings: Learnings{Enabled: builtinValue(true)},
+		Memory:    Memory{Enabled: builtinValue(true)},
 		LeakCheck: LeakCheck{MatchWord: builtinValue(true)},
 		Open:      Open{Artifacts: builtinValue("github")},
 		Review: Review{

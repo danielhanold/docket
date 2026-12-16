@@ -67,7 +67,7 @@ func effectiveConfig() config.Effective {
 	var cfg config.Effective
 	cfg.IntegrationBranch.Value = "main"
 	cfg.ChangeTypes.Value = []string{"feat", "fix", "chore", "docs"}
-	cfg.Learnings.Enabled.Value = true
+	cfg.Memory.Enabled.Value = true
 	return cfg
 }
 
@@ -178,7 +178,7 @@ func TestBuildSnapshotTranslatesPolicy(t *testing.T) {
 	cfg := effectiveConfig()
 	cfg.IntegrationBranch.Value = "trunk"
 	cfg.ChangeTypes.Value = []string{"feat", "chore"}
-	cfg.Learnings.Enabled.Value = false
+	cfg.Memory.Enabled.Value = false
 
 	result, err := BuildSnapshot(BuildInput{Config: cfg})
 	if err != nil {

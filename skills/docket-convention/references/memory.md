@@ -45,7 +45,7 @@ The `learning.record` operation **creates** a new finding (`slug`, `hook`, `topi
 `## Apply`, `## War story`) under its `request_id` idempotency key; the `learning.update`
 operation **extends** an existing one, pinned by its exact record revision (append a dated
 `## War story` entry, add the change id to `changes:`). Both write only the one finding file on the metadata branch and refuse
-when `learnings.enabled` is not `true`. Neither **merges two distinct findings** — that is a human
+when `memory.enabled` is not `true`. Neither **merges two distinct findings** — that is a human
 act. Zero findings is normal; kills are not recorded.
 
 ## Promotion — the shrink valve
@@ -64,6 +64,6 @@ re-recording a duplicate, and a one-line-reversible demotion path.
 
 ## Off switch
 
-`learnings.enabled: false` makes the whole subsystem a no-op **read/write gate, never a purge**:
+`memory.enabled: false` makes the whole subsystem a no-op **read/write gate, never a purge**:
 readers skip. Existing `learnings/` files are left byte-untouched, and re-enabling resumes from
 them.

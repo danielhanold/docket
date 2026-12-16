@@ -49,7 +49,7 @@ kept and written differently on purpose.
   rather than loaded into every context. Findings are written deliberately, by
   a person or by an agent asked to: `docket learning record` adds one and
   `docket learning update` edits one, each from a JSON request. Nothing writes
-  a finding automatically, and `learnings.enabled: false` turns the ledger off.
+  a finding automatically, and `memory.enabled: false` turns the ledger off.
 - A human decides whether a finding has become a standing rule, using one test:
   will an **agent** — a separately launched worker with its own context, pinned
   to a model and effort — know to search for this on its own? If not, the

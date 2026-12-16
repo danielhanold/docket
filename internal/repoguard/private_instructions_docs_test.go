@@ -25,7 +25,7 @@ var privateInstructionsDocContracts = []docSectionContract{
 
 // privatePromotionSection bounds the learnings promotion rule.
 var privatePromotionSection = docSectionContract{
-	change: "private_instructions_promotion", file: "skills/docket-convention/references/learnings.md",
+	change: "private_instructions_promotion", file: "skills/docket-convention/references/memory.md",
 	section: "## Promotion — the shrink valve", terminator: "## Off switch",
 }
 

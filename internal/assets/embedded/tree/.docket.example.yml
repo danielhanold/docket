@@ -181,12 +181,12 @@ open:
   artifacts: github
 
 
-# ═══ learnings — the learnings ledger ═════════════════════════════════════════════════════
+# ═══ memory — docket memory ═══════════════════════════════════════════════════════════════
 
-learnings:
-  # enabled — true (default): `docket learning record` and `docket learning update` write findings,
-  # and grooming, planning, and review read them. false: those writes are refused and nothing
-  # reads the ledger. Existing findings are left in place.
+memory:
+  # enabled — true (default): `docket learning record` and `docket learning update` write
+  # memories, and grooming, planning, and review read them. false: those writes are refused and
+  # nothing reads docket memory. Existing memories are left in place.
   # scope: any layer
   enabled: true
 

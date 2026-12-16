@@ -20,7 +20,7 @@ func planningTestConfig(surfaces []string) config.Effective {
 	eff.ChangesDir.Value = "docs/changes"
 	eff.ADRsDir.Value = "docs/adrs"
 	eff.ChangeTypes.Value = []string{"feat", "fix", "chore", "docs"}
-	eff.Learnings.Enabled.Value = true
+	eff.Memory.Enabled.Value = true
 	eff.BoardSurfaces.Value = surfaces
 	// Board rendering now requires a non-empty presentation (change 0367). A
 	// fixture op renders through boardPresentation(eff), so carry the resolved

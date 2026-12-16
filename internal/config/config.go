@@ -127,7 +127,7 @@ type Effective struct {
 	Finalize          Finalize        `json:"finalize"`
 	Build             Build           `json:"build"`
 	Run               Run             `json:"run"`
-	Learnings         Learnings       `json:"learnings"`
+	Memory            Memory          `json:"memory"`
 	LeakCheck         LeakCheck       `json:"leak_check"`
 	Open              Open            `json:"open"`
 	Review            Review          `json:"review"`
@@ -205,7 +205,7 @@ type Run struct {
 	MaxConsecutiveHalts Value[int] `json:"max_consecutive_halts"`
 }
 
-type Learnings struct {
+type Memory struct {
 	Enabled Value[bool] `json:"enabled"`
 }
 

@@ -21,7 +21,7 @@ import (
 // record` allocates a brand-new canonical finding under an idempotency key;
 // `learning update` is a non-allocating edit of an existing finding pinned by
 // its exact submitted blob revision. Both refuse with unsupported-config at
-// preflight when learnings.enabled is not true, and neither touches the
+// preflight when memory.enabled is not true, and neither touches the
 // learnings README/index: the plan file set is exactly the one finding record.
 // Neither operation renders or reads the inline board — learnings are not a
 // board surface — so no board-surface check runs here.
@@ -35,7 +35,7 @@ const (
 )
 
 // ReasonLearningsDisabled is the stable machine reason both operations report
-// when learnings.enabled is not true — an unsupported configuration refused at
+// when memory.enabled is not true — an unsupported configuration refused at
 // preflight before any transaction.
 const ReasonLearningsDisabled = "learnings-disabled"
 
@@ -142,15 +142,15 @@ func learningsDir(eff config.Effective) string {
 	return path.Join(eff.ChangesDir.Value, "learnings")
 }
 
-// requireLearningsEnabled refuses at preflight when learnings.enabled is not true:
+// requireLearningsEnabled refuses at preflight when memory.enabled is not true:
 // an unsupported configuration for either learning operation, refused before any
 // transaction runs.
 func requireLearningsEnabled(eff config.Effective) error {
-	if !eff.Learnings.Enabled.Value {
+	if !eff.Memory.Enabled.Value {
 		return &planningError{
 			Result:  ResultUnsupportedConfig,
 			Reason:  ReasonLearningsDisabled,
-			Message: "learnings.enabled is not true; learning record/update are unsupported in this configuration",
+			Message: "memory.enabled is not true; learning record/update are unsupported in this configuration",
 		}
 	}
 	return nil

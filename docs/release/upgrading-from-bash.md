@@ -251,6 +251,8 @@ These are the Bash-era settings docket reports, in `.docket.yml` or in
 | `metadata_branch` | Warning: ignores it. `docket repository check` also reports it as an error. | Remove it. |
 | `runtime.bash` | Warning: ignores it. | Remove it. |
 | `finalize.skip_results_only_delta` | Warning: ignores it. | Remove it. |
+| `learnings.enabled` | Warning: ignores it. It was renamed to `memory.enabled`, and docket memory is on unless you set `memory.enabled: false`. | Rename it to `memory.enabled`. |
+| `learnings.cap` | Warning: ignores it. | Remove it. |
 | `terminal_publish` | Error when set to `true`. | Remove it, or set it to `false`. |
 | `auto_groom` | Error when set to `true`. | Remove it, or set it to `false`. |
 | `build.checkpoint` | Error when set to `true`. | Remove it, or set it to `false`. |
@@ -261,7 +263,7 @@ These are the Bash-era settings docket reports, in `.docket.yml` or in
 | `skills.<role>` | Error. | Remove it. |
 | `agents.<harness>.<agent>.runner` | Error. | Remove it. |
 | `agents.<harness>.<agent>.model`, `agents.<harness>.<agent>.effort` | Error in `.docket.yml`. | Remove it, or move it to `~/.config/docket/config.yml`. |
-| `learnings.cap`, `github_project`, `delegation_observation_budget` | Notice: kept, but has no effect. | Nothing needed. You can remove it. |
+| `github_project`, `delegation_observation_budget` | Notice: kept, but has no effect. | Nothing needed. You can remove it. |
 | `auto_capture.types`, `dummy_mode.persona`, `dummy_mode.surfaces`, `runners.codex.<setting>`, `runners.opencode.<setting>` | Notice: read only once the setting it belongs to is available. | Nothing needed. You can remove it. |
 
 ## 7. Leftovers you can delete

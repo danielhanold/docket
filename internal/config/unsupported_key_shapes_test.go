@@ -46,7 +46,7 @@ func TestUnsupportedKeyShapes(t *testing.T) {
 	for _, s := range []string{
 		"#   # terminal_publish: true",
 		"# # skills:",
-		"#   #   cap: 5",
+		"#   #   checkpoint: true",
 		"#   #     runner: codex",                    // line-start leaf: only the leaf shape's comment markers match
 		"#   #     adr: { model: x, runner: codex }", // flow-mapping branch
 		"#   # - skills: x",
@@ -59,7 +59,7 @@ func TestUnsupportedKeyShapes(t *testing.T) {
 
 	// Negatives: supported keys, prose headings, and scope tags, nested or not.
 	for _, s := range []string{
-		"build:", "review:", "plan:", "finalize.gate: local", "learnings.enabled",
+		"build:", "review:", "plan:", "finalize.gate: local", "memory.enabled",
 		"auto_groomable: true", "#   # auto_groomable: true",
 		"#   # gate: local", "## Reconcile: x", "### Readiness: build-ready",
 		"#   # scope: any layer",

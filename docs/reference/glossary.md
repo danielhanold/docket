@@ -361,7 +361,7 @@ topics). **Read on demand** is the read rule: always load the index, then open o
 whose index line bears on the change at hand.
 
 **Used for:** a memory that grows without growing every run's context. Readers are implement-next
-(at plan and review time), groom-next, and auto-groom, and all are gated by `learnings.enabled`.
+(at plan and review time), groom-next, and auto-groom, and all are gated by `memory.enabled`.
 Docket never regenerates the index: `learning record` and `learning update` write only the finding,
 so the index is kept by hand.
 
@@ -2090,9 +2090,9 @@ set in the committed repo config. The **shared-setting guard** ignores (with a w
 any other layer. The warning's code is `shared-setting-ignored`. Each key's **scope tag** in the example file is `repo-only`,
 `any layer`, or `global-only`.
 
-### `learnings.enabled`
+### `memory.enabled`
 
-`learnings.enabled` (default `true`) turns the learnings ledger on or off. With `false`,
+`memory.enabled` (default `true`) turns docket memory on or off. With `false`,
 `learning record` and `learning update` refuse, and readers perform zero learnings reads.
 
 **Used for:** switching the memory off. `false` is never a purge: files stay byte-untouched and
@@ -2468,12 +2468,12 @@ docket development install --source ~/dev/docket
 - [Learnings / finding / promotion](#learnings--finding--promotion)
 - [Learnings index / read on demand](#learnings-index--read-on-demand)
 - [Learnings ledger / war story / promotion_state](#learnings-ledger--war-story--promotion_state)
-- [learnings.enabled](#learningsenabled)
 - [Liveness probe / moved to background](#liveness-probe--moved-to-background)
 - [Managed dispatch block (docket:dispatch)](#managed-dispatch-block-docketdispatch)
 - [Manifest](#manifest)
 - [Mark implemented](#mark-implemented)
 - [Marker section](#marker-section)
+- [memory.enabled](#memoryenabled)
 - [Merge policy / branch protection](#merge-policy--branch-protection)
 - [Metadata branch](#metadata-branch)
 - [Metadata worktree](#metadata-worktree)

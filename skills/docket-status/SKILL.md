@@ -116,7 +116,7 @@ The finalize gate lives in `docket-finalize-change`'s merge step and is **finali
 
 ### Learnings
 
-The pass reads nothing and writes nothing under `learnings/`, and nothing refreshes `learnings/README.md`. Findings are written by the `learning.record` and `learning.update` operations, gated on `learnings.enabled`; promotion and consolidation are human acts.
+The pass reads nothing and writes nothing under `learnings/`, and nothing refreshes `learnings/README.md`. Findings are written by the `learning.record` and `learning.update` operations, gated on `memory.enabled`; promotion and consolidation are human acts.
 
 ### Findings
 

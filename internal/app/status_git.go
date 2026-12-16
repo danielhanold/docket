@@ -241,7 +241,7 @@ func corpusPrefixes(eff config.Effective) []gitcli.RepoPath {
 		gitcli.RepoPath(path.Join(changes, "archive")),
 		gitcli.RepoPath(path.Clean(eff.ADRsDir.Value)),
 	}
-	if eff.Learnings.Enabled.Value {
+	if eff.Memory.Enabled.Value {
 		prefixes = append(prefixes, gitcli.RepoPath(path.Join(changes, "learnings")))
 	}
 	return prefixes
@@ -266,7 +266,7 @@ func classifyCorpusPath(eff config.Effective, p string) (repository.RecordKind, 
 		return repository.KindChange, repository.LocationActive, true
 	case strings.HasPrefix(p, archivePfx):
 		return repository.KindChange, repository.LocationArchive, true
-	case eff.Learnings.Enabled.Value && strings.HasPrefix(p, learnPfx):
+	case eff.Memory.Enabled.Value && strings.HasPrefix(p, learnPfx):
 		if isDerivedIndex(path.Base(p)) {
 			return "", "", false
 		}
