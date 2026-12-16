@@ -3,7 +3,7 @@ package config
 // This file is the built-in layer: the lowest-precedence configuration docket
 // ships with. Two halves live here — the scalar/list defaults, which mirror
 // the registry's `def` cells (defaults_test.go proves they cannot drift), and
-// the 17x4 agent table, which the registry deliberately does not carry because
+// the 19x4 agent table, which the registry deliberately does not carry because
 // it is a table rather than a cell. Its parity oracle is the file docket ships,
 // agents/harness-defaults.yml: TestBuiltinAgentsParityWithShippedDefaults reads
 // it directly and compares the two, so they must change together.
@@ -94,7 +94,7 @@ type agentDefault struct {
 	effort string
 }
 
-// builtinAgentDefaults is Reference C verbatim: the 17 canonical agents of
+// builtinAgentDefaults is Reference C verbatim: the 19 canonical agents of
 // agentShortNames across the four shipped harnesses. Model IDs and effort
 // tokens are opaque passthrough (ADR-0015) — docket keeps no vendor allowlist.
 var builtinAgentDefaults = map[string]map[string]agentDefault{
@@ -110,6 +110,8 @@ var builtinAgentDefaults = map[string]map[string]agentDefault{
 		"finalize-change":       {"claude-opus-5-5", "low"},
 		"implement-next":        {"claude-opus-5-5", "low"},
 		"integration-repair":    {"claude-opus-5-5", "medium"},
+		"memory-reader":         {"claude-haiku-5-5", "xhigh"},
+		"memory-writer":         {"claude-haiku-5-5", "xhigh"},
 		"plan-writer":           {"claude-opus-5-5", "high"},
 		"rebase-resolver":       {"claude-opus-5-5", "medium"},
 		"review-lean":           {"claude-opus-5-5", "low"},
@@ -131,6 +133,8 @@ var builtinAgentDefaults = map[string]map[string]agentDefault{
 		"finalize-change":       {"cursor-grok-4.6-low", "auto"},
 		"implement-next":        {"cursor-grok-4.6-low", "auto"},
 		"integration-repair":    {"cursor-grok-4.6-high", "auto"},
+		"memory-reader":         {"claude-haiku-5-5-thinking-medium", "auto"},
+		"memory-writer":         {"claude-haiku-5-5-thinking-medium", "auto"},
 		"plan-writer":           {"claude-opus-5-5-medium", "auto"},
 		"rebase-resolver":       {"cursor-grok-4.6-high", "auto"},
 		"review-lean":           {"grok-4.7-low", "auto"},
@@ -150,6 +154,8 @@ var builtinAgentDefaults = map[string]map[string]agentDefault{
 		"finalize-change":       {"gpt-5.6-terra", "high"},
 		"implement-next":        {"gpt-5.6-sol", "medium"},
 		"integration-repair":    {"gpt-5.6-sol", "high"},
+		"memory-reader":         {"gpt-5.6-luna", "xhigh"},
+		"memory-writer":         {"gpt-5.6-luna", "xhigh"},
 		"plan-writer":           {"gpt-5.6-terra", "high"},
 		"rebase-resolver":       {"gpt-5.6-sol", "high"},
 		"review-lean":           {"gpt-5.6-terra", "medium"},
@@ -169,6 +175,8 @@ var builtinAgentDefaults = map[string]map[string]agentDefault{
 		"finalize-change":       {"openrouter/deepseek/deepseek-v4-flash-0731", "high"},
 		"implement-next":        {"openrouter/deepseek/deepseek-v4-flash-0731", "high"},
 		"integration-repair":    {"openrouter/moonshotai/kimi-k3", "high"},
+		"memory-reader":         {"openrouter/deepseek/deepseek-v4-flash-0731", "low"},
+		"memory-writer":         {"openrouter/deepseek/deepseek-v4-flash-0731", "low"},
 		"plan-writer":           {"openrouter/deepseek/deepseek-v4-pro-0813", "medium"},
 		"rebase-resolver":       {"openrouter/moonshotai/kimi-k3", "high"},
 		"review-lean":           {"openrouter/deepseek/deepseek-v4-flash-0731", "high"},
@@ -187,7 +195,7 @@ var builtinAgentCacheTTL = map[string]map[string]string{
 	"claude": {"implement-next": "1h"},
 }
 
-// builtinAgents returns the full 17x4 table with `effort: auto` suppressed to
+// builtinAgents returns the full 19x4 table with `effort: auto` suppressed to
 // "" and the shipped cache TTLs applied. A fresh table is built per call, so a caller layering global overrides
 // on top can never write back into the shipped defaults.
 func builtinAgents() AgentsTable {
