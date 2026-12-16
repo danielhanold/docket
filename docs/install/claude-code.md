@@ -7,7 +7,7 @@ calling out, after a word on what the install writes.
 ### What an install writes for Claude Code
 
 - **User-level skills and agents.** docket's skills are linked under `~/.claude/skills/`, and its
-  17 agent wrappers are written to `~/.claude/agents/docket-*.md`, each carrying the model and
+  19 agent wrappers are written to `~/.claude/agents/docket-*.md`, each carrying the model and
   effort resolved from your global config over the built-in table. Nothing is written per
   repository for these.
 - **Two `SessionStart` hooks in `~/.claude/settings.json`.** These content-free hooks run

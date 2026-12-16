@@ -46,8 +46,8 @@ prominent warning.
 
 ## Agents
 
-Each line names one of the seventeen agent files under `agents/` and its job. Every harness gets all
-seventeen, installed for your user only.
+Each line names one of the nineteen agent files under `agents/` and its job. Every harness gets all
+nineteen, installed for your user only.
 
 - **docket-adr** — dispatch wrapper for the ADR-recording workflow.
 - **docket-auto-groom-critic** — adversarially review an auto-groom draft and return one verdict.
@@ -60,6 +60,8 @@ seventeen, installed for your user only.
 - **docket-finalize-change** — dispatch wrapper for the finalize sequence.
 - **docket-implement-next** — dispatch wrapper for the autonomous backlog-drainer.
 - **docket-integration-repair** — re-green the suite after finalize's rebase within the configured repair-attempt budget (default 6).
+- **docket-memory-reader** — pick the memories that bear on a change or stub and return them verbatim.
+- **docket-memory-writer** — propose memories after a change merges through finalize or is killed.
 - **docket-plan-writer** — write the implementation plan and attach it on the metadata branch.
 - **docket-rebase-resolver** — resolve rebase conflicts during finalize's rebase gate.
 - **docket-review-deep** — the deep tier of the whole-branch reviewer.

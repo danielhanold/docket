@@ -1,7 +1,7 @@
 # Validating docket's Cursor harness — the CLI probe and the IDE checklist
 
 `docket install --harness cursor` writes docket's Cursor artifacts against **Cursor's own documented
-subagent contract**: 17 user-level `~/.cursor/agents/docket-*.md` wrappers carrying
+subagent contract**: 19 user-level `~/.cursor/agents/docket-*.md` wrappers carrying
 `name`/`description` (plus `model` wherever one resolves, with the reasoning effort bracket-encoded
 inside the model value) and the skills list as a body preamble, plus, in a repository that opts in,
 the `.cursor/rules/docket-dispatch.mdc` rule. The hermetic tests in `internal/harness/cursor` prove
@@ -69,19 +69,20 @@ a follow-up stub, not a silent note.
 From the opted-in repository, run `docket install --harness cursor`. Open
 `~/.cursor/agents/docket-*.md`.
 
-Observable outcome: 17 files, each with frontmatter carrying `name` and `description`, and **no**
+Observable outcome: 19 files, each with frontmatter carrying `name` and `description`, and **no**
 `effort` field and **no** `skills` field; the skills the agent needs appear as a preamble in the
 **body**. The repository's `.cursor/rules/docket-dispatch.mdc` exists.
 
 The `model:` key is present only where a model resolves. The built-in table (mirrored in
-`agents/harness-defaults.yml`) maps Cursor for **all 17 wrappers**, so with no Cursor `agents:`
+`agents/harness-defaults.yml`) maps Cursor for **all 19 wrappers**, so with no Cursor `agents:`
 entries in your global config, every file carries a `model:` line holding the shipped Cursor ID.
 
 A **Claude Code** model ID appearing in a Cursor wrapper is a cross-harness leak; treat it as a
-defect, not a default. The three deliberate exceptions are `docket-build-max`
-(`claude-opus-5-5-high`), `docket-plan-writer` (`claude-opus-5-5-medium`), and `docket-status`
-(`claude-haiku-5-5-thinking-medium`): those are Cursor's own names for the models, selected through
-Cursor, not leaked Claude Code pins. A **missing** `model:` line is also a defect.
+defect, not a default. The five deliberate exceptions are `docket-build-max`
+(`claude-opus-5-5-high`); `docket-plan-writer` (`claude-opus-5-5-medium`); and `docket-status`,
+`docket-memory-reader`, and `docket-memory-writer` (all three `claude-haiku-5-5-thinking-medium`).
+Those are Cursor's own names for the models, selected through Cursor, not leaked Claude Code pins.
+A **missing** `model:` line is also a defect.
 
 Where an effort *is* pinned by your own config, the `model` value carries the bracket encoding
 (`<id>[effort=<e>]`). Every shipped Cursor ID already encodes its variant, so they all ship at

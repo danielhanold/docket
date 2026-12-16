@@ -69,7 +69,7 @@ fail-closed operations. In return docket has depth the playbook never mentions.
 | Skills as institutional knowledge | Policy skills, centrally owned. | docket is a skill set plus a pluggable `skills:` map; workflow skills, not policy skills. | Both (workflow vs policy) |
 | Deterministic hooks as guardrails | Protected paths, formatters, credential checks. | None; docket disables git hooks on its metadata worktree; its own guards are tests. | Playbook only |
 | Parallel work in worktrees | Multiple instances in separate worktrees. | `.worktrees/<slug>` per change; conflict-checked claim; `/loop` drains. | Both |
-| Subagents with scoped tools | Verification, simplification, exploration. | 17 generated wrappers, each pinned to a model and effort. | Both |
+| Subagents with scoped tools | Verification, simplification, exploration. | 19 generated wrappers, each pinned to a model and effort. | Both |
 | Model and effort matched to the task | Not described. | Economy / standard / premium / max, rubric-routed, one escalation; `max` reserved for irreversible work. | docket only |
 | TDD per task with one commit | Failing test first for bug fixes. | `docket-build-task`: baseline, failing test, implementation, self-review, one commit; SHA verified as an ancestor. | Both |
 | More than one harness | Claude products throughout. | Claude Code, Cursor, Codex, opencode; runner delegation. | docket only |

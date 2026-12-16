@@ -78,7 +78,7 @@ wrapper *copies* (not symlinks), so after editing your global config, regenerate
 bash ~/dev/docket/install.sh   # runs docket development install --source ~/dev/docket
 ```
 
-The install rewrites the seventeen agent wrappers in every **present** harness's user-level agents
+The install rewrites the nineteen agent wrappers in every **present** harness's user-level agents
 directory:
 
 | Harness | Wrapper directory |
