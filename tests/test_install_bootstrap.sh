@@ -184,7 +184,7 @@ assert "A3.a go-run package resolves under the checkout, not the caller's CWD" \
 # The legacy install.sh ran ensure-global-config.sh / link-skills.sh / sync-agents.sh /
 # ensure-docket-env.sh. Guard on the PROPERTY that none executes — an executable shim for each on
 # PATH TOUCHES a per-name sentinel when run, and we assert no sentinel appears — not by grepping
-# install.sh for their names (repo learning byte-pattern-guard-matches-a-spelling: a name grep
+# install.sh for their names (repo memory byte-pattern-guard-matches-a-spelling: a name grep
 # misses the file's own idiom for an indirect or aliased call).
 LEGACY_PRIMS="ensure-global-config.sh link-skills.sh sync-agents.sh ensure-docket-env.sh"
 plant_legacy_shims(){ # <bin-dir> <sentinel-dir>

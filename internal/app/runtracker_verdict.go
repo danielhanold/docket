@@ -184,7 +184,7 @@ const (
 
 // RunVerdictResult is the protocol-v1 document `run verdict` returns. It
 // renders exactly one attributed report line and always exits 0 (a produced
-// report line is not a process failure — learning exit-code-encodes-a-non-failure).
+// report line is not a process failure — memory exit-code-encodes-a-non-failure).
 type RunVerdictResult struct {
 	Envelope
 	Key          string   `json:"key,omitempty"`

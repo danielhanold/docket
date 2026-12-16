@@ -30,7 +30,7 @@ import (
 // exit-code-encodes-a-non-failure). Only an operational error — an absent or
 // ambiguous id, an unreadable repository, a probe that itself failed — exits
 // non-zero; an errored probe is never folded into a clean "postcondition unmet"
-// (learning probe-error-is-not-clean-absence).
+// (memory probe-error-is-not-clean-absence).
 //
 // A results-artifact change (deliverable: results-artifact) takes its own branch
 // after the unclaimed and halted short-circuits: run-complete when the change is

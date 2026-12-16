@@ -21,7 +21,7 @@ type CheckoutState struct {
 
 // WorktreeCheckoutState probes worktreeDir. Every failure is a typed error —
 // a caller must never read a zero CheckoutState as an observed fact
-// (learnings: probe-error-is-not-clean-absence).
+// (memories: probe-error-is-not-clean-absence).
 func (c *Client) WorktreeCheckoutState(ctx context.Context, worktreeDir string) (CheckoutState, error) {
 	var st CheckoutState
 	if !filepath.IsAbs(worktreeDir) {

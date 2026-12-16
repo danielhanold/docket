@@ -42,7 +42,7 @@ import (
 //
 // Idempotency is keyed on the PROMISED state — the (id, path, artifact bytes)
 // triple — so a lost-response retry replays the original applied receipt rather
-// than attaching whatever now occupies the path (learning idempotency-keying).
+// than attaching whatever now occupies the path (memory idempotency-keying).
 
 // The operation keys the two attach transitions record in their envelopes.
 const (

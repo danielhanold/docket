@@ -23,7 +23,7 @@ const (
 // TestTree is the pinned-tree read seam. Init reads the primary worktree;
 // migrate reads the pinned git tree; tests use a map. Every method returns an
 // error ONLY for a probe failure — absence is (false/nil, nil), never an error
-// (learning probe-error-is-not-clean-absence: a probe error aborts discovery
+// (memory probe-error-is-not-clean-absence: a probe error aborts discovery
 // as unknown; it is never folded into "none" and never into "off").
 type TestTree interface {
 	Exists(path string) (bool, error)

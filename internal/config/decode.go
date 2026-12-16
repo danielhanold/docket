@@ -150,7 +150,7 @@ func (d *layerDecoder) decodeLeaf(path string, spec *pathSpec, key, val *yaml.No
 		// Obsolete in EVERY layer (change 0363): docket v1 supports one metadata
 		// topology, so the setting selects nothing. It is recognized so
 		// inspection can attribute it and excluded from resolution rather than
-		// guarded. The remedy is layer-aware (learning printed-remedy-state-validity):
+		// guarded. The remedy is layer-aware (memory printed-remedy-state-validity):
 		// the committed .docket.yml occurrence is change 0352's migration input,
 		// so it points at `docket repository check`; a machine layer, over which
 		// migration claims no authority, is told to remove the key by hand.

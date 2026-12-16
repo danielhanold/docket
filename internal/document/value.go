@@ -83,7 +83,7 @@ func illegalTextRune(r rune) bool {
 // may never appear in a field string the writer serializes, apart from the tab
 // exemption the writer grants itself. Request validators consult it so they
 // refuse exactly the set the writer refuses, never a hand-enumerated copy that
-// drifts from it (learning validator-must-match-the-reader-it-feeds).
+// drifts from it (memory validator-must-match-the-reader-it-feeds).
 func IllegalTextRune(r rune) bool { return illegalTextRune(r) }
 
 // validate reports whether v is representable in the closed model. The whole

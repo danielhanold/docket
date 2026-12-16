@@ -141,7 +141,7 @@ func AssertNoGitGuardShadowsGit(t testing.TB) {
 
 // AssertNoGitGuardRefusesBareExec pins the MECHANISM, not just "it failed": real
 // git also fails on an unknown subcommand, so the assert is the guard's exit code
-// AND pkg's diagnostic (learning assert-pins-outcome-not-mechanism).
+// AND pkg's diagnostic (memory assert-pins-outcome-not-mechanism).
 func AssertNoGitGuardRefusesBareExec(t testing.TB, pkg string) {
 	t.Helper()
 	out, err := exec.Command("git", NoGitGuardProbeArg).CombinedOutput()

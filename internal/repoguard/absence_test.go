@@ -38,7 +38,7 @@ import (
 // The seal keys on syntactic shapes that make the retired control plane a live
 // dependency of the checkout, never on the mere appearance of a name (AGENTS.md:
 // "Key a guard on syntactic shape, never an enumerated list of spellings", and
-// learning byte-pattern-guard-matches-a-spelling). The shape classes, each
+// memory byte-pattern-guard-matches-a-spelling). The shape classes, each
 // bounded on BOTH sides:
 //
 //   - facade/runner invocation: a path/command token ending in the retired
@@ -142,7 +142,7 @@ import (
 // the path (acceptance 17): ExecutableSurface fails closed on an unreadable
 // directory, and readMaintained fails closed on an unreadable file. The seal
 // separately asserts its scanned population is non-empty — an empty walk is an
-// error, not a vacuous pass (learning marker-scoped-guard-needs-a-population-floor).
+// error, not a vacuous pass (memory marker-scoped-guard-needs-a-population-floor).
 
 // retiredBasenameRe matches docket.sh or run-tests.sh as a path/command token,
 // bounded on both sides so a longer identifier (mydocket.shx, foo-run-tests.sh)

@@ -16,7 +16,7 @@
 #   5. The Task-9 rename interruption (the downloader's `mv -f "$stage" "$dest"` step, replaced by
 #      `exit 97` in a doctored copy) leaves no binary at dest, and a rerun of the REAL downloader
 #      then CONVERGES to a real installed binary. The doctoring is proven to change exactly one
-#      line, so the case cannot pass vacuously (learning assert-detects-removal-not-replacement).
+#      line, so the case cannot pass vacuously (memory assert-detects-removal-not-replacement).
 #
 # This is EVIDENCE FOR THE HOST TUPLE ONLY. A host process cannot execute foreign-tuple binaries;
 # the other three tuples are proven by the workflow's native smoke matrix and by the four-harness
@@ -286,7 +286,7 @@ awk -v needle='mv -f "$stage" "$dest"' '
 ' "$BUNDLE/install.sh" > "$DOCTORED" \
 	|| die "converge: doctoring did not replace exactly one rename line in the downloader"
 # Prove the mutation landed and is a one-line replacement (one `<` and one `>` marker): a silent
-# no-op would make convergence pass vacuously (learning assert-detects-removal-not-replacement).
+# no-op would make convergence pass vacuously (memory assert-detects-removal-not-replacement).
 doctor_markers=$(diff "$BUNDLE/install.sh" "$DOCTORED" | grep -Ec '^[<>]') || true
 [ "$doctor_markers" = 2 ] \
 	|| die "converge: doctored copy differs from the source by $doctor_markers marker lines (want 2) — the injection is vacuous"

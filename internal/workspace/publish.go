@@ -20,7 +20,7 @@ package workspace
 //	   an unobservable remote is `unknown` with no fabricated remote id;
 //	4. the remote already equal to the local HEAD is `already-published` (keyed on
 //	   the REMOTE state — never a clean tree, a local branch, an upstream
-//	   configuration, or a process exit; learnings: idempotency-keying);
+//	   configuration, or a process exit; memories: idempotency-keying);
 //	5. an absent remote ref is created under the absent-ref lease (PushCreateLease);
 //	6. an existing remote ref whose exact commit is an ancestor of the local HEAD
 //	   is fast-forwarded under the expected-old lease (PushLease); and
@@ -32,7 +32,7 @@ package workspace
 // the remaining caller budget: exact equality with the intended head is
 // `published` (an adopted lost-response), an observed different commit is
 // `contended`, an unobservable remote is `unknown`, and a ref that probes cleanly
-// absent is a definite `failed` — the push did not land (learnings:
+// absent is a definite `failed` — the push did not land (memories:
 // cas-re-read-fresh-origin, probe-error-is-not-clean-absence). The promise is THE
 // EXACT COMMIT REACHED THE EXACT REMOTE FEATURE REF.
 
@@ -213,7 +213,7 @@ func (s *Service) reprobeAfterPush(ctx context.Context, repo gitcli.Repository, 
 // the manifest/ref/registration/head identity still prove ownership (change
 // 0429). Every probe error is an
 // external failure: an unreadable manifest or Git probe never reads as a clean,
-// publishable state (learnings: probe-error-is-not-clean-absence).
+// publishable state (memories: probe-error-is-not-clean-absence).
 func (s *Service) reinspectForPublish(ctx context.Context, repo gitcli.Repository, dir string, target Target, intendedPath string) (gitcli.ObjectID, *Failure) {
 	m, status, cerr := classifyManifest(dir)
 	switch status {

@@ -497,7 +497,7 @@ func TestIntegrationFinalizeRebaseGateWaiting(t *testing.T) {
 		// carries exact-head green evidence (which would skip on a first call),
 		// the re-entry must ADVANCE the recorded drive, not skip past it —
 		// otherwise the pair encodes a state nothing transitions out of
-		// (learnings: presence-encoded-state).
+		// (memories: presence-encoded-state).
 		f := setupRebaseFixture(t, main)
 		// No advanceBase: the rebase is a no-op, the skip's first condition.
 		cont := GateContinuation{DriveID: "drive-3", Generation: "gen-3"}
@@ -550,7 +550,7 @@ func TestIntegrationFinalizeRebaseGateWaiting(t *testing.T) {
 }
 
 // TestIntegrationFinalizeRebaseRecoveryAttemptRoundTrip settles the stub's unverified
-// attempt-token-truncation claim (spec §6; learnings:
+// attempt-token-truncation claim (spec §6; memories:
 // groomed-root-cause-is-a-hypothesis): the finalize.rebase JSON document's
 // `attempt` must equal the on-disk receipt's `attempt` byte for byte, through
 // the exact marshal internal/cli/presenter.go performs ("json.Marshal(r)").

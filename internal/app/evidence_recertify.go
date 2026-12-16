@@ -131,7 +131,7 @@ type recertifyFacts struct {
 }
 
 // recertifyProbe resolves and validates every identity precondition, in one
-// reusable predicate (learning duplicated-gate-copies-the-whole-predicate): the
+// reusable predicate (memory duplicated-gate-copies-the-whole-predicate): the
 // change is implemented; the manifest-owned feature workspace is clean,
 // registered, and inspectable; the local head, the remote feature head, and the
 // single open PR's head all agree. It is run BEFORE the gate and AGAIN before

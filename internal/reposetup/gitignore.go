@@ -7,7 +7,7 @@ package reposetup
 // EnsureGitignoreBlock, GitignoreEntries, and ExplainGitignoreBlock all derive
 // from that one definition. Frozen-copy drift is caught by
 // TestGitignoreBlockCanonical, which byte-compares GitignoreBlock() with the
-// literal in gitignore_test.go (learning frozen-copy-needs-a-drift-assert),
+// literal in gitignore_test.go (memory frozen-copy-needs-a-drift-assert),
 // and TestGitignoreAgentGlobsNameSupportedHarnesses keeps every agent-wrapper
 // glob on the accepted harness roster (ADR-0020).
 //

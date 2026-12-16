@@ -175,7 +175,7 @@ func TestIntegrationReleaseArchiveWriteNoHostLeakage(t *testing.T) {
 
 // TestIntegrationReleaseArchiveVerifyRefusals hands VerifyArchive a battery of hostile archives
 // crafted directly with archive/tar and asserts each is refused with an error
-// that names the offending member (learning guards-are-code — each guard has a
+// that names the offending member (memory guards-are-code — each guard has a
 // distinct, mutation-tested branch).
 func TestIntegrationReleaseArchiveVerifyRefusals(t *testing.T) {
 	dir := testsupport.TempDir(t)

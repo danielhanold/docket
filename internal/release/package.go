@@ -125,7 +125,7 @@ func Package(in Inputs, goBin string) error {
 
 	// Render and write the downloader with an explicit 0755 mode: the atomic
 	// write lands via a 0600 temp file, so the chmod is load-bearing under any
-	// umask (learning promised-file-mode-needs-explicit-chmod).
+	// umask (memory promised-file-mode-needs-explicit-chmod).
 	rendered, err := RenderDownloader(in.Version)
 	if err != nil {
 		return fmt.Errorf("render downloader: %w", err)
@@ -197,7 +197,7 @@ func checkHostIdentity(binPath string, in Inputs) error {
 }
 
 // writeInstaller writes content to path via a temp file in the same directory
-// plus an os.Rename (atomic, same filesystem — learning atomic-generated-write),
+// plus an os.Rename (atomic, same filesystem — memory atomic-generated-write),
 // then chmods the final file to 0755 explicitly so the mode does not depend on
 // the process umask.
 func writeInstaller(path, content string) error {

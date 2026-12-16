@@ -21,7 +21,7 @@ package githubcli
 // A probe that errors is never read as clean absence: a launch/timeout/cancel
 // Failure or a non-zero exit is `unknown` (retain), and `unknown` never
 // authorizes a create — Docket never claims a comment exists it could not see,
-// and never posts a possible duplicate (learning probe-error-is-not-clean-absence).
+// and never posts a possible duplicate (memory probe-error-is-not-clean-absence).
 
 import (
 	"context"

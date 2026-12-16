@@ -32,7 +32,7 @@ package workspace
 //	   atomically from ready to the cleaned tombstone (the monotonic chain allows
 //	   ready->cleaned only) and return `cleaned`.
 //
-// A probe that cannot see a resource NEVER reads as clean absence (learnings:
+// A probe that cannot see a resource NEVER reads as clean absence (memories:
 // probe-error-is-not-clean-absence; the 0309 review's important finding): every
 // registration or Git probe error is a `failed` error return, so an errored delta
 // probe can never authorize a removal or a false already-clean.

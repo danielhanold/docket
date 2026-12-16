@@ -19,7 +19,7 @@ import (
 // evidence that anything upstream succeeded, and both fail closed on every probe
 // they cannot answer — present, cleanly absent, and unknown are three outcomes,
 // and only cleanly-absent certifies an already-completed destructive leg
-// (learning probe-error-is-not-clean-absence).
+// (memory probe-error-is-not-clean-absence).
 //
 // `finalize cleanup` runs an ordered suffix over one final change: it reloads
 // the archived/stacked state and the verified merge destination; repairs the

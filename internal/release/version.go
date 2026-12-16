@@ -62,7 +62,7 @@ type Inputs struct {
 
 // Validate checks every field before any work is done, aggregating all failures
 // into one error so the caller learns about every bad field in a single call
-// rather than one build at a time (learning validate-the-whole-input-set-first):
+// rather than one build at a time (memory validate-the-whole-input-set-first):
 // version grammar, 40-hex lowercase commit, positive epoch, absolute existing
 // SourceRoot, absolute OutDir.
 func (in Inputs) Validate() error {

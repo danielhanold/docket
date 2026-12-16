@@ -37,7 +37,7 @@ func TestMetadataBranchIsObsoleteTombstone(t *testing.T) {
 
 	// (a) repository layer: the committed occurrence is change 0352's migration
 	// input, so its remedy directs the operator at the migration entry point
-	// rather than a hand edit (learning printed-remedy-state-validity).
+	// rather than a hand edit (memory printed-remedy-state-validity).
 	t.Run("repository layer points at migration", func(t *testing.T) {
 		d := obsoleteFor(t, srcR("metadata_branch: main\n"))
 		if d.Provenance == nil || d.Provenance.Layer != LayerRepository {
@@ -114,7 +114,7 @@ func TestMetadataBranchIsObsoleteTombstone(t *testing.T) {
 
 // TestEffectiveHasNoMetadataBranchField pins the field's removal from Effective
 // by JSON absence, with a non-vacuity companion through the same marshal
-// (learning assert-detects-removal-not-replacement).
+// (memory assert-detects-removal-not-replacement).
 func TestEffectiveHasNoMetadataBranchField(t *testing.T) {
 	b, _ := json.Marshal(Effective{})
 	if bytes.Contains(b, []byte(`"metadata_branch"`)) {

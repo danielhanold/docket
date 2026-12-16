@@ -6,7 +6,7 @@ package reposetup
 // `docket repository check` 0/1/2 exit contract.
 //
 // Every remedy is branched on the same facts that produced its finding
-// (learning `printed-remedy-state-validity`): the fresh remedy names
+// (memory `printed-remedy-state-validity`): the fresh remedy names
 // `docket repository init`, the legacy remedy names `docket repository migrate`,
 // a partial remedy names the idempotent continuation, a needs-review remedy
 // lists the exact pending paths, and a conflict remedy names a human disposition
@@ -497,7 +497,7 @@ func attachmentRestorer(f Facts) string {
 // (explanatory grouping, never permission to drop an unexplained failure).
 // Unknown evidence yields an "unverified" warning; a proven wrong state
 // yields an error. Every remedy fits the observed state and preserves local
-// work (learning printed-remedy-state-validity).
+// work (memory printed-remedy-state-validity).
 func conditionFinding(cond HealthCondition, f Facts) *Finding {
 	switch cond {
 	case CondMetadataBranchPresent:
@@ -805,7 +805,7 @@ func excludeIgnoreFinding(p Presence) *Finding {
 // committedIgnoreFinding renders the preserved ignore detail into the one
 // committed-ignore defect finding. The defect is explicitly located in the
 // committed integration tree: an uncommitted local fix does not establish
-// the guarantee (learning gitignore-guarantee-must-be-committed). Every
+// the guarantee (memory gitignore-guarantee-must-be-committed). Every
 // remedy ends with the paste-ready canonical block via withCanonicalBlock.
 func committedIgnoreFinding(d IgnoreDetail) *Finding {
 	fnd := &Finding{

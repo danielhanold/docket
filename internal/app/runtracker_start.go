@@ -31,7 +31,7 @@ import (
 // It writes NO metadata: the fresh-origin re-sync and the change-file parse are
 // the SAME plumbing the claim path uses (PinContext advances the remote-tracking
 // ref; ReadCorpus + parseCorpus + repository.BuildSnapshot yield the snapshot),
-// reused rather than reimplemented (learning duplicated-gate-copies-the-whole-
+// reused rather than reimplemented (memory duplicated-gate-copies-the-whole-
 // predicate). The only durable write is the run-tracker record.
 
 // OperationRunStart is the operation key `run start` records in its

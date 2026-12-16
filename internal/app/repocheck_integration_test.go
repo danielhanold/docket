@@ -19,7 +19,7 @@ import (
 // same bare-upstream + clone fixture. A repository reaches the healthy state only
 // once init has run AND the pending managed .gitignore edit has been committed and
 // pushed, so the committed-ignore guarantee is proven from the integration COMMIT
-// tree (learning gitignore-guarantee-must-be-committed). The healthy fixture's
+// tree (memory gitignore-guarantee-must-be-committed). The healthy fixture's
 // .docket.yml deliberately omits the metadata_branch key (a legacy artifact the
 // migration removes; a healthy docket repository resolves the default), so the
 // CheckHealthyFullPostcondition sub-case can re-add it to break healthy.

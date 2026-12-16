@@ -124,7 +124,7 @@ func TestInputsValidateRejects(t *testing.T) {
 
 func TestInputsValidateChecksEveryFieldBeforeActing(t *testing.T) {
 	// Multiple fields wrong at once: every one must be reported, so a caller
-	// cannot fix them one build at a time (learning validate-the-whole-input-set-first).
+	// cannot fix them one build at a time (memory validate-the-whole-input-set-first).
 	in := Inputs{
 		SourceRoot:  "relative/root",
 		Version:     "1.0.0",

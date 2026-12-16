@@ -442,7 +442,7 @@ func TestIntegrationRepoRecoveryPrunePushResponseLost(t *testing.T) {
 
 // erroringDebrisProber forces the worktree-enumeration probe to fail, so the
 // sweep must RETAIN any debris rather than treat the errored probe as a clean
-// absence (learning probe-error-is-not-clean-absence).
+// absence (memory probe-error-is-not-clean-absence).
 type erroringDebrisProber struct{}
 
 func (erroringDebrisProber) ListWorktrees(context.Context, gitcli.Repository) ([]gitcli.WorktreeInfo, error) {

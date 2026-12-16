@@ -26,7 +26,7 @@ package githubcli
 // The three-outcome discipline holds throughout: a transport/decode failure is
 // `unknown` (retain) and never authorizes closeout, distinct from a cleanly
 // observed non-merged state. `UNKNOWN` mergeability never authorizes a merge
-// (learnings: probe-error-is-not-clean-absence, idempotency-keying).
+// (memories: probe-error-is-not-clean-absence, idempotency-keying).
 
 import (
 	"context"

@@ -993,7 +993,7 @@ func TestCensusMissingRunRootIsNeverLaunched(t *testing.T) {
 // TestCensusRunRootProbeErrorStaysUnresolved (change 0491, Review Focus 1): a run
 // root whose Lstat fails for a reason other than not-exist is unknown, not absent —
 // it stays resolution-unresolved in both modes and the record is never settled
-// (learning probe-error-is-not-clean-absence).
+// (memory probe-error-is-not-clean-absence).
 func TestCensusRunRootProbeErrorStaysUnresolved(t *testing.T) {
 	file := filepath.Join(testsupport.TempDir(t), "a-file")
 	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {

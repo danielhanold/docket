@@ -48,7 +48,7 @@ import (
 // the same real-process counting. It is NOT re-asserted as a bare fetch count
 // around a live mutation here, because a dispatched closeout's transaction engine
 // legitimately re-fetches the metadata branch for its own fresh-origin CAS commit
-// (learning cas-re-read-fresh-origin) — that fetch is required proof, not a
+// (memory cas-re-read-fresh-origin) — that fetch is required proof, not a
 // duplicate reader read, so a naive "one fetch per op" count around a real
 // mutation would be counting two different, both-correct things.
 //
@@ -184,7 +184,7 @@ func countPrefix(lines []string, prefix string) int {
 // that is neither the setup `--symref … HEAD` default-branch probe, nor the setup
 // metadata-ref discovery (`ls-remote … refs/heads/docket`), nor the one shared
 // `ls-remote --heads` inventory. Any remaining ls-remote is a per-ref probe the
-// batched/shared design forbids (learning probe-error-is-not-clean-absence: the
+// batched/shared design forbids (memory probe-error-is-not-clean-absence: the
 // assessment reads the shared advertisement, never a fan-out of per-ref reads).
 func featureRefProbes(lines []string) []string {
 	var out []string
@@ -733,7 +733,7 @@ func TestIntegrationSweepBlockedMetadataFetchRefusesNoMutation(t *testing.T) {
 // normally with its expected non-actionable entry and the guard never trips (no
 // forbidden-probe attempt). This is the phase-aware harness a mutation that
 // reintroduces a redundant setup re-pin (a THIRD probe) would trip (fail fast,
-// never hang: learning mutation-target-needs-a-forced-exit). The threshold tracks
+// never hang: memory mutation-target-needs-a-forced-exit). The threshold tracks
 // the fixed two-load count, not the pre-0388 single load, so it still reddens on any
 // probe the two bounded loads do not account for.
 func TestIntegrationSweepFailFastGuardStaysGreenUnderProduction(t *testing.T) {

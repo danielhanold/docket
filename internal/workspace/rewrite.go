@@ -20,7 +20,7 @@ package workspace
 //	   could not establish the state);
 //	4. the remote already at NewHead is `noop` (keyed on the PROMISED state — the
 //	   exact rewritten commit at the exact ref — never on the receipt's origin or a
-//	   local proxy; learnings: idempotency-keying);
+//	   local proxy; memories: idempotency-keying);
 //	5. the remote exactly at the receipt's OrigRemoteHead is force-updated to
 //	   NewHead under --force-with-lease=<ref>:<OrigRemoteHead>, then reprobed to
 //	   equality: exact NewHead is `published`, an unobservable reprobe is

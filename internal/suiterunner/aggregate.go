@@ -41,7 +41,7 @@ type TargetOutcome struct {
 
 // ValidateResults joins the COMPLETE scheduled set against the stat dir. It
 // validates EVERY scheduled target and never stops at the first failure
-// (learning validate-the-whole-input-set-first), returning one outcome per
+// (memory validate-the-whole-input-set-first), returning one outcome per
 // scheduled target in scheduled order, plus the basenames of any stat file that
 // matched no scheduled target.
 //
@@ -252,7 +252,7 @@ func RenderReport(w io.Writer, outcomes []TargetOutcome, unknown []string, wall 
 		fmt.Fprintf(w, "OVER BUDGET:%s\n", overNames)
 		// The remedy leads with the substantive fix and must NOT teach raising the
 		// ceiling — a budget guard whose remedy is "raise the number" teaches the
-		// evasion it exists to catch (learning guard-remedy-must-not-teach-the-evasion).
+		// evasion it exists to catch (memory guard-remedy-must-not-teach-the-evasion).
 		fmt.Fprintf(w, "Remedy: shard this file or extend an existing shard so each part stays under its ceiling.\n")
 		// State the posture out loud, red branch first: a reader of a failing or
 		// incomplete run must never be handed "the tests all passed" (ADR-0074).

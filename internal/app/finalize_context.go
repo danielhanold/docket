@@ -98,7 +98,7 @@ type FinalizeWorkspace interface {
 // ancestry/remote probes and the two checked ref-deletion primitives (Task 3).
 // *gitcli.Client satisfies it; unit tests inject a fake that faults exactly one
 // probe to prove the destructive leg fails closed (the resource is RETAINED,
-// never destroyed, on any unknown — learning probe-error-is-not-clean-absence).
+// never destroyed, on any unknown — memory probe-error-is-not-clean-absence).
 // It is a distinct seam from the concrete Planning.Client so a cleanup test can
 // inject a probe error without a live-git condition; production wires it to the
 // same client.
@@ -596,7 +596,7 @@ func finalizeHasPRRef(c domain.Change) bool {
 // non-final change carrying a usable PR reference. It is the single predicate
 // `context finalize`, the explicit-id guard, and the maintenance sweep's batched
 // PR selection all key on, so the population can never drift between the readers
-// (learning duplicated-gate-copies-the-whole-predicate).
+// (memory duplicated-gate-copies-the-whole-predicate).
 func finalizeInPopulation(c domain.Change) bool {
 	return !c.Status().Final() && finalizeHasPRRef(c)
 }

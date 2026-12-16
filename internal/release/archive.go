@@ -25,7 +25,7 @@ const archiveMember = "docket"
 // output is byte-identical.
 //
 // The archive is written to a temp file beside path and renamed into place, so
-// a reader never observes a partial archive (learning atomic-generated-write).
+// a reader never observes a partial archive (memory atomic-generated-write).
 func WriteArchive(path string, binary []byte, epoch int64) error {
 	when := time.Unix(epoch, 0).UTC()
 

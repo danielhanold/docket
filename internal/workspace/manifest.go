@@ -12,7 +12,7 @@ package workspace
 // candidate.go exactly (reference only — this package must not import that one):
 // a same-directory temp file, file sync, Chmod, atomic rename, and directory
 // sync, with the private 0700/0600 modes forced by explicit Chmod so a permissive
-// umask cannot loosen them (learnings: promised-file-mode-needs-explicit-chmod).
+// umask cannot loosen them (memories: promised-file-mode-needs-explicit-chmod).
 
 import (
 	"crypto/sha256"
@@ -212,7 +212,7 @@ const (
 	// foreign or corrupt file occupying the slot, left byte-untouched.
 	manifestForeign
 	// manifestUnknown: the slot could not be read (permission, I/O). NEVER absence
-	// (learnings: probe-error-is-not-clean-absence).
+	// (memories: probe-error-is-not-clean-absence).
 	manifestUnknown
 )
 
@@ -246,7 +246,7 @@ func classifyManifest(dir string) (Manifest, manifestStatus, error) {
 //   - (zero, false, err) anything else: unreadable, truncated, unknown schema, or
 //     any field/identity violation.
 //
-// Unknown NEVER reads as absent (learnings: probe-error-is-not-clean-absence):
+// Unknown NEVER reads as absent (memories: probe-error-is-not-clean-absence):
 // only a not-exist error on the manifest path is clean absence; a permission
 // error, a decode error, or a validation failure is an error. It is a thin fold
 // over classifyManifest for callers that do not need the foreign/unknown split.

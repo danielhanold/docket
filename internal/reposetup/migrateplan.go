@@ -39,7 +39,7 @@ type MigrationPlan struct {
 	// pruned integration branch — the single authoritative copy folding the legacy
 	// metadata_branch removal AND the generated test policy. nil means the file is
 	// unchanged. The preview shows these exact bytes and the execution commits
-	// exactly them (learning decide-and-act-on-the-same-copy).
+	// exactly them (memory decide-and-act-on-the-same-copy).
 	ConfigBytes []byte
 	// TestDiscovery is the setup-time suite discovery outcome the config edit was
 	// rendered from (the preserve/copy result when a legacy finalize.test_command

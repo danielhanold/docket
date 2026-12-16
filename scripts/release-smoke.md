@@ -26,7 +26,7 @@ machine it runs on. The other three tuples are proven by:
 - the **four-harness fresh-session live acceptance** — external truth routed to a PR-handoff
   checklist (`docs/release/four-harness-acceptance.md`).
 
-Both are external truth (learnings `external-truth-needs-a-human-checkpoint`,
+Both are external truth (memories `external-truth-needs-a-human-checkpoint`,
 `generated-artifact-loaded-at-process-start`). No in-repo test, and not this script, may claim the
 full four-tuple execution from a single host.
 

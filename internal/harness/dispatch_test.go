@@ -103,7 +103,7 @@ func TestDispatchInterior(t *testing.T) {
 // TestDispatchPreambleStatesNativeOnlyPolicy pins the canonical policy's
 // load-bearing clauses (change 0371, spec § Canonical dispatch policy). Asserts
 // collapse whitespace so a re-wrap never reddens them, and each phrase is a
-// verbatim slice of the claim, not a common noun (learnings:
+// verbatim slice of the claim, not a common noun (memories:
 // assert-detects-removal-not-replacement).
 func TestDispatchPreambleStatesNativeOnlyPolicy(t *testing.T) {
 	collapse := func(s string) string { return strings.Join(strings.Fields(s), " ") }
