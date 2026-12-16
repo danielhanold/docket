@@ -319,7 +319,7 @@ tickets:
 
 # agents — model and effort pins for docket's agents, per harness. Agent definitions are
 # installed for your user only (~/.claude/agents/, ~/.codex/agents/, ~/.cursor/agents/,
-# ${XDG_CONFIG_HOME:-~/.config}/opencode/agents/), seventeen per harness. The blocks below show
+# ${XDG_CONFIG_HOME:-~/.config}/opencode/agents/), nineteen per harness. The blocks below show
 # the built-in values as a starting point; agents/harness-defaults.yml ships the same table.
 # Pins apply per agent and per field; a line you leave out keeps its built-in value. A `default:`
 # block applies to every harness that has no pin of its own for that agent. Model IDs and effort
@@ -346,6 +346,8 @@ tickets:
 #     finalize-change:       { model: claude-opus-5-5,  effort: low }
 #     implement-next:        { model: claude-opus-5-5,  effort: low, cache_ttl: 1h }
 #     integration-repair:    { model: claude-opus-5-5,  effort: medium }
+#     memory-reader:         { model: claude-haiku-5-5, effort: xhigh }
+#     memory-writer:         { model: claude-haiku-5-5, effort: xhigh }
 #     plan-writer:           { model: claude-opus-5-5,  effort: high }
 #     rebase-resolver:       { model: claude-opus-5-5,  effort: medium }
 #     review-lean:           { model: claude-opus-5-5,  effort: low }
@@ -364,6 +366,8 @@ tickets:
 #     finalize-change:       { model: gpt-5.6-terra, effort: high }
 #     implement-next:        { model: gpt-5.6-sol,   effort: medium }
 #     integration-repair:    { model: gpt-5.6-sol,   effort: high }
+#     memory-reader:         { model: gpt-5.6-luna,  effort: xhigh }
+#     memory-writer:         { model: gpt-5.6-luna,  effort: xhigh }
 #     plan-writer:           { model: gpt-5.6-terra, effort: high }
 #     rebase-resolver:       { model: gpt-5.6-sol,   effort: high }
 #     review-lean:           { model: gpt-5.6-terra, effort: medium }
@@ -382,6 +386,8 @@ tickets:
 #     finalize-change:       { model: cursor-grok-4.6-low,              effort: auto }
 #     implement-next:        { model: cursor-grok-4.6-low,              effort: auto }
 #     integration-repair:    { model: cursor-grok-4.6-high,             effort: auto }
+#     memory-reader:         { model: claude-haiku-5-5-thinking-medium, effort: auto }
+#     memory-writer:         { model: claude-haiku-5-5-thinking-medium, effort: auto }
 #     plan-writer:           { model: claude-opus-5-5-medium,           effort: auto }
 #     rebase-resolver:       { model: cursor-grok-4.6-high,             effort: auto }
 #     review-lean:           { model: grok-4.7-low,                     effort: auto }
@@ -400,6 +406,8 @@ tickets:
 #     finalize-change:       { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }
 #     implement-next:        { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }
 #     integration-repair:    { model: openrouter/moonshotai/kimi-k3,              effort: high }
+#     memory-reader:         { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: low }
+#     memory-writer:         { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: low }
 #     plan-writer:           { model: openrouter/deepseek/deepseek-v4-pro-0813,   effort: medium }
 #     rebase-resolver:       { model: openrouter/moonshotai/kimi-k3,              effort: high }
 #     review-lean:           { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }

@@ -110,7 +110,7 @@ func TestRegistryRepoOnlySet(t *testing.T) {
 // TestRegistryDefaults compares every row's built-in default against the
 // v0.9.2 matrix, both directions: a listed path must carry that default, and
 // an unlisted one must carry none. The agents/runners rows have no scalar
-// default here — the 17x4 agent table is defaults.go's (Reference C).
+// default here — the 19x4 agent table is defaults.go's (Reference C).
 func TestRegistryDefaults(t *testing.T) {
 	want := map[string]any{
 		// metadata_branch has no default: it is an obsolete tombstone (change 0363).
@@ -234,14 +234,15 @@ func TestNameSets(t *testing.T) {
 		"adr", "auto-groom", "auto-groom-critic", "brainstorm-consultant",
 		"build-economy", "build-standard", "build-premium", "build-max",
 		"finalize-change", "implement-next", "integration-repair",
+		"memory-reader", "memory-writer",
 		"plan-writer", "rebase-resolver", "review-lean", "review-standard",
 		"review-deep", "status",
 	}
 	if !reflect.DeepEqual(agentShortNames, wantAgents) {
 		t.Errorf("agentShortNames = %v, want %v", agentShortNames, wantAgents)
 	}
-	if len(agentShortNames) != 17 {
-		t.Errorf("agentShortNames has %d entries, want 17", len(agentShortNames))
+	if len(agentShortNames) != 19 {
+		t.Errorf("agentShortNames has %d entries, want 19", len(agentShortNames))
 	}
 	wantRunners := []string{"codex", "cursor", "opencode"}
 	if !reflect.DeepEqual(runnerNames, wantRunners) {

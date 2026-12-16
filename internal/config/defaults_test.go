@@ -98,7 +98,7 @@ func TestBuiltinAgentsCacheTTLShippedOnImplementNextOnly(t *testing.T) {
 }
 
 // TestBuiltinAgentsShape pins the table's structure independently of the
-// shipped defaults file: exactly the four shipped harnesses, each carrying exactly the 17
+// shipped defaults file: exactly the four shipped harnesses, each carrying exactly the 19
 // canonical short names, every model a non-empty single token, and every entry
 // carrying built-in provenance with Explicit false.
 func TestBuiltinAgentsShape(t *testing.T) {

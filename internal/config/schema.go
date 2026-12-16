@@ -100,11 +100,12 @@ var (
 	agentHarnesses = []string{"default", "claude", "codex", "cursor", "opencode"}
 
 	// agentShortNames is Reference C's canonical order — the same order the
-	// built-in 17x4 agent table is written in.
+	// built-in 19x4 agent table is written in.
 	agentShortNames = []string{
 		"adr", "auto-groom", "auto-groom-critic", "brainstorm-consultant",
 		"build-economy", "build-standard", "build-premium", "build-max",
 		"finalize-change", "implement-next", "integration-repair",
+		"memory-reader", "memory-writer",
 		"plan-writer", "rebase-resolver", "review-lean", "review-standard",
 		"review-deep", "status",
 	}
@@ -458,7 +459,7 @@ func buildRegistry() []pathSpec {
 
 		// 32-34: agent pins. Model IDs are opaque passthrough — docket never
 		// asserts a vendor ID exists — but they must be single tokens. The
-		// built-in defaults are the 17x4 table of Reference C, which lives in
+		// built-in defaults are the 19x4 table of Reference C, which lives in
 		// defaults.go rather than in a `def` cell here.
 		{path: "agents.*.*.model", kind: kindString, merge: mergeScalar, scope: scopeAny,
 			disp: dispAgentsLeaf, validate: stringLeaf(true, true, false)},
