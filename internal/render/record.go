@@ -138,8 +138,8 @@ func optionalStringValue(s string) document.Value {
 	return document.String(s)
 }
 
-// NewLearningRecord describes one canonical newly-recorded learning finding.
-type NewLearningRecord struct {
+// NewMemoryRecord describes one canonical newly-recorded memory.
+type NewMemoryRecord struct {
 	Slug, Hook string
 	Topics     []string
 	Changes    []domain.ChangeID
@@ -148,10 +148,10 @@ type NewLearningRecord struct {
 	WarStory   string // markdown body, no heading line
 }
 
-// LearningRecord serializes r as a canonical brand-new learning finding: a
-// freshly recorded finding carries promotion_state: retained and an empty
+// MemoryRecord serializes r as a canonical brand-new memory: a
+// freshly recorded memory carries promotion_state: retained and an empty
 // promoted_to. The hook is a free-text scalar, quoted by construction.
-func LearningRecord(r NewLearningRecord) ([]byte, error) {
+func MemoryRecord(r NewMemoryRecord) ([]byte, error) {
 	created := utcDate(r.Created)
 	fields := []document.FieldSpec{
 		{Name: "slug", Value: document.String(r.Slug)},

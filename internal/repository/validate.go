@@ -67,23 +67,23 @@ const (
 	CodeADRFilenameMismatch = "adr-filename-mismatch"
 	// CodeADRIDDuplicate marks a numeric identity more than one ADR claims.
 	CodeADRIDDuplicate = "adr-id-duplicate"
-	// CodeLearningSlugInvalid marks a learning slug that is empty or fails the
+	// CodeMemorySlugInvalid marks a memory slug that is empty or fails the
 	// grammar.
-	CodeLearningSlugInvalid = "learning-slug-invalid"
-	// CodeLearningFilenameMismatch marks a learning filename that disagrees
+	CodeMemorySlugInvalid = "memory-slug-invalid"
+	// CodeMemoryFilenameMismatch marks a memory filename that disagrees
 	// with its slug.
-	CodeLearningFilenameMismatch = "learning-filename-mismatch"
-	// CodeLearningSlugDuplicate marks a slug more than one learning claims.
-	CodeLearningSlugDuplicate = "learning-slug-duplicate"
-	// CodeLearningTopicInvalid marks a topic that fails the token grammar.
-	CodeLearningTopicInvalid = "learning-topic-invalid"
-	// CodeLearningPromotionDestination marks a promotion state and destination
+	CodeMemoryFilenameMismatch = "memory-filename-mismatch"
+	// CodeMemorySlugDuplicate marks a slug more than one memory claims.
+	CodeMemorySlugDuplicate = "memory-slug-duplicate"
+	// CodeMemoryTopicInvalid marks a topic that fails the token grammar.
+	CodeMemoryTopicInvalid = "memory-topic-invalid"
+	// CodeMemoryPromotionDestination marks a promotion state and destination
 	// that contradict each other.
-	CodeLearningPromotionDestination = "learning-promotion-destination-invalid"
-	// CodeLearningReferenceDangling marks a learning's change reference no
+	CodeMemoryPromotionDestination = "memory-promotion-destination-invalid"
+	// CodeMemoryReferenceDangling marks a memory's change reference no
 	// single supplied record resolves. It is a warning for the same reason the
 	// associative change references are.
-	CodeLearningReferenceDangling = "learning-reference-dangling"
+	CodeMemoryReferenceDangling = "memory-reference-dangling"
 	// CodeRecordUnaccounted marks a supplied path that reached neither a
 	// decoded entity nor an invalid-record finding. It is a defect in this
 	// package, reported rather than swallowed.
@@ -101,7 +101,7 @@ func validate(snap domain.Snapshot) []domain.Finding {
 	var findings []domain.Finding
 	findings = append(findings, validateChanges(snap)...)
 	findings = append(findings, validateADRs(snap)...)
-	findings = append(findings, validateLearnings(snap)...)
+	findings = append(findings, validateMemories(snap)...)
 	findings = append(findings, validateUniqueness(snap)...)
 	findings = append(findings, validateCycles(snap)...)
 	findings = append(findings, domain.ValidateADRGraph(snap)...)
@@ -118,9 +118,9 @@ func adrEntityRef(a domain.ADR) domain.EntityRef {
 	return domain.EntityRef{Kind: domain.EntityADR, ID: int(a.ID()), Slug: a.Slug(), Path: a.Path()}
 }
 
-// learningRef builds the finding subject for a learning record.
-func learningRef(l domain.Learning) domain.EntityRef {
-	return domain.EntityRef{Kind: domain.EntityLearning, Slug: l.Slug(), Path: l.Path()}
+// memoryRef builds the finding subject for a memory record.
+func memoryRef(l domain.Memory) domain.EntityRef {
+	return domain.EntityRef{Kind: domain.EntityMemory, Slug: l.Slug(), Path: l.Path()}
 }
 
 // finding assembles one finding.
@@ -416,9 +416,9 @@ func suppliedKind(snap domain.Snapshot, recordPath string) (domain.EntityKind, b
 			return domain.EntityADR, true
 		}
 	}
-	for _, l := range snap.Learnings() {
+	for _, l := range snap.Memories() {
 		if l.Path() == recordPath {
-			return domain.EntityLearning, true
+			return domain.EntityMemory, true
 		}
 	}
 	return "", false
@@ -447,30 +447,30 @@ func validateADRs(snap domain.Snapshot) []domain.Finding {
 	return findings
 }
 
-// validateLearnings checks learning identity, topics, references, and the
+// validateMemories checks memory identity, topics, references, and the
 // agreement between a promotion state and its destination.
-func validateLearnings(snap domain.Snapshot) []domain.Finding {
+func validateMemories(snap domain.Snapshot) []domain.Finding {
 	var findings []domain.Finding
-	for _, l := range snap.Learnings() {
-		ref := learningRef(l)
+	for _, l := range snap.Memories() {
+		ref := memoryRef(l)
 		if !validToken(l.Slug()) {
-			findings = append(findings, finding(CodeLearningSlugInvalid, domain.SeverityError, ref, "slug",
+			findings = append(findings, finding(CodeMemorySlugInvalid, domain.SeverityError, ref, "slug",
 				map[string]string{"raw": l.Slug()}))
 		}
 		if base := path.Base(l.Path()); base != l.Slug()+".md" {
-			findings = append(findings, finding(CodeLearningFilenameMismatch, domain.SeverityError, ref, "path",
+			findings = append(findings, finding(CodeMemoryFilenameMismatch, domain.SeverityError, ref, "path",
 				map[string]string{"base": base, "slug": l.Slug()}))
 		}
 		for i, topic := range l.Topics() {
 			if !validToken(topic) {
-				findings = append(findings, finding(CodeLearningTopicInvalid, domain.SeverityError, ref, "topics",
+				findings = append(findings, finding(CodeMemoryTopicInvalid, domain.SeverityError, ref, "topics",
 					map[string]string{"raw": topic, "index": strconv.Itoa(i)}))
 			}
 		}
-		findings = append(findings, learningPromotion(l, ref)...)
+		findings = append(findings, memoryPromotion(l, ref)...)
 		for _, id := range l.Changes() {
 			if _, out := snap.Change(id); out != domain.LookupFound {
-				findings = append(findings, danglingReference(CodeLearningReferenceDangling, ref, "changes",
+				findings = append(findings, danglingReference(CodeMemoryReferenceDangling, ref, "changes",
 					domain.EntityRef{Kind: domain.EntityChange, ID: int(id)}, out))
 			}
 		}
@@ -478,17 +478,17 @@ func validateLearnings(snap domain.Snapshot) []domain.Finding {
 	return findings
 }
 
-// learningPromotion checks that a promotion state and its destination agree: a
+// memoryPromotion checks that a promotion state and its destination agree: a
 // promoted finding names where it graduated to, and one that never graduated
 // names nowhere.
-func learningPromotion(l domain.Learning, ref domain.EntityRef) []domain.Finding {
+func memoryPromotion(l domain.Memory, ref domain.EntityRef) []domain.Finding {
 	destination := present(l.PromotedTo())
 	switch {
 	case l.Promotion() == domain.PromotionPromoted && !destination:
-		return []domain.Finding{finding(CodeLearningPromotionDestination, domain.SeverityError, ref, "promoted_to",
+		return []domain.Finding{finding(CodeMemoryPromotionDestination, domain.SeverityError, ref, "promoted_to",
 			map[string]string{"promotion_state": string(l.Promotion())})}
 	case l.Promotion() != domain.PromotionPromoted && destination:
-		return []domain.Finding{finding(CodeLearningPromotionDestination, domain.SeverityWarning, ref, "promoted_to",
+		return []domain.Finding{finding(CodeMemoryPromotionDestination, domain.SeverityWarning, ref, "promoted_to",
 			map[string]string{"promotion_state": string(l.Promotion()), "raw": l.PromotedTo().Value})}
 	}
 	return nil
@@ -529,14 +529,14 @@ func validateUniqueness(snap domain.Snapshot) []domain.Finding {
 				map[string]string{"count": strconv.Itoa(adrIDCounts[a.ID()])}))
 		}
 	}
-	learningSlugs := make(map[string]int)
-	for _, l := range snap.Learnings() {
-		learningSlugs[l.Slug()]++
+	memorySlugs := make(map[string]int)
+	for _, l := range snap.Memories() {
+		memorySlugs[l.Slug()]++
 	}
-	for _, l := range snap.Learnings() {
-		if learningSlugs[l.Slug()] > 1 {
-			findings = append(findings, finding(CodeLearningSlugDuplicate, domain.SeverityError, learningRef(l), "slug",
-				map[string]string{"count": strconv.Itoa(learningSlugs[l.Slug()])}))
+	for _, l := range snap.Memories() {
+		if memorySlugs[l.Slug()] > 1 {
+			findings = append(findings, finding(CodeMemorySlugDuplicate, domain.SeverityError, memoryRef(l), "slug",
+				map[string]string{"count": strconv.Itoa(memorySlugs[l.Slug()])}))
 		}
 	}
 	for _, entry := range snapshotPaths(snap) {
@@ -567,8 +567,8 @@ func snapshotPaths(snap domain.Snapshot) []pathEntry {
 	for _, a := range snap.ADRs() {
 		out = append(out, pathEntry{domain.EntityADR, a.Path()})
 	}
-	for _, l := range snap.Learnings() {
-		out = append(out, pathEntry{domain.EntityLearning, l.Path()})
+	for _, l := range snap.Memories() {
+		out = append(out, pathEntry{domain.EntityMemory, l.Path()})
 	}
 	for _, a := range snap.Artifacts() {
 		out = append(out, pathEntry{domain.EntityArtifact, a.Path()})

@@ -333,8 +333,8 @@ func TestNewADRAccessorsAndCopies(t *testing.T) {
 	}
 }
 
-func TestNewLearningAccessorsAndCopies(t *testing.T) {
-	spec := LearningSpec{
+func TestNewMemoryAccessorsAndCopies(t *testing.T) {
+	spec := MemorySpec{
 		Slug:       "cached-runner-serves-a-mutated-tree",
 		Hook:       "go test caches passes",
 		Topics:     []string{"go", "testing"},
@@ -344,9 +344,9 @@ func TestNewLearningAccessorsAndCopies(t *testing.T) {
 		Promotion:  PromotionCandidate,
 		PromotedTo: OptionalString{State: FieldEmpty},
 		Content:    "always pass -count=1",
-		Path:       "docs/changes/learnings/cached-runner.md",
+		Path:       "docs/changes/memory/cached-runner.md",
 	}
-	l := NewLearning(spec)
+	l := NewMemory(spec)
 
 	if l.Slug() != spec.Slug || l.Hook() != spec.Hook || l.Content() != spec.Content || l.Path() != spec.Path {
 		t.Errorf("scalar accessors mismatch: %q/%q/%q/%q", l.Slug(), l.Hook(), l.Content(), l.Path())
@@ -405,10 +405,10 @@ func TestArtifactAndDerivedKindVocabulary(t *testing.T) {
 		}
 	}
 	views := map[DerivedViewKind]string{
-		DerivedBoard:          "board",
-		DerivedADRIndex:       "adr-index",
-		DerivedLearningsIndex: "learnings-index",
-		DerivedOther:          "other",
+		DerivedBoard:       "board",
+		DerivedADRIndex:    "adr-index",
+		DerivedMemoryIndex: "memory-index",
+		DerivedOther:       "other",
 	}
 	for k, want := range views {
 		if string(k) != want {
@@ -436,14 +436,14 @@ func TestNewRepositoryPolicyDefensiveCopies(t *testing.T) {
 	in := RepositoryPolicy{
 		IntegrationBranch: "docket",
 		ChangeTypes:       []string{"feat", "fix"},
-		LearningsEnabled:  true,
+		MemoryEnabled:     true,
 	}
 	p := NewRepositoryPolicy(in)
 
-	if p.IntegrationBranch != in.IntegrationBranch || p.LearningsEnabled != in.LearningsEnabled {
+	if p.IntegrationBranch != in.IntegrationBranch || p.MemoryEnabled != in.MemoryEnabled {
 		t.Errorf("scalar fields = %q/%v; want %q/%v",
-			p.IntegrationBranch, p.LearningsEnabled,
-			in.IntegrationBranch, in.LearningsEnabled)
+			p.IntegrationBranch, p.MemoryEnabled,
+			in.IntegrationBranch, in.MemoryEnabled)
 	}
 	if !slices.Equal(p.ChangeTypes, []string{"feat", "fix"}) {
 		t.Fatalf("ChangeTypes = %v; want [feat fix]", p.ChangeTypes)

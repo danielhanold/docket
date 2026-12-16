@@ -13,9 +13,9 @@ func testSnapshot() Snapshot {
 			NewADR(ADRSpec{ID: 7, Slug: "seven"}),
 			NewADR(ADRSpec{ID: 2, Slug: "two"}),
 		},
-		Learnings: []Learning{
-			NewLearning(LearningSpec{Slug: "beta"}),
-			NewLearning(LearningSpec{Slug: "alpha"}),
+		Memories: []Memory{
+			NewMemory(MemorySpec{Slug: "beta"}),
+			NewMemory(MemorySpec{Slug: "alpha"}),
 		},
 		Artifacts:    []Artifact{NewArtifact(ArtifactSpec{Path: "a.md"})},
 		DerivedViews: []DerivedView{NewDerivedView(DerivedViewSpec{Path: "BOARD.md"})},
@@ -46,15 +46,15 @@ func TestSnapshotADRLookup(t *testing.T) {
 	}
 }
 
-func TestSnapshotLearningLookup(t *testing.T) {
+func TestSnapshotMemoryLookup(t *testing.T) {
 	s := testSnapshot()
 
-	l, out := s.Learning("alpha")
+	l, out := s.Memory("alpha")
 	if out != LookupFound || l.Slug() != "alpha" {
-		t.Fatalf("Learning(alpha) = %q, %v; want \"alpha\", LookupFound", l.Slug(), out)
+		t.Fatalf("Memory(alpha) = %q, %v; want \"alpha\", LookupFound", l.Slug(), out)
 	}
-	if _, out := s.Learning("nope"); out != LookupAbsent {
-		t.Fatalf("Learning(nope) outcome = %v; want LookupAbsent", out)
+	if _, out := s.Memory("nope"); out != LookupAbsent {
+		t.Fatalf("Memory(nope) outcome = %v; want LookupAbsent", out)
 	}
 }
 
@@ -68,9 +68,9 @@ func TestSnapshotAmbiguousLookups(t *testing.T) {
 			NewADR(ADRSpec{ID: 4, Slug: "first"}),
 			NewADR(ADRSpec{ID: 4, Slug: "second"}),
 		},
-		Learnings: []Learning{
-			NewLearning(LearningSpec{Slug: "dup", Hook: "first"}),
-			NewLearning(LearningSpec{Slug: "dup", Hook: "second"}),
+		Memories: []Memory{
+			NewMemory(MemorySpec{Slug: "dup", Hook: "first"}),
+			NewMemory(MemorySpec{Slug: "dup", Hook: "second"}),
 		},
 	})
 
@@ -80,8 +80,8 @@ func TestSnapshotAmbiguousLookups(t *testing.T) {
 	if a, out := s.ADR(4); out != LookupAmbiguous || a.Slug() != "" {
 		t.Fatalf("ADR(4) = %q, %v; want zero ADR, LookupAmbiguous", a.Slug(), out)
 	}
-	if l, out := s.Learning("dup"); out != LookupAmbiguous || l.Hook() != "" {
-		t.Fatalf("Learning(dup) = %q, %v; want zero Learning, LookupAmbiguous", l.Hook(), out)
+	if l, out := s.Memory("dup"); out != LookupAmbiguous || l.Hook() != "" {
+		t.Fatalf("Memory(dup) = %q, %v; want zero Memory, LookupAmbiguous", l.Hook(), out)
 	}
 
 	// Both duplicates stay in the collection — no winner is picked, nothing is dropped.
@@ -91,8 +91,8 @@ func TestSnapshotAmbiguousLookups(t *testing.T) {
 	if got := s.ADRs(); len(got) != 2 {
 		t.Fatalf("ADRs() length = %d; want 2", len(got))
 	}
-	if got := s.Learnings(); len(got) != 2 {
-		t.Fatalf("Learnings() length = %d; want 2", len(got))
+	if got := s.Memories(); len(got) != 2 {
+		t.Fatalf("Memories() length = %d; want 2", len(got))
 	}
 }
 
@@ -105,8 +105,8 @@ func TestSnapshotCollectionsPreserveInputOrder(t *testing.T) {
 	if got := s.ADRs(); len(got) != 2 || got[0].ID() != 7 || got[1].ID() != 2 {
 		t.Fatalf("ADRs() ids = %v; want authored order [7 2]", got)
 	}
-	if got := s.Learnings(); len(got) != 2 || got[0].Slug() != "beta" || got[1].Slug() != "alpha" {
-		t.Fatalf("Learnings() = %v; want authored order [beta alpha]", got)
+	if got := s.Memories(); len(got) != 2 || got[0].Slug() != "beta" || got[1].Slug() != "alpha" {
+		t.Fatalf("Memories() = %v; want authored order [beta alpha]", got)
 	}
 	if got := s.Artifacts(); len(got) != 1 || got[0].Path() != "a.md" {
 		t.Fatalf("Artifacts() = %v; want [a.md]", got)
@@ -124,7 +124,7 @@ func TestSnapshotAccessorsReturnFreshSlices(t *testing.T) {
 
 	s.Changes()[0] = NewChange(ChangeSpec{ID: 42})
 	s.ADRs()[0] = NewADR(ADRSpec{ID: 42})
-	s.Learnings()[0] = NewLearning(LearningSpec{Slug: "clobbered"})
+	s.Memories()[0] = NewMemory(MemorySpec{Slug: "clobbered"})
 	s.Artifacts()[0] = NewArtifact(ArtifactSpec{Path: "clobbered"})
 	s.DerivedViews()[0] = NewDerivedView(DerivedViewSpec{Path: "clobbered"})
 	s.Policy().ChangeTypes[0] = "clobbered"
@@ -135,8 +135,8 @@ func TestSnapshotAccessorsReturnFreshSlices(t *testing.T) {
 	if got := s.ADRs(); got[0].ID() != 7 {
 		t.Fatalf("ADRs()[0].ID() = %d after caller mutation; want 7", got[0].ID())
 	}
-	if got := s.Learnings(); got[0].Slug() != "beta" {
-		t.Fatalf("Learnings()[0].Slug() = %q after caller mutation; want \"beta\"", got[0].Slug())
+	if got := s.Memories(); got[0].Slug() != "beta" {
+		t.Fatalf("Memories()[0].Slug() = %q after caller mutation; want \"beta\"", got[0].Slug())
 	}
 	if got := s.Artifacts(); got[0].Path() != "a.md" {
 		t.Fatalf("Artifacts()[0].Path() = %q after caller mutation; want \"a.md\"", got[0].Path())
@@ -154,7 +154,7 @@ func TestSnapshotImmutable(t *testing.T) {
 		Policy:       RepositoryPolicy{ChangeTypes: []string{"feat"}},
 		Changes:      []Change{NewChange(ChangeSpec{ID: 1, Slug: "one"})},
 		ADRs:         []ADR{NewADR(ADRSpec{ID: 1, Slug: "adr"})},
-		Learnings:    []Learning{NewLearning(LearningSpec{Slug: "learn"})},
+		Memories:     []Memory{NewMemory(MemorySpec{Slug: "learn"})},
 		Artifacts:    []Artifact{NewArtifact(ArtifactSpec{Path: "a.md"})},
 		DerivedViews: []DerivedView{NewDerivedView(DerivedViewSpec{Path: "BOARD.md"})},
 	}
@@ -162,7 +162,7 @@ func TestSnapshotImmutable(t *testing.T) {
 
 	spec.Changes[0] = NewChange(ChangeSpec{ID: 9, Slug: "mutated"})
 	spec.ADRs[0] = NewADR(ADRSpec{ID: 9, Slug: "mutated"})
-	spec.Learnings[0] = NewLearning(LearningSpec{Slug: "mutated"})
+	spec.Memories[0] = NewMemory(MemorySpec{Slug: "mutated"})
 	spec.Artifacts[0] = NewArtifact(ArtifactSpec{Path: "mutated"})
 	spec.DerivedViews[0] = NewDerivedView(DerivedViewSpec{Path: "mutated"})
 	spec.Policy.ChangeTypes[0] = "mutated"
@@ -173,8 +173,8 @@ func TestSnapshotImmutable(t *testing.T) {
 	if got := s.ADRs(); got[0].Slug() != "adr" {
 		t.Fatalf("ADRs()[0].Slug() = %q after spec mutation; want \"adr\"", got[0].Slug())
 	}
-	if got := s.Learnings(); got[0].Slug() != "learn" {
-		t.Fatalf("Learnings()[0].Slug() = %q after spec mutation; want \"learn\"", got[0].Slug())
+	if got := s.Memories(); got[0].Slug() != "learn" {
+		t.Fatalf("Memories()[0].Slug() = %q after spec mutation; want \"learn\"", got[0].Slug())
 	}
 	if got := s.Artifacts(); got[0].Path() != "a.md" {
 		t.Fatalf("Artifacts()[0].Path() = %q after spec mutation; want \"a.md\"", got[0].Path())

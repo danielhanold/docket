@@ -843,7 +843,7 @@ func TestIntegrationWorkflowRepoGitStatusReaderFullCorpusFromMetadataBranch(t *t
 		"docs/changes/active/0002-beta.md":              changeRecord(2, "beta", "Beta"),
 		"docs/changes/archive/2026-01-01-0003-gamma.md": changeRecord(3, "gamma", "Gamma"),
 		"docs/adrs/0001-first.md":                       "---\nid: 1\nslug: first\ntitle: First\nstatus: Accepted\ndate: 2026-01-02\n---\n\nContext.\n",
-		"docs/changes/learnings/some-lesson.md":         "---\nslug: some-lesson\ntitle: Some lesson\n---\n\nA lesson.\n",
+		"docs/changes/memory/some-lesson.md":            "---\nslug: some-lesson\ntitle: Some lesson\n---\n\nA lesson.\n",
 	})
 
 	client := newGitClient(t)
@@ -880,7 +880,7 @@ func TestIntegrationWorkflowRepoGitStatusReaderFullCorpusFromMetadataBranch(t *t
 		"docs/changes/active/0002-beta.md",
 		"docs/changes/archive/2026-01-01-0003-gamma.md",
 		"docs/adrs/0001-first.md",
-		"docs/changes/learnings/some-lesson.md",
+		"docs/changes/memory/some-lesson.md",
 	} {
 		if _, ok := byPath[want]; !ok {
 			t.Errorf("corpus missing %q; got %v", want, pathsOf(blobs))

@@ -50,7 +50,7 @@ var ProposalHeadings = []string{
 	"## Why", "## What changes", "## Acceptance criteria", "## Out of scope", "## Open questions",
 }
 
-var LearningOwnedHeadings = []string{"## Apply", "## War story"}
+var MemoryOwnedHeadings = []string{"## Apply", "## War story"}
 
 // h2Prefix is the CommonMark ATX H2 lead-in; a top-level section boundary is any
 // column-zero line beginning with it, outside fenced code blocks. "### " and

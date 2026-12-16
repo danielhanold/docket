@@ -21,7 +21,7 @@ const (
 	scPathA4  = "docs/changes/active/0094-a4.md"
 	scPathBad = "docs/changes/active/0077-bad.md"
 	scPathADR = "docs/adrs/0005-x.md"
-	scPathL   = "docs/learnings/some-lesson.md"
+	scPathL   = "docs/memory/some-lesson.md"
 )
 
 // scChange builds one change record at path.
@@ -30,12 +30,12 @@ func scChange(id int, path string) domain.Change {
 }
 
 // scSnapshot builds a snapshot holding exactly the given changes plus one ADR
-// and one learning, so id/slug lookups of every kind have something to find.
+// and one memory, so id/slug lookups of every kind have something to find.
 func scSnapshot(changes ...domain.Change) domain.Snapshot {
 	return domain.NewSnapshot(domain.SnapshotSpec{
-		Changes:   changes,
-		ADRs:      []domain.ADR{domain.NewADR(domain.ADRSpec{ID: 5, Slug: "x", Path: scPathADR})},
-		Learnings: []domain.Learning{domain.NewLearning(domain.LearningSpec{Slug: "some-lesson", Path: scPathL})},
+		Changes:  changes,
+		ADRs:     []domain.ADR{domain.NewADR(domain.ADRSpec{ID: 5, Slug: "x", Path: scPathADR})},
+		Memories: []domain.Memory{domain.NewMemory(domain.MemorySpec{Slug: "some-lesson", Path: scPathL})},
 	})
 }
 
@@ -181,19 +181,19 @@ func TestFindingPaths(t *testing.T) {
 		{"id-only cycle resolves every member", scCycle(91, 20), []gitcli.RepoPath{scPathB, scPathA1}, true},
 		{"adr id resolves", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityADR, ID: 5}},
 			[]gitcli.RepoPath{scPathADR}, true},
-		{"learning slug resolves", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityLearning, Slug: "some-lesson"}},
+		{"memory slug resolves", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityMemory, Slug: "some-lesson"}},
 			[]gitcli.RepoPath{scPathL}, true},
 		// An absent id names no record, so it contributes no path; the finding
 		// still anchors on its path-bearing Entity.
 		{"absent related member contributes no path", scDangling(91, scPathA1, 50, "absent"), []gitcli.RepoPath{scPathA1}, true},
 		{"absent related adr contributes no path", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
 			Related: []domain.EntityRef{{Kind: domain.EntityADR, ID: 6}}}, []gitcli.RepoPath{scPathA1}, true},
-		{"absent related learning contributes no path", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
-			Related: []domain.EntityRef{{Kind: domain.EntityLearning, Slug: "nope"}}}, []gitcli.RepoPath{scPathA1}, true},
+		{"absent related memory contributes no path", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
+			Related: []domain.EntityRef{{Kind: domain.EntityMemory, Slug: "nope"}}}, []gitcli.RepoPath{scPathA1}, true},
 		// A finding anchored to no record at all cannot be proven unrelated.
 		{"absent entity id fails", domain.Finding{Code: "c", Entity: scChangeID(50)}, nil, false},
 		{"absent adr fails", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityADR, ID: 6}}, nil, false},
-		{"absent learning fails", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityLearning, Slug: "nope"}}, nil, false},
+		{"absent memory fails", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityMemory, Slug: "nope"}}, nil, false},
 		{"every member absent fails", domain.Finding{Code: "c", Entity: scChangeID(50), Related: []domain.EntityRef{scChangeID(51)}}, nil, false},
 		{"kind-only entity fails", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityChange}}, nil, false},
 		// A malformed ref beside a path-bearing Entity still fails closed.
@@ -203,8 +203,8 @@ func TestFindingPaths(t *testing.T) {
 			Related: []domain.EntityRef{scChangeID(0)}}, nil, false},
 		{"negative related adr id fails", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
 			Related: []domain.EntityRef{{Kind: domain.EntityADR, ID: -1}}}, nil, false},
-		{"slugless related learning fails", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
-			Related: []domain.EntityRef{{Kind: domain.EntityLearning}}}, nil, false},
+		{"slugless related memory fails", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
+			Related: []domain.EntityRef{{Kind: domain.EntityMemory}}}, nil, false},
 		{"pathless repository related member fails", domain.Finding{Code: "c", Entity: scPathRef(91, scPathA1),
 			Related: []domain.EntityRef{{Kind: domain.EntityRepo}}}, nil, false},
 		{"repository entity without a path fails", domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityRepo}}, nil, false},
@@ -230,21 +230,21 @@ func TestFindingPaths(t *testing.T) {
 			t.Fatalf("paths = %v ok = %v, want B plus both carriers of 91", got, ok)
 		}
 	})
-	t.Run("ambiguous adr and learning resolve to every carrier", func(t *testing.T) {
-		const adr2, l2 = "docs/adrs/0005-y.md", "docs/learnings/some-lesson-2.md"
+	t.Run("ambiguous adr and memory resolve to every carrier", func(t *testing.T) {
+		const adr2, l2 = "docs/adrs/0005-y.md", "docs/memory/some-lesson-2.md"
 		dup := scState(domain.NewSnapshot(domain.SnapshotSpec{
 			ADRs: []domain.ADR{domain.NewADR(domain.ADRSpec{ID: 5, Slug: "x", Path: scPathADR}),
 				domain.NewADR(domain.ADRSpec{ID: 5, Slug: "y", Path: adr2})},
-			Learnings: []domain.Learning{domain.NewLearning(domain.LearningSpec{Slug: "some-lesson", Path: scPathL}),
-				domain.NewLearning(domain.LearningSpec{Slug: "some-lesson", Path: l2})},
+			Memories: []domain.Memory{domain.NewMemory(domain.MemorySpec{Slug: "some-lesson", Path: scPathL}),
+				domain.NewMemory(domain.MemorySpec{Slug: "some-lesson", Path: l2})},
 		}), scBlobs())
 		f := domain.Finding{Code: "c", Entity: domain.EntityRef{Kind: domain.EntityADR, ID: 5},
-			Related: []domain.EntityRef{{Kind: domain.EntityLearning, Slug: "some-lesson"}}}
+			Related: []domain.EntityRef{{Kind: domain.EntityMemory, Slug: "some-lesson"}}}
 		got, ok := findingPaths(f, dup)
 		want := []gitcli.RepoPath{scPathADR, adr2, scPathL, l2}
 		slices.Sort(want)
 		if !ok || !slices.Equal(got, want) {
-			t.Fatalf("paths = %v ok = %v, want every ADR and learning carrier %v", got, ok, want)
+			t.Fatalf("paths = %v ok = %v, want every ADR and memory carrier %v", got, ok, want)
 		}
 	})
 	t.Run("ambiguous carrier with no path fails", func(t *testing.T) {

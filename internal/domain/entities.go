@@ -327,8 +327,8 @@ func (a ADR) Path() string { return a.spec.Path }
 // ContentID returns the opaque content identity supplied by the decoder.
 func (a ADR) ContentID() string { return a.spec.ContentID }
 
-// LearningSpec is the mutable input shape for NewLearning.
-type LearningSpec struct {
+// MemorySpec is the mutable input shape for NewMemory.
+type MemorySpec struct {
 	Slug       string
 	Hook       string
 	Topics     []string
@@ -341,47 +341,47 @@ type LearningSpec struct {
 	Path       string
 }
 
-// Learning is an immutable learnings-ledger entry.
-type Learning struct {
-	spec LearningSpec
+// Memory is an immutable docket memory record.
+type Memory struct {
+	spec MemorySpec
 }
 
-// NewLearning returns an immutable Learning holding a deep copy of s.
-func NewLearning(s LearningSpec) Learning {
+// NewMemory returns an immutable Memory holding a deep copy of s.
+func NewMemory(s MemorySpec) Memory {
 	s.Topics = slices.Clone(s.Topics)
 	s.Changes = slices.Clone(s.Changes)
-	return Learning{spec: s}
+	return Memory{spec: s}
 }
 
-// Slug returns the learning's slug.
-func (l Learning) Slug() string { return l.spec.Slug }
+// Slug returns the memory's slug.
+func (l Memory) Slug() string { return l.spec.Slug }
 
-// Hook returns the learning's one-line hook.
-func (l Learning) Hook() string { return l.spec.Hook }
+// Hook returns the memory's one-line hook.
+func (l Memory) Hook() string { return l.spec.Hook }
 
-// Topics returns a fresh copy of the learning's topics.
-func (l Learning) Topics() []string { return slices.Clone(l.spec.Topics) }
+// Topics returns a fresh copy of the memory's topics.
+func (l Memory) Topics() []string { return slices.Clone(l.spec.Topics) }
 
 // Changes returns a fresh copy of the related change IDs.
-func (l Learning) Changes() []ChangeID { return slices.Clone(l.spec.Changes) }
+func (l Memory) Changes() []ChangeID { return slices.Clone(l.spec.Changes) }
 
 // Created returns the optional creation date.
-func (l Learning) Created() OptionalTime { return l.spec.Created }
+func (l Memory) Created() OptionalTime { return l.spec.Created }
 
 // Updated returns the optional update date.
-func (l Learning) Updated() OptionalTime { return l.spec.Updated }
+func (l Memory) Updated() OptionalTime { return l.spec.Updated }
 
-// Promotion returns the learning's promotion state.
-func (l Learning) Promotion() PromotionState { return l.spec.Promotion }
+// Promotion returns the memory's promotion state.
+func (l Memory) Promotion() PromotionState { return l.spec.Promotion }
 
 // PromotedTo returns the optional promotion destination.
-func (l Learning) PromotedTo() OptionalString { return l.spec.PromotedTo }
+func (l Memory) PromotedTo() OptionalString { return l.spec.PromotedTo }
 
-// Content returns the learning's authored body.
-func (l Learning) Content() string { return l.spec.Content }
+// Content returns the memory's authored body.
+func (l Memory) Content() string { return l.spec.Content }
 
 // Path returns the record's repository-relative path.
-func (l Learning) Path() string { return l.spec.Path }
+func (l Memory) Path() string { return l.spec.Path }
 
 // ArtifactKind names the role an authored Markdown artifact plays.
 type ArtifactKind string
@@ -431,10 +431,10 @@ type DerivedViewKind string
 
 // The closed set of derived view kinds.
 const (
-	DerivedBoard          DerivedViewKind = "board"
-	DerivedADRIndex       DerivedViewKind = "adr-index"
-	DerivedLearningsIndex DerivedViewKind = "learnings-index"
-	DerivedOther          DerivedViewKind = "other"
+	DerivedBoard       DerivedViewKind = "board"
+	DerivedADRIndex    DerivedViewKind = "adr-index"
+	DerivedMemoryIndex DerivedViewKind = "memory-index"
+	DerivedOther       DerivedViewKind = "other"
 )
 
 // DerivedViewSpec is the mutable input shape for NewDerivedView.
@@ -463,7 +463,7 @@ func (d DerivedView) Kind() DerivedViewKind { return d.spec.Kind }
 type RepositoryPolicy struct {
 	IntegrationBranch string
 	ChangeTypes       []string
-	LearningsEnabled  bool
+	MemoryEnabled     bool
 }
 
 // NewRepositoryPolicy returns a deep copy of p, so neither the caller's slice

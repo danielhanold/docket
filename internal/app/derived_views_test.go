@@ -283,7 +283,7 @@ func TestBoardUnrenderableDerivesAbsentChangeRecords(t *testing.T) {
 			"docs/changes/active/0099-broken.md":           []byte("---\nid: 99\n"),
 			"docs/changes/archive/2026-01-01-0042-gone.md": []byte("undecodable"),
 			"docs/adrs/0001-broken.md":                     []byte("---\n"),
-			"docs/changes/learnings/broken.md":             []byte("---\n"),
+			"docs/changes/memory/broken.md":                []byte("---\n"),
 		},
 	}
 	got := boardUnrenderable(st, "docs/changes")

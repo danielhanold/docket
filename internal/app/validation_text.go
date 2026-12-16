@@ -70,7 +70,7 @@ func subjectOf(e domain.EntityRef) string {
 			return fmt.Sprintf("ADR %04d", e.ID)
 		}
 		return unnumbered("ADR", e.Path)
-	case domain.EntityLearning:
+	case domain.EntityMemory:
 		if e.Slug != "" {
 			return "The learning `" + e.Slug + "`"
 		}
@@ -200,7 +200,7 @@ func suppliedAsNoun(kind string) string {
 		return "a change record"
 	case domain.EntityADR:
 		return "an ADR record"
-	case domain.EntityLearning:
+	case domain.EntityMemory:
 		return "a learning record"
 	case domain.EntityDerived:
 		return "a generated file such as the board"
@@ -385,7 +385,7 @@ var validationTexts = map[string]validationExplainer{
 			Remedy:  handEdit(f, loc, "set `status:` to `Accepted`, `Deprecated`, `Superseded by ADR-NNNN`, or `Reversed by ADR-NNNN`"),
 		}
 	},
-	repository.CodeLearningPromotionUnknown: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
+	repository.CodeMemoryPromotionUnknown: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		return findingText{
 			Message: fmt.Sprintf("%s has %s, which isn't a promotion state.", subjectOf(f.Entity), fieldValue("promotion_state", f.Detail["raw"])),
 			Impact:  "docket can't tell whether the learning was promoted, so the learnings index can't place it.",
@@ -400,7 +400,7 @@ var validationTexts = map[string]validationExplainer{
 		"docket names the change's branch after its slug, so it refuses to claim this change for building."),
 	repository.CodeADRSlugInvalid: slugInvalid(
 		"The ADR's file name and links can't be built from its slug."),
-	repository.CodeLearningSlugInvalid: slugInvalid(
+	repository.CodeMemorySlugInvalid: slugInvalid(
 		"The learnings index can't link the learning by its slug."),
 	repository.CodeChangeStatusUnknown: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		msg := fmt.Sprintf("%s has `status: %s`, which isn't a change status.", subjectOf(f.Entity), f.Detail["raw"])
@@ -433,7 +433,7 @@ var validationTexts = map[string]validationExplainer{
 		"docket can't tell these changes apart, so every command that names this number refuses."),
 	repository.CodeADRIDDuplicate: numberDuplicate("number", "id",
 		"docket can't tell them apart, so references to this one are ambiguous."),
-	repository.CodeLearningSlugDuplicate: numberDuplicate("slug", "slug",
+	repository.CodeMemorySlugDuplicate: numberDuplicate("slug", "slug",
 		"docket can't tell them apart, so references to this one are ambiguous."),
 	repository.CodeChangeSlugDuplicate: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		n := countOthers(f)
@@ -538,7 +538,7 @@ var validationTexts = map[string]validationExplainer{
 			Remedy:  handEdit(f, loc, "point `"+f.Field+":` at the right file, or clear it"),
 		}
 	},
-	repository.CodeLearningFilenameMismatch: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
+	repository.CodeMemoryFilenameMismatch: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		slug := f.Detail["slug"]
 		return findingText{
 			Message: fmt.Sprintf("The learning file `%s` doesn't match its %s.", f.Detail["base"], fieldValue("slug", slug)),
@@ -546,14 +546,14 @@ var validationTexts = map[string]validationExplainer{
 			Remedy:  handEdit(f, loc, "rename the file to `"+slug+".md` or fix `slug:` to match the file name"),
 		}
 	},
-	repository.CodeLearningTopicInvalid: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
+	repository.CodeMemoryTopicInvalid: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		return findingText{
 			Message: fmt.Sprintf("%s lists a topic, %s, which isn't %s.", subjectOf(f.Entity), rawValue(f.Detail["raw"]), slugRule),
 			Impact:  "The learnings index can't group the learning under that topic.",
 			Remedy:  handEdit(f, loc, "fix or remove that entry in `topics:`"),
 		}
 	},
-	repository.CodeLearningPromotionDestination: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
+	repository.CodeMemoryPromotionDestination: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		if f.Severity == domain.SeverityError {
 			return findingText{
 				Message: fmt.Sprintf("%s is marked promoted, but `promoted_to:` is empty.", subjectOf(f.Entity)),
@@ -571,7 +571,7 @@ var validationTexts = map[string]validationExplainer{
 			Remedy:  handEdit(f, loc, "clear `promoted_to:`, or set `promotion_state: promoted` if it really was promoted"),
 		}
 	},
-	repository.CodeLearningReferenceDangling: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
+	repository.CodeMemoryReferenceDangling: func(f domain.Finding, loc reposetup.RecordLocator) findingText {
 		target := refName(relatedTarget(f))
 		return findingText{
 			Message: fmt.Sprintf("%s lists %s under `%s`, %s.", subjectOf(f.Entity), target, f.Field, missingTarget(f, target)),

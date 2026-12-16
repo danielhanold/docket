@@ -52,9 +52,9 @@ func cleanLegacyFiles() map[string]string {
 		"docs/changes/archive/2026-01-02-0003-archived-change.md": migArchivedRecord(3, "archived-change", "done", ""),
 		// Learnings dir present as a stray (an authored learning would add its own
 		// filename grammar; the whole prefix is copied either way).
-		"docs/changes/learnings/notes.txt": "loss-preserved learnings note\n",
-		"docs/changes/BOARD.md":            "# Board\n\nlegacy board content\n",
-		"docs/changes/README.md":           "# Changes\n\nlegacy entry-point readme\n",
+		"docs/changes/memory/notes.txt": "loss-preserved learnings note\n",
+		"docs/changes/BOARD.md":         "# Board\n\nlegacy board content\n",
+		"docs/changes/README.md":        "# Changes\n\nlegacy entry-point readme\n",
 		// ADR ledger (copied and validated).
 		"docs/adrs/0001-first-decision.md": "---\nid: 1\nslug: first-decision\nstatus: Accepted\ntitle: First decision\n---\nContext.\n",
 		// Specs (copied; no config key — the convention constant).
@@ -164,7 +164,7 @@ func TestIntegrationRepoMigrationExactCopyAndRemovalSets(t *testing.T) {
 		"docs/changes/active/0001-first-change.md",
 		"docs/changes/active/stray-note.txt",
 		"docs/changes/archive/2026-01-02-0003-archived-change.md",
-		"docs/changes/learnings/notes.txt",
+		"docs/changes/memory/notes.txt",
 		"docs/changes/BOARD.md",
 		"docs/changes/README.md",
 		"docs/adrs/0001-first-decision.md",

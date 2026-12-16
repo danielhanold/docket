@@ -23,14 +23,14 @@ type EntityKind string
 const (
 	EntityChange   EntityKind = "change"
 	EntityADR      EntityKind = "adr"
-	EntityLearning EntityKind = "learning"
+	EntityMemory   EntityKind = "memory"
 	EntityArtifact EntityKind = "artifact"
 	EntityDerived  EntityKind = "derived-view"
 	EntityRepo     EntityKind = "repository"
 )
 
 // EntityRef identifies the subject of a finding. ID is 0 when the entity's
-// identity is non-numeric (learnings, artifacts, the repository itself); Slug
+// identity is non-numeric (memories, artifacts, the repository itself); Slug
 // and Path are empty when they do not apply.
 type EntityRef struct {
 	Kind EntityKind

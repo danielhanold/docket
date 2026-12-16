@@ -590,7 +590,7 @@ func TestDecodeADRStatus(t *testing.T) {
 	}
 }
 
-const happyLearning = `---
+const happyMemory = `---
 slug: adr-update-delivery
 hook: "Deliver an ADR body update atomically."
 topics: [adr, publishing, git]
@@ -606,45 +606,45 @@ promoted_to:
 Body content.
 `
 
-func TestDecodeLearningHappyPath(t *testing.T) {
-	learning, findings := decodeLearning(input(t, KindLearning, LocationLedger,
-		"docs/changes/learnings/adr-update-delivery.md", happyLearning))
+func TestDecodeMemoryHappyPath(t *testing.T) {
+	memory, findings := decodeMemory(input(t, KindMemory, LocationLedger,
+		"docs/changes/memory/adr-update-delivery.md", happyMemory))
 	if len(findings) != 0 {
 		t.Fatalf("unexpected findings: %v", findingCodes(findings))
 	}
-	if learning.Slug() != "adr-update-delivery" {
-		t.Errorf("Slug = %q", learning.Slug())
+	if memory.Slug() != "adr-update-delivery" {
+		t.Errorf("Slug = %q", memory.Slug())
 	}
-	if learning.Hook() != "Deliver an ADR body update atomically." {
-		t.Errorf("Hook = %q", learning.Hook())
+	if memory.Hook() != "Deliver an ADR body update atomically." {
+		t.Errorf("Hook = %q", memory.Hook())
 	}
-	if got := learning.Topics(); len(got) != 3 || got[0] != "adr" || got[2] != "git" {
+	if got := memory.Topics(); len(got) != 3 || got[0] != "adr" || got[2] != "git" {
 		t.Errorf("Topics = %v", got)
 	}
-	if got := learning.Changes(); len(got) != 3 || got[0] != 17 || got[1] != 74 || got[2] != 18 {
+	if got := memory.Changes(); len(got) != 3 || got[0] != 17 || got[1] != 74 || got[2] != 18 {
 		t.Errorf("Changes = %v, want authored order", got)
 	}
-	if got := learning.Created(); got.State != domain.FieldPresent || got.Raw != "2026-06-17" {
+	if got := memory.Created(); got.State != domain.FieldPresent || got.Raw != "2026-06-17" {
 		t.Errorf("Created = %+v", got)
 	}
-	if got := learning.Updated(); got.State != domain.FieldPresent || got.Raw != "2026-07-28" {
+	if got := memory.Updated(); got.State != domain.FieldPresent || got.Raw != "2026-07-28" {
 		t.Errorf("Updated = %+v", got)
 	}
-	if learning.Promotion() != domain.PromotionRetained {
-		t.Errorf("Promotion = %q", learning.Promotion())
+	if memory.Promotion() != domain.PromotionRetained {
+		t.Errorf("Promotion = %q", memory.Promotion())
 	}
-	if got := learning.PromotedTo(); got.State != domain.FieldEmpty {
+	if got := memory.PromotedTo(); got.State != domain.FieldEmpty {
 		t.Errorf("PromotedTo = %+v", got)
 	}
-	if want := "\n## Apply\n\nBody content.\n"; learning.Content() != want {
-		t.Errorf("Content = %q, want %q", learning.Content(), want)
+	if want := "\n## Apply\n\nBody content.\n"; memory.Content() != want {
+		t.Errorf("Content = %q, want %q", memory.Content(), want)
 	}
-	if learning.Path() != "docs/changes/learnings/adr-update-delivery.md" {
-		t.Errorf("Path = %q", learning.Path())
+	if memory.Path() != "docs/changes/memory/adr-update-delivery.md" {
+		t.Errorf("Path = %q", memory.Path())
 	}
 }
 
-func TestDecodeLearningPromotionState(t *testing.T) {
+func TestDecodeMemoryPromotionState(t *testing.T) {
 	tests := []struct {
 		name        string
 		line        string
@@ -661,12 +661,12 @@ func TestDecodeLearningPromotionState(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			source := "---\nslug: l\n" + tc.line + "---\n\nbody\n"
-			learning, findings := decodeLearning(input(t, KindLearning, LocationLedger, "docs/changes/learnings/l.md", source))
-			if learning.Promotion() != tc.want {
-				t.Errorf("Promotion = %q, want %q", learning.Promotion(), tc.want)
+			memory, findings := decodeMemory(input(t, KindMemory, LocationLedger, "docs/changes/memory/l.md", source))
+			if memory.Promotion() != tc.want {
+				t.Errorf("Promotion = %q, want %q", memory.Promotion(), tc.want)
 			}
-			if got := hasFinding(findings, CodeLearningPromotionUnknown, "promotion_state"); got != tc.wantFinding {
-				t.Errorf("learning-promotion-unknown = %v, want %v", got, tc.wantFinding)
+			if got := hasFinding(findings, CodeMemoryPromotionUnknown, "promotion_state"); got != tc.wantFinding {
+				t.Errorf("memory-promotion-unknown = %v, want %v", got, tc.wantFinding)
 			}
 		})
 	}
@@ -721,7 +721,7 @@ func TestDecodeDerivedView(t *testing.T) {
 	}{
 		{"docs/changes/BOARD.md", domain.DerivedBoard},
 		{"docs/adrs/README.md", domain.DerivedADRIndex},
-		{"docs/changes/LEARNINGS.md", domain.DerivedLearningsIndex},
+		{"docs/changes/memory/README.md", domain.DerivedMemoryIndex},
 		{"docs/changes/README.md", domain.DerivedOther},
 	}
 	for _, tc := range tests {
@@ -1102,5 +1102,29 @@ func TestDecodeIgnoresRetiredIssueKey(t *testing.T) {
 		if wire.Field(i).Tag.Get("yaml") == "issue" {
 			t.Errorf("changeWire.%s still decodes issue:", wire.Field(i).Name)
 		}
+	}
+}
+
+// TestDerivedKindByPathMemory pins the memory index classification: the
+// README.md inside the memory directory is the memory index, while the old
+// LEARNINGS.md stub and the old learnings directory's README are no longer a
+// known derived view.
+func TestDerivedKindByPathMemory(t *testing.T) {
+	cases := []struct {
+		path string
+		want domain.DerivedViewKind
+	}{
+		{"docs/changes/memory/README.md", domain.DerivedMemoryIndex},
+		{"docs/changes/LEARNINGS.md", domain.DerivedOther},
+		{"docs/changes/learnings/README.md", domain.DerivedOther},
+		{"docs/changes/BOARD.md", domain.DerivedBoard},
+	}
+	for _, c := range cases {
+		if got := derivedKindByPath(c.path); got != c.want {
+			t.Errorf("derivedKindByPath(%q) = %q, want %q", c.path, got, c.want)
+		}
+	}
+	if got := string(domain.DerivedMemoryIndex); got != "memory-index" {
+		t.Errorf("DerivedMemoryIndex = %q, want %q", got, "memory-index")
 	}
 }

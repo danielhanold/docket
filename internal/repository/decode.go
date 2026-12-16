@@ -29,8 +29,8 @@ const (
 	CodeChangeTypeInvalid = "change-type-invalid"
 	// CodeADRStatusUnparseable marks an ADR status outside the four spellings.
 	CodeADRStatusUnparseable = "adr-status-unparseable"
-	// CodeLearningPromotionUnknown marks an unrecognized promotion state.
-	CodeLearningPromotionUnknown = "learning-promotion-unknown"
+	// CodeMemoryPromotionUnknown marks an unrecognized promotion state.
+	CodeMemoryPromotionUnknown = "memory-promotion-unknown"
 	// CodeTicketLinkInvalid marks a change carrying some ticket field but not
 	// a complete, valid ticket link; the change reads as not linked. A warning
 	// only: a bad hand-edited ticket set never invalidates the record.
@@ -151,8 +151,8 @@ type adrWire struct {
 	Change     scalar     `yaml:"change"`
 }
 
-// learningWire is a learnings-ledger finding's frontmatter as written.
-type learningWire struct {
+// memoryWire is a memory's frontmatter as written.
+type memoryWire struct {
 	Slug       scalar     `yaml:"slug"`
 	Hook       scalar     `yaml:"hook"`
 	Topics     scalarList `yaml:"topics"`
@@ -702,15 +702,15 @@ func decodeADR(in InputDocument) (domain.ADR, []domain.Finding) {
 	return domain.NewADR(spec), d.findings
 }
 
-// decodeLearning converts one learnings-ledger finding. An absent or valueless
+// decodeMemory converts one memory. An absent or valueless
 // promotion state is the legacy-missing spelling and resolves to retained.
-func decodeLearning(in InputDocument) (domain.Learning, []domain.Finding) {
-	var wire learningWire
-	d, ok := newDecoder(in, domain.EntityLearning, &wire)
+func decodeMemory(in InputDocument) (domain.Memory, []domain.Finding) {
+	var wire memoryWire
+	d, ok := newDecoder(in, domain.EntityMemory, &wire)
 
-	spec := domain.LearningSpec{Path: in.Path}
+	spec := domain.MemorySpec{Path: in.Path}
 	if !ok {
-		return domain.NewLearning(spec), d.findings
+		return domain.NewMemory(spec), d.findings
 	}
 
 	spec.Slug = d.text("slug", wire.Slug)
@@ -725,14 +725,14 @@ func decodeLearning(in InputDocument) (domain.Learning, []domain.Finding) {
 	if parsed, parsedOK := domain.ParsePromotionState(raw); parsedOK {
 		spec.Promotion = parsed
 	} else {
-		d.report(CodeLearningPromotionUnknown, "promotion_state", domain.SeverityError,
+		d.report(CodeMemoryPromotionUnknown, "promotion_state", domain.SeverityError,
 			map[string]string{"raw": raw})
 	}
 
 	spec.PromotedTo = d.optionalString("promoted_to", wire.PromotedTo)
 	spec.Content = body(in.Document)
 
-	return domain.NewLearning(spec), d.findings
+	return domain.NewMemory(spec), d.findings
 }
 
 // artifactKindByPath classifies an authored artifact by the directory it sits
@@ -775,12 +775,10 @@ func derivedKindByPath(recordPath string) domain.DerivedViewKind {
 	switch {
 	case base == "BOARD.md":
 		return domain.DerivedBoard
-	case base == "LEARNINGS.md":
-		return domain.DerivedLearningsIndex
 	case base == "README.md" && path.Base(dir) == "adrs":
 		return domain.DerivedADRIndex
-	case base == "README.md" && path.Base(dir) == "learnings":
-		return domain.DerivedLearningsIndex
+	case base == "README.md" && path.Base(dir) == "memory":
+		return domain.DerivedMemoryIndex
 	}
 	return domain.DerivedOther
 }

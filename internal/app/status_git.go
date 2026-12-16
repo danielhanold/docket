@@ -74,8 +74,8 @@ func (r *gitStatusReader) PinContext(ctx context.Context, repoDir string) (Statu
 }
 
 // ReadCorpus lists and reads every configured record from the pinned metadata
-// source: active and archived changes, ADRs, and — when enabled — learnings.
-// Classification is by directory prefix; derived index views (README/LEARNINGS)
+// source: active and archived changes, ADRs, and — when enabled — memories.
+// Classification is by directory prefix; derived index views (README/BOARD)
 // are not records and are skipped. Every returned blob carries the exact bytes
 // and object id of the pinned revision.
 func (r *gitStatusReader) ReadCorpus(ctx context.Context, pin StatusPin) ([]StatusBlob, error) {
@@ -232,8 +232,8 @@ func sourceRevision(pin StatusPin, source string) (string, error) {
 
 // corpusPrefixes are the tree prefixes ReadCorpus scopes its listing to,
 // derived from the resolved directory settings: the active and archive change
-// subdirectories, the ADRs directory, and — when learnings are enabled — the
-// learnings subdirectory.
+// subdirectories, the ADRs directory, and — when docket memory is enabled — the
+// memory subdirectory.
 func corpusPrefixes(eff config.Effective) []gitcli.RepoPath {
 	changes := eff.ChangesDir.Value
 	prefixes := []gitcli.RepoPath{
@@ -242,7 +242,7 @@ func corpusPrefixes(eff config.Effective) []gitcli.RepoPath {
 		gitcli.RepoPath(path.Clean(eff.ADRsDir.Value)),
 	}
 	if eff.Memory.Enabled.Value {
-		prefixes = append(prefixes, gitcli.RepoPath(path.Join(changes, "learnings")))
+		prefixes = append(prefixes, gitcli.RepoPath(path.Join(changes, "memory")))
 	}
 	return prefixes
 }
@@ -250,7 +250,7 @@ func corpusPrefixes(eff config.Effective) []gitcli.RepoPath {
 // classifyCorpusPath maps a repository-relative path to the record kind and
 // location a composer would declare for it, keyed on the configured directory
 // prefixes. Only Markdown records classify; a derived index view under the ADR
-// or learnings directory is skipped so it never masquerades as a record.
+// or memory directory is skipped so it never masquerades as a record.
 func classifyCorpusPath(eff config.Effective, p string) (repository.RecordKind, repository.RecordLocation, bool) {
 	if !strings.HasSuffix(p, ".md") {
 		return "", "", false
@@ -258,7 +258,7 @@ func classifyCorpusPath(eff config.Effective, p string) (repository.RecordKind, 
 	changes := eff.ChangesDir.Value
 	activePfx := path.Join(changes, "active") + "/"
 	archivePfx := path.Join(changes, "archive") + "/"
-	learnPfx := path.Join(changes, "learnings") + "/"
+	memoryPfx := path.Join(changes, "memory") + "/"
 	adrsPfx := path.Clean(eff.ADRsDir.Value) + "/"
 
 	switch {
@@ -266,11 +266,11 @@ func classifyCorpusPath(eff config.Effective, p string) (repository.RecordKind, 
 		return repository.KindChange, repository.LocationActive, true
 	case strings.HasPrefix(p, archivePfx):
 		return repository.KindChange, repository.LocationArchive, true
-	case eff.Memory.Enabled.Value && strings.HasPrefix(p, learnPfx):
+	case eff.Memory.Enabled.Value && strings.HasPrefix(p, memoryPfx):
 		if isDerivedIndex(path.Base(p)) {
 			return "", "", false
 		}
-		return repository.KindLearning, repository.LocationLedger, true
+		return repository.KindMemory, repository.LocationLedger, true
 	case strings.HasPrefix(p, adrsPfx):
 		if isDerivedIndex(path.Base(p)) {
 			return "", "", false
@@ -284,7 +284,7 @@ func classifyCorpusPath(eff config.Effective, p string) (repository.RecordKind, 
 // than an authored record.
 func isDerivedIndex(base string) bool {
 	switch base {
-	case "README.md", "LEARNINGS.md", "BOARD.md":
+	case "README.md", "BOARD.md":
 		return true
 	}
 	return false

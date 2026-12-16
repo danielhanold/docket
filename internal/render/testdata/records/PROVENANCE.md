@@ -1,7 +1,7 @@
 # Provenance — canonical new-record goldens (change 0312, task 2)
 
 These three goldens are the **canonical v1 shapes** emitted by
-`internal/render`'s `ChangeRecord`, `LearningRecord`, and `ADRRecord`
+`internal/render`'s `ChangeRecord`, `MemoryRecord`, and `ADRRecord`
 serializers. They are **hand-authored**, not copied from any live record, and
 they are a historical snapshot under docket's frozen-golden contract: they must
 **not** silently track the source templates below. If a template changes, this
@@ -17,10 +17,10 @@ Go shape should change, and updates the golden and its serializer together.
   `## Artifacts` (with an empty `docket:artifacts` managed block, exact marker
   spelling from `internal/document/markers.go`), `## Why`, `## What changes`,
   and `## Out of scope`.
-- `learning.golden.md` mirrors the live findings under
-  `docs/changes/learnings/` on the `docket` branch (e.g.
+- `memory.golden.md` mirrors the live memories under
+  `docs/changes/memory/` on the `docket` branch (e.g.
   `cached-runner-serves-a-mutated-tree.md`), with `promotion_state: retained`
-  and an empty `promoted_to:` (a freshly recorded finding, not yet triaged).
+  and an empty `promoted_to:` (a freshly recorded memory, not yet triaged).
 - `adr.golden.md` mirrors `skills/docket-adr/adr-template.md` and the live
   `docs/adrs/*.md`, adding the `## Alternatives considered` body section that
   the canonical v1 ADR carries.

@@ -15,7 +15,7 @@ func sampleFindings() []Finding {
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityChange, ID: 1, Slug: "a-slug"}},
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityChange, ID: 1, Slug: "a-slug", Path: "z.md"}},
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityRepo}, Field: "root"},
-		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityLearning, Slug: "l"}},
+		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityMemory, Slug: "l"}},
 	}
 }
 
@@ -40,7 +40,7 @@ func TestReportSortDeterministic(t *testing.T) {
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityChange, ID: 1, Slug: "a-slug"}},
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityChange, ID: 1, Slug: "a-slug", Path: "z.md"}},
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityChange, ID: 1, Slug: "b-slug"}},
-		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityLearning, Slug: "l"}},
+		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityMemory, Slug: "l"}},
 		{Code: "a-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityRepo}, Field: "root"},
 		{Code: "b-code", Severity: SeverityWarning, Entity: EntityRef{Kind: EntityChange, ID: 2}, Field: "status"},
 	}

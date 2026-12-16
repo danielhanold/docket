@@ -207,7 +207,7 @@ func (a ADRStatus) String() string {
 	return string(a.Kind)
 }
 
-// PromotionState is a learning's promotion state, drawn from a closed set.
+// PromotionState is a memory's promotion state, drawn from a closed set.
 type PromotionState string
 
 // The closed set of promotion states.
@@ -251,7 +251,7 @@ func ValidTypeToken(s string) bool {
 // ValidSlugToken reports whether s matches the shared record-slug grammar —
 // lowercase alphanumerics in hyphen-separated runs, with no leading, trailing,
 // or doubled hyphen. It is the single rule every slug-shaped identifier is
-// held to: change, ADR, and learning slugs, and the repository layer's
+// held to: change, ADR, and memory slugs, and the repository layer's
 // validToken defers to it rather than restating the grammar.
 func ValidSlugToken(s string) bool {
 	if s == "" {

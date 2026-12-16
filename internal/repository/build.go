@@ -27,7 +27,7 @@ type BuildResult struct {
 func BuildSnapshot(in BuildInput) (BuildResult, error) {
 	for i, doc := range in.Documents {
 		switch doc.Kind {
-		case KindChange, KindADR, KindLearning, KindArtifact, KindDerived:
+		case KindChange, KindADR, KindMemory, KindArtifact, KindDerived:
 		default:
 			return BuildResult{}, fmt.Errorf("repository: document %d: unknown record kind %q", i, doc.Kind)
 		}
@@ -48,9 +48,9 @@ func BuildSnapshot(in BuildInput) (BuildResult, error) {
 			adr, f := decodeADR(doc)
 			spec.ADRs = append(spec.ADRs, adr)
 			findings = append(findings, f...)
-		case KindLearning:
-			learning, f := decodeLearning(doc)
-			spec.Learnings = append(spec.Learnings, learning)
+		case KindMemory:
+			memory, f := decodeMemory(doc)
+			spec.Memories = append(spec.Memories, memory)
 			findings = append(findings, f...)
 		case KindArtifact:
 			artifact, f := decodeArtifact(doc)
@@ -84,7 +84,7 @@ func translatePolicy(cfg config.Effective) domain.RepositoryPolicy {
 	return domain.RepositoryPolicy{
 		IntegrationBranch: cfg.IntegrationBranch.Value,
 		ChangeTypes:       cfg.ChangeTypes.Value,
-		LearningsEnabled:  cfg.Memory.Enabled.Value,
+		MemoryEnabled:     cfg.Memory.Enabled.Value,
 	}
 }
 

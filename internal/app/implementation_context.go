@@ -500,14 +500,14 @@ func acceptedADRs(snap domain.Snapshot) []ContextADREntry {
 // capability disabled it returns no entries and an explicit warning naming the
 // capability, so a caller can tell "off" from "none matched".
 func learningEntries(snap domain.Snapshot) ([]ContextLearningEntry, []string) {
-	catalog := domain.LearningCandidates(snap)
+	catalog := domain.MemoryCandidates(snap)
 	if catalog.Disabled {
 		return []ContextLearningEntry{}, []string{
 			"the learnings capability is disabled in policy; no learning index entries are surfaced",
 		}
 	}
-	out := make([]ContextLearningEntry, 0, len(catalog.Findings))
-	for _, l := range catalog.Findings {
+	out := make([]ContextLearningEntry, 0, len(catalog.Memories))
+	for _, l := range catalog.Memories {
 		out = append(out, ContextLearningEntry{Slug: l.Slug(), Hook: l.Hook()})
 	}
 	return out, []string{}
