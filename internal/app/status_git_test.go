@@ -4,7 +4,9 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"github.com/danielhanold/docket/internal/config"
 	"github.com/danielhanold/docket/internal/gitcli"
+	"github.com/danielhanold/docket/internal/repository"
 	"github.com/danielhanold/docket/internal/suiterunner"
 	"github.com/danielhanold/docket/internal/testsupport"
 	"os"
@@ -420,4 +422,50 @@ func equalChecksums(a, b map[string]string) bool {
 		}
 	}
 	return true
+}
+
+// TestClassifyCorpusPathMemoryDirectory pins the app-side corpus classifier to
+// the memory directory: a memory record under <changes>/memory classifies as a
+// memory in the ledger, while the memory index, the old learnings directory,
+// and the old LEARNINGS.md stub never classify as records, so a repository
+// whose metadata branch still holds the old directory reads an empty store.
+func TestClassifyCorpusPathMemoryDirectory(t *testing.T) {
+	eff := config.Effective{
+		ChangesDir: config.Value[string]{Value: "docs/changes"},
+		ADRsDir:    config.Value[string]{Value: "docs/adrs"},
+	}
+	eff.Memory.Enabled.Value = true
+
+	kind, loc, ok := classifyCorpusPath(eff, "docs/changes/memory/a.md")
+	if !ok || kind != repository.KindMemory || loc != repository.LocationLedger {
+		t.Fatalf("memory record: got (%q, %q, %v), want (%q, %q, true)", kind, loc, ok, repository.KindMemory, repository.LocationLedger)
+	}
+	for _, p := range []string{
+		"docs/changes/memory/README.md",
+		"docs/changes/learnings/a.md",
+		"docs/changes/learnings/README.md",
+		"docs/changes/LEARNINGS.md",
+	} {
+		if kind, loc, ok := classifyCorpusPath(eff, p); ok {
+			t.Errorf("%s: classified as (%q, %q); want not a record", p, kind, loc)
+		}
+	}
+
+	var sawMemory bool
+	for _, pfx := range corpusPrefixes(eff) {
+		switch string(pfx) {
+		case "docs/changes/memory":
+			sawMemory = true
+		case "docs/changes/learnings":
+			t.Errorf("corpusPrefixes still lists %q", pfx)
+		}
+	}
+	if !sawMemory {
+		t.Errorf("corpusPrefixes %v lacks docs/changes/memory", corpusPrefixes(eff))
+	}
+
+	eff.Memory.Enabled.Value = false
+	if kind, loc, ok := classifyCorpusPath(eff, "docs/changes/memory/a.md"); ok {
+		t.Errorf("memory disabled: classified as (%q, %q); want not a record", kind, loc)
+	}
 }

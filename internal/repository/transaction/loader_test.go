@@ -98,8 +98,8 @@ func classifyRecordPath(rel string) (repository.RecordKind, repository.RecordLoc
 	switch {
 	case strings.HasPrefix(rel, "docs/adrs/"):
 		return repository.KindADR, repository.LocationLedger
-	case strings.HasPrefix(rel, "docs/changes/learnings/"):
-		return repository.KindLearning, repository.LocationLedger
+	case strings.HasPrefix(rel, "docs/changes/memory/"):
+		return repository.KindMemory, repository.LocationLedger
 	case strings.HasPrefix(rel, "docs/changes/archive/"):
 		return repository.KindChange, repository.LocationArchive
 	default:

@@ -52,8 +52,8 @@ func classifyCorpusPath(rel string) (RecordKind, RecordLocation) {
 	switch {
 	case strings.HasPrefix(rel, "docs/adrs/"):
 		return KindADR, LocationLedger
-	case strings.HasPrefix(rel, "docs/changes/learnings/"):
-		return KindLearning, LocationLedger
+	case strings.HasPrefix(rel, "docs/changes/memory/"):
+		return KindMemory, LocationLedger
 	case strings.HasPrefix(rel, "docs/changes/archive/"):
 		return KindChange, LocationArchive
 	default:
@@ -100,16 +100,16 @@ func TestBuildSnapshotOverFrozenCorpusIsClean(t *testing.T) {
 	// The sample is a sample: references out of it stay visible as warnings,
 	// and the unallocated ADR ids below the highest one are the ledger's
 	// standing gap posture. Nothing else may appear.
-	want := []string{CodeChangeReferenceDangling, CodeLearningReferenceDangling, domain.CodeADRIDGap}
+	want := []string{CodeChangeReferenceDangling, CodeMemoryReferenceDangling, domain.CodeADRIDGap}
 	slices.Sort(want)
 	if got := severityCodes(result.Report, domain.SeverityWarning); !slices.Equal(got, want) {
 		t.Errorf("warning codes = %v, want %v", got, want)
 	}
 
 	snap := result.Snapshot
-	if len(snap.Changes()) != 12 || len(snap.ADRs()) != 9 || len(snap.Learnings()) != 1 {
-		t.Errorf("corpus entities = %d changes, %d adrs, %d learnings",
-			len(snap.Changes()), len(snap.ADRs()), len(snap.Learnings()))
+	if len(snap.Changes()) != 12 || len(snap.ADRs()) != 9 || len(snap.Memories()) != 1 {
+		t.Errorf("corpus entities = %d changes, %d adrs, %d memories",
+			len(snap.Changes()), len(snap.ADRs()), len(snap.Memories()))
 	}
 }
 
@@ -163,11 +163,11 @@ func TestBuildSnapshotCorpusCoversEveryFrozenRole(t *testing.T) {
 			roles["adr-superseded"] = true
 		}
 	}
-	if len(result.Snapshot.Learnings()) > 0 {
-		roles["learning"] = true
+	if len(result.Snapshot.Memories()) > 0 {
+		roles["memory"] = true
 	}
 	for _, role := range []string{"archived-done", "archived-killed", "deferred",
-		"proposed-with-deps-and-spec", "adr-accepted", "adr-superseded", "learning"} {
+		"proposed-with-deps-and-spec", "adr-accepted", "adr-superseded", "memory"} {
 		if !roles[role] {
 			t.Errorf("corpus does not cover role %q", role)
 		}
@@ -191,8 +191,8 @@ func TestBuildSnapshotTranslatesPolicy(t *testing.T) {
 	if !slices.Equal(policy.ChangeTypes, []string{"feat", "chore"}) {
 		t.Errorf("ChangeTypes = %v", policy.ChangeTypes)
 	}
-	if policy.LearningsEnabled {
-		t.Error("LearningsEnabled = true, want false")
+	if policy.MemoryEnabled {
+		t.Error("MemoryEnabled = true, want false")
 	}
 }
 

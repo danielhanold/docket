@@ -139,7 +139,7 @@ func learningRecordSemanticPayload(req LearningRecordRequest) learningRecordPayl
 // the configured changes directory exactly as corpusPrefixes/classifyCorpusPath
 // derive it.
 func learningsDir(eff config.Effective) string {
-	return path.Join(eff.ChangesDir.Value, "learnings")
+	return path.Join(eff.ChangesDir.Value, "memory")
 }
 
 // requireLearningsEnabled refuses at preflight when memory.enabled is not true:
@@ -373,8 +373,8 @@ func validateTopics(topics []string) []StatusFinding {
 // surfaced here as request-shape findings so a malformed request never reaches
 // the engine.
 func validateLearningSections(sections []SectionEditRequest) []StatusFinding {
-	owned := make(map[string]bool, len(render.LearningOwnedHeadings))
-	for _, h := range render.LearningOwnedHeadings {
+	owned := make(map[string]bool, len(render.MemoryOwnedHeadings))
+	for _, h := range render.MemoryOwnedHeadings {
 		owned[h] = true
 	}
 	var findings []StatusFinding
@@ -428,11 +428,11 @@ func (o learningRecordOp) Key() transaction.OperationKey { return OperationLearn
 func (o learningRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
 	snap := st.State.Snapshot
 
-	if _, out := snap.Learning(o.req.Slug); out == domain.LookupFound {
+	if _, out := snap.Memory(o.req.Slug); out == domain.LookupFound {
 		return refuseLearning("duplicate-slug", fmt.Sprintf("a learning finding with slug %q already exists", o.req.Slug))
 	}
 
-	recordBytes, err := render.LearningRecord(render.NewLearningRecord{
+	recordBytes, err := render.MemoryRecord(render.NewMemoryRecord{
 		Slug:     o.req.Slug,
 		Hook:     o.req.Hook,
 		Topics:   o.req.Topics,
@@ -489,7 +489,7 @@ func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState)
 	}
 
 	// Splice the owned authored sections first, over the exact source bytes.
-	edited, err := render.ApplySectionEdits(src, render.LearningOwnedHeadings, toSectionEdits(o.req.Sections))
+	edited, err := render.ApplySectionEdits(src, render.MemoryOwnedHeadings, toSectionEdits(o.req.Sections))
 	if err != nil {
 		return refuseLearning("section-edit-failed", err.Error())
 	}
@@ -555,7 +555,7 @@ func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState)
 // learningSlugAtPath returns the slug of the finding whose canonical path is p,
 // or "" when no learning is present at that path.
 func learningSlugAtPath(snap domain.Snapshot, p string) string {
-	for _, l := range snap.Learnings() {
+	for _, l := range snap.Memories() {
 		if l.Path() == p {
 			return l.Slug()
 		}
@@ -571,7 +571,7 @@ func refuseLearning(code, msg string) (transaction.MutationPlan, transaction.Ope
 		Findings: []domain.Finding{{
 			Code:     code,
 			Severity: domain.SeverityError,
-			Entity:   domain.EntityRef{Kind: domain.EntityLearning},
+			Entity:   domain.EntityRef{Kind: domain.EntityMemory},
 			Detail:   map[string]string{"message": msg},
 		}},
 	}, nil

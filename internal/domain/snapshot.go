@@ -9,7 +9,7 @@ type SnapshotSpec struct {
 	Policy       RepositoryPolicy
 	Changes      []Change
 	ADRs         []ADR
-	Learnings    []Learning
+	Memories     []Memory
 	Artifacts    []Artifact
 	DerivedViews []DerivedView
 }
@@ -36,13 +36,13 @@ type Snapshot struct {
 	policy       RepositoryPolicy
 	changes      []Change
 	adrs         []ADR
-	learnings    []Learning
+	memories     []Memory
 	artifacts    []Artifact
 	derivedViews []DerivedView
 
-	changeIndex   map[ChangeID]int
-	adrIndex      map[ADRID]int
-	learningIndex map[string]int
+	changeIndex map[ChangeID]int
+	adrIndex    map[ADRID]int
+	memoryIndex map[string]int
 }
 
 // NewSnapshot copies s and builds the lookup indexes. Records keep their
@@ -50,15 +50,15 @@ type Snapshot struct {
 // rather than resolving it, and validation is what turns that into a finding.
 func NewSnapshot(s SnapshotSpec) Snapshot {
 	snap := Snapshot{
-		policy:        NewRepositoryPolicy(s.Policy),
-		changes:       slices.Clone(s.Changes),
-		adrs:          slices.Clone(s.ADRs),
-		learnings:     slices.Clone(s.Learnings),
-		artifacts:     slices.Clone(s.Artifacts),
-		derivedViews:  slices.Clone(s.DerivedViews),
-		changeIndex:   make(map[ChangeID]int, len(s.Changes)),
-		adrIndex:      make(map[ADRID]int, len(s.ADRs)),
-		learningIndex: make(map[string]int, len(s.Learnings)),
+		policy:       NewRepositoryPolicy(s.Policy),
+		changes:      slices.Clone(s.Changes),
+		adrs:         slices.Clone(s.ADRs),
+		memories:     slices.Clone(s.Memories),
+		artifacts:    slices.Clone(s.Artifacts),
+		derivedViews: slices.Clone(s.DerivedViews),
+		changeIndex:  make(map[ChangeID]int, len(s.Changes)),
+		adrIndex:     make(map[ADRID]int, len(s.ADRs)),
+		memoryIndex:  make(map[string]int, len(s.Memories)),
 	}
 	for i, c := range snap.changes {
 		index(snap.changeIndex, c.ID(), i)
@@ -66,8 +66,8 @@ func NewSnapshot(s SnapshotSpec) Snapshot {
 	for i, a := range snap.adrs {
 		index(snap.adrIndex, a.ID(), i)
 	}
-	for i, l := range snap.learnings {
-		index(snap.learningIndex, l.Slug(), i)
+	for i, l := range snap.memories {
+		index(snap.memoryIndex, l.Slug(), i)
 	}
 	return snap
 }
@@ -115,13 +115,13 @@ func (s Snapshot) ADR(id ADRID) (ADR, LookupOutcome) {
 	return s.adrs[i], LookupFound
 }
 
-// Learning resolves slug, with the same zero-value contract as Change.
-func (s Snapshot) Learning(slug string) (Learning, LookupOutcome) {
-	i, out := lookup(s.learningIndex, slug)
+// Memory resolves slug, with the same zero-value contract as Change.
+func (s Snapshot) Memory(slug string) (Memory, LookupOutcome) {
+	i, out := lookup(s.memoryIndex, slug)
 	if out != LookupFound {
-		return Learning{}, out
+		return Memory{}, out
 	}
-	return s.learnings[i], LookupFound
+	return s.memories[i], LookupFound
 }
 
 // Changes returns every change in authored input order as a fresh slice.
@@ -130,8 +130,8 @@ func (s Snapshot) Changes() []Change { return slices.Clone(s.changes) }
 // ADRs returns every ADR in authored input order as a fresh slice.
 func (s Snapshot) ADRs() []ADR { return slices.Clone(s.adrs) }
 
-// Learnings returns every learning in authored input order as a fresh slice.
-func (s Snapshot) Learnings() []Learning { return slices.Clone(s.learnings) }
+// Memories returns every memory in authored input order as a fresh slice.
+func (s Snapshot) Memories() []Memory { return slices.Clone(s.memories) }
 
 // Artifacts returns every artifact in authored input order as a fresh slice.
 func (s Snapshot) Artifacts() []Artifact { return slices.Clone(s.artifacts) }

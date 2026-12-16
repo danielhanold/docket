@@ -87,7 +87,7 @@ func canonicalFindingKey(f domain.Finding) string {
 
 // resolveRef maps one reference to the paths of every record in snap that
 // carries it: a non-empty Path is itself; otherwise a change or ADR resolves by
-// (positive) ID and a learning by (non-empty) Slug, to the paths of ALL records
+// (positive) ID and a memory by (non-empty) Slug, to the paths of ALL records
 // carrying that identity:
 //
 //   - found: the one carrier's path;
@@ -129,11 +129,11 @@ func resolveRef(r domain.EntityRef, snap domain.Snapshot) ([]gitcli.RepoPath, bo
 				carriers = append(carriers, a.Path())
 			}
 		}
-	case domain.EntityLearning:
+	case domain.EntityMemory:
 		if r.Slug == "" {
 			return nil, false
 		}
-		for _, l := range snap.Learnings() {
+		for _, l := range snap.Memories() {
 			if l.Slug() == r.Slug {
 				carriers = append(carriers, l.Path())
 			}

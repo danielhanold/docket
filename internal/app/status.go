@@ -401,7 +401,7 @@ func parseFindingImpact(k repository.RecordKind) string {
 		return "docket skips the record, so the change is missing from the board and from every other check."
 	case repository.KindADR:
 		return "docket skips the record, so the ADR is missing from the ADR index and from every other check."
-	case repository.KindLearning:
+	case repository.KindMemory:
 		return "docket skips the record, so the learning is missing from every check."
 	default:
 		return "docket skips the record, so it is missing from every check."
@@ -684,12 +684,12 @@ func corpusRecords(snap domain.Snapshot, blobByPath map[string]StatusBlob) []Sta
 		})
 	}
 
-	learnings := snap.Learnings()
+	learnings := snap.Memories()
 	sort.SliceStable(learnings, func(i, j int) bool { return learnings[i].Slug() < learnings[j].Slug() })
 	for _, l := range learnings {
 		b := blobByPath[l.Path()]
 		records = append(records, StatusRecord{
-			Kind:     string(repository.KindLearning),
+			Kind:     string(repository.KindMemory),
 			Identity: l.Slug(),
 			Location: string(b.Location),
 			Path:     l.Path(),
@@ -814,8 +814,8 @@ func entityKindFor(k repository.RecordKind) string {
 		return string(domain.EntityChange)
 	case repository.KindADR:
 		return string(domain.EntityADR)
-	case repository.KindLearning:
-		return string(domain.EntityLearning)
+	case repository.KindMemory:
+		return string(domain.EntityMemory)
 	default:
 		return ""
 	}
@@ -847,7 +847,7 @@ func summarize(snap domain.Snapshot, changes []StatusChange, ready []int, findin
 		DisplayedChanges: len(changes),
 		ReadyChanges:     len(ready),
 		ADRs:             len(snap.ADRs()),
-		Learnings:        len(snap.Learnings()),
+		Learnings:        len(snap.Memories()),
 		ErrorFindings:    errs,
 		WarningFindings:  warns,
 	}

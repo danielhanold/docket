@@ -134,9 +134,9 @@ func TestChangeRecordAcceptanceCriteria(t *testing.T) {
 	}
 }
 
-// TestLearningRecordMatchesGolden pins the canonical learning shape.
-func TestLearningRecordMatchesGolden(t *testing.T) {
-	got, err := render.LearningRecord(render.NewLearningRecord{
+// TestMemoryRecordMatchesGolden pins the canonical memory shape.
+func TestMemoryRecordMatchesGolden(t *testing.T) {
+	got, err := render.MemoryRecord(render.NewMemoryRecord{
 		Slug:     "cached-runner-serves-a-mutated-tree",
 		Hook:     "A runner cache can serve a stale PASS against a mutated tree; defeat it with -count=1.",
 		Topics:   []string{"testing", "mutation"},
@@ -146,11 +146,11 @@ func TestLearningRecordMatchesGolden(t *testing.T) {
 		WarStory: "2026-08-16 — a mutation probe reported a fabricated green until -count=1 was added.",
 	})
 	if err != nil {
-		t.Fatalf("LearningRecord: %v", err)
+		t.Fatalf("MemoryRecord: %v", err)
 	}
-	want := readGolden(t, "learning.golden.md")
+	want := readGolden(t, "memory.golden.md")
 	if !bytes.Equal(got, want) {
-		t.Fatalf("LearningRecord mismatch:\n--- got ---\n%s\n--- want ---\n%s", got, want)
+		t.Fatalf("MemoryRecord mismatch:\n--- got ---\n%s\n--- want ---\n%s", got, want)
 	}
 }
 
@@ -195,14 +195,14 @@ func TestRecordsReparseCleanly(t *testing.T) {
 	}
 	cases["change"] = ch
 
-	ln, err := render.LearningRecord(render.NewLearningRecord{
+	ln, err := render.MemoryRecord(render.NewMemoryRecord{
 		Slug: "s", Hook: "h", Topics: []string{"a", "b"}, Changes: changeIDs(1),
 		Created: goldenDate, Apply: "apply", WarStory: "war",
 	})
 	if err != nil {
-		t.Fatalf("LearningRecord: %v", err)
+		t.Fatalf("MemoryRecord: %v", err)
 	}
-	cases["learning"] = ln
+	cases["memory"] = ln
 
 	ad, err := render.ADRRecord(render.NewADRRecord{
 		ID: 9, Slug: "s", Title: "t", Date: goldenDate, Change: &change,

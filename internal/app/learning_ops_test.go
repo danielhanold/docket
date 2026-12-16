@@ -24,7 +24,7 @@ func learningsDisabledPin() StatusPin {
 
 // learningPath is the canonical learnings-dir record path for a slug.
 func learningPath(slug string) string {
-	return "docs/changes/learnings/" + slug + ".md"
+	return "docs/changes/memory/" + slug + ".md"
 }
 
 // fixtureLearning renders a canonical learning finding carrying an unknown
@@ -193,7 +193,7 @@ func baseLearningRecordOp() learningRecordOp {
 	return learningRecordOp{
 		req:          validLearningRecordRequest(),
 		clock:        testClock(),
-		learningsDir: "docs/changes/learnings",
+		learningsDir: "docs/changes/memory",
 	}
 }
 
@@ -222,8 +222,8 @@ func TestLearningRecordPlanFileSetExcludesIndex(t *testing.T) {
 	files := map[string]string{
 		"docs/changes/active/0003-three.md": fixtureChange(3, "three"),
 		// A pre-existing index and a sibling learning must be left untouched.
-		"docs/changes/learnings/LEARNINGS.md": "# ledger\n",
-		"docs/changes/learnings/other.md":     fixtureLearning("other"),
+		"docs/changes/memory/README.md": "# ledger\n",
+		"docs/changes/memory/other.md":  fixtureLearning("other"),
 	}
 	plan, opRes := learningRecordPlanFor(t, files, baseLearningRecordOp())
 	if opRes.Refused {
@@ -261,7 +261,7 @@ func TestLearningRecordPlanCanonicalContent(t *testing.T) {
 
 func TestLearningRecordPlanRefusesDuplicateSlug(t *testing.T) {
 	files := map[string]string{
-		"docs/changes/learnings/a-lesson.md": fixtureLearning("a-lesson"),
+		"docs/changes/memory/a-lesson.md": fixtureLearning("a-lesson"),
 	}
 	plan, opRes := learningRecordPlanFor(t, files, baseLearningRecordOp())
 	if !opRes.Refused {
@@ -307,8 +307,8 @@ func learningUpdatePlanFor(t *testing.T, files map[string]string, op learningUpd
 
 func TestLearningUpdatePlanFileSetAndPreservation(t *testing.T) {
 	files := map[string]string{
-		learningPath("a-lesson"):              fixtureLearning("a-lesson"),
-		"docs/changes/learnings/LEARNINGS.md": "# ledger\n",
+		learningPath("a-lesson"):        fixtureLearning("a-lesson"),
+		"docs/changes/memory/README.md": "# ledger\n",
 	}
 	plan, opRes := learningUpdatePlanFor(t, files, baseLearningUpdateOp(validLearningUpdateRequest()))
 	if opRes.Refused {

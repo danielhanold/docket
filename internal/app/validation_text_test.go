@@ -95,7 +95,7 @@ func fxADR(id int, slug string) domain.EntityRef {
 }
 
 func fxLearning(slug string) domain.EntityRef {
-	return domain.EntityRef{Kind: domain.EntityLearning, Slug: slug, Path: "docs/changes/learnings/" + slug + ".md"}
+	return domain.EntityRef{Kind: domain.EntityMemory, Slug: slug, Path: "docs/changes/memory/" + slug + ".md"}
 }
 
 // fxDecoded is the subject a decoder attributes its findings to: kind and
@@ -157,7 +157,7 @@ func validationFixtures() map[string][]validationFixture {
 	}
 	changePath := "docs/changes/active/0263-x.md"
 	adrPath := "docs/adrs/0012-x.md"
-	learnPath := "docs/changes/learnings/shell-pipe.md"
+	learnPath := "docs/changes/memory/shell-pipe.md"
 	return map[string][]validationFixture{
 		repository.CodeRecordUndecodable: {
 			{"undecodable", f(repository.CodeRecordUndecodable, E, fxDecoded(domain.EntityChange, changePath), "",
@@ -185,8 +185,8 @@ func validationFixtures() map[string][]validationFixture {
 			{"status", f(repository.CodeADRStatusUnparseable, E, fxDecoded(domain.EntityADR, adrPath), "status", map[string]string{"raw": "Approved"})},
 			{"raw empty", f(repository.CodeADRStatusUnparseable, E, fxDecoded(domain.EntityADR, adrPath), "status", map[string]string{"raw": ""})},
 		},
-		repository.CodeLearningPromotionUnknown: {
-			{"state", f(repository.CodeLearningPromotionUnknown, E, fxDecoded(domain.EntityLearning, learnPath), "promotion_state", map[string]string{"raw": "graduated"})},
+		repository.CodeMemoryPromotionUnknown: {
+			{"state", f(repository.CodeMemoryPromotionUnknown, E, fxDecoded(domain.EntityMemory, learnPath), "promotion_state", map[string]string{"raw": "graduated"})},
 		},
 		repository.CodeChangeIDInvalid: {
 			{"zero", f(repository.CodeChangeIDInvalid, E, domain.EntityRef{Kind: domain.EntityChange, Slug: "x", Path: "docs/changes/active/0000-x.md"}, "id", map[string]string{"raw": "0"})},
@@ -202,8 +202,8 @@ func validationFixtures() map[string][]validationFixture {
 		repository.CodeADRSlugInvalid: {
 			{"bad", f(repository.CodeADRSlugInvalid, E, fxADR(12, "Bad--slug"), "slug", map[string]string{"raw": "Bad--slug"})},
 		},
-		repository.CodeLearningSlugInvalid: {
-			{"bad", f(repository.CodeLearningSlugInvalid, E, fxLearning("Shell_Pipe"), "slug", map[string]string{"raw": "Shell_Pipe"})},
+		repository.CodeMemorySlugInvalid: {
+			{"bad", f(repository.CodeMemorySlugInvalid, E, fxLearning("Shell_Pipe"), "slug", map[string]string{"raw": "Shell_Pipe"})},
 		},
 		repository.CodeChangeStatusUnknown: {
 			{"unknown", f(repository.CodeChangeStatusUnknown, E, fxChange(263, "x"), "status", map[string]string{"raw": "wip"})},
@@ -237,8 +237,8 @@ func validationFixtures() map[string][]validationFixture {
 		repository.CodeADRIDDuplicate: {
 			{"two", f(repository.CodeADRIDDuplicate, E, fxADR(12, "x"), "id", map[string]string{"count": "2"})},
 		},
-		repository.CodeLearningSlugDuplicate: {
-			{"two", f(repository.CodeLearningSlugDuplicate, E, fxLearning("shell-pipe"), "slug", map[string]string{"count": "2"})},
+		repository.CodeMemorySlugDuplicate: {
+			{"two", f(repository.CodeMemorySlugDuplicate, E, fxLearning("shell-pipe"), "slug", map[string]string{"count": "2"})},
 		},
 		repository.CodeRecordPathDuplicate: {
 			{"dup", f(repository.CodeRecordPathDuplicate, E, domain.EntityRef{Kind: domain.EntityChange, Path: changePath}, "path", map[string]string{"count": "2"})},
@@ -274,21 +274,21 @@ func validationFixtures() map[string][]validationFixture {
 			{"plan", f(repository.CodeArtifactReferenceKindMismatch, E, fxChange(263, "x"), "plan",
 				map[string]string{"path": "docs/changes/active/0250-y.md", "supplied-as": "change"})},
 		},
-		repository.CodeLearningFilenameMismatch: {
-			{"mismatch", f(repository.CodeLearningFilenameMismatch, E, domain.EntityRef{Kind: domain.EntityLearning, Slug: "shell-pipe", Path: "docs/changes/learnings/pipe.md"}, "path",
+		repository.CodeMemoryFilenameMismatch: {
+			{"mismatch", f(repository.CodeMemoryFilenameMismatch, E, domain.EntityRef{Kind: domain.EntityMemory, Slug: "shell-pipe", Path: "docs/changes/memory/pipe.md"}, "path",
 				map[string]string{"base": "pipe.md", "slug": "shell-pipe"})},
 		},
-		repository.CodeLearningTopicInvalid: {
-			{"topic", f(repository.CodeLearningTopicInvalid, E, fxLearning("shell-pipe"), "topics", map[string]string{"raw": "Shell", "index": "0"})},
-			{"raw empty", f(repository.CodeLearningTopicInvalid, E, fxLearning("shell-pipe"), "topics", map[string]string{"raw": "", "index": "1"})},
+		repository.CodeMemoryTopicInvalid: {
+			{"topic", f(repository.CodeMemoryTopicInvalid, E, fxLearning("shell-pipe"), "topics", map[string]string{"raw": "Shell", "index": "0"})},
+			{"raw empty", f(repository.CodeMemoryTopicInvalid, E, fxLearning("shell-pipe"), "topics", map[string]string{"raw": "", "index": "1"})},
 		},
-		repository.CodeLearningPromotionDestination: {
-			{"error", f(repository.CodeLearningPromotionDestination, E, fxLearning("shell-pipe"), "promoted_to", map[string]string{"promotion_state": "promoted"})},
-			{"warning", f(repository.CodeLearningPromotionDestination, W, fxLearning("shell-pipe"), "promoted_to",
+		repository.CodeMemoryPromotionDestination: {
+			{"error", f(repository.CodeMemoryPromotionDestination, E, fxLearning("shell-pipe"), "promoted_to", map[string]string{"promotion_state": "promoted"})},
+			{"warning", f(repository.CodeMemoryPromotionDestination, W, fxLearning("shell-pipe"), "promoted_to",
 				map[string]string{"promotion_state": "candidate", "raw": "AGENTS.md"})},
 		},
-		repository.CodeLearningReferenceDangling: {
-			{"absent", ref(repository.CodeLearningReferenceDangling, W, fxLearning("shell-pipe"), "changes", changeTarget(172), "absent")},
+		repository.CodeMemoryReferenceDangling: {
+			{"absent", ref(repository.CodeMemoryReferenceDangling, W, fxLearning("shell-pipe"), "changes", changeTarget(172), "absent")},
 		},
 		repository.CodeRecordUnaccounted: {
 			{"unaccounted", domain.Finding{Code: repository.CodeRecordUnaccounted, Severity: E,

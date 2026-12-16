@@ -21,9 +21,9 @@ func learningBlob(slug string) StatusBlob {
 	fm := fmt.Sprintf("---\nslug: %s\ntitle: Lesson %s\nhook: 'when %s appears do the thing'\npromotion_state: retained\n---\n\nBody of %s.\n",
 		slug, slug, slug, slug)
 	return StatusBlob{
-		Kind:     repository.KindLearning,
+		Kind:     repository.KindMemory,
 		Location: repository.LocationLedger,
-		Path:     "docs/changes/learnings/" + slug + ".md",
+		Path:     "docs/changes/memory/" + slug + ".md",
 		Revision: "bloblearn-" + slug,
 		Data:     []byte(fm),
 	}

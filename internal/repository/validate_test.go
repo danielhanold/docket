@@ -33,8 +33,8 @@ func minimalADR(id int, slug, status string, extra ...string) string {
 	return b.String()
 }
 
-// minimalLearning writes a well-formed learnings-ledger finding.
-func minimalLearning(slug string, extra ...string) string {
+// minimalMemory writes a well-formed memory.
+func minimalMemory(slug string, extra ...string) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "---\nslug: %s\nhook: \"A hook.\"\ntopics: [process]\nchanges: []\n", slug)
 	b.WriteString("created: 2026-08-01\nupdated: 2026-08-01\npromotion_state: retained\n")
@@ -345,40 +345,40 @@ func TestValidateSingleSnapshot(t *testing.T) {
 			entity:   domain.EntityRef{Kind: domain.EntityADR, ID: 7, Slug: "choice", Path: "docs/adrs/0007-.md"},
 		},
 		{
-			name: "learning topic outside the token grammar",
-			docs: []InputDocument{record(t, KindLearning, LocationLedger, "docs/changes/learnings/a-lesson.md",
-				strings.Replace(minimalLearning("a-lesson"), "topics: [process]", "topics: ['Not A Topic']", 1))},
-			code:     CodeLearningTopicInvalid,
+			name: "memory topic outside the token grammar",
+			docs: []InputDocument{record(t, KindMemory, LocationLedger, "docs/changes/memory/a-lesson.md",
+				strings.Replace(minimalMemory("a-lesson"), "topics: [process]", "topics: ['Not A Topic']", 1))},
+			code:     CodeMemoryTopicInvalid,
 			severity: domain.SeverityError,
 			field:    "topics",
-			entity:   domain.EntityRef{Kind: domain.EntityLearning, Slug: "a-lesson", Path: "docs/changes/learnings/a-lesson.md"},
+			entity:   domain.EntityRef{Kind: domain.EntityMemory, Slug: "a-lesson", Path: "docs/changes/memory/a-lesson.md"},
 		},
 		{
-			name: "promoted learning naming no destination",
-			docs: []InputDocument{record(t, KindLearning, LocationLedger, "docs/changes/learnings/a-lesson.md",
-				strings.Replace(minimalLearning("a-lesson"), "promotion_state: retained", "promotion_state: promoted", 1))},
-			code:     CodeLearningPromotionDestination,
+			name: "promoted memory naming no destination",
+			docs: []InputDocument{record(t, KindMemory, LocationLedger, "docs/changes/memory/a-lesson.md",
+				strings.Replace(minimalMemory("a-lesson"), "promotion_state: retained", "promotion_state: promoted", 1))},
+			code:     CodeMemoryPromotionDestination,
 			severity: domain.SeverityError,
 			field:    "promoted_to",
-			entity:   domain.EntityRef{Kind: domain.EntityLearning, Slug: "a-lesson", Path: "docs/changes/learnings/a-lesson.md"},
+			entity:   domain.EntityRef{Kind: domain.EntityMemory, Slug: "a-lesson", Path: "docs/changes/memory/a-lesson.md"},
 		},
 		{
-			name: "learning filename disagrees with its slug",
-			docs: []InputDocument{record(t, KindLearning, LocationLedger, "docs/changes/learnings/other.md",
-				minimalLearning("a-lesson"))},
-			code:     CodeLearningFilenameMismatch,
+			name: "memory filename disagrees with its slug",
+			docs: []InputDocument{record(t, KindMemory, LocationLedger, "docs/changes/memory/other.md",
+				minimalMemory("a-lesson"))},
+			code:     CodeMemoryFilenameMismatch,
 			severity: domain.SeverityError,
 			field:    "path",
-			entity:   domain.EntityRef{Kind: domain.EntityLearning, Slug: "a-lesson", Path: "docs/changes/learnings/other.md"},
+			entity:   domain.EntityRef{Kind: domain.EntityMemory, Slug: "a-lesson", Path: "docs/changes/memory/other.md"},
 		},
 		{
-			name: "learning changes reference no supplied change",
-			docs: []InputDocument{record(t, KindLearning, LocationLedger, "docs/changes/learnings/a-lesson.md",
-				strings.Replace(minimalLearning("a-lesson"), "changes: []", "changes: [12]", 1))},
-			code:     CodeLearningReferenceDangling,
+			name: "memory changes reference no supplied change",
+			docs: []InputDocument{record(t, KindMemory, LocationLedger, "docs/changes/memory/a-lesson.md",
+				strings.Replace(minimalMemory("a-lesson"), "changes: []", "changes: [12]", 1))},
+			code:     CodeMemoryReferenceDangling,
 			severity: domain.SeverityWarning,
 			field:    "changes",
-			entity:   domain.EntityRef{Kind: domain.EntityLearning, Slug: "a-lesson", Path: "docs/changes/learnings/a-lesson.md"},
+			entity:   domain.EntityRef{Kind: domain.EntityMemory, Slug: "a-lesson", Path: "docs/changes/memory/a-lesson.md"},
 		},
 		{
 			name: "artifact reference supplied as a derived view",
@@ -431,15 +431,15 @@ func TestValidateSingleSnapshot(t *testing.T) {
 			entity:   domain.EntityRef{Kind: domain.EntityADR, ID: 7, Slug: "choice", Path: "docs/adrs/0007-choice.md"},
 		},
 		{
-			name: "two learnings claiming one slug",
+			name: "two memories claiming one slug",
 			docs: []InputDocument{
-				record(t, KindLearning, LocationLedger, "docs/changes/learnings/a-lesson.md", minimalLearning("a-lesson")),
-				record(t, KindLearning, LocationLedger, "docs/changes/learnings/copy.md", minimalLearning("a-lesson")),
+				record(t, KindMemory, LocationLedger, "docs/changes/memory/a-lesson.md", minimalMemory("a-lesson")),
+				record(t, KindMemory, LocationLedger, "docs/changes/memory/copy.md", minimalMemory("a-lesson")),
 			},
-			code:     CodeLearningSlugDuplicate,
+			code:     CodeMemorySlugDuplicate,
 			severity: domain.SeverityError,
 			field:    "slug",
-			entity:   domain.EntityRef{Kind: domain.EntityLearning, Slug: "a-lesson", Path: "docs/changes/learnings/a-lesson.md"},
+			entity:   domain.EntityRef{Kind: domain.EntityMemory, Slug: "a-lesson", Path: "docs/changes/memory/a-lesson.md"},
 		},
 		{
 			name: "duplicate paths are reported once per claimant",
@@ -604,5 +604,33 @@ func TestArchivedFinalRecordWithClaimStampHasNoFinding(t *testing.T) {
 		if f.Field == "claimed_at" {
 			t.Fatalf("unexpected %s/%s on %+v", f.Code, f.Field, f.Entity)
 		}
+	}
+}
+
+// TestMemoryWireValues pins the exact wire spelling of every memory validation
+// and decode code and of the memory record and entity kinds.
+func TestMemoryWireValues(t *testing.T) {
+	codes := map[string]string{
+		CodeMemoryPromotionUnknown:     "memory-promotion-unknown",
+		CodeMemorySlugInvalid:          "memory-slug-invalid",
+		CodeMemoryFilenameMismatch:     "memory-filename-mismatch",
+		CodeMemorySlugDuplicate:        "memory-slug-duplicate",
+		CodeMemoryTopicInvalid:         "memory-topic-invalid",
+		CodeMemoryPromotionDestination: "memory-promotion-destination-invalid",
+		CodeMemoryReferenceDangling:    "memory-reference-dangling",
+	}
+	for got, want := range codes {
+		if got != want {
+			t.Errorf("code = %q, want %q", got, want)
+		}
+	}
+	if len(codes) != 7 {
+		t.Errorf("memory codes collapsed to %d distinct values, want 7", len(codes))
+	}
+	if got := string(KindMemory); got != "memory" {
+		t.Errorf("KindMemory = %q, want %q", got, "memory")
+	}
+	if got := string(domain.EntityMemory); got != "memory" {
+		t.Errorf("EntityMemory = %q, want %q", got, "memory")
 	}
 }

@@ -192,8 +192,8 @@ func planningEntityKind(k repository.RecordKind) domain.EntityKind {
 		return domain.EntityChange
 	case repository.KindADR:
 		return domain.EntityADR
-	case repository.KindLearning:
-		return domain.EntityLearning
+	case repository.KindMemory:
+		return domain.EntityMemory
 	default:
 		return ""
 	}

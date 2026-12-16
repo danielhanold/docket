@@ -20,7 +20,7 @@ type RecordKind string
 const (
 	KindChange   RecordKind = "change"
 	KindADR      RecordKind = "adr"
-	KindLearning RecordKind = "learning"
+	KindMemory   RecordKind = "memory"
 	KindArtifact RecordKind = "artifact"
 	KindDerived  RecordKind = "derived-view"
 )
