@@ -1,6 +1,11 @@
 package repoguard
 
 import (
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
 	"strings"
 	"testing"
 )
@@ -46,6 +51,22 @@ var memoryContracts = []memoryContract{
 		absent: []string{
 			"kills are not recorded",
 		}},
+	{file: "skills/docket-finalize-change/SKILL.md",
+		present: []string{
+			"dispatch `docket-memory-writer` with outcome `merged`",
+			"never after `already-closed-out`",
+			"never for a `root-archived` result's `carried_ids`",
+		}},
+	{file: "skills/docket-new-change/SKILL.md",
+		present: []string{
+			"dispatch `docket-memory-writer` with outcome `killed`",
+			"returned `applied`",
+		}},
+	{file: "skills/docket-implement-next/references/edge-paths.md",
+		present: []string{
+			"dispatch `docket-memory-writer` with outcome `killed`",
+			"returned `applied`",
+		}},
 }
 
 // memoryContractViolations returns one message per missing present phrase and
@@ -85,7 +106,7 @@ func TestMemoryAgentContracts(t *testing.T) {
 		}
 	})
 
-	const floor = 16
+	const floor = 23
 	checks := 0
 	for _, c := range memoryContracts {
 		body := readRepoFile(t, c.file)
@@ -96,5 +117,98 @@ func TestMemoryAgentContracts(t *testing.T) {
 	}
 	if checks < floor {
 		t.Fatalf("memoryContracts ran %d checks, below the floor of %d", checks, floor)
+	}
+}
+
+// memoryDefinitionTree is the convention's skill tree: it defines the memory
+// agents and the best-effort rule, so it names them without being a dispatch
+// site and is excluded from site discovery.
+const memoryDefinitionTree = "skills/docket-convention/"
+
+// memoryDispatchSites maps every skill file that dispatches a docket memory
+// agent to the agent kind it dispatches ("writer" or "reader").
+var memoryDispatchSites = map[string]string{
+	"skills/docket-finalize-change/SKILL.md":                "writer",
+	"skills/docket-new-change/SKILL.md":                     "writer",
+	"skills/docket-implement-next/references/edge-paths.md": "writer",
+}
+
+// memorySiteRe recognizes a dispatch of a docket memory agent within one
+// whitespace-collapsed blank-line block.
+var memorySiteRe = regexp.MustCompile("(?i)\\bdispatch\\w*\\b[^.]{0,80}`docket-memory-(reader|writer)`")
+
+// memorySitePointer is the clause every dispatch site must carry.
+const memorySitePointer = "under the convention's *Docket memory* best-effort rule"
+
+// TestMemoryAgentDispatchSites derives the memory dispatch sites from every
+// skill file rather than a hand list: each discovered site block must carry
+// the shared best-effort pointer, and the discovered file -> kind map must
+// equal memoryDispatchSites in both directions.
+func TestMemoryAgentDispatchSites(t *testing.T) {
+	root, err := Root()
+	if err != nil {
+		t.Fatalf("resolving repo root: %v", err)
+	}
+	found := map[string]string{}
+	sites := 0
+	err = filepath.WalkDir(filepath.Join(root, "skills"), func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() || !strings.HasSuffix(path, ".md") {
+			return nil
+		}
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		rel = filepath.ToSlash(rel)
+		if strings.HasPrefix(rel, memoryDefinitionTree) {
+			return nil
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		for _, block := range regexp.MustCompile(`\n[ \t]*\n`).Split(string(b), -1) {
+			flat := collapseWS(block)
+			m := memorySiteRe.FindStringSubmatch(flat)
+			if m == nil {
+				continue
+			}
+			sites++
+			kind := strings.ToLower(m[1])
+			if prev, ok := found[rel]; ok && prev != kind {
+				t.Errorf("%s: dispatches both %s and %s", rel, prev, kind)
+			}
+			found[rel] = kind
+			if !strings.Contains(flat, memorySitePointer) {
+				t.Errorf("%s: memory %s dispatch site lacks the pointer %q: %s", rel, kind, memorySitePointer, flat)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("walking skills: %v", err)
+	}
+	var keys []string
+	for k := range memoryDispatchSites {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		if got, ok := found[k]; !ok {
+			t.Errorf("%s: expected memory %s dispatch site not discovered", k, memoryDispatchSites[k])
+		} else if got != memoryDispatchSites[k] {
+			t.Errorf("%s: discovered a memory %s dispatch, expected %s", k, got, memoryDispatchSites[k])
+		}
+	}
+	for k, v := range found {
+		if _, ok := memoryDispatchSites[k]; !ok {
+			t.Errorf("%s: unexpected memory %s dispatch site (add it to memoryDispatchSites)", k, v)
+		}
+	}
+	if sites < len(memoryDispatchSites) {
+		t.Fatalf("discovered %d memory dispatch sites, below the floor of %d", sites, len(memoryDispatchSites))
 	}
 }

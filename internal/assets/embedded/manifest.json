@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:d8ab963774d50b9e6eb9032e9770e0d2c23915224db97eca5d8841d233b85dd5",
+  "asset_set_id": "sha256:962df900ca34de9155af5723ed66b5152ee0ed070b1a48c5c5dbab2b80414398",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -378,8 +378,8 @@
       "path": "skills/docket-finalize-change/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 44252,
-      "sha256": "30a92f47f520daff3924d2d813900705c703d4705d212b43605a75292a264bc0"
+      "size": 44845,
+      "sha256": "2968e345392d2db42ac72ab48bf84c284120847bce6898a53524f9a0e435c37a"
     },
     {
       "path": "skills/docket-finalize-change/references/gate-failure.md",
@@ -406,8 +406,8 @@
       "path": "skills/docket-implement-next/references/edge-paths.md",
       "role": "skill",
       "mode": 420,
-      "size": 7181,
-      "sha256": "b3f7b994d0bb7a2b58f55bd6bd1b74c5f9bc19461e92307c0efa9d206b3ad1a1"
+      "size": 7482,
+      "sha256": "b5b2363ed40560b601393d713c37b5450b30db34cda7d2772625f671f21688de"
     },
     {
       "path": "skills/docket-implement-next/references/fix-pass.md",
@@ -455,8 +455,8 @@
       "path": "skills/docket-new-change/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 10780,
-      "sha256": "dc0b94574eb6057caef8dc7cff653c75acf4a794a531310cdd5cdbdcd4a2b1da"
+      "size": 11146,
+      "sha256": "82d605446e5f3e2f6dc98615d84c10f731ba741489cda911fc06a856ef1be82a"
     },
     {
       "path": "skills/docket-review/SKILL.md",

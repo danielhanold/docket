@@ -34,7 +34,10 @@ unresolved stack base clears through the parent's own finalize or the next sweep
 The convention's close-out reference owns invocations and ordering; this skill's posture is CALLER-side only: trust each exit code, a failure aborts the
 kill and is surfaced. The cleanup step retains a killed change's worktree/branch (`killed-retained`, a `no-op`).
 The kill archives on `docket` via the `change.kill` operation and copies nothing onto the
-integration branch.
+integration branch. After `change.kill` returned `applied`, dispatch `docket-memory-writer` with outcome `killed`
+under the convention's *Docket memory* best-effort rule, reading the archived record; read
+`../docket-convention/references/memory.md` *Harvest* now (blocking). A kill that did not apply
+dispatches nothing.
 
 ## Resume of an `in-progress` change
 
