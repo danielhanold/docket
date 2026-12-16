@@ -67,7 +67,7 @@ func withBudget(version, limit, used, token, stopped, continuation string) func(
 // budget rule from BOTH directions the shared validator governs: WriteRebaseReceipt
 // must refuse an invalid group (and round-trip a valid one byte-identically), and
 // ReadRebaseReceipt of a hand-written file carrying an invalid group must return an
-// error — never clean absence (memories: probe-error-is-not-clean-absence). A
+// error — never clean absence (memory probe-error-is-not-clean-absence). A
 // legacy receipt (whole group absent) stays valid, never corrupt.
 func TestRebaseReceiptResolverBudgetValidation(t *testing.T) {
 	svc := plainService(t)
@@ -177,7 +177,7 @@ func TestRebaseReceiptResolverBudgetHelpers(t *testing.T) {
 // written receipt reads back equal (found), a cleared receipt reads cleanly
 // absent (not found, no error), a second clear on an already-absent receipt is a
 // no-op, and a corrupt file on the receipt path is an error — never mistaken for
-// clean absence (memories: probe-error-is-not-clean-absence).
+// clean absence (memory probe-error-is-not-clean-absence).
 func TestRebaseReceiptRoundTrip(t *testing.T) {
 	svc := plainService(t)
 	ctx := context.Background()

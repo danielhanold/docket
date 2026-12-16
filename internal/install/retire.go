@@ -26,7 +26,7 @@ import (
 // destination that is cleanly absent is nothing to do, one that is present and
 // proven is a removal, and one that cannot be inspected at all — a read error —
 // refuses the whole run rather than being mistaken for "absent" (Global
-// Constraints: three probe outcomes; memories: probe-error-is-not-clean-absence).
+// Constraints: three probe outcomes; memory probe-error-is-not-clean-absence).
 
 // PlanGlobalRetirements probes each historical global dispatch destination and
 // decides what to do with a leftover: remove a proven one, refuse an unprovable

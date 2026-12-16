@@ -479,7 +479,7 @@ func validateMemories(snap domain.Snapshot) []domain.Finding {
 }
 
 // memoryPromotion checks that a promotion state and its destination agree: a
-// promoted finding names where it graduated to, and one that never graduated
+// promoted memory names where it graduated to, and one that never graduated
 // names nowhere.
 func memoryPromotion(l domain.Memory, ref domain.EntityRef) []domain.Finding {
 	destination := present(l.PromotedTo())

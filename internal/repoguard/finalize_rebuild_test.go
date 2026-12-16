@@ -152,7 +152,7 @@ func TestFinalizeRebuildContract(t *testing.T) {
 	})
 
 	// The distributed skill body must not hard-code this repo's source path
-	// (memories: distributed-body-has-no-local-repo).
+	// (memory distributed-body-has-no-local-repo).
 	if strings.Contains(sec, "/Users/homer/dev/docket") {
 		t.Errorf("%s: the shipped skill hard-codes a repo-local source path", finalizeSkillRel)
 	}

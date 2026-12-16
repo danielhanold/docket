@@ -353,7 +353,7 @@ func TestIntegrationWorkspaceLifecycleGeneralPublishStillRefusesRewrite(t *testi
 // without a matching receipt, pushes exactly the caller's NewHead onto the exact
 // remote feature ref under a --force-with-lease keyed on the receipt's
 // OrigRemoteHead, and reprobes to equality before it reports published. The
-// idempotency key is the remote state (memories: idempotency-keying): a remote
+// idempotency key is the remote state (memory idempotency-keying): a remote
 // already at NewHead is a noop, and a remote moved off OrigRemoteHead is
 // contended with the remote left untouched — no force beyond the exact lease.
 

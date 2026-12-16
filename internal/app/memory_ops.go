@@ -222,7 +222,7 @@ func MemoryRecordOp(ctx context.Context, deps PlanningDeps, repoDir string, req 
 
 // MemoryUpdate validates the request, pins authoritative context, refuses if
 // docket memory is disabled, and drives one atomic transaction that edits the pinned
-// finding. Every failure that predates the transaction (bad request shape,
+// memory. Every failure that predates the transaction (bad request shape,
 // memory disabled) returns without an engine call.
 func MemoryUpdate(ctx context.Context, deps PlanningDeps, repoDir string, req MemoryUpdateRequest) MemoryResult {
 	if findings := validateMemoryUpdateShape(req); len(findings) > 0 {
@@ -411,7 +411,7 @@ func stringSeqValue(ss []string) document.Value {
 }
 
 // memoryRecordOp is the SemanticOperation the engine drives per attempt for a
-// new finding. Every field is fixed before the transaction; the duplicate-slug
+// new memory. Every field is fixed before the transaction; the duplicate-slug
 // gate and serialization re-run from the attempt's own fresh state.
 type memoryRecordOp struct {
 	req       MemoryRecordRequest
@@ -422,8 +422,8 @@ type memoryRecordOp struct {
 
 func (o memoryRecordOp) Key() transaction.OperationKey { return OperationMemoryRecord }
 
-// Plan refuses when a finding with the requested slug already exists, then
-// serializes one canonical finding and plans its single create — never the
+// Plan refuses when a memory with the requested slug already exists, then
+// serializes one canonical memory and plans its single create — never the
 // memory index.
 func (o memoryRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
 	snap := st.State.Snapshot

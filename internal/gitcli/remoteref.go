@@ -6,7 +6,7 @@ import "context"
 const probeRemoteBranchOp Operation = "probe-remote-branch"
 
 // RemoteRefState is a three-outcome probe result. An errored probe is an error
-// return, NEVER RemoteRefAbsent (memories: probe-error-is-not-clean-absence).
+// return, NEVER RemoteRefAbsent (memory probe-error-is-not-clean-absence).
 type RemoteRefState string
 
 const (
