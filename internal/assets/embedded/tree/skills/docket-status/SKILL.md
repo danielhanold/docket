@@ -116,7 +116,7 @@ The finalize gate lives in `docket-finalize-change`'s merge step and is **finali
 
 ### Docket memory
 
-The pass reads nothing and writes nothing under `memory/`, and nothing refreshes `memory/README.md`. Memories are written by the `memory.record` and `memory.update` operations, gated on `memory.enabled`; promotion and consolidation are human acts.
+The pass writes nothing under `memory/`; it counts memories and those awaiting promotion (`promotion_state: candidate`). Memories, and the derived index `memory/README.md` in the same commit, are written by the `memory.record` and `memory.update` operations, gated on `memory.enabled`; promotion and consolidation are human acts.
 
 ### Findings
 

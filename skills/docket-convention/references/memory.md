@@ -14,7 +14,7 @@ recording, promotion, and the off switch.
 
 A **memory** is one lesson or one consolidated family. The memory *files* are curated prose,
 written by the `memory.record` and `memory.update` operations — **never regenerated**. The
-*index* (`memory/README.md`) is a derived view that no operation refreshes. That split is the
+*index* (`memory/README.md`) is a derived view both operations regenerate in the same commit. That split is the
 whole design: readers pay for a small hint surface, not for history.
 
 ## Memory-file frontmatter
@@ -43,7 +43,7 @@ promoted_to:                        # set only when promoted: the agent-instruct
 The `memory.record` operation **creates** a new memory (`slug`, `hook`, `topics`, `changes`,
 `## Apply`, `## War story`) under its `request_id` idempotency key; the `memory.update`
 operation **extends** an existing one, pinned by its exact record revision (append a dated
-`## War story` entry, add the change id to `changes:`). Both write only the one memory file on the metadata branch and refuse
+`## War story` entry, add the change id to `changes:`). Both write only the one memory file and its index on the metadata branch and refuse
 when `memory.enabled` is not `true`. Neither **merges two distinct memories** — that is a human
 act. Zero memories is normal; kills are not recorded.
 

@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:30ff9af0c2f59c9506c0de010fea379ddff69ea947c874f01a9fd3e61035d404",
+  "asset_set_id": "sha256:86ee91f59e4a6919311e039617b9007eedf731bc93b09f1a53e0fc0205218eac",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -322,8 +322,8 @@
       "path": "skills/docket-convention/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 55738,
-      "sha256": "44c94132eebacedceed3cd29d2189c12bcc49ad97d9638523756f318a12b1e51"
+      "size": 55756,
+      "sha256": "320dddf2108eccc9f895d0ba6e6fbf57807cee9a1e59d7212ce2c08f187d2e75"
     },
     {
       "path": "skills/docket-convention/references/agent-layer.md",
@@ -343,8 +343,8 @@
       "path": "skills/docket-convention/references/memory.md",
       "role": "skill",
       "mode": 420,
-      "size": 3449,
-      "sha256": "0808c1df05640acbf08cb6baad3f4c7f2d75021377008971e590491cd98dc164"
+      "size": 3481,
+      "sha256": "7e0ccf6f5cbb5192160911c6188901020aa738343d0102f84bd3d1cb5527bf90"
     },
     {
       "path": "skills/docket-convention/references/stacked-changes.md",
@@ -455,8 +455,8 @@
       "path": "skills/docket-status/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 19880,
-      "sha256": "3cb5829af1d59eddf6dad1c58630d05677f5355352befa09cfa176606f8d371c"
+      "size": 19962,
+      "sha256": "9c7a7a0dad2b2b01cff24eb3abf0c38f6092719ce38c50fe3e8572ceb0a6a5b9"
     },
     {
       "path": "skills/docket-update-ticket/SKILL.md",
