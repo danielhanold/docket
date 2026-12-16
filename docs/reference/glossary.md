@@ -362,23 +362,24 @@ whose index line bears on the change at hand.
 
 **Used for:** a docket memory that grows without growing every run's context. Readers are
 implement-next (at plan and review time), groom-next, and auto-groom, and all are gated by
-`memory.enabled`. Docket never regenerates the index: `memory record` and `memory update` write
-only the memory, so the index is kept by hand.
+`memory.enabled`. The index is generated: `memory record` and `memory update` rebuild it in the
+same commit as the memory they write, so it is never edited by hand.
 
 ### Memory directory / war story / `promotion_state`
 
 The **memory directory** is `<changes_dir>/memory/`: one curated memory per file, on the metadata
 branch only. Each memory has an `## Apply` rule and dated `## War story` entries. A **war story**
 records what happened on one change. `promotion_state` is `retained` (default), `candidate`, or
-`promoted`.
+`promoted`. A record or update may set it to `retained` or `candidate`; `promoted` is refused,
+because promoting a memory is a human edit.
 
 **Used for:** keeping lessons without loading them all into every run. A record either creates a
 memory or extends one (a new war-story entry, the change id added to `changes:`). It never merges
 two memories. A promoted file is kept as the rule's receipt.
 
 ```sh
-docket memory record --request memory.json          # {request_id, slug, hook, topics, changes, apply, war_story}
-docket memory update --request memory-update.json   # {path, revision, hook, topics, changes, sections}
+docket memory record --request memory.json          # {request_id, slug, hook, topics, changes, apply, war_story, promotion_state?}
+docket memory update --request memory-update.json   # {path, revision, hook, topics, changes, sections, promotion_state?}
 ```
 
 ### Manifest
@@ -2097,7 +2098,8 @@ any other layer. The warning's code is `shared-setting-ignored`. Each key's **sc
 `memory record` and `memory update` refuse, and readers perform zero docket memory reads.
 
 **Used for:** switching docket memory off. `false` is never a purge: files stay byte-untouched and
-re-enabling resumes from them. Docket never merges, promotes, or counts memories on its own.
+re-enabling resumes from them. Docket never merges or promotes memories on its own; `docket status`
+counts the memories awaiting promotion (`promotion_state: candidate`).
 
 ### Global config
 

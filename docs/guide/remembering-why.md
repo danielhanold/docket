@@ -43,8 +43,8 @@ that taught nothing worth keeping simply adds none.
 
 - **One file per memory.** Each memory is one file under the `memory` directory on the `docket`
   branch (where the backlog, specs, and decisions are stored, separate from the code). A
-  hand-maintained index file there, `memory/README.md`, lists them; docket never rewrites it,
-  so keep it current when you add a memory you want found.
+  generated index file there, `memory/README.md`, lists them; `docket memory record` and
+  `docket memory update` rebuild it in the same commit as the memory, so never edit it by hand.
 - **Read on demand.** The design, planning, and review steps load only the *index* — a small
   hint surface — and pull the full text of just the memories that bear on the change at hand.
   Nobody pays to re-read the whole history on every run; the index is how a growing docket memory
