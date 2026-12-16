@@ -21,8 +21,10 @@ import (
 // record` allocates a brand-new canonical memory under an idempotency key;
 // `memory update` is a non-allocating edit of an existing memory pinned by
 // its exact submitted blob revision. Both refuse with unsupported-config at
-// preflight when memory.enabled is not true, and neither touches the
-// memory README/index: the plan file set is exactly the one memory record.
+// preflight when memory.enabled is not true. Each re-renders the memory
+// README/index (includeMemoryIndex) from its in-memory after-state, so the index
+// rides in the same commit as the memory record — declared only when its bytes
+// change, since the engine refuses a declared path that is not an actual change.
 // Neither operation renders or reads the inline board — memories are not a
 // board surface — so no board-surface check runs here.
 
@@ -455,8 +457,9 @@ type memoryRecordOp struct {
 func (o memoryRecordOp) Key() transaction.OperationKey { return OperationMemoryRecord }
 
 // Plan refuses when a memory with the requested slug already exists, then
-// serializes one canonical memory and plans its single create — never the
-// memory index.
+// serializes one canonical memory and plans its create, plus the memory index
+// re-rendered over the after-state (the attempt snapshot's memories and the new
+// one) whenever its bytes change — always on a store with no index yet.
 func (o memoryRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
 	snap := st.State.Snapshot
 
@@ -484,10 +487,22 @@ func (o memoryRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (
 		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory record: encoding receipt: %w", err)
 	}
 
+	files := []transaction.FileMutation{
+		{Path: gitcli.RepoPath(recPath), Kind: transaction.MutationCreate, Bytes: recordBytes},
+	}
+	promotion := domain.PromotionState(o.req.PromotionState)
+	if promotion == "" {
+		promotion = domain.PromotionRetained
+	}
+	after := append(snap.Memories(), domain.NewMemory(domain.MemorySpec{
+		Slug: o.req.Slug, Hook: o.req.Hook, Topics: o.req.Topics, Promotion: promotion, Path: recPath,
+	}))
+	if err := includeMemoryIndex(ctx, st.Tree, memoryIndexPath(o.eff), after, &files); err != nil {
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory record: %w", err)
+	}
+
 	return transaction.MutationPlan{
-		Files: []transaction.FileMutation{
-			{Path: gitcli.RepoPath(recPath), Kind: transaction.MutationCreate, Bytes: recordBytes},
-		},
+		Files:         files,
 		CommitSubject: fmt.Sprintf("memory %s recorded", o.req.Slug),
 		Receipt:       receipt,
 	}, transaction.OperationResult{}, nil
@@ -507,8 +522,11 @@ func (o memoryUpdateOp) Key() transaction.OperationKey { return OperationMemoryU
 // Plan applies the section edits and the complete-desired field values over the
 // exact source bytes, then bumps `updated` and plans one replace — unless the
 // planned content is byte-identical to the source, in which case it returns an
-// empty plan (the engine's no-op) so `updated` is not spuriously bumped. It
-// never touches the memory index.
+// empty plan (the engine's no-op) so `updated` is not spuriously bumped. On a
+// real change it also re-renders the memory index over the after-state (the
+// attempt snapshot with this memory edited), declaring it only when its bytes
+// change: an edit the index cannot see, over a current index, plans the record
+// alone.
 func (o memoryUpdateOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
 	snap := st.State.Snapshot
 
@@ -581,10 +599,21 @@ func (o memoryUpdateOp) Plan(ctx context.Context, st transaction.AttemptState) (
 		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: stamping updated: %w", err)
 	}
 
+	files := []transaction.FileMutation{
+		{Path: gitcli.RepoPath(o.req.Path), Kind: transaction.MutationReplace, Bytes: finalBytes},
+	}
+	after := snap.Memories()
+	for i, m := range after {
+		if m.Path() == o.req.Path {
+			after[i] = memoryAfterUpdate(m, o.req)
+		}
+	}
+	if err := includeMemoryIndex(ctx, st.Tree, memoryIndexPath(o.eff), after, &files); err != nil {
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: %w", err)
+	}
+
 	return transaction.MutationPlan{
-		Files: []transaction.FileMutation{
-			{Path: gitcli.RepoPath(o.req.Path), Kind: transaction.MutationReplace, Bytes: finalBytes},
-		},
+		Files:         files,
 		CommitSubject: fmt.Sprintf("memory %s updated", slug),
 		Receipt:       receipt,
 	}, transaction.OperationResult{}, nil
@@ -599,6 +628,35 @@ func memorySlugAtPath(snap domain.Snapshot, p string) string {
 		}
 	}
 	return ""
+}
+
+// memoryAfterUpdate is m as req leaves it, for rendering the index: Hook when
+// non-blank, Topics when non-nil, and Promotion when non-empty override the
+// snapshot's values exactly as memoryUpdateOp.Plan patches them; every other
+// field carries over.
+func memoryAfterUpdate(m domain.Memory, req MemoryUpdateRequest) domain.Memory {
+	spec := domain.MemorySpec{
+		Slug:       m.Slug(),
+		Hook:       m.Hook(),
+		Topics:     m.Topics(),
+		Changes:    m.Changes(),
+		Created:    m.Created(),
+		Updated:    m.Updated(),
+		Promotion:  m.Promotion(),
+		PromotedTo: m.PromotedTo(),
+		Content:    m.Content(),
+		Path:       m.Path(),
+	}
+	if strings.TrimSpace(req.Hook) != "" {
+		spec.Hook = req.Hook
+	}
+	if req.Topics != nil {
+		spec.Topics = req.Topics
+	}
+	if req.PromotionState != "" {
+		spec.Promotion = domain.PromotionState(req.PromotionState)
+	}
+	return domain.NewMemory(spec)
 }
 
 // memoryHasPromotion reports whether the memory with slug already carries
