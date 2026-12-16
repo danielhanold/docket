@@ -1,12 +1,12 @@
 # Backlog
 
-**599 changes** — 🟣 1 groomed · 🟡 6 proposed · ⚪ 15 deferred · ✅ 432 done · 🗑️ 145 killed
+**599 changes** — 🟢 1 in progress · 🟡 6 proposed · ⚪ 15 deferred · ✅ 432 done · 🗑️ 145 killed
 
-## 🟣 Groomed (1)
+## 🟢 In progress (1)
 
-| # | Title | Priority | Type | Spec | Readiness |
-|---|-------|----------|------|------|-----------|
-| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md) | build-ready |
+| # | Title | Priority | Type | Spec | Branch | State |
+|---|-------|----------|------|------|--------|-------|
+| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md) | `feat/docket-memory-cheap-reader-and-writer-agents-wired-into-fina` | building |
 
 ## 🟡 Proposed (6)
 

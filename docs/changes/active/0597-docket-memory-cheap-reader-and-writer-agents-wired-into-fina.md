@@ -2,7 +2,7 @@
 id: 597
 slug: 'docket-memory-cheap-reader-and-writer-agents-wired-into-fina'
 title: 'Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming'
-status: 'proposed'
+status: 'in-progress'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'feat/docket-memory-cheap-reader-and-writer-agents-wired-into-fina'
 pr:
 ticket_provider:
 ticket_id:
