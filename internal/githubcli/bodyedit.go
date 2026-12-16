@@ -20,7 +20,7 @@ package githubcli
 //	   race, reported, never rolled back); and a probe that cannot be
 //	   established is `unknown`.
 //
-// An errored probe is never read as clean absence (learning
+// An errored probe is never read as clean absence (memory
 // probe-error-is-not-clean-absence): a launch/timeout/cancel Failure or a
 // non-zero exit is `unknown`, and `unknown` never authorizes the edit.
 

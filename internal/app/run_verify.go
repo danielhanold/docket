@@ -26,7 +26,7 @@ import (
 //     unmet postcondition as a {reason, observed} pair.
 //
 // All three verdicts are REPORTS, not process failures, so each maps to a
-// success-shaped envelope result and exits 0 (learning
+// success-shaped envelope result and exits 0 (memory
 // exit-code-encodes-a-non-failure). Only an operational error — an absent or
 // ambiguous id, an unreadable repository, a probe that itself failed — exits
 // non-zero; an errored probe is never folded into a clean "postcondition unmet"

@@ -264,7 +264,7 @@ func TestIncludeADRIndexReplacesWhenIndexPresent(t *testing.T) {
 // shape-keyed population: every change record (active or archive) present in
 // Sources but absent from the snapshot is one entry, its reason taken from the
 // error finding naming that path (else "unreadable"); non-change records (an
-// ADR, a learning) and records the snapshot does carry never appear.
+// ADR, a memory) and records the snapshot does carry never appear.
 func TestBoardUnrenderableDerivesAbsentChangeRecords(t *testing.T) {
 	b := domain.NewChange(domain.ChangeSpec{
 		ID: 3, Slug: "widget", Title: "Widget", Status: domain.StatusProposed,

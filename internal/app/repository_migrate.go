@@ -234,7 +234,7 @@ func migratePhaseDispatch(ctx context.Context, d SetupDeps, o MigrateOptions, fa
 // gather-time proxy. It pins sc.metadataTip to that re-read tip so a local-finish
 // resume attaches at the ACTUAL latest tip (not the seed root), and an established
 // migrated branch is recognized however many descendants it has grown. Every probe
-// error is surfaced, never read as a clean absence (learning
+// error is surfaced, never read as a clean absence (memory
 // probe-error-is-not-clean-absence).
 func migrateRoute(ctx context.Context, git *gitcli.Client, facts reposetup.Facts, sc *setupContext, checkOwnership ownershipCheck) (migratePhase, *RepositoryMigrateResult) {
 	if u := migrateUnknownProbes(facts); len(u) > 0 {
@@ -531,7 +531,7 @@ func migrateExecute(ctx context.Context, git *gitcli.Client, hooks setupHooks, f
 	}
 
 	// The copy digest fingerprints exactly what the seed tree carries: git's own
-	// content-addressed tree OID over the composed copy set (learning
+	// content-addressed tree OID over the composed copy set (memory
 	// idempotency-keying — a re-compose yields the same tree and the same digest).
 	seedReceipt := plan.SeedReceipt
 	seedReceipt.CopyDigest = string(seedTree)
@@ -565,7 +565,7 @@ func migrateExecute(ctx context.Context, git *gitcli.Client, hooks setupHooks, f
 		}
 	}
 
-	// Verify every seed path FROM THE REMOTE before pruning (learning
+	// Verify every seed path FROM THE REMOTE before pruning (memory
 	// idempotency-keying / response-loss safety): the branch decision keys on the
 	// re-read remote tree, never the local commit we believe we pushed. This is the
 	// deferred mutation probe (c) target — reading the local ref here instead would

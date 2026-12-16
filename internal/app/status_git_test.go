@@ -243,7 +243,7 @@ func newWorkingRepo(t *testing.T, files map[string]string) *gitRepo {
 
 // isMetadataSidePath reports whether a repo-relative fixture path belongs on
 // the docket metadata branch under the default configuration: changes (active,
-// archive, learnings, board), ADRs, and specs. Plans, results, code, and
+// archive, memory, board), ADRs, and specs. Plans, results, code, and
 // documentation stay on the integration branch.
 func isMetadataSidePath(rel string) bool {
 	return strings.HasPrefix(rel, "docs/changes/") ||

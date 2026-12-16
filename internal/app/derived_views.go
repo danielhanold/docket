@@ -31,7 +31,7 @@ import (
 // conditionally, whether a missing block is inserted or an existing one
 // replaced, and whether a render failure is a plain error or a typed op refusal)
 // is genuinely variant across operations. Folding that variance behind a single
-// inclusion helper would flatten a real caller distinction (learning
+// inclusion helper would flatten a real caller distinction (memory
 // consolidation-flattens-caller-variance), so no includeArtifactLinks wrapper is
 // introduced; the ownership invariant (one renderer, candidate snapshot) already
 // holds. The legacy-migration seed publication is likewise NOT routed here: it

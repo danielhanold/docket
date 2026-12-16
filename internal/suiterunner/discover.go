@@ -11,7 +11,7 @@
 // malformed, unknown, below-line-10, or trailing-text declaration is a discovery
 // ERROR (fail closed) naming the file — never skipped, and never assigned a
 // generic/legacy category (change 0370, acceptance 12: no dormant compatibility
-// execution branch). Validation follows the learning
+// execution branch). Validation follows the memory
 // validate-the-whole-input-set-first — every path is checked and every violation
 // reported together, never stopping at the first.
 package suiterunner
@@ -134,7 +134,7 @@ func Discover(dir string) ([]DiscoveredTarget, error) {
 }
 
 // ResolveTargets joins discovered targets with the budget table and validates the
-// whole input set before anything runs (learning
+// whole input set before anything runs (memory
 // validate-the-whole-input-set-first): every path must exist, and no two targets
 // may share a basename. Each target's declared category is carried through. All
 // violations are reported together.

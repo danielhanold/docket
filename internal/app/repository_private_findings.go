@@ -126,7 +126,7 @@ func staleOwnCheckout(lay layout.Layout) bool {
 }
 
 // removeStaleOwnCheckout removes this clone's own private checkout when it is
-// proven stale now, re-verified on the copy it acts on (learning
+// proven stale now, re-verified on the copy it acts on (memory
 // decide-and-act-on-the-same-copy): a live checkout, an absent one, or one whose
 // .git file cannot be read is left alone. Its data lives in the metadata remote.
 func removeStaleOwnCheckout(lay layout.Layout) error {

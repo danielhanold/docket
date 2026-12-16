@@ -235,7 +235,7 @@ func stripHashComment(line string) string {
 // `#` comment stripped) is checked, prose included. The on-disk markdown rule
 // (fenced code is executable, prose is descriptive) does not apply to machine
 // emission — a generator that learns to write the retired route into an
-// agent-INSTRUCTION block (which a harness executes as prose, learning
+// agent-INSTRUCTION block (which a harness executes as prose, memory
 // agent-executed-markdown-is-code) is exactly the regression this scan catches,
 // so a forbidden token anywhere in the emitted bytes is a violation. Comments
 // the generator copies verbatim into config YAML (.docket.example.yml,

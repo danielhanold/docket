@@ -70,7 +70,7 @@ func repoRoot(t *testing.T) string {
 }
 
 // TestNoFlagsNamesEveryMissingFlag proves the usage error (exit 2) lists all
-// five required flags at once, not one at a time (learning
+// five required flags at once, not one at a time (memory
 // validate-the-whole-input-set-first).
 func TestNoFlagsNamesEveryMissingFlag(t *testing.T) {
 	out, errS, code := runCmd(t)

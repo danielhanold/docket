@@ -25,7 +25,7 @@ import (
 // It reads the SAME corpus check reads (readCheckCorpus at the pinned remote
 // docket tip), applies the frontmatter repairs in memory first, recomputes the
 // derived-view findings over the REPAIRED corpus, and publishes the composed
-// bytes as ONE descendant of the pinned tip under an exact owned lease (learning
+// bytes as ONE descendant of the pinned tip under an exact owned lease (memory
 // cas-re-read-fresh-origin / decide-and-act-on-the-same-copy). An unauthorized run
 // returns the preview; an authorized run re-proves the pinned revision — a moved
 // tip is contention, never an overwrite. Non-repairable findings are listed as
@@ -163,7 +163,7 @@ func RunRepositoryRepair(ctx context.Context, d SetupDeps, o RepairOptions) Repo
 }
 
 // pruneOrphanedCheckouts removes each previewed checkout that is still an
-// orphan, re-verifying it on the copy it acts on (learning
+// orphan, re-verifying it on the copy it acts on (memory
 // decide-and-act-on-the-same-copy): a checkout whose gitdir reappeared, or that
 // is already gone, is left alone. It returns the paths it removed.
 func pruneOrphanedCheckouts(previewed []string) ([]string, error) {

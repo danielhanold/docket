@@ -2,7 +2,7 @@
 // migration, and health that is decidable without I/O: the three-valued probe
 // model and the seven-state classifier live here, gitcli- and app-free. Every
 // repository fact is Present, Absent, or Unknown; an errored or unattempted
-// probe is NEVER collapsed into absence (learning
+// probe is NEVER collapsed into absence (memory
 // probe-error-is-not-clean-absence), and the zero value of every probe type is
 // its SAFE value so a gatherer that forgets a field can never authorize a
 // destructive write.

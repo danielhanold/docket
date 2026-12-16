@@ -2,7 +2,7 @@
 # docket-suite: go
 # tests/test_go_integration_app_change.sh — Go integration shard (change 0333;
 # split by change 0434): the change authoring real-repository operation tests
-# (create/adr/learning/groom/kill/claim/lifecycle/reconcile, gate-record storage,
+# (create/adr/memory/groom/kill/claim/lifecycle/reconcile, gate-record storage,
 # evidence records), behind the `integration` build tag, prefix
 # ^TestIntegrationChangeAuthoring. The run-tracker/verify/repair runtime half lives in
 # tests/test_go_integration_app_changeruntime.sh. Declarations only — execution and inspection live in

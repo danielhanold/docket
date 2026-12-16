@@ -67,7 +67,7 @@ func TestIntegrationEvidenceEvidenceRecordRecordsBuildCommandNotFinalize(t *test
 
 // Mixed-owner fixtures: build and finalize ALWAYS carry different commands.
 // With identical commands the build-owned and finalize-owned paths produce the
-// same record, so only a mixed fixture can tell them apart (learning
+// same record, so only a mixed fixture can tell them apart (memory
 // shared-resource-keeps-first-owner-assumptions).
 const (
 	ownerBuildCmd        = "build-cmd"

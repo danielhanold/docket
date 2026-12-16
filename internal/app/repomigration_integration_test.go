@@ -52,7 +52,7 @@ func cleanLegacyFiles() map[string]string {
 		"docs/changes/archive/2026-01-02-0003-archived-change.md": migArchivedRecord(3, "archived-change", "done", ""),
 		// Memory dir present as a stray (an authored memory would add its own
 		// filename grammar; the whole prefix is copied either way).
-		"docs/changes/memory/notes.txt": "loss-preserved learnings note\n",
+		"docs/changes/memory/notes.txt": "loss-preserved memory note\n",
 		"docs/changes/BOARD.md":         "# Board\n\nlegacy board content\n",
 		"docs/changes/README.md":        "# Changes\n\nlegacy entry-point readme\n",
 		// ADR ledger (copied and validated).

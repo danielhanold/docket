@@ -17,7 +17,7 @@ import (
 )
 
 // These are the Git-backed planning-operation integration tests: they drive the
-// real operations (change/adr/learning) through a real transaction.Engine over
+// real operations (change/adr/memory) through a real transaction.Engine over
 // real bare-remote temporary repositories, exercising the concurrency,
 // idempotency, refusal, and atomicity properties the unit tests can only fake.
 // Every operation resolves its own authoritative context from repoDir through

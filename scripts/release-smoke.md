@@ -64,7 +64,7 @@ fresh *session* (its own home + state + bin). The downloader is fed the bundle o
 | E — check | `install check --json` is clean (`applied` or `no-op`, exit 0); it carries no `binary-alias-*` warning. |
 | F — idempotence | A same-version rerun leaves the dest binary and the record **byte-identical** (hash before == after). |
 | G — upgrade | *(only with `--base-bundle`)* Install base, plant a **foreign** sentinel under a harness dir, upgrade to head: the binary and record become head's, the upgrade is non-vacuous (base and head bytes differ), and the sentinel is byte-identical after — the downloader replaces only bytes it owns. |
-| H — convergence | A **doctored copy** of the downloader with the single `mv -f "$stage" "$dest"` line replaced by `exit 97` interrupts after the asset install and before the rename; dest is never created and no stage file is left. A rerun of the **real** downloader then converges to a real installed binary and publishes the record. The doctoring is asserted to change exactly one line, so the case cannot pass vacuously (learning `assert-detects-removal-not-replacement`). |
+| H — convergence | A **doctored copy** of the downloader with the single `mv -f "$stage" "$dest"` line replaced by `exit 97` interrupts after the asset install and before the rename; dest is never created and no stage file is left. A rerun of the **real** downloader then converges to a real installed binary and publishes the record. The doctoring is asserted to change exactly one line, so the case cannot pass vacuously (memory `assert-detects-removal-not-replacement`). |
 
 On success, and only then, exactly one line is written to **stdout**:
 

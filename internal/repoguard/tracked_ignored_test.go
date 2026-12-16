@@ -127,7 +127,7 @@ func TestNoTrackedFileIsIgnoredByCommittedRules(t *testing.T) {
 			"A tracked file that an ignore rule still matches is in the index only because of a one-time "+
 			"`git add -f`; a sibling added later is silently skipped. Remedy: add a committed negation "+
 			"(for example `!<name>`) in a nested .gitignore beside the files, outside the managed docket "+
-			"block, or stop tracking the file (learning: gitignore-guarantee-must-be-committed).",
+			"block, or stop tracking the file (memory gitignore-guarantee-must-be-committed).",
 			len(hidden), strings.Join(hidden, "\n  "))
 	}
 }

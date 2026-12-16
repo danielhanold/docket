@@ -25,7 +25,7 @@ import (
 // After Task 7 the BOARD.md and ADR-index (README.md) transaction.FileMutation
 // literals live ONLY inside derived_views.go (includeBoard / includeADRIndex).
 // Every OTHER transaction.FileMutation write-kind literal in package app writes a
-// primary record (change, learning, ADR) or a derived artifact-link block. A
+// primary record (change, memory, ADR) or a derived artifact-link block. A
 // board-authoritative CHANGE-record write is recognized structurally by the
 // union of two shapes — neither an enumerated path spelling:
 //

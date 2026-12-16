@@ -398,7 +398,7 @@ func frontmatterFinding(rf RepairFinding) Finding {
 // CheckExit maps a classification and its findings to the `docket repository
 // check` exit contract: healthy → 0, unknown → 2, everything else → 1. The
 // exit encodes a non-failure — a 1 means diagnosed action is required, not a
-// crash, and JSON consumers read `findings`, never the code (learning
+// crash, and JSON consumers read `findings`, never the code (memory
 // `exit-code-encodes-a-non-failure`). Invalid CLI usage is mapped to 2 by the
 // command layer, not here. As a defensive guard, a healthy classification that
 // nonetheless carries findings is never reported clean.

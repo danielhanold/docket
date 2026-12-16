@@ -24,7 +24,7 @@ import (
 // exception the design requires is `migrate`'s and `repair`'s two-pass confirm
 // flow, which lives here because it is a terminal interaction: the service
 // returns the plan, and the CLI prints it and re-invokes with an explicit
-// authorization keyed on exactly the pinned revision the human saw (learning
+// authorization keyed on exactly the pinned revision the human saw (memory
 // decide-and-act-on-the-same-copy). The CLI also owns the harness picker
 // (harness_picker.go): init and configure-harnesses hand the app a chooser only
 // on an interactive, non-JSON session with no --harnesses value.

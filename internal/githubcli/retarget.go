@@ -24,7 +24,7 @@ package githubcli
 //
 // An errored probe is never read as clean absence: a launch/timeout/cancel
 // Failure or a non-zero exit is `unknown` (retain), never a definite outcome —
-// and `unknown` never authorizes the edit (learning
+// and `unknown` never authorizes the edit (memory
 // probe-error-is-not-clean-absence). There is no compensating rollback.
 
 import (

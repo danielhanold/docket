@@ -43,7 +43,7 @@ import (
 const OperationChangeRelink = "change.relink"
 
 // The closed set of reason tokens `change relink` reports (spec's
-// failure vocabulary; every prohibition maps to a return value per learning
+// failure vocabulary; every prohibition maps to a return value per memory
 // prohibition-needs-a-return-value). Message text is explanatory and must not be
 // parsed.
 const (
