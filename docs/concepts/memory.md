@@ -46,10 +46,13 @@ kept and written differently on purpose.
   list of decisions cannot silently drift away from the files it indexes.
 - A memory is a war story from one build, kept as one file in the `memory`
   directory on the `docket` branch and pulled in by relevance rather than
-  loaded into every context. Memories are written deliberately, by a person or
-  by an agent asked to: `docket memory record` adds one and
-  `docket memory update` edits one, each from a JSON request. Nothing writes
-  a memory automatically, and `memory.enabled: false` turns docket memory off.
+  loaded into every context. A small writer agent, `docket-memory-writer`,
+  proposes memories when a change merges through finalize or is killed by a
+  docket workflow, and docket records them. People and agents can also record
+  or update one directly: `docket memory record` adds one and
+  `docket memory update` edits one, each from a JSON request. A change closed
+  without a docket workflow — a hand-merged PR or a kill typed at the shell —
+  adds none, and `memory.enabled: false` turns docket memory off.
 - A human decides whether a memory has become a standing rule, using one test:
   will an **agent** — a separately launched worker with its own context, pinned
   to a model and effort — know to search for this on its own? If not, the
@@ -67,8 +70,12 @@ kept and written differently on purpose.
   into an always-in-context rule, and docket never edits that file itself.
 - That decision turns on one question — will the agent know to search for
   this? — and the rule that must fire unprompted is the one that moves.
-- Memories are written only on purpose, through `docket memory record` or
-  `docket memory update`; nothing writes one for you.
+- Memories are written in two ways: a small writer agent,
+  `docket-memory-writer`, proposes memories when a change merges through
+  finalize or is killed by a docket workflow, and docket records them; anyone
+  can also run `docket memory record` or `docket memory update`. A change
+  closed without a docket workflow — a hand-merged PR or a kill typed at the
+  shell — adds none.
 - Point-in-time records — accepted ADRs, archived changes, results — are never
   rewritten to match the present; rewriting them would falsify history.
 

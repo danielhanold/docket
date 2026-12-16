@@ -3,7 +3,7 @@
 Codex is unsupported. An install writes three kinds of Codex artifact:
 
 - **User-level skills and agent wrappers.** docket's skills are linked under the harness-neutral
-  `~/.agents/skills/` root, which Codex reads, and its 17 agent wrappers are written to
+  `~/.agents/skills/` root, which Codex reads, and its 19 agent wrappers are written to
   `~/.codex/agents/docket-*.toml`. Wrappers are user-level only; no repository carries its own
   copies. `agents/harness-defaults.yml` mirrors the built-in table, which has a complete `codex:`
   block, so every wrapper is generated **pinned** with no configuration at all. The pins are

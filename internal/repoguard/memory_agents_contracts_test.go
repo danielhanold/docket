@@ -110,6 +110,28 @@ var memoryContracts = []memoryContract{
 	{file: "cursor-rules/dispatch/docket-brainstorm-consultant.md",
 		present: []string{"the memory digest"},
 		absent:  []string{"drawn from docket memory's index"}},
+	{file: "docs/concepts/memory.md",
+		present: []string{
+			"a small writer agent, `docket-memory-writer`, proposes memories when a change merges through finalize or is killed by a docket workflow, and docket records them",
+			"a hand-merged PR or a kill typed at the shell",
+		},
+		absent: []string{"Nothing writes a memory automatically", "nothing writes one for you"}},
+	{file: "docs/guide/remembering-why.md",
+		present: []string{
+			"a small writer agent, `docket-memory-writer`, proposes memories when a change merges through finalize or is killed by a docket workflow, and docket records them",
+			"`docket-memory-reader`",
+			"neither memory agent runs",
+		},
+		absent: []string{"Memories are never written for you when a change closes out"}},
+	{file: "docs/reference/skills-and-agents.md",
+		present: []string{"**docket-memory-reader**", "**docket-memory-writer**", "nineteen agent files"},
+		absent:  []string{"seventeen"}},
+	{file: "docs/reference/harness/validation.md",
+		present: []string{"`docket-memory-reader`", "`docket-memory-writer`"},
+		absent:  []string{"all 17 wrappers", "The three deliberate exceptions"}},
+	{file: "docs/reference/glossary.md",
+		present: []string{"neither memory agent is dispatched, so nothing reads or writes docket memory"},
+		absent:  []string{"readers perform zero docket memory reads", "17 agents per harness"}},
 }
 
 // memoryContractViolations returns one message per missing present phrase and

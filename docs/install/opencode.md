@@ -3,7 +3,7 @@
 opencode installs with docket but is untested. An install writes three kinds of opencode artifact:
 
 - **User-level skills and agent definitions**, under
-  `${XDG_CONFIG_HOME:-~/.config}/opencode/`: docket's skills are linked under `skills/`, and its 17
+  `${XDG_CONFIG_HOME:-~/.config}/opencode/`: docket's skills are linked under `skills/`, and its 19
   agent definitions are written to `agents/docket-*.md` — markdown with YAML frontmatter, one per
   docket agent. The **filename is the agent identifier**, so no `name:` field is written.
   Definitions are user-level only; no repository carries its own copies. The built-in table (mirrored
@@ -62,7 +62,7 @@ your model rejects docket's token, pin `effort` explicitly alongside your model.
 
 After opting a repo in and running the install:
 
-1. `${XDG_CONFIG_HOME:-~/.config}/opencode/agents/docket-*.md` exist — 17 of them.
+1. `${XDG_CONFIG_HOME:-~/.config}/opencode/agents/docket-*.md` exist — 19 of them.
 2. The opted-in repository's `AGENTS.md` contains the marker-bounded `docket` dispatch block.
 3. Ask opencode to resolve one definition and read back what it actually applied:
 

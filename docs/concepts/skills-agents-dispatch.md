@@ -44,7 +44,7 @@ step to the right worker without rewriting a line of the instructions.
 
 Agent wrappers are user-level files that `docket install` writes for each harness
 it installs into — `~/.claude/agents/`, `~/.codex/agents/`, `~/.cursor/agents/`,
-and `${XDG_CONFIG_HOME:-~/.config}/opencode/agents/` — 17 agents per harness. No
+and `${XDG_CONFIG_HOME:-~/.config}/opencode/agents/` — 19 agents per harness. No
 repository holds wrapper files. Each wrapper names an agent, pins its model and
 effort, and names the skill it preloads in its `skills` frontmatter field. The
 model and effort come from a built-in table compiled into the binary, indexed by

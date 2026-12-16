@@ -6,7 +6,7 @@ small, stable permission configuration, because docket must run **outside** Curs
 ### What an install writes for Cursor
 
 - **User-level skills and agents.** docket's skills are linked under `~/.cursor/skills/`, and its
-  17 agent wrappers are written to `~/.cursor/agents/docket-*.md`. Each carries `name`,
+  19 agent wrappers are written to `~/.cursor/agents/docket-*.md`. Each carries `name`,
   `description`, and a `model:` line wherever a model resolves, with any reasoning effort encoded
   inside the model value. Agent overrides come from your global config only. Nothing is written
   per repository for these.

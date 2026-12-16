@@ -1654,7 +1654,7 @@ and stopped on, never turned into an interactive prompt.
 An agent is a separately launched worker with its own context, pinned to a model and effort. A
 **wrapper** is the thin generated file that names the agent, pins its model and effort, and points
 at the skill it loads. Wrappers are user-level files that `docket install` writes on each machine
-(17 agents per harness); no repository holds wrapper files.
+(19 agents per harness); no repository holds wrapper files.
 
 ```sh
 docket install                       # (re)generate skills, agents, and dispatch material
@@ -2095,7 +2095,8 @@ any other layer. The warning's code is `shared-setting-ignored`. Each key's **sc
 ### `memory.enabled`
 
 `memory.enabled` (default `true`) turns docket memory on or off. With `false`,
-`memory record` and `memory update` refuse, and readers perform zero docket memory reads.
+`memory record` and `memory update` refuse, and neither memory agent is dispatched, so nothing reads
+or writes docket memory.
 
 **Used for:** switching docket memory off. `false` is never a purge: files stay byte-untouched and
 re-enabling resumes from them. Docket never merges or promotes memories on its own; `docket status`

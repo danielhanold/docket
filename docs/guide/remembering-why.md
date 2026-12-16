@@ -36,22 +36,25 @@ loads for one job.
 
 The repo gets smarter as changes ship — when someone writes the lesson down. Each lesson in
 docket memory is a **memory** that records what a build taught you: *on this change, this bit us,
-and here is what we did.* Memories are written deliberately, by you or by an agent you ask:
-`docket memory record` adds a new memory and `docket memory update` edits an existing one,
-each from a JSON request. Memories are never written for you when a change closes out, so a change
-that taught nothing worth keeping simply adds none.
+and here is what we did.* Usually it is written for you: a small writer agent,
+`docket-memory-writer`, proposes memories when a change merges through finalize or is killed by a
+docket workflow, and docket records them; a change that taught nothing worth keeping adds none. A
+change closed without a docket workflow — a hand-merged PR or a kill typed at the shell — adds none
+either. You, or an agent you ask, can also write one directly: `docket memory record` adds a new
+memory and `docket memory update` edits an existing one, each from a JSON request.
 
 - **One file per memory.** Each memory is one file under the `memory` directory on the `docket`
   branch (where the backlog, specs, and decisions are stored, separate from the code). A
   generated index file there, `memory/README.md`, lists them; `docket memory record` and
   `docket memory update` rebuild it in the same commit as the memory, so never edit it by hand.
-- **Read on demand.** The design, planning, and review steps load only the *index* — a small
-  hint surface — and pull the full text of just the memories that bear on the change at hand.
-  Nobody pays to re-read the whole history on every run; the index is how a growing docket memory
-  stays cheap to carry.
+- **Read on demand.** Before design and planning, a small reader agent, `docket-memory-reader`,
+  loads the *index* — a small hint surface — and hands the workflow only the memories that bear on
+  the change at hand. Nobody pays to re-read the whole history on every run; the index is how a
+  growing docket memory stays cheap to carry.
 - **One switch.** `memory.enabled: false` turns docket memory off: `docket memory record` and
-  `docket memory update` refuse, and the workflows stop reading memories. It is a gate, never a
-  purge — your existing memories stay untouched, and turning it back on resumes where you left off.
+  `docket memory update` refuse, the workflows stop reading memories, and neither memory agent runs.
+  It is a gate, never a purge — your existing memories stay untouched, and turning it back on
+  resumes where you left off.
 
 ## War story or rule
 
