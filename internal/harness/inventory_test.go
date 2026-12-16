@@ -130,6 +130,22 @@ func TestParseInventoryFromEmbedded(t *testing.T) {
 	if bc.LaunchPosture != LaunchChild {
 		t.Errorf("brainstorm-consultant launch posture = %q, want %q", bc.LaunchPosture, LaunchChild)
 	}
+
+	for _, short := range []string{"memory-reader", "memory-writer"} {
+		s, ok := byShort[short]
+		if !ok {
+			t.Fatalf("%s missing from the inventory", short)
+		}
+		if len(s.Skills) != 0 {
+			t.Errorf("%s skills = %v, want none", short, s.Skills)
+		}
+		if s.LaunchPosture != LaunchChild {
+			t.Errorf("%s launch posture = %q, want %q", short, s.LaunchPosture, LaunchChild)
+		}
+		if s.WorktreeScope != WorktreeScopeMetadata {
+			t.Errorf("%s worktree scope = %q, want %q", short, s.WorktreeScope, WorktreeScopeMetadata)
+		}
+	}
 }
 
 func TestInventoryLaunchPostureCorrespondsToDispatchOwningSkill(t *testing.T) {

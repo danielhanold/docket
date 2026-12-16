@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:9add6ce865faad0aa620f91916187512b8e99a7ce73cbcf9c0562142284c224d",
+  "asset_set_id": "sha256:9e62b7516d82de6d4a1c69f917cda35cc09e6996a7233b5135de6827c741dec8",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -86,6 +86,20 @@
       "mode": 420,
       "size": 2988,
       "sha256": "772bdc58376698701f00e328753181b7fcbd660f66e69287bfaf4914a585443b"
+    },
+    {
+      "path": "agents/docket-memory-reader.md",
+      "role": "agent-source",
+      "mode": 420,
+      "size": 2604,
+      "sha256": "df49340cb5350446f65eaa0f1f78aea9cf337e9a17e98f4982bc4427502bf7fe"
+    },
+    {
+      "path": "agents/docket-memory-writer.md",
+      "role": "agent-source",
+      "mode": 420,
+      "size": 3547,
+      "sha256": "b096c7d8006e571cf786c6df435327334e957fa97037547c55a8c400509467ae"
     },
     {
       "path": "agents/docket-plan-writer.md",
