@@ -155,6 +155,7 @@ const (
 	FCEmptyApply                FindingCode = "empty-apply"
 	FCEmptyWarStory             FindingCode = "empty-war_story"
 	FCInvalidTopics             FindingCode = "invalid-topics"
+	FCInvalidPromotionState     FindingCode = "invalid-promotion_state"
 	FCEmptySpecMarkdown         FindingCode = "empty-spec_markdown"
 	FCInvalidSpecMarkdown       FindingCode = "invalid-spec_markdown"
 	FCEmptySpecRevision         FindingCode = "empty-spec_revision"
@@ -342,6 +343,7 @@ var AllFindingCodes = []FindingCode{
 	FCInvalidOutcome,
 	FCInvalidPRNumber,
 	FCInvalidPriority,
+	FCInvalidPromotionState,
 	FCInvalidRelated,
 	FCInvalidRelatesTo,
 	FCInvalidRequestID,

@@ -144,15 +144,20 @@ type NewMemoryRecord struct {
 	Topics     []string
 	Changes    []domain.ChangeID
 	Created    time.Time
-	Apply      string // markdown body, no heading line
-	WarStory   string // markdown body, no heading line
+	Apply      string                // markdown body, no heading line
+	WarStory   string                // markdown body, no heading line
+	Promotion  domain.PromotionState // "" renders retained
 }
 
 // MemoryRecord serializes r as a canonical brand-new memory: a
-// freshly recorded memory carries promotion_state: retained and an empty
-// promoted_to. The hook is a free-text scalar, quoted by construction.
+// freshly recorded memory carries its promotion state (retained when unset)
+// and an empty promoted_to. The hook is a free-text scalar, quoted by construction.
 func MemoryRecord(r NewMemoryRecord) ([]byte, error) {
 	created := utcDate(r.Created)
+	promotion := r.Promotion
+	if promotion == "" {
+		promotion = domain.PromotionRetained
+	}
 	fields := []document.FieldSpec{
 		{Name: "slug", Value: document.String(r.Slug)},
 		{Name: "hook", Value: document.String(r.Hook)},
@@ -160,7 +165,7 @@ func MemoryRecord(r NewMemoryRecord) ([]byte, error) {
 		{Name: "changes", Value: changeIDSeq(r.Changes)},
 		{Name: "created", Value: document.String(created)},
 		{Name: "updated", Value: document.String(created)},
-		{Name: "promotion_state", Value: document.String("retained")},
+		{Name: "promotion_state", Value: document.String(string(promotion))},
 		{Name: "promoted_to", Value: document.Null()},
 	}
 	body := joinSections(
