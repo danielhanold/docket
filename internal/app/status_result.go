@@ -35,6 +35,12 @@ type StatusSummary struct {
 	ReadyChanges     int `json:"ready_changes"`     // len of Ready
 	ADRs             int `json:"adrs"`
 	Memories         int `json:"memories"`
+	// MemoryEnabled is the effective memory.enabled switch; when false the
+	// human report says "memory off" rather than a zero count.
+	MemoryEnabled bool `json:"memory_enabled"`
+	// PromotionPending counts memories whose promotion_state is candidate.
+	// Visibility only: never a finding and never part of health.
+	PromotionPending int `json:"promotion_pending"`
 	ErrorFindings    int `json:"error_findings"`
 	WarningFindings  int `json:"warning_findings"`
 }
