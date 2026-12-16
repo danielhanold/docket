@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -57,3 +57,9 @@ The new names: the store is **docket memory** ("docket's memory store"), and one
 - Renaming memory-file frontmatter fields or agent names.
 - Rewriting historical records (archived changes, specs, plans, results, Accepted ADRs, frozen legacy captures).
 - Registering the already-unregistered refusal codes.
+
+## Reconcile log
+
+### 2026-12-16
+
+Unchanged against main 52759996c. The rename targets (learning_ops.go, cli/learning.go, domain/learning.go, references/learnings.md) are all still present; the recent leak-check and ticket-update commits add no conflicting scope. The build re-derives the site list from a whole-repo grep, which also catches any learnings tokens those commits introduced.
