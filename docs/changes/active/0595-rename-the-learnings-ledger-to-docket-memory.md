@@ -2,7 +2,7 @@
 id: 595
 slug: 'rename-the-learnings-ledger-to-docket-memory'
 title: 'Rename the learnings ledger to docket memory'
-status: 'proposed'
+status: 'in-progress'
 priority: 'medium'
 type: 'refactor'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'refactor/rename-the-learnings-ledger-to-docket-memory'
 pr:
 ticket_provider:
 ticket_id:

@@ -1,12 +1,12 @@
 # Backlog
 
-**597 changes** — 🟣 1 groomed · 🟡 6 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
+**597 changes** — 🟢 1 in progress · 🟡 6 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
 
-## 🟣 Groomed (1)
+## 🟢 In progress (1)
 
-| # | Title | Priority | Type | Spec | Readiness |
-|---|-------|----------|------|------|-----------|
-| [0595](active/0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | `medium` | `refactor` | [spec](../superpowers/specs/2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md) | build-ready |
+| # | Title | Priority | Type | Spec | Branch | State |
+|---|-------|----------|------|------|--------|-------|
+| [0595](active/0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | `medium` | `refactor` | [spec](../superpowers/specs/2026-12-16-rename-the-learnings-ledger-to-docket-memory-design.md) | `refactor/rename-the-learnings-ledger-to-docket-memory` | building |
 
 ## 🟡 Proposed (6)
 
