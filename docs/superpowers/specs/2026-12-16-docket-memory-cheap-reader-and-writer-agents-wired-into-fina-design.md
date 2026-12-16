@@ -153,7 +153,9 @@ learnings harvest is likewise best-effort").
 and on the same terms:
 - After `finalize.closeout` returns a **fresh** closeout, `done-archived`, `stacked-merged`, or
   `root-archived`, for a change this run closed out, fetch the PR's review comments and conversation into
-  a scratch file (one read-only `gh` call) and dispatch `docket-memory-writer` with outcome `merged`.
+  a scratch file (one read-only `gh` call) and dispatch `docket-memory-writer` with outcome `merged`,
+  passing the full merged payload from section 1: the archived change file, the results file, the
+  spec, and the PR-comments file.
   Once per change a closeout call was made for; never for a `root-archived` result's `carried_ids`;
   never after `already-closed-out` (an earlier run already did the closeout, and the harvest with it, or
   crashed before the harvest: either way no harvest now), `contended`, `blocked`, or `unknown`. Each
