@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"github.com/danielhanold/docket/internal/config"
+	"github.com/danielhanold/docket/internal/domain"
 	"github.com/danielhanold/docket/internal/repository/transaction"
 	"strings"
 	"testing"
@@ -10,9 +11,9 @@ import (
 
 // --- fixtures --------------------------------------------------------------
 
-// learningsDisabledPin builds a pin whose resolved configuration has learnings
+// memoryDisabledPin builds a pin whose resolved configuration has docket memory
 // disabled (every other leaf as planningTestConfig).
-func learningsDisabledPin() StatusPin {
+func memoryDisabledPin() StatusPin {
 	eff := planningTestConfig([]string{})
 	eff.Memory.Enabled.Value = false
 	return StatusPin{
@@ -22,15 +23,15 @@ func learningsDisabledPin() StatusPin {
 	}
 }
 
-// learningPath is the canonical learnings-dir record path for a slug.
-func learningPath(slug string) string {
+// memoryPath is the canonical memory-dir record path for a slug.
+func memoryPath(slug string) string {
 	return "docs/changes/memory/" + slug + ".md"
 }
 
-// fixtureLearning renders a canonical learning finding carrying an unknown
+// fixtureMemory renders a canonical memory carrying an unknown
 // frontmatter field and an unknown authored body section so source-preservation
 // is observable through an update.
-func fixtureLearning(slug string) string {
+func fixtureMemory(slug string) string {
 	var b strings.Builder
 	b.WriteString("---\n")
 	b.WriteString("slug: " + slug + "\n")
@@ -49,8 +50,8 @@ func fixtureLearning(slug string) string {
 	return b.String()
 }
 
-func validLearningRecordRequest() LearningRecordRequest {
-	return LearningRecordRequest{
+func validMemoryRecordRequest() MemoryRecordRequest {
+	return MemoryRecordRequest{
 		RequestID: "learn-00000001",
 		Slug:      "a-lesson",
 		Hook:      "when the widget spins, check the bearing",
@@ -61,9 +62,9 @@ func validLearningRecordRequest() LearningRecordRequest {
 	}
 }
 
-func validLearningUpdateRequest() LearningUpdateRequest {
-	return LearningUpdateRequest{
-		Path:     learningPath("a-lesson"),
+func validMemoryUpdateRequest() MemoryUpdateRequest {
+	return MemoryUpdateRequest{
+		Path:     memoryPath("a-lesson"),
 		Revision: blobV,
 		Hook:     "a revised hook",
 		Topics:   []string{"shell", "portability"},
@@ -76,29 +77,29 @@ func validLearningUpdateRequest() LearningUpdateRequest {
 
 // --- request-shape validation (no engine call) -----------------------------
 
-func TestLearningRecordRejectsBadShapeWithoutEngineCall(t *testing.T) {
+func TestMemoryRecordRejectsBadShapeWithoutEngineCall(t *testing.T) {
 	cases := []struct {
 		name string
-		mut  func(*LearningRecordRequest)
+		mut  func(*MemoryRecordRequest)
 		code string
 	}{
-		{"short request id", func(r *LearningRecordRequest) { r.RequestID = "short" }, "invalid-request_id"},
-		{"invalid slug", func(r *LearningRecordRequest) { r.Slug = "Bad Slug" }, "invalid-slug"},
-		{"empty hook", func(r *LearningRecordRequest) { r.Hook = "  " }, "empty-hook"},
-		{"empty apply", func(r *LearningRecordRequest) { r.Apply = "" }, "empty-apply"},
-		{"empty war story", func(r *LearningRecordRequest) { r.WarStory = "" }, "empty-war_story"},
-		{"duplicate change", func(r *LearningRecordRequest) { r.Changes = []int{3, 3} }, "duplicate-changes"},
-		{"blank topic", func(r *LearningRecordRequest) { r.Topics = []string{"ok", "  "} }, "invalid-topics"},
+		{"short request id", func(r *MemoryRecordRequest) { r.RequestID = "short" }, "invalid-request_id"},
+		{"invalid slug", func(r *MemoryRecordRequest) { r.Slug = "Bad Slug" }, "invalid-slug"},
+		{"empty hook", func(r *MemoryRecordRequest) { r.Hook = "  " }, "empty-hook"},
+		{"empty apply", func(r *MemoryRecordRequest) { r.Apply = "" }, "empty-apply"},
+		{"empty war story", func(r *MemoryRecordRequest) { r.WarStory = "" }, "empty-war_story"},
+		{"duplicate change", func(r *MemoryRecordRequest) { r.Changes = []int{3, 3} }, "duplicate-changes"},
+		{"blank topic", func(r *MemoryRecordRequest) { r.Topics = []string{"ok", "  "} }, "invalid-topics"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			req := validLearningRecordRequest()
+			req := validMemoryRecordRequest()
 			c.mut(&req)
 			engine := &recordingEngine{}
 			reader := &fakeChangeReader{pin: mainModePin([]string{})}
 			deps := PlanningDeps{Engine: engine, Reader: reader, Clock: testClock()}
 
-			res := LearningRecordOp(context.Background(), deps, "", req)
+			res := MemoryRecordOp(context.Background(), deps, "", req)
 
 			if res.Result != ResultInvalidInput {
 				t.Fatalf("result = %q, want invalid-input", res.Result)
@@ -113,29 +114,29 @@ func TestLearningRecordRejectsBadShapeWithoutEngineCall(t *testing.T) {
 	}
 }
 
-func TestLearningUpdateRejectsBadShapeWithoutEngineCall(t *testing.T) {
+func TestMemoryUpdateRejectsBadShapeWithoutEngineCall(t *testing.T) {
 	cases := []struct {
 		name string
-		mut  func(*LearningUpdateRequest)
+		mut  func(*MemoryUpdateRequest)
 		code string
 	}{
-		{"empty path", func(r *LearningUpdateRequest) { r.Path = "" }, "empty-path"},
-		{"empty revision", func(r *LearningUpdateRequest) { r.Revision = "" }, "empty-revision"},
-		{"unknown heading", func(r *LearningUpdateRequest) {
+		{"empty path", func(r *MemoryUpdateRequest) { r.Path = "" }, "empty-path"},
+		{"empty revision", func(r *MemoryUpdateRequest) { r.Revision = "" }, "empty-revision"},
+		{"unknown heading", func(r *MemoryUpdateRequest) {
 			r.Sections = []SectionEditRequest{{Heading: "## Why", Intent: "replace", Markdown: "x"}}
 		}, "invalid-section-heading"},
-		{"duplicate change", func(r *LearningUpdateRequest) { r.Changes = []int{4, 4} }, "duplicate-changes"},
-		{"blank topic", func(r *LearningUpdateRequest) { r.Topics = []string{"  "} }, "invalid-topics"},
+		{"duplicate change", func(r *MemoryUpdateRequest) { r.Changes = []int{4, 4} }, "duplicate-changes"},
+		{"blank topic", func(r *MemoryUpdateRequest) { r.Topics = []string{"  "} }, "invalid-topics"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			req := validLearningUpdateRequest()
+			req := validMemoryUpdateRequest()
 			c.mut(&req)
 			engine := &recordingEngine{}
 			reader := &fakeChangeReader{pin: mainModePin([]string{})}
 			deps := PlanningDeps{Engine: engine, Reader: reader, Clock: testClock()}
 
-			res := LearningUpdate(context.Background(), deps, "", req)
+			res := MemoryUpdate(context.Background(), deps, "", req)
 
 			if res.Result != ResultInvalidInput {
 				t.Fatalf("result = %q, want invalid-input", res.Result)
@@ -150,54 +151,91 @@ func TestLearningUpdateRejectsBadShapeWithoutEngineCall(t *testing.T) {
 	}
 }
 
-// --- learnings-disabled preflight check ------------------------------------
+// --- memory-disabled preflight check ---------------------------------------
 
-func TestLearningRecordRefusesWhenLearningsDisabled(t *testing.T) {
+func TestMemoryRecordRefusesWhenMemoryDisabled(t *testing.T) {
 	engine := &recordingEngine{}
-	reader := &fakeChangeReader{pin: learningsDisabledPin()}
+	reader := &fakeChangeReader{pin: memoryDisabledPin()}
 	deps := PlanningDeps{Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningRecordOp(context.Background(), deps, "", validLearningRecordRequest())
+	res := MemoryRecordOp(context.Background(), deps, "", validMemoryRecordRequest())
 
 	if res.Result != ResultUnsupportedConfig {
 		t.Fatalf("result = %q, want unsupported-config", res.Result)
 	}
 	if len(engine.calls) != 0 {
-		t.Errorf("engine called despite learnings disabled")
+		t.Errorf("engine called despite memory disabled")
 	}
-	if !hasFindingCode(res.Findings, ReasonLearningsDisabled) {
-		t.Errorf("missing %q finding; got %v", ReasonLearningsDisabled, res.Findings)
+	if !hasFindingCode(res.Findings, ReasonMemoryDisabled) {
+		t.Errorf("missing %q finding; got %v", ReasonMemoryDisabled, res.Findings)
+	}
+	assertMemoryDisabledRefusal(t, res)
+}
+
+// assertMemoryDisabledRefusal pins the exact wire reason and message of the
+// memory-disabled preflight refusal.
+func assertMemoryDisabledRefusal(t *testing.T, res MemoryResult) {
+	t.Helper()
+	const wantMsg = "memory.enabled is not true; memory record/update are unsupported in this configuration"
+	if ReasonMemoryDisabled != "memory-disabled" {
+		t.Errorf("ReasonMemoryDisabled = %q, want memory-disabled", ReasonMemoryDisabled)
+	}
+	for _, f := range res.Findings {
+		if f.Code == "memory-disabled" {
+			if f.Message != wantMsg {
+				t.Errorf("refusal message = %q, want %q", f.Message, wantMsg)
+			}
+			return
+		}
+	}
+	t.Errorf("no memory-disabled finding; got %v", res.Findings)
+}
+
+// domainFindingMessage returns the detail message of the first finding with code.
+func domainFindingMessage(findings []domain.Finding, code string) string {
+	for _, f := range findings {
+		if f.Code == code {
+			return f.Detail["message"]
+		}
+	}
+	return ""
+}
+
+func TestMemoryOperationIDs(t *testing.T) {
+	if OperationMemoryRecord != "memory.record" || OperationMemoryUpdate != "memory.update" {
+		t.Errorf("operation ids = %q, %q; want memory.record, memory.update", OperationMemoryRecord, OperationMemoryUpdate)
 	}
 }
 
-func TestLearningUpdateRefusesWhenLearningsDisabled(t *testing.T) {
+func TestMemoryUpdateRefusesWhenMemoryDisabled(t *testing.T) {
 	engine := &recordingEngine{}
-	reader := &fakeChangeReader{pin: learningsDisabledPin()}
+	reader := &fakeChangeReader{pin: memoryDisabledPin()}
 	deps := PlanningDeps{Engine: engine, Reader: reader, Clock: testClock()}
 
-	res := LearningUpdate(context.Background(), deps, "", validLearningUpdateRequest())
+	res := MemoryUpdate(context.Background(), deps, "", validMemoryUpdateRequest())
 
 	if res.Result != ResultUnsupportedConfig {
 		t.Fatalf("result = %q, want unsupported-config", res.Result)
 	}
 	if len(engine.calls) != 0 {
-		t.Errorf("engine called despite learnings disabled")
+		t.Errorf("engine called despite memory disabled")
 	}
+	assertMemoryDisabledRefusal(t, res)
 }
 
 // --- outcome mapping (engine reached; Discover over a real temp repo) -------
 
 // --- record plan closure ---------------------------------------------------
 
-func baseLearningRecordOp() learningRecordOp {
-	return learningRecordOp{
-		req:          validLearningRecordRequest(),
-		clock:        testClock(),
-		learningsDir: "docs/changes/memory",
+func baseMemoryRecordOp() memoryRecordOp {
+	return memoryRecordOp{
+		req:       validMemoryRecordRequest(),
+		clock:     testClock(),
+		memoryDir: "docs/changes/memory",
 	}
 }
 
-func learningRecordPlanFor(t *testing.T, files map[string]string, op learningRecordOp) (transaction.MutationPlan, transaction.OperationResult) {
+func memoryRecordPlanFor(t *testing.T, files map[string]string, op memoryRecordOp) (transaction.MutationPlan, transaction.OperationResult) {
 	t.Helper()
 	op.eff = planningTestConfig([]string{})
 	tree := newFakeTree(files)
@@ -218,32 +256,32 @@ func learningRecordPlanFor(t *testing.T, files map[string]string, op learningRec
 	return plan, opRes
 }
 
-func TestLearningRecordPlanFileSetExcludesIndex(t *testing.T) {
+func TestMemoryRecordPlanFileSetExcludesIndex(t *testing.T) {
 	files := map[string]string{
 		"docs/changes/active/0003-three.md": fixtureChange(3, "three"),
-		// A pre-existing index and a sibling learning must be left untouched.
+		// A pre-existing index and a sibling memory must be left untouched.
 		"docs/changes/memory/README.md": "# ledger\n",
-		"docs/changes/memory/other.md":  fixtureLearning("other"),
+		"docs/changes/memory/other.md":  fixtureMemory("other"),
 	}
-	plan, opRes := learningRecordPlanFor(t, files, baseLearningRecordOp())
+	plan, opRes := memoryRecordPlanFor(t, files, baseMemoryRecordOp())
 	if opRes.Refused {
 		t.Fatalf("unexpected refusal: %v", opRes.Findings)
 	}
-	// The plan touches EXACTLY the new learning record — never the index.
+	// The plan touches EXACTLY the new memory record — never the index.
 	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
-		learningPath("a-lesson"): transaction.MutationCreate,
+		memoryPath("a-lesson"): transaction.MutationCreate,
 	})
-	if plan.CommitSubject == "" {
-		t.Error("empty commit subject")
+	if plan.CommitSubject != "memory a-lesson recorded" {
+		t.Errorf("commit subject = %q, want %q", plan.CommitSubject, "memory a-lesson recorded")
 	}
 }
 
-func TestLearningRecordPlanCanonicalContent(t *testing.T) {
+func TestMemoryRecordPlanCanonicalContent(t *testing.T) {
 	files := map[string]string{
 		"docs/changes/active/0003-three.md": fixtureChange(3, "three"),
 	}
-	plan, _ := learningRecordPlanFor(t, files, baseLearningRecordOp())
-	rec := planFileBytes(t, plan, learningPath("a-lesson"))
+	plan, _ := memoryRecordPlanFor(t, files, baseMemoryRecordOp())
+	rec := planFileBytes(t, plan, memoryPath("a-lesson"))
 	for _, want := range []string{
 		"slug: 'a-lesson'",
 		"hook: 'when the widget spins, check the bearing'",
@@ -259,11 +297,11 @@ func TestLearningRecordPlanCanonicalContent(t *testing.T) {
 	}
 }
 
-func TestLearningRecordPlanRefusesDuplicateSlug(t *testing.T) {
+func TestMemoryRecordPlanRefusesDuplicateSlug(t *testing.T) {
 	files := map[string]string{
-		"docs/changes/memory/a-lesson.md": fixtureLearning("a-lesson"),
+		"docs/changes/memory/a-lesson.md": fixtureMemory("a-lesson"),
 	}
-	plan, opRes := learningRecordPlanFor(t, files, baseLearningRecordOp())
+	plan, opRes := memoryRecordPlanFor(t, files, baseMemoryRecordOp())
 	if !opRes.Refused {
 		t.Fatalf("duplicate slug was not refused")
 	}
@@ -273,19 +311,22 @@ func TestLearningRecordPlanRefusesDuplicateSlug(t *testing.T) {
 	if !hasDomainFindingCode(opRes.Findings, "duplicate-slug") {
 		t.Errorf("missing duplicate-slug finding: %v", opRes.Findings)
 	}
+	if got, want := domainFindingMessage(opRes.Findings, "duplicate-slug"), `a memory with slug "a-lesson" already exists`; got != want {
+		t.Errorf("duplicate-slug message = %q, want %q", got, want)
+	}
 }
 
 // --- update plan closure ---------------------------------------------------
 
-func baseLearningUpdateOp(req LearningUpdateRequest) learningUpdateOp {
-	return learningUpdateOp{
+func baseMemoryUpdateOp(req MemoryUpdateRequest) memoryUpdateOp {
+	return memoryUpdateOp{
 		req:   req,
 		eff:   planningTestConfig([]string{}),
 		clock: testClock(),
 	}
 }
 
-func learningUpdatePlanFor(t *testing.T, files map[string]string, op learningUpdateOp) (transaction.MutationPlan, transaction.OperationResult) {
+func memoryUpdatePlanFor(t *testing.T, files map[string]string, op memoryUpdateOp) (transaction.MutationPlan, transaction.OperationResult) {
 	t.Helper()
 	tree := newFakeTree(files)
 	loader := newPlanningLoader(op.eff)
@@ -305,21 +346,25 @@ func learningUpdatePlanFor(t *testing.T, files map[string]string, op learningUpd
 	return plan, opRes
 }
 
-func TestLearningUpdatePlanFileSetAndPreservation(t *testing.T) {
+func TestMemoryUpdatePlanFileSetAndPreservation(t *testing.T) {
 	files := map[string]string{
-		learningPath("a-lesson"):        fixtureLearning("a-lesson"),
+		memoryPath("a-lesson"):          fixtureMemory("a-lesson"),
 		"docs/changes/memory/README.md": "# ledger\n",
 	}
-	plan, opRes := learningUpdatePlanFor(t, files, baseLearningUpdateOp(validLearningUpdateRequest()))
+	plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(validMemoryUpdateRequest()))
 	if opRes.Refused {
 		t.Fatalf("unexpected refusal: %v", opRes.Findings)
 	}
-	// The plan touches EXACTLY the learning record — never the index.
+	// The plan touches EXACTLY the memory record — never the index.
 	assertPlanPaths(t, plan, map[string]transaction.MutationKind{
-		learningPath("a-lesson"): transaction.MutationReplace,
+		memoryPath("a-lesson"): transaction.MutationReplace,
 	})
 
-	rec := planFileBytes(t, plan, learningPath("a-lesson"))
+	if plan.CommitSubject != "memory a-lesson updated" {
+		t.Errorf("commit subject = %q, want %q", plan.CommitSubject, "memory a-lesson updated")
+	}
+
+	rec := planFileBytes(t, plan, memoryPath("a-lesson"))
 	if !strings.Contains(rec, "hook: 'a revised hook'") {
 		t.Errorf("hook not updated:\n%s", rec)
 	}
@@ -342,41 +387,64 @@ func TestLearningUpdatePlanFileSetAndPreservation(t *testing.T) {
 	}
 }
 
-func TestLearningUpdatePlanNoOpWhenNothingChanges(t *testing.T) {
+func TestMemoryUpdatePlanNoOpWhenNothingChanges(t *testing.T) {
 	files := map[string]string{
-		learningPath("a-lesson"): fixtureLearning("a-lesson"),
+		memoryPath("a-lesson"): fixtureMemory("a-lesson"),
 	}
 	// A request that re-sends the record's exact current hook/topics/changes and
 	// makes no section change: the planned bytes equal the source, so the plan is
 	// empty (the engine's no-op) and `updated` is NOT bumped.
-	req := LearningUpdateRequest{
-		Path:     learningPath("a-lesson"),
+	req := MemoryUpdateRequest{
+		Path:     memoryPath("a-lesson"),
 		Revision: blobV,
 		Hook:     "the original hook",
 		Topics:   []string{"shell"},
 		Changes:  []int{3},
 	}
-	plan, opRes := learningUpdatePlanFor(t, files, baseLearningUpdateOp(req))
+	plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
 	if opRes.Refused {
 		t.Fatalf("unexpected refusal: %v", opRes.Findings)
 	}
 	if len(plan.Files) != 0 {
 		t.Errorf("no-op update still planned files: %v", planPaths(plan))
 	}
+	if plan.CommitSubject != "memory a-lesson unchanged" {
+		t.Errorf("commit subject = %q, want %q", plan.CommitSubject, "memory a-lesson unchanged")
+	}
 }
 
-func TestLearningUpdatePlanRefusesUnknownPath(t *testing.T) {
+func TestMemoryUpdatePlanRefusesUnknownPath(t *testing.T) {
 	files := map[string]string{
-		learningPath("a-lesson"): fixtureLearning("a-lesson"),
+		memoryPath("a-lesson"): fixtureMemory("a-lesson"),
 	}
-	req := validLearningUpdateRequest()
-	req.Path = learningPath("nonexistent")
-	plan, opRes := learningUpdatePlanFor(t, files, baseLearningUpdateOp(req))
+	req := validMemoryUpdateRequest()
+	req.Path = memoryPath("nonexistent")
+	plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
 	if !opRes.Refused {
 		t.Fatalf("update of an absent record was not refused")
 	}
 	if len(plan.Files) != 0 {
 		t.Errorf("refused plan still carries files: %v", plan.Files)
+	}
+}
+
+// TestMemoryUpdatePlanRefusesNonMemoryPath pins the not-a-memory refusal: a
+// path that loads as a record source but carries no memory.
+func TestMemoryUpdatePlanRefusesNonMemoryPath(t *testing.T) {
+	files := map[string]string{
+		"docs/changes/active/0003-three.md": fixtureChange(3, "three"),
+	}
+	req := validMemoryUpdateRequest()
+	req.Path = "docs/changes/active/0003-three.md"
+	plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
+	if !opRes.Refused {
+		t.Fatalf("update of a non-memory record was not refused")
+	}
+	if len(plan.Files) != 0 {
+		t.Errorf("refused plan still carries files: %v", plan.Files)
+	}
+	if got, want := domainFindingMessage(opRes.Findings, "not-a-memory"), `no memory is present at "docs/changes/active/0003-three.md"`; got != want {
+		t.Errorf("not-a-memory message = %q, want %q; findings %v", got, want, opRes.Findings)
 	}
 }
 

@@ -81,9 +81,9 @@ var assetIndependent = map[string]bool{
 	"run reset-halts":                true,
 	"leak":                           true, // the group itself; it reports a missing command
 	"leak check":                     true,
-	"learning":                       true, // the group itself; it reports a missing command
-	"learning record":                true,
-	"learning update":                true,
+	"memory":                         true, // the group itself; it reports a missing command
+	"memory record":                  true,
+	"memory update":                  true,
 	"adr":                            true, // the group itself; it reports a missing command
 	"adr record":                     true,
 	"adr supersede":                  true,

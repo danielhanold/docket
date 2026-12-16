@@ -16,35 +16,35 @@ import (
 	"github.com/danielhanold/docket/internal/repository/transaction"
 )
 
-// This file is the `learning record` and `learning update` planning operations:
-// the two manual-authoring mutations over the learnings ledger. `learning
-// record` allocates a brand-new canonical finding under an idempotency key;
-// `learning update` is a non-allocating edit of an existing finding pinned by
+// This file is the `memory record` and `memory update` planning operations:
+// the two manual-authoring mutations over docket memory. `memory
+// record` allocates a brand-new canonical memory under an idempotency key;
+// `memory update` is a non-allocating edit of an existing memory pinned by
 // its exact submitted blob revision. Both refuse with unsupported-config at
 // preflight when memory.enabled is not true, and neither touches the
-// learnings README/index: the plan file set is exactly the one finding record.
-// Neither operation renders or reads the inline board — learnings are not a
+// memory README/index: the plan file set is exactly the one memory record.
+// Neither operation renders or reads the inline board — memories are not a
 // board surface — so no board-surface check runs here.
 
-// OperationLearningRecord and OperationLearningUpdate are the operation keys the
-// two learning mutations record in their result envelopes, transaction
+// OperationMemoryRecord and OperationMemoryUpdate are the operation keys the
+// two memory mutations record in their result envelopes, transaction
 // trailers, and (for record) idempotency digests.
 const (
-	OperationLearningRecord = "learning.record"
-	OperationLearningUpdate = "learning.update"
+	OperationMemoryRecord = "memory.record"
+	OperationMemoryUpdate = "memory.update"
 )
 
-// ReasonLearningsDisabled is the stable machine reason both operations report
+// ReasonMemoryDisabled is the stable machine reason both operations report
 // when memory.enabled is not true — an unsupported configuration refused at
 // preflight before any transaction.
-const ReasonLearningsDisabled = "learnings-disabled"
+const ReasonMemoryDisabled = "memory-disabled"
 
-// LearningRecordRequest is the closed, caller-supplied request for one brand-new
-// learning finding. Slug is the caller-chosen canonical slug (shape-validated);
+// MemoryRecordRequest is the closed, caller-supplied request for one brand-new
+// memory. Slug is the caller-chosen canonical slug (shape-validated);
 // Topics and Changes are the complete values; Apply and War story are the
 // authored section bodies. Authored text rides inside the string fields and is
 // never interpolated into any shell command.
-type LearningRecordRequest struct {
+type MemoryRecordRequest struct {
 	RequestID string   `json:"request_id" docket:"required"`
 	Slug      string   `json:"slug" docket:"required"`
 	Hook      string   `json:"hook" docket:"required"`
@@ -54,13 +54,13 @@ type LearningRecordRequest struct {
 	WarStory  string   `json:"war_story" docket:"required"`
 }
 
-// LearningUpdateRequest is the closed, caller-supplied request for one update.
+// MemoryUpdateRequest is the closed, caller-supplied request for one update.
 // Path and Revision pin the exact submitted record. Hook (when non-empty),
 // Topics (when non-nil), and Changes (when non-nil) are the complete desired
 // values; Sections carries the owned ## Apply / ## War story edits. A request
 // whose planned bytes match the current record commits nothing (the engine's
 // no-op).
-type LearningUpdateRequest struct {
+type MemoryUpdateRequest struct {
 	Path     string               `json:"path" docket:"required"`
 	Revision string               `json:"revision" docket:"required"`
 	Hook     string               `json:"hook"`
@@ -69,11 +69,11 @@ type LearningUpdateRequest struct {
 	Sections []SectionEditRequest `json:"sections"`
 }
 
-// LearningResult is the protocol-v1 document both learning operations return. It
+// MemoryResult is the protocol-v1 document both memory operations return. It
 // embeds the envelope; the identity fields are populated on a successful apply
 // or an idempotent replay (record only), and Findings carries every refusal or
 // validation diagnostic (marshalled as [] never null).
-type LearningResult struct {
+type MemoryResult struct {
 	Envelope
 	Slug     string          `json:"slug,omitempty"`
 	Path     string          `json:"path,omitempty"`
@@ -82,8 +82,8 @@ type LearningResult struct {
 	Findings []StatusFinding `json:"findings"`
 }
 
-// HumanText renders the one-line human summary of a learning outcome.
-func (r LearningResult) HumanText() string {
+// HumanText renders the one-line human summary of a memory outcome.
+func (r MemoryResult) HumanText() string {
 	switch r.Result {
 	case ResultApplied:
 		return fmt.Sprintf("%s %s (%s) — %s", r.Operation, r.Slug, r.Path, r.Revision)
@@ -92,9 +92,9 @@ func (r LearningResult) HumanText() string {
 	}
 }
 
-// newLearningResult stamps the envelope for opKey and normalizes Findings to an
+// newMemoryResult stamps the envelope for opKey and normalizes Findings to an
 // empty slice so the array marshals as [] on every path.
-func newLearningResult(opKey string, result Result, r LearningResult) LearningResult {
+func newMemoryResult(opKey string, result Result, r MemoryResult) MemoryResult {
 	r.Envelope = NewEnvelope(opKey, result)
 	if r.Findings == nil {
 		r.Findings = []StatusFinding{}
@@ -102,20 +102,20 @@ func newLearningResult(opKey string, result Result, r LearningResult) LearningRe
 	return r
 }
 
-// learningReceipt is the canonical receipt persisted with a learning commit and
+// memoryReceipt is the canonical receipt persisted with a memory commit and
 // replayed verbatim on an idempotent re-run (record). Field order is
 // alphabetical so json.Marshal emits the canonical, sorted-key compact form the
 // engine's receipt validator requires.
-type learningReceipt struct {
+type memoryReceipt struct {
 	Op   string `json:"op"`
 	Path string `json:"path"`
 	Slug string `json:"slug"`
 }
 
-// learningRecordPayload is the request's semantic content — every input that
+// memoryRecordPayload is the request's semantic content — every input that
 // governs the produced record — minus the caller-chosen RequestID. It is the
 // digest payload.
-type learningRecordPayload struct {
+type memoryRecordPayload struct {
 	Slug     string   `json:"slug"`
 	Hook     string   `json:"hook"`
 	Topics   []string `json:"topics"`
@@ -124,8 +124,8 @@ type learningRecordPayload struct {
 	WarStory string   `json:"war_story"`
 }
 
-func learningRecordSemanticPayload(req LearningRecordRequest) learningRecordPayload {
-	return learningRecordPayload{
+func memoryRecordSemanticPayload(req MemoryRecordRequest) memoryRecordPayload {
+	return memoryRecordPayload{
 		Slug:     req.Slug,
 		Hook:     req.Hook,
 		Topics:   req.Topics,
@@ -135,63 +135,63 @@ func learningRecordSemanticPayload(req LearningRecordRequest) learningRecordPayl
 	}
 }
 
-// learningsDir is the ledger directory learning records live in, derived from
+// memoryDir is the directory memory records live in, derived from
 // the configured changes directory exactly as corpusPrefixes/classifyCorpusPath
 // derive it.
-func learningsDir(eff config.Effective) string {
+func memoryDir(eff config.Effective) string {
 	return path.Join(eff.ChangesDir.Value, "memory")
 }
 
-// requireLearningsEnabled refuses at preflight when memory.enabled is not true:
-// an unsupported configuration for either learning operation, refused before any
+// requireMemoryEnabled refuses at preflight when memory.enabled is not true:
+// an unsupported configuration for either memory operation, refused before any
 // transaction runs.
-func requireLearningsEnabled(eff config.Effective) error {
+func requireMemoryEnabled(eff config.Effective) error {
 	if !eff.Memory.Enabled.Value {
 		return &planningError{
 			Result:  ResultUnsupportedConfig,
-			Reason:  ReasonLearningsDisabled,
-			Message: "memory.enabled is not true; learning record/update are unsupported in this configuration",
+			Reason:  ReasonMemoryDisabled,
+			Message: "memory.enabled is not true; memory record/update are unsupported in this configuration",
 		}
 	}
 	return nil
 }
 
-// LearningRecordOp validates the request, pins authoritative context, refuses if
-// learnings are disabled, and drives one atomic transaction that lands a canonical
-// new learning finding. Every failure that predates the transaction (bad request
-// shape, learnings disabled) returns without an engine call.
-func LearningRecordOp(ctx context.Context, deps PlanningDeps, repoDir string, req LearningRecordRequest) LearningResult {
-	if findings := validateLearningRecordShape(req); len(findings) > 0 {
-		return newLearningResult(OperationLearningRecord, ResultInvalidInput, LearningResult{Findings: findings})
+// MemoryRecordOp validates the request, pins authoritative context, refuses if
+// docket memory is disabled, and drives one atomic transaction that lands a canonical
+// new memory. Every failure that predates the transaction (bad request
+// shape, memory disabled) returns without an engine call.
+func MemoryRecordOp(ctx context.Context, deps PlanningDeps, repoDir string, req MemoryRecordRequest) MemoryResult {
+	if findings := validateMemoryRecordShape(req); len(findings) > 0 {
+		return newMemoryResult(OperationMemoryRecord, ResultInvalidInput, MemoryResult{Findings: findings})
 	}
 
 	pin, err := deps.Reader.PinContext(ctx, repoDir)
 	if err != nil {
 		result, reason := classifyStatusError(ctx, err)
-		return newLearningResult(OperationLearningRecord, result, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(reason), err.Error())}})
+		return newMemoryResult(OperationMemoryRecord, result, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(reason), err.Error())}})
 	}
 	eff := pin.Config.Effective
 
-	if err := requireLearningsEnabled(eff); err != nil {
-		return learningPreflightRefusal(OperationLearningRecord, err)
+	if err := requireMemoryEnabled(eff); err != nil {
+		return memoryPreflightRefusal(OperationMemoryRecord, err)
 	}
 
-	digest, err := canonicalDigest(OperationLearningRecord, learningRecordSemanticPayload(req))
+	digest, err := canonicalDigest(OperationMemoryRecord, memoryRecordSemanticPayload(req))
 	if err != nil {
-		return newLearningResult(OperationLearningRecord, ResultInternalError, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(ReasonStatusInternalError), err.Error())}})
+		return newMemoryResult(OperationMemoryRecord, ResultInternalError, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(ReasonStatusInternalError), err.Error())}})
 	}
 
 	repo, err := deps.Client.Discover(ctx, gitcli.DiscoverOptions{InvocationPath: repoDir})
 	if err != nil {
 		result, reason := classifyStatusError(ctx, classifyGitFailure(err))
-		return newLearningResult(OperationLearningRecord, result, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(reason), err.Error())}})
+		return newMemoryResult(OperationMemoryRecord, result, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(reason), err.Error())}})
 	}
 
-	op := learningRecordOp{
-		req:          req,
-		eff:          eff,
-		clock:        deps.Clock,
-		learningsDir: learningsDir(eff),
+	op := memoryRecordOp{
+		req:       req,
+		eff:       eff,
+		clock:     deps.Clock,
+		memoryDir: memoryDir(eff),
 	}
 
 	res, execErr := deps.Engine.Execute(ctx, transaction.Request{
@@ -204,49 +204,49 @@ func LearningRecordOp(ctx context.Context, deps PlanningDeps, repoDir string, re
 	})
 
 	// A refusal from record is request-shaped (a caller-chosen slug that
-	// collides with an existing finding), so the refusal maps onto invalid-input.
+	// collides with an existing memory), so the refusal maps onto invalid-input.
 	result, replayed := mapOutcome(res, execErr, ResultInvalidInput)
-	out := LearningResult{Findings: findingsToStatus(res.Findings)}
+	out := MemoryResult{Findings: findingsToStatus(res.Findings)}
 	if result == ResultApplied {
-		if rec, ok := decodeLearningReceipt(res.Receipt); ok {
+		if rec, ok := decodeMemoryReceipt(res.Receipt); ok {
 			out.Slug = rec.Slug
 			out.Path = rec.Path
 		}
 		out.Revision = string(res.AppliedCommit)
 		out.Replayed = replayed
 	}
-	r := newLearningResult(OperationLearningRecord, result, out)
+	r := newMemoryResult(OperationMemoryRecord, result, out)
 	r.Failure = failureStatus(res, execErr)
 	return r
 }
 
-// LearningUpdate validates the request, pins authoritative context, refuses if
-// learnings are disabled, and drives one atomic transaction that edits the pinned
+// MemoryUpdate validates the request, pins authoritative context, refuses if
+// docket memory is disabled, and drives one atomic transaction that edits the pinned
 // finding. Every failure that predates the transaction (bad request shape,
-// learnings disabled) returns without an engine call.
-func LearningUpdate(ctx context.Context, deps PlanningDeps, repoDir string, req LearningUpdateRequest) LearningResult {
-	if findings := validateLearningUpdateShape(req); len(findings) > 0 {
-		return newLearningResult(OperationLearningUpdate, ResultInvalidInput, LearningResult{Findings: findings})
+// memory disabled) returns without an engine call.
+func MemoryUpdate(ctx context.Context, deps PlanningDeps, repoDir string, req MemoryUpdateRequest) MemoryResult {
+	if findings := validateMemoryUpdateShape(req); len(findings) > 0 {
+		return newMemoryResult(OperationMemoryUpdate, ResultInvalidInput, MemoryResult{Findings: findings})
 	}
 
 	pin, err := deps.Reader.PinContext(ctx, repoDir)
 	if err != nil {
 		result, reason := classifyStatusError(ctx, err)
-		return newLearningResult(OperationLearningUpdate, result, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(reason), err.Error())}})
+		return newMemoryResult(OperationMemoryUpdate, result, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(reason), err.Error())}})
 	}
 	eff := pin.Config.Effective
 
-	if err := requireLearningsEnabled(eff); err != nil {
-		return learningPreflightRefusal(OperationLearningUpdate, err)
+	if err := requireMemoryEnabled(eff); err != nil {
+		return memoryPreflightRefusal(OperationMemoryUpdate, err)
 	}
 
 	repo, err := deps.Client.Discover(ctx, gitcli.DiscoverOptions{InvocationPath: repoDir})
 	if err != nil {
 		result, reason := classifyStatusError(ctx, classifyGitFailure(err))
-		return newLearningResult(OperationLearningUpdate, result, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(reason), err.Error())}})
+		return newMemoryResult(OperationMemoryUpdate, result, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(reason), err.Error())}})
 	}
 
-	op := learningUpdateOp{
+	op := memoryUpdateOp{
 		req:   req,
 		eff:   eff,
 		clock: deps.Clock,
@@ -267,55 +267,55 @@ func LearningUpdate(ctx context.Context, deps PlanningDeps, repoDir string, req 
 	// A refusal from update is state-shaped (an absent or mistyped record), so
 	// the refusal maps onto invalid-state.
 	result, _ := mapOutcome(res, execErr, ResultInvalidState)
-	out := LearningResult{Findings: findingsToStatus(res.Findings)}
+	out := MemoryResult{Findings: findingsToStatus(res.Findings)}
 	if result == ResultApplied {
-		if rec, ok := decodeLearningReceipt(res.Receipt); ok {
+		if rec, ok := decodeMemoryReceipt(res.Receipt); ok {
 			out.Slug = rec.Slug
 			out.Path = rec.Path
 		}
 		out.Revision = string(res.AppliedCommit)
 	}
-	r := newLearningResult(OperationLearningUpdate, result, out)
+	r := newMemoryResult(OperationMemoryUpdate, result, out)
 	r.Failure = failureStatus(res, execErr)
 	return r
 }
 
-// learningPreflightRefusal folds a preflight *planningError into a result
+// memoryPreflightRefusal folds a preflight *planningError into a result
 // document, or reports an internal error for any other error.
-func learningPreflightRefusal(opKey string, err error) LearningResult {
+func memoryPreflightRefusal(opKey string, err error) MemoryResult {
 	if pe, ok := asPlanningError(err); ok {
-		return newLearningResult(opKey, pe.Result, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(pe.Reason), pe.Message)}})
+		return newMemoryResult(opKey, pe.Result, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(pe.Reason), pe.Message)}})
 	}
-	return newLearningResult(opKey, ResultInternalError, LearningResult{Findings: []StatusFinding{learningFinding(FindingCode(ReasonStatusInternalError), err.Error())}})
+	return newMemoryResult(opKey, ResultInternalError, MemoryResult{Findings: []StatusFinding{memoryFinding(FindingCode(ReasonStatusInternalError), err.Error())}})
 }
 
-// learningFinding builds one error-severity request-shape finding from a
+// memoryFinding builds one error-severity request-shape finding from a
 // registry FindingCode. TestNoInlineFindingCodeLiterals lists it among the
 // finding constructors, so a string-literal first argument reddens the guard.
-func learningFinding(code FindingCode, msg string) StatusFinding {
+func memoryFinding(code FindingCode, msg string) StatusFinding {
 	return StatusFinding{Code: string(code), Severity: string(domain.SeverityError), Message: msg}
 }
 
-// decodeLearningReceipt decodes a persisted or replayed receipt into its
+// decodeMemoryReceipt decodes a persisted or replayed receipt into its
 // identity fields.
-func decodeLearningReceipt(b []byte) (learningReceipt, bool) {
+func decodeMemoryReceipt(b []byte) (memoryReceipt, bool) {
 	if len(b) == 0 {
-		return learningReceipt{}, false
+		return memoryReceipt{}, false
 	}
-	var rec learningReceipt
+	var rec memoryReceipt
 	if err := json.Unmarshal(b, &rec); err != nil {
-		return learningReceipt{}, false
+		return memoryReceipt{}, false
 	}
 	return rec, true
 }
 
-// validateLearningRecordShape runs the configuration-independent request checks:
+// validateMemoryRecordShape runs the configuration-independent request checks:
 // the idempotency id shape, the slug grammar, the required authored fields, and
 // the collection shapes.
-func validateLearningRecordShape(req LearningRecordRequest) []StatusFinding {
+func validateMemoryRecordShape(req MemoryRecordRequest) []StatusFinding {
 	var findings []StatusFinding
 	addShape := func(code FindingCode, msg string) {
-		findings = append(findings, learningFinding(code, msg))
+		findings = append(findings, memoryFinding(code, msg))
 	}
 
 	if !validRequestID(req.RequestID) {
@@ -340,17 +340,17 @@ func validateLearningRecordShape(req LearningRecordRequest) []StatusFinding {
 	return findings
 }
 
-// validateLearningUpdateShape runs the pinned-entity request checks: a non-empty
+// validateMemoryUpdateShape runs the pinned-entity request checks: a non-empty
 // path and revision, the owned-section edits, and the collection shapes.
-func validateLearningUpdateShape(req LearningUpdateRequest) []StatusFinding {
+func validateMemoryUpdateShape(req MemoryUpdateRequest) []StatusFinding {
 	var findings []StatusFinding
 	if strings.TrimSpace(req.Path) == "" {
-		findings = append(findings, learningFinding(FCEmptyPath, "path must name the finding's current canonical record path"))
+		findings = append(findings, memoryFinding(FCEmptyPath, "path must name the memory's current canonical record path"))
 	}
 	if strings.TrimSpace(req.Revision) == "" {
-		findings = append(findings, learningFinding(FCEmptyRevision, "revision must be the exact full blob object id of the submitted record"))
+		findings = append(findings, memoryFinding(FCEmptyRevision, "revision must be the exact full blob object id of the submitted record"))
 	}
-	findings = append(findings, validateLearningSections(req.Sections)...)
+	findings = append(findings, validateMemorySections(req.Sections)...)
 	findings = append(findings, validateIDCollection("changes", req.Changes, FCInvalidChanges, FCDuplicateChanges)...)
 	findings = append(findings, validateTopics(req.Topics)...)
 	return findings
@@ -361,18 +361,18 @@ func validateTopics(topics []string) []StatusFinding {
 	var findings []StatusFinding
 	for _, tpc := range topics {
 		if strings.TrimSpace(tpc) == "" {
-			findings = append(findings, learningFinding(FCInvalidTopics, "topics must not contain a blank entry"))
+			findings = append(findings, memoryFinding(FCInvalidTopics, "topics must not contain a blank entry"))
 		}
 	}
 	return findings
 }
 
-// validateLearningSections checks each section edit against the owned learning
+// validateMemorySections checks each section edit against the owned memory
 // headings and the intent grammar, enforcing the empty-Markdown rule for
 // non-replace intents — the same rules render.ApplySectionEdits enforces,
 // surfaced here as request-shape findings so a malformed request never reaches
 // the engine.
-func validateLearningSections(sections []SectionEditRequest) []StatusFinding {
+func validateMemorySections(sections []SectionEditRequest) []StatusFinding {
 	owned := make(map[string]bool, len(render.MemoryOwnedHeadings))
 	for _, h := range render.MemoryOwnedHeadings {
 		owned[h] = true
@@ -380,20 +380,20 @@ func validateLearningSections(sections []SectionEditRequest) []StatusFinding {
 	var findings []StatusFinding
 	for _, s := range sections {
 		if !owned[s.Heading] {
-			findings = append(findings, learningFinding(FCInvalidSectionHeading,
-				fmt.Sprintf("section heading %q is not an owned learning heading", s.Heading)))
+			findings = append(findings, memoryFinding(FCInvalidSectionHeading,
+				fmt.Sprintf("section heading %q is not an owned memory heading", s.Heading)))
 			continue
 		}
 		switch render.SectionIntent(s.Intent) {
 		case render.SectionPreserve, render.SectionRemove:
 			if s.Markdown != "" {
-				findings = append(findings, learningFinding(FCInvalidSectionMarkdown,
+				findings = append(findings, memoryFinding(FCInvalidSectionMarkdown,
 					fmt.Sprintf("intent %q for %q must carry empty markdown", s.Intent, s.Heading)))
 			}
 		case render.SectionReplace:
 			// Markdown may be non-empty.
 		default:
-			findings = append(findings, learningFinding(FCInvalidSectionIntent,
+			findings = append(findings, memoryFinding(FCInvalidSectionIntent,
 				fmt.Sprintf("section intent %q must be one of preserve, replace, remove", s.Intent)))
 		}
 	}
@@ -410,26 +410,26 @@ func stringSeqValue(ss []string) document.Value {
 	return document.Seq(items...)
 }
 
-// learningRecordOp is the SemanticOperation the engine drives per attempt for a
+// memoryRecordOp is the SemanticOperation the engine drives per attempt for a
 // new finding. Every field is fixed before the transaction; the duplicate-slug
 // gate and serialization re-run from the attempt's own fresh state.
-type learningRecordOp struct {
-	req          LearningRecordRequest
-	eff          config.Effective
-	clock        transaction.Clock
-	learningsDir string
+type memoryRecordOp struct {
+	req       MemoryRecordRequest
+	eff       config.Effective
+	clock     transaction.Clock
+	memoryDir string
 }
 
-func (o learningRecordOp) Key() transaction.OperationKey { return OperationLearningRecord }
+func (o memoryRecordOp) Key() transaction.OperationKey { return OperationMemoryRecord }
 
 // Plan refuses when a finding with the requested slug already exists, then
 // serializes one canonical finding and plans its single create — never the
-// learnings index.
-func (o learningRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
+// memory index.
+func (o memoryRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
 	snap := st.State.Snapshot
 
 	if _, out := snap.Memory(o.req.Slug); out == domain.LookupFound {
-		return refuseLearning("duplicate-slug", fmt.Sprintf("a learning finding with slug %q already exists", o.req.Slug))
+		return refuseMemory("duplicate-slug", fmt.Sprintf("a memory with slug %q already exists", o.req.Slug))
 	}
 
 	recordBytes, err := render.MemoryRecord(render.NewMemoryRecord{
@@ -442,56 +442,56 @@ func (o learningRecordOp) Plan(ctx context.Context, st transaction.AttemptState)
 		WarStory: o.req.WarStory,
 	})
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning record: serializing record: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory record: serializing record: %w", err)
 	}
 
-	recPath := path.Join(o.learningsDir, o.req.Slug+".md")
-	receipt, err := json.Marshal(learningReceipt{Op: OperationLearningRecord, Path: recPath, Slug: o.req.Slug})
+	recPath := path.Join(o.memoryDir, o.req.Slug+".md")
+	receipt, err := json.Marshal(memoryReceipt{Op: OperationMemoryRecord, Path: recPath, Slug: o.req.Slug})
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning record: encoding receipt: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory record: encoding receipt: %w", err)
 	}
 
 	return transaction.MutationPlan{
 		Files: []transaction.FileMutation{
 			{Path: gitcli.RepoPath(recPath), Kind: transaction.MutationCreate, Bytes: recordBytes},
 		},
-		CommitSubject: fmt.Sprintf("learning %s recorded", o.req.Slug),
+		CommitSubject: fmt.Sprintf("memory %s recorded", o.req.Slug),
 		Receipt:       receipt,
 	}, transaction.OperationResult{}, nil
 }
 
-// learningUpdateOp is the SemanticOperation the engine drives per attempt for an
+// memoryUpdateOp is the SemanticOperation the engine drives per attempt for an
 // edit. Every field is fixed before the transaction; the source lookup, section
 // splicing, field patching, and no-op comparison re-run from fresh state.
-type learningUpdateOp struct {
-	req   LearningUpdateRequest
+type memoryUpdateOp struct {
+	req   MemoryUpdateRequest
 	eff   config.Effective
 	clock transaction.Clock
 }
 
-func (o learningUpdateOp) Key() transaction.OperationKey { return OperationLearningUpdate }
+func (o memoryUpdateOp) Key() transaction.OperationKey { return OperationMemoryUpdate }
 
 // Plan applies the section edits and the complete-desired field values over the
 // exact source bytes, then bumps `updated` and plans one replace — unless the
 // planned content is byte-identical to the source, in which case it returns an
 // empty plan (the engine's no-op) so `updated` is not spuriously bumped. It
-// never touches the learnings index.
-func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
+// never touches the memory index.
+func (o memoryUpdateOp) Plan(ctx context.Context, st transaction.AttemptState) (transaction.MutationPlan, transaction.OperationResult, error) {
 	snap := st.State.Snapshot
 
 	src, ok := st.State.Sources[o.req.Path]
 	if !ok {
-		return refuseLearning("path-mismatch", fmt.Sprintf("no learning record source loaded at %q", o.req.Path))
+		return refuseMemory("path-mismatch", fmt.Sprintf("no memory record source loaded at %q", o.req.Path))
 	}
-	slug := learningSlugAtPath(snap, o.req.Path)
+	slug := memorySlugAtPath(snap, o.req.Path)
 	if slug == "" {
-		return refuseLearning("not-a-learning", fmt.Sprintf("no learning finding is present at %q", o.req.Path))
+		return refuseMemory("not-a-memory", fmt.Sprintf("no memory is present at %q", o.req.Path))
 	}
 
 	// Splice the owned authored sections first, over the exact source bytes.
 	edited, err := render.ApplySectionEdits(src, render.MemoryOwnedHeadings, toSectionEdits(o.req.Sections))
 	if err != nil {
-		return refuseLearning("section-edit-failed", err.Error())
+		return refuseMemory("section-edit-failed", err.Error())
 	}
 
 	// Patch the complete-desired typed fields. `updated` is intentionally NOT
@@ -499,7 +499,7 @@ func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState)
 	// semantic input actually changed.
 	doc1, err := document.Parse(edited)
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning update: reparsing edited record: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: reparsing edited record: %w", err)
 	}
 	var ps document.PatchSet
 	if strings.TrimSpace(o.req.Hook) != "" {
@@ -513,12 +513,12 @@ func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState)
 	}
 	intermediate, err := doc1.Apply(ps)
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning update: patching record fields: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: patching record fields: %w", err)
 	}
 
-	receipt, err := json.Marshal(learningReceipt{Op: OperationLearningUpdate, Path: o.req.Path, Slug: slug})
+	receipt, err := json.Marshal(memoryReceipt{Op: OperationMemoryUpdate, Path: o.req.Path, Slug: slug})
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning update: encoding receipt: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: encoding receipt: %w", err)
 	}
 
 	// No semantic input differs from the current record: commit nothing (the
@@ -526,7 +526,7 @@ func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState)
 	// validatePlan passes; the engine short-circuits before materializing.
 	if bytes.Equal(intermediate, src) {
 		return transaction.MutationPlan{
-			CommitSubject: fmt.Sprintf("learning %s unchanged", slug),
+			CommitSubject: fmt.Sprintf("memory %s unchanged", slug),
 			Receipt:       receipt,
 		}, transaction.OperationResult{}, nil
 	}
@@ -534,27 +534,27 @@ func (o learningUpdateOp) Plan(ctx context.Context, st transaction.AttemptState)
 	// Some input changed: bump `updated` and plan the replace.
 	doc2, err := document.Parse(intermediate)
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning update: reparsing patched record: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: reparsing patched record: %w", err)
 	}
 	var ps2 document.PatchSet
 	ps2.SetField("updated", document.String(o.clock.Now().UTC().Format("2006-01-02")))
 	finalBytes, err := doc2.Apply(ps2)
 	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("learning update: stamping updated: %w", err)
+		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: stamping updated: %w", err)
 	}
 
 	return transaction.MutationPlan{
 		Files: []transaction.FileMutation{
 			{Path: gitcli.RepoPath(o.req.Path), Kind: transaction.MutationReplace, Bytes: finalBytes},
 		},
-		CommitSubject: fmt.Sprintf("learning %s updated", slug),
+		CommitSubject: fmt.Sprintf("memory %s updated", slug),
 		Receipt:       receipt,
 	}, transaction.OperationResult{}, nil
 }
 
-// learningSlugAtPath returns the slug of the finding whose canonical path is p,
-// or "" when no learning is present at that path.
-func learningSlugAtPath(snap domain.Snapshot, p string) string {
+// memorySlugAtPath returns the slug of the memory whose canonical path is p,
+// or "" when no memory is present at that path.
+func memorySlugAtPath(snap domain.Snapshot, p string) string {
 	for _, l := range snap.Memories() {
 		if l.Path() == p {
 			return l.Slug()
@@ -563,9 +563,9 @@ func learningSlugAtPath(snap domain.Snapshot, p string) string {
 	return ""
 }
 
-// refuseLearning builds a refusing OperationResult carrying one finding — a
+// refuseMemory builds a refusing OperationResult carrying one finding — a
 // helper for the Plan closures' domain refusals.
-func refuseLearning(code, msg string) (transaction.MutationPlan, transaction.OperationResult, error) {
+func refuseMemory(code, msg string) (transaction.MutationPlan, transaction.OperationResult, error) {
 	return transaction.MutationPlan{}, transaction.OperationResult{
 		Refused: true,
 		Findings: []domain.Finding{{

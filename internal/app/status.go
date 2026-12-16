@@ -112,7 +112,7 @@ type StatusReader interface {
 	// ErrStatusExternal wrapped.
 	PinContext(ctx context.Context, repoDir string) (StatusPin, error)
 	// ReadCorpus lists and reads every configured record (active + archived
-	// changes, ADRs, learnings when enabled) from the pinned metadata source.
+	// changes, ADRs, memories when enabled) from the pinned metadata source.
 	ReadCorpus(ctx context.Context, pin StatusPin) ([]StatusBlob, error)
 	// BranchFacts fetches/resolves only the distinct feature branches named by
 	// live stack relationships and reports which exist on the remote.
@@ -402,7 +402,7 @@ func parseFindingImpact(k repository.RecordKind) string {
 	case repository.KindADR:
 		return "docket skips the record, so the ADR is missing from the ADR index and from every other check."
 	case repository.KindMemory:
-		return "docket skips the record, so the learning is missing from every check."
+		return "docket skips the record, so the memory is missing from every check."
 	default:
 		return "docket skips the record, so it is missing from every check."
 	}
@@ -652,7 +652,7 @@ func branchMalformedCheck(c domain.Change, blobByPath map[string]StatusBlob) []S
 }
 
 // corpusRecords is the artifact-integrity inventory over the COMPLETE corpus:
-// changes by ascending ID, then ADRs by ascending ID, then learnings by slug —
+// changes by ascending ID, then ADRs by ascending ID, then memories by slug —
 // kind-then-identity, independent of the filter projection.
 func corpusRecords(snap domain.Snapshot, blobByPath map[string]StatusBlob) []StatusRecord {
 	records := make([]StatusRecord, 0)
@@ -684,9 +684,9 @@ func corpusRecords(snap domain.Snapshot, blobByPath map[string]StatusBlob) []Sta
 		})
 	}
 
-	learnings := snap.Memories()
-	sort.SliceStable(learnings, func(i, j int) bool { return learnings[i].Slug() < learnings[j].Slug() })
-	for _, l := range learnings {
+	memories := snap.Memories()
+	sort.SliceStable(memories, func(i, j int) bool { return memories[i].Slug() < memories[j].Slug() })
+	for _, l := range memories {
 		b := blobByPath[l.Path()]
 		records = append(records, StatusRecord{
 			Kind:     string(repository.KindMemory),
@@ -796,7 +796,7 @@ func findingMessage(f domain.Finding) string {
 
 // entityIdentity renders an entity reference's identity, matching the record
 // inventory's convention: a numeric id (changes, ADRs) is the zero-padded id;
-// a non-numeric entity (learnings) is its slug; the repository itself has none.
+// a non-numeric entity (a memory) is its slug; the repository itself has none.
 func entityIdentity(e domain.EntityRef) string {
 	if e.ID != 0 {
 		return fmt.Sprintf("%04d", e.ID)
@@ -847,7 +847,7 @@ func summarize(snap domain.Snapshot, changes []StatusChange, ready []int, findin
 		DisplayedChanges: len(changes),
 		ReadyChanges:     len(ready),
 		ADRs:             len(snap.ADRs()),
-		Learnings:        len(snap.Memories()),
+		Memories:         len(snap.Memories()),
 		ErrorFindings:    errs,
 		WarningFindings:  warns,
 	}

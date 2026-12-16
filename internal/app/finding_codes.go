@@ -124,9 +124,9 @@ const (
 	// the cli maps that to ResultInvalidInput carrying this code.
 	FCUnknownOperation FindingCode = "unknown-operation"
 
-	// Request-shape findings the change-create / adr.record / learning.record /
+	// Request-shape findings the change-create / adr.record / memory.record /
 	// change-groom / change-reconcile / finalize block/clear-block shape
-	// validators mint through their addShape/adrFinding/learningFinding closures
+	// validators mint through their addShape/adrFinding/memoryFinding closures
 	// (change 0399, review). Each is a concrete, wire-emitted code; the composed
 	// empty-<field> patterns are enumerated to one constant per field these ops
 	// can produce, so the vocabulary is closed over every value that can appear.
@@ -234,9 +234,9 @@ const (
 // ordering, deduplication, and token shape. Task 6 (change 0399) adds the AST
 // completeness guard that ties each declared constant to this list.
 //
-// The request-shape codes the change-create / adr.record / learning.record /
+// The request-shape codes the change-create / adr.record / memory.record /
 // change-groom / change-reconcile / finalize block/clear-block validators mint
-// through their addShape/adrFinding/learningFinding closures are now registered
+// through their addShape/adrFinding/memoryFinding closures are now registered
 // FindingCode constants (change 0399, review): invalid-request_id,
 // invalid-stacked_on, invalid-{target-id,topics,change-id,outcome,pr_number,
 // attempt,spec_markdown,spec_revision,spec-section-heading}, and the
@@ -245,7 +245,7 @@ const (
 // change-revision,target-path,target-revision,hook,apply,war_story,spec_markdown,
 // spec_revision,reconcile_log_entry,head}). Each expands to exactly
 // one registered member, so the vocabulary is closed over every value these
-// ops can emit and the minting guard (addShape/adrFinding/learningFinding in
+// ops can emit and the minting guard (addShape/adrFinding/memoryFinding in
 // ctorLit, plus the composite-literal and FindingCode("…") backstops) reddens
 // on any unregistered mint.
 //

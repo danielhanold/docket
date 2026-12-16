@@ -34,7 +34,7 @@ type StatusSummary struct {
 	DisplayedChanges int `json:"displayed_changes"` // after --type/--priority projection
 	ReadyChanges     int `json:"ready_changes"`     // len of Ready
 	ADRs             int `json:"adrs"`
-	Learnings        int `json:"learnings"`
+	Memories         int `json:"memories"`
 	ErrorFindings    int `json:"error_findings"`
 	WarningFindings  int `json:"warning_findings"`
 }
@@ -66,8 +66,8 @@ type StatusChange struct {
 // kind, identity, named domain location, repo-relative path, and blob id. It is
 // the corpus inventory the findings reference, independent of the projection.
 type StatusRecord struct {
-	Kind     string `json:"kind"`     // "change" | "adr" | "learning"
-	Identity string `json:"identity"` // "0310", adr id, or learning slug
+	Kind     string `json:"kind"`     // "change" | "adr" | "memory"
+	Identity string `json:"identity"` // "0310", adr id, or memory slug
 	Location string `json:"location"` // named domain location string
 	Path     string `json:"path"`
 	Revision string `json:"revision"` // blob object id

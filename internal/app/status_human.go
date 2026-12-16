@@ -45,7 +45,7 @@ func (r StatusResult) HumanText() string {
 	// 2. complete and displayed counts.
 	fmt.Fprintf(&b, "\nchanges: %d total, %d active, %d displayed\n",
 		r.Summary.TotalChanges, r.Summary.ActiveChanges, r.Summary.DisplayedChanges)
-	fmt.Fprintf(&b, "records: %d adrs, %d learnings\n", r.Summary.ADRs, r.Summary.Learnings)
+	fmt.Fprintf(&b, "records: %d adrs, %d memories\n", r.Summary.ADRs, r.Summary.Memories)
 
 	// 3. ordered ready queue — an empty queue is an explicit line.
 	if len(r.Ready) == 0 {

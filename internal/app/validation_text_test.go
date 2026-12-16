@@ -94,7 +94,7 @@ func fxADR(id int, slug string) domain.EntityRef {
 	return domain.EntityRef{Kind: domain.EntityADR, ID: id, Slug: slug, Path: fmt.Sprintf("docs/adrs/%04d-%s.md", id, slug)}
 }
 
-func fxLearning(slug string) domain.EntityRef {
+func fxMemory(slug string) domain.EntityRef {
 	return domain.EntityRef{Kind: domain.EntityMemory, Slug: slug, Path: "docs/changes/memory/" + slug + ".md"}
 }
 
@@ -157,7 +157,7 @@ func validationFixtures() map[string][]validationFixture {
 	}
 	changePath := "docs/changes/active/0263-x.md"
 	adrPath := "docs/adrs/0012-x.md"
-	learnPath := "docs/changes/memory/shell-pipe.md"
+	memPath := "docs/changes/memory/shell-pipe.md"
 	return map[string][]validationFixture{
 		repository.CodeRecordUndecodable: {
 			{"undecodable", f(repository.CodeRecordUndecodable, E, fxDecoded(domain.EntityChange, changePath), "",
@@ -186,7 +186,7 @@ func validationFixtures() map[string][]validationFixture {
 			{"raw empty", f(repository.CodeADRStatusUnparseable, E, fxDecoded(domain.EntityADR, adrPath), "status", map[string]string{"raw": ""})},
 		},
 		repository.CodeMemoryPromotionUnknown: {
-			{"state", f(repository.CodeMemoryPromotionUnknown, E, fxDecoded(domain.EntityMemory, learnPath), "promotion_state", map[string]string{"raw": "graduated"})},
+			{"state", f(repository.CodeMemoryPromotionUnknown, E, fxDecoded(domain.EntityMemory, memPath), "promotion_state", map[string]string{"raw": "graduated"})},
 		},
 		repository.CodeChangeIDInvalid: {
 			{"zero", f(repository.CodeChangeIDInvalid, E, domain.EntityRef{Kind: domain.EntityChange, Slug: "x", Path: "docs/changes/active/0000-x.md"}, "id", map[string]string{"raw": "0"})},
@@ -203,7 +203,7 @@ func validationFixtures() map[string][]validationFixture {
 			{"bad", f(repository.CodeADRSlugInvalid, E, fxADR(12, "Bad--slug"), "slug", map[string]string{"raw": "Bad--slug"})},
 		},
 		repository.CodeMemorySlugInvalid: {
-			{"bad", f(repository.CodeMemorySlugInvalid, E, fxLearning("Shell_Pipe"), "slug", map[string]string{"raw": "Shell_Pipe"})},
+			{"bad", f(repository.CodeMemorySlugInvalid, E, fxMemory("Shell_Pipe"), "slug", map[string]string{"raw": "Shell_Pipe"})},
 		},
 		repository.CodeChangeStatusUnknown: {
 			{"unknown", f(repository.CodeChangeStatusUnknown, E, fxChange(263, "x"), "status", map[string]string{"raw": "wip"})},
@@ -238,7 +238,7 @@ func validationFixtures() map[string][]validationFixture {
 			{"two", f(repository.CodeADRIDDuplicate, E, fxADR(12, "x"), "id", map[string]string{"count": "2"})},
 		},
 		repository.CodeMemorySlugDuplicate: {
-			{"two", f(repository.CodeMemorySlugDuplicate, E, fxLearning("shell-pipe"), "slug", map[string]string{"count": "2"})},
+			{"two", f(repository.CodeMemorySlugDuplicate, E, fxMemory("shell-pipe"), "slug", map[string]string{"count": "2"})},
 		},
 		repository.CodeRecordPathDuplicate: {
 			{"dup", f(repository.CodeRecordPathDuplicate, E, domain.EntityRef{Kind: domain.EntityChange, Path: changePath}, "path", map[string]string{"count": "2"})},
@@ -279,16 +279,16 @@ func validationFixtures() map[string][]validationFixture {
 				map[string]string{"base": "pipe.md", "slug": "shell-pipe"})},
 		},
 		repository.CodeMemoryTopicInvalid: {
-			{"topic", f(repository.CodeMemoryTopicInvalid, E, fxLearning("shell-pipe"), "topics", map[string]string{"raw": "Shell", "index": "0"})},
-			{"raw empty", f(repository.CodeMemoryTopicInvalid, E, fxLearning("shell-pipe"), "topics", map[string]string{"raw": "", "index": "1"})},
+			{"topic", f(repository.CodeMemoryTopicInvalid, E, fxMemory("shell-pipe"), "topics", map[string]string{"raw": "Shell", "index": "0"})},
+			{"raw empty", f(repository.CodeMemoryTopicInvalid, E, fxMemory("shell-pipe"), "topics", map[string]string{"raw": "", "index": "1"})},
 		},
 		repository.CodeMemoryPromotionDestination: {
-			{"error", f(repository.CodeMemoryPromotionDestination, E, fxLearning("shell-pipe"), "promoted_to", map[string]string{"promotion_state": "promoted"})},
-			{"warning", f(repository.CodeMemoryPromotionDestination, W, fxLearning("shell-pipe"), "promoted_to",
+			{"error", f(repository.CodeMemoryPromotionDestination, E, fxMemory("shell-pipe"), "promoted_to", map[string]string{"promotion_state": "promoted"})},
+			{"warning", f(repository.CodeMemoryPromotionDestination, W, fxMemory("shell-pipe"), "promoted_to",
 				map[string]string{"promotion_state": "candidate", "raw": "AGENTS.md"})},
 		},
 		repository.CodeMemoryReferenceDangling: {
-			{"absent", ref(repository.CodeMemoryReferenceDangling, W, fxLearning("shell-pipe"), "changes", changeTarget(172), "absent")},
+			{"absent", ref(repository.CodeMemoryReferenceDangling, W, fxMemory("shell-pipe"), "changes", changeTarget(172), "absent")},
 		},
 		repository.CodeRecordUnaccounted: {
 			{"unaccounted", domain.Finding{Code: repository.CodeRecordUnaccounted, Severity: E,
@@ -545,5 +545,22 @@ func TestFindingsToStatusOmitsRemedy(t *testing.T) {
 	}
 	if empty := findingsToStatus(nil); empty == nil {
 		t.Error("findingsToStatus(nil) = nil, want a non-nil empty slice")
+	}
+}
+
+// TestMemoryEntityText pins the user-visible nouns docket uses for a memory:
+// the subject of a finding, the supplied-as noun, and the parse impact.
+func TestMemoryEntityText(t *testing.T) {
+	if got, want := subjectOf(fxMemory("shell-pipe")), "The memory `shell-pipe`"; got != want {
+		t.Errorf("subjectOf(slug) = %q, want %q", got, want)
+	}
+	if got := subjectOf(domain.EntityRef{Kind: domain.EntityMemory, Path: "docs/changes/memory/x.md"}); !strings.HasPrefix(got, "The memory record `") {
+		t.Errorf("subjectOf(path) = %q, want the memory record prefix", got)
+	}
+	if got, want := suppliedAsNoun(string(domain.EntityMemory)), "a memory record"; got != want {
+		t.Errorf("suppliedAsNoun = %q, want %q", got, want)
+	}
+	if got, want := parseFindingImpact(repository.KindMemory), "docket skips the record, so the memory is missing from every check."; got != want {
+		t.Errorf("parseFindingImpact = %q, want %q", got, want)
 	}
 }

@@ -413,7 +413,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, info buildinf
 	evidenceCmd := newEvidenceCommand(func(r app.OperationResult) { result = r })
 	prCmd := newPRCommand(func(r app.OperationResult) { result = r })
 	runCmd := newRunCommand(func(r app.OperationResult) { result = r })
-	learningCmd := newLearningCommand(func(r app.OperationResult) { result = r })
+	memoryCmd := newMemoryCommand(func(r app.OperationResult) { result = r })
 	adrCmd := newADRCommand(func(r app.OperationResult) { result = r })
 	gateCmd := newGateCommand(func(r app.OperationResult) { result = r })
 	finalizeCmd := newFinalizeCommand(func(r app.OperationResult) { result = r })
@@ -432,7 +432,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer, info buildinf
 	installCmd.AddCommand(installCheckCmd, installCollectCmd)
 	developmentCmd.AddCommand(developmentInstallCmd, developmentTestCmd)
 	diagnosticCmd.AddCommand(runtimeCmd, configCmd)
-	root.AddCommand(capabilitiesCmd, schemaCmd, versionCmd, statusCmd, changeCmd, contextCmd, workspaceCmd, evidenceCmd, prCmd, runCmd, leakCmd, learningCmd, adrCmd, gateCmd, finalizeCmd, maintenanceCmd, openCmd, exportCmd, repositoryCmd, agentCmd, instructionsCmd, diagnosticCmd, installCmd, uninstallCmd, developmentCmd)
+	root.AddCommand(capabilitiesCmd, schemaCmd, versionCmd, statusCmd, changeCmd, contextCmd, workspaceCmd, evidenceCmd, prCmd, runCmd, leakCmd, memoryCmd, adrCmd, gateCmd, finalizeCmd, maintenanceCmd, openCmd, exportCmd, repositoryCmd, agentCmd, instructionsCmd, diagnosticCmd, installCmd, uninstallCmd, developmentCmd)
 	root.AddCommand(extra...)
 
 	// The asset-dependence guard. Commands that do not read installed assets
