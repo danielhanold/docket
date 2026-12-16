@@ -24,7 +24,7 @@ package repoguard
 // (over-inclusion from a prose mention only widens the scanned set; it can
 // never hide a violation).
 //
-// LIMITATION (asserted, per the byte-pattern-guard learning): the ban
+// LIMITATION (asserted, per the byte-pattern-guard memory): the ban
 // matches the receiver-call shapes `<ident>.TempDir(` and, since change
 // 0462, `<ident>.MkdirTemp(`. It cannot see a call through an interface
 // value, a function value, or a helper that shadows the name, and

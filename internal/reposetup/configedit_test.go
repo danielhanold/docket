@@ -142,7 +142,7 @@ func TestRemoveMetadataBranchKeyErrors(t *testing.T) {
 
 // roundTripCase is a successful edit over config-valid bytes: the output must
 // still parse through internal/config's own loader entry (Resolve), with the
-// key gone and every other decoded setting equal (learning
+// key gone and every other decoded setting equal (memory
 // validator-must-match-the-reader-it-feeds).
 var roundTripCases = []byteCase{
 	{

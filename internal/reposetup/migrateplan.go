@@ -55,7 +55,7 @@ type MigrationPlan struct {
 //
 // ConfigBytes is the ONE authoritative `.docket.yml` copy the execution commits,
 // folding the legacy metadata_branch removal (pass 1) and the generated test
-// policy (pass 2) so the preview and the commit act on the same bytes (learning
+// policy (pass 2) so the preview and the commit act on the same bytes (memory
 // decide-and-act-on-the-same-copy). Pass 2 applies the preserve/copy rule (an
 // explicit legacy finalize.test_command carried into build.test_command) or
 // setup-time discovery over tree; an ambiguous discovery is a typed

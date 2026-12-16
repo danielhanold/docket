@@ -41,7 +41,7 @@ import (
 // spelling that merely shares a fence with an unrelated driver line is still a defect.
 //
 // Residual risk, recorded not hidden (mirroring gatedriver_test.go's recorded
-// residual, per the byte-pattern-guard learning): the markdown detector only reads
+// residual, per the byte-pattern-guard memory): the markdown detector only reads
 // FENCED runnable recipes, so an author who writes the same suite spelling or
 // `$BUILD_TEST_COMMAND` in INLINE prose back-ticks rather than a fence dodges it. The
 // fence is the mechanical shape signal the house convention uses for every runnable

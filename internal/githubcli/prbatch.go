@@ -16,7 +16,7 @@ import (
 // alias.
 //
 // A slot that cannot be resolved to a trustworthy snapshot is UNKNOWN
-// (Found=false), never a closed/absent verdict (learning
+// (Found=false), never a closed/absent verdict (memory
 // probe-error-is-not-clean-absence): a missing or null alias, a server number
 // that disagrees with the requested one, and a malformed required field all
 // yield Found=false for THAT slot only. A whole-response hazard — a transport

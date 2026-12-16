@@ -20,7 +20,7 @@ import (
 // agent overrides. HEAD's live floor has already drifted from v0.9.2 (it adds a
 // `plan-writer` row per harness), and it may drift further for the shipped
 // agents; reading the resolved config.AgentsTable floor directly would couple
-// adoption to that drift (spec "Legacy adoption contract"; learning
+// adoption to that drift (spec "Legacy adoption contract"; memory
 // `shared-resource-keeps-first-owner-assumptions`).
 
 // legacyHarnessDefaultsYML is the FROZEN v0.9.2 agents/harness-defaults.yml

@@ -306,7 +306,7 @@ func ExplainGitignoreBlock(fileBytes []byte) IgnoreDetail {
 
 // CommittedIgnoreOutcome maps a committed-blob read result to the presence
 // fact and its preserved detail — the pure core of the app-layer probe. A
-// read error is Unknown+Unreadable, never a fabricated absence (learning
+// read error is Unknown+Unreadable, never a fabricated absence (memory
 // probe-error-is-not-clean-absence).
 func CommittedIgnoreOutcome(blob []byte, found bool, readErr error) (Presence, IgnoreDetail) {
 	if readErr != nil {

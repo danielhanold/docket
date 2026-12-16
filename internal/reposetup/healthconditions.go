@@ -4,7 +4,7 @@ package reposetup
 // is the ONE evaluation of the classifier's terminal healthy conditions:
 // Classify selects healthy exactly when it returns empty, and EvaluateHealth
 // uses the same result to supplement reports, so the diagnostic list can never
-// drift from the healthy decision (change 0418; learning
+// drift from the healthy decision (change 0418; memory
 // duplicated-gate-copies-the-whole-predicate). It is pure and adds no
 // conditions the classifier does not enforce.
 

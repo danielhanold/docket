@@ -16,7 +16,7 @@ import (
 // occupied path) are exercised against the remote; the prepared workspace is
 // only there to prove the feature branch is never touched.
 // Each refusal row asserts its own stable reason string — proof the guard
-// reddens for the reason it names, not merely that something failed (learning
+// reddens for the reason it names, not merely that something failed (memory
 // assert-pins-outcome-not-mechanism).
 
 // attachSetup builds a repo with one in-progress change, prepares its feature

@@ -32,7 +32,7 @@ import (
 // each later ADR-0129 family change APPENDS its rows to retiredVocabulary and
 // never creates a second table. Every seal failure names the replacement.
 //
-// SCOPE, stated where the population is defined (learning
+// SCOPE, stated where the population is defined (memory
 // byte-pattern-guard-matches-a-spelling): the seal scans the maintained
 // executable surface (repoguard.ExecutableSurface: shell, exec-bit files,
 // scripts/ and skills/ markdown), the always-loaded agent-instruction surface
@@ -84,6 +84,13 @@ import (
 // kindSchemaPath, the first exact-path kind, because the run.start result's
 // run_id shares its key name with the gate supervisor's run_id.
 //
+// Change 0595 renames the learnings ledger to docket memory and appends five
+// kindToken rows, all Row "memory": the operation ids learning.record and
+// learning.update, the CLI spellings "learning record" and "learning update",
+// and the group "docket learning". The retired config keys learnings.enabled
+// and learnings.cap get no row: they live on as obsolete-setting tombstones in
+// internal/config, whose Go string literals must keep the old spelling.
+
 // LIMITATION (byte-pattern-guard-matches-a-spelling): a foreign tool's
 // --version whose nearest preceding operation reference in the same block is a
 // change, finalize or workspace operation reads as bound. No maintained surface
@@ -276,6 +283,12 @@ var retiredVocabulary = []retiredToken{
 	{Row: "32", Kind: kindToken, Old: "unknown-run-id", New: "run-not-found"},
 	{Row: "38b", Kind: kindSchemaPath, Old: "run.start RES run_id", New: "none — run.start reports key and run_context"},
 	{Row: "38d", Kind: kindToken, Old: "DOCKET_AGENT_GUARDIAN_RUN_ID", New: "DOCKET_AGENT_GUARDIAN_RUN_KEY (the run id env is retired)"},
+	// Change 0595 — docket memory: the learning operation ids and CLI spellings.
+	{Row: "memory", Kind: kindToken, Old: "learning.record", New: "memory.record"},
+	{Row: "memory", Kind: kindToken, Old: "learning.update", New: "memory.update"},
+	{Row: "memory", Kind: kindToken, Old: "learning record", New: "memory record"},
+	{Row: "memory", Kind: kindToken, Old: "learning update", New: "memory update"},
+	{Row: "memory", Kind: kindToken, Old: "docket learning", New: "docket memory"},
 }
 
 // retiredHit is one seal violation.
@@ -895,7 +908,7 @@ func testRetiredSchemaWalk(t *testing.T) {
 // testRetiredTableIntegrity: a malformed row would seal nothing or name no
 // replacement. The floor stops a truncated table from passing vacuously.
 func testRetiredTableIntegrity(t *testing.T) {
-	const floor = 105
+	const floor = 110
 	if len(retiredVocabulary) < floor {
 		t.Fatalf("retired-vocabulary table has %d rows, expected >= %d", len(retiredVocabulary), floor)
 	}

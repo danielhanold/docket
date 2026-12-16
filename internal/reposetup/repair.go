@@ -292,7 +292,7 @@ func decodesToStringLiteral(token string) bool {
 // one single- or double-quoted YAML string scalar and nothing else — a
 // well-formed string whose value is unambiguous even though its first byte
 // (' or ") is a YAML indicator. The decision is keyed on the PARSED node's
-// kind, tag, anchor, and style, never on the raw first byte (learning
+// kind, tag, anchor, and style, never on the raw first byte (memory
 // byte-pattern-guard-matches-a-spelling). The second Decode must hit io.EOF:
 // a lone yaml.Unmarshal stops after the first node and silently accepts
 // trailing content such as "'a' b", or a second document.

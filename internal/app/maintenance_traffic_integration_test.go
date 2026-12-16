@@ -775,7 +775,7 @@ func TestIntegrationSweepFailFastGuardStaysGreenUnderProduction(t *testing.T) {
 // TestIntegrationSweepUnknownRemoteAdvertisementIsNotCleanAbsence: a failed shared
 // `ls-remote --heads` makes the remote-ref leg UNKNOWN — a ref's absence is
 // unprovable this invocation — so the done record is snapshot-unknown, never a
-// clean no-op laundered from a failed advertisement (learning
+// clean no-op laundered from a failed advertisement (memory
 // probe-error-is-not-clean-absence). No per-ref probe is issued to compensate.
 func TestIntegrationSweepUnknownRemoteAdvertisementIsNotCleanAbsence(t *testing.T) {
 	requireRealGit(t)

@@ -507,7 +507,7 @@ func docketWorktreeFact(ctx context.Context, p setupProber, repo gitcli.Reposito
 // LEGACY-EQUIVALENT TREE EQUALITY (a bash-era seed carries no receipt, so a
 // published tree that exactly equals the seed recomposed from the CURRENT pinned
 // source proves the same postcondition a receipt would). Every probe returns its
-// error rather than folding it into a false absence (learning
+// error rather than folding it into a false absence (memory
 // probe-error-is-not-clean-absence).
 
 // publishedSeedReceipt scans the published metadata tip's trailers and returns

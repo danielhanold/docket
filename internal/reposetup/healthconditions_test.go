@@ -84,7 +84,7 @@ func TestUnmetHealthConditionsMultipleInFixedOrder(t *testing.T) {
 }
 
 // TestClassifyHealthyIffNoUnmetConditions is the drift guard tying the
-// classifier's healthy verdict to the helper (learning
+// classifier's healthy verdict to the helper (memory
 // duplicated-gate-copies-the-whole-predicate): for the healthy fixture and
 // every single-condition mutation above, Classify says healthy exactly when
 // UnmetHealthConditions is empty.

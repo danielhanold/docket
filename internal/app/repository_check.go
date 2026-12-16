@@ -29,7 +29,7 @@ import (
 // with the check-only postcondition probes the healthy classification needs,
 // classifies once, and returns machine-readable health findings with a 0/1/2
 // exit that encodes a non-failure. Every committed-ignore guarantee is proven
-// from the integration COMMIT tree, never the working tree (learning
+// from the integration COMMIT tree, never the working tree (memory
 // gitignore-guarantee-must-be-committed).
 
 // OperationRepositoryCheck is the operation key `repository check` records.
@@ -269,7 +269,7 @@ func augmentCheckFacts(ctx context.Context, git *gitcli.Client, f *reposetup.Fac
 	// (verifyMetadataOwnership) is reserved for init and migrate, the commands
 	// that create or delete planning data. check, configure-tests, and
 	// configure-harnesses all read ownership here, so they agree on healthy.
-	// The fetched tip is the single authority (learning
+	// The fetched tip is the single authority (memory
 	// decide-and-act-on-the-same-copy): it becomes RemoteMetadata's reported
 	// revision and the remote side of syncRelationship, so the
 	// reported tip is exactly the tip the ownership proof was computed at.
@@ -412,7 +412,7 @@ func hooksOffPresence(ctx context.Context, git *gitcli.Client, worktreeDir strin
 }
 
 // committedIgnorePresence proves the managed .gitignore block from the
-// integration COMMIT tree — never the working tree (learning
+// integration COMMIT tree — never the working tree (memory
 // gitignore-guarantee-must-be-committed) — and preserves the diagnostic
 // detail the health report renders (change 0418). A read error is the safe
 // Unknown, carried as an Unreadable detail, never a fabricated absence.

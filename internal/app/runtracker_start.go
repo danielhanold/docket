@@ -24,7 +24,7 @@ import (
 // AFTER that read, and mints a durable gate record under the git common dir
 // (runtracker_store.go). Its whole contract is the printed report line:
 // `run-started <key> <run-context>` on success, `run-untracked
-// <reason-token>` on any failure — both exit 0 (learning
+// <reason-token>` on any failure — both exit 0 (memory
 // exit-code-encodes-a-non-failure). Only `implement-next` is an accepted
 // target; anything else is a usage error that exits non-zero.
 //

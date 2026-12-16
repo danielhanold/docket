@@ -137,7 +137,7 @@ type syncSeams struct {
 // syncContext is the loader's slice the ladder needs. repo is the ONE discovered
 // repository identity the whole invocation decides and acts on — carried here so
 // the ancestry seam reuses the single discovery loadOperationalContext already
-// performed rather than issuing a second one (learning
+// performed rather than issuing a second one (memory
 // decide-and-act-on-the-same-copy).
 type syncContext struct {
 	repo                gitcli.Repository

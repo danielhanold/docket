@@ -201,7 +201,7 @@ func (s *e2eState) ver(t *testing.T) string {
 // sharedBinaries compiles ./cmd/docket and the fake gh EXACTLY ONCE per test
 // process and hands every e2e test the same two absolute paths. Both binaries
 // are pure functions of committed source, so building once is correct and keeps
-// the suite inside its wall-clock budget (learning
+// the suite inside its wall-clock budget (memory
 // budget-headroom-is-spent-before-it-is-breached).
 var (
 	sharedBinOnce   sync.Once

@@ -4,7 +4,7 @@ import "testing"
 
 // TestPresenceZeroValueIsUnknown pins the load-bearing invariant that the zero
 // value of Presence is the SAFE Unknown value: a gatherer that leaves a field
-// unset must never be read as a proven Absent (learning
+// unset must never be read as a proven Absent (memory
 // probe-error-is-not-clean-absence). RootShape and PartialPhase share the same
 // zero-is-safe contract.
 func TestPresenceZeroValueIsUnknown(t *testing.T) {
