@@ -1,11 +1,12 @@
 # Backlog
 
-**596 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
+**597 changes** — 🟡 7 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
 
-## 🟡 Proposed (6)
+## 🟡 Proposed (7)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | ⏳ waiting on #596 — not yet built |
 | [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | ⏳ waiting on #595 — not yet built |
 | [0595](active/0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | `medium` | `refactor` | needs-grooming |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
@@ -56,6 +57,7 @@ graph TD
   0593
   0595
   0595 --> 0596
+  0596 --> 0597
   0192:::done
   0544:::done
   classDef done fill:#d3f9d8;
