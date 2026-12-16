@@ -92,6 +92,10 @@ func TestMemoryRecordRejectsBadShapeWithoutEngineCall(t *testing.T) {
 		{"empty war story", func(r *MemoryRecordRequest) { r.WarStory = "" }, "empty-war_story"},
 		{"duplicate change", func(r *MemoryRecordRequest) { r.Changes = []int{3, 3} }, "duplicate-changes"},
 		{"blank topic", func(r *MemoryRecordRequest) { r.Topics = []string{"ok", "  "} }, "invalid-topics"},
+		{"hook with newline", func(r *MemoryRecordRequest) { r.Hook = "a hook\n## Fake heading" }, "invalid-hook"},
+		{"hook with carriage return", func(r *MemoryRecordRequest) { r.Hook = "a hook\rmore" }, "invalid-hook"},
+		{"topic with newline", func(r *MemoryRecordRequest) { r.Topics = []string{"ok", "a\n## Fake"} }, "invalid-topics"},
+		{"topic with carriage return", func(r *MemoryRecordRequest) { r.Topics = []string{"a\rb"} }, "invalid-topics"},
 		{"promoted refused", func(r *MemoryRecordRequest) { r.PromotionState = "promoted" }, "invalid-promotion_state"},
 		{"unknown state", func(r *MemoryRecordRequest) { r.PromotionState = "bogus" }, "invalid-promotion_state"},
 	}
@@ -131,6 +135,10 @@ func TestMemoryUpdateRejectsBadShapeWithoutEngineCall(t *testing.T) {
 		}, "invalid-section-heading"},
 		{"duplicate change", func(r *MemoryUpdateRequest) { r.Changes = []int{4, 4} }, "duplicate-changes"},
 		{"blank topic", func(r *MemoryUpdateRequest) { r.Topics = []string{"  "} }, "invalid-topics"},
+		{"hook with newline", func(r *MemoryUpdateRequest) { r.Hook = "a hook\n## Fake heading" }, "invalid-hook"},
+		{"hook with carriage return", func(r *MemoryUpdateRequest) { r.Hook = "a hook\rmore" }, "invalid-hook"},
+		{"topic with newline", func(r *MemoryUpdateRequest) { r.Topics = []string{"a\n## Fake"} }, "invalid-topics"},
+		{"topic with carriage return", func(r *MemoryUpdateRequest) { r.Topics = []string{"a\rb"} }, "invalid-topics"},
 		{"promoted refused", func(r *MemoryUpdateRequest) { r.PromotionState = "promoted" }, "invalid-promotion_state"},
 		{"unknown state", func(r *MemoryUpdateRequest) { r.PromotionState = "bogus" }, "invalid-promotion_state"},
 	}

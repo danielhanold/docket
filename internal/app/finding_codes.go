@@ -152,6 +152,7 @@ const (
 	FCEmptyTargetPath           FindingCode = "empty-target-path"
 	FCEmptyTargetRevision       FindingCode = "empty-target-revision"
 	FCEmptyHook                 FindingCode = "empty-hook"
+	FCInvalidHook               FindingCode = "invalid-hook"
 	FCEmptyApply                FindingCode = "empty-apply"
 	FCEmptyWarStory             FindingCode = "empty-war_story"
 	FCInvalidTopics             FindingCode = "invalid-topics"
@@ -337,6 +338,7 @@ var AllFindingCodes = []FindingCode{
 	FCInvalidHead,
 	FCInvalidHold,
 	FCInvalidHoldReason,
+	FCInvalidHook,
 	FCInvalidID,
 	FindingCode(ReasonStatusInvalidInput),
 	FCInvalidNoteEntry,

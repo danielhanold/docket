@@ -351,6 +351,7 @@ func validateMemoryRecordShape(req MemoryRecordRequest) []StatusFinding {
 			addShape(f.code, f.name+" must be non-empty")
 		}
 	}
+	findings = append(findings, validateHookLine(req.Hook)...)
 	findings = append(findings, validateIDCollection("changes", req.Changes, FCInvalidChanges, FCDuplicateChanges)...)
 	findings = append(findings, validateTopics(req.Topics)...)
 	findings = append(findings, validatePromotionState(req.PromotionState)...)
@@ -368,6 +369,7 @@ func validateMemoryUpdateShape(req MemoryUpdateRequest) []StatusFinding {
 		findings = append(findings, memoryFinding(FCEmptyRevision, "revision must be the exact full blob object id of the submitted record"))
 	}
 	findings = append(findings, validateMemorySections(req.Sections)...)
+	findings = append(findings, validateHookLine(req.Hook)...)
 	findings = append(findings, validateIDCollection("changes", req.Changes, FCInvalidChanges, FCDuplicateChanges)...)
 	findings = append(findings, validateTopics(req.Topics)...)
 	findings = append(findings, validatePromotionState(req.PromotionState)...)
@@ -390,12 +392,30 @@ func validatePromotionState(s string) []StatusFinding {
 	}
 }
 
-// validateTopics reports every blank topic entry — a topic must carry text.
+// hasLineBreak reports whether s holds a newline or carriage return. The hook
+// and every topic render into a single memory index row, so a line break would
+// split the row and could inject a fake heading.
+func hasLineBreak(s string) bool {
+	return strings.ContainsAny(s, "\n\r")
+}
+
+// validateHookLine refuses a hook that spans more than one line.
+func validateHookLine(hook string) []StatusFinding {
+	if hasLineBreak(hook) {
+		return []StatusFinding{memoryFinding(FCInvalidHook, "hook must be a single line: it must not contain a newline or carriage return")}
+	}
+	return nil
+}
+
+// validateTopics reports every blank topic entry — a topic must carry text —
+// and every topic that spans more than one line.
 func validateTopics(topics []string) []StatusFinding {
 	var findings []StatusFinding
 	for _, tpc := range topics {
 		if strings.TrimSpace(tpc) == "" {
 			findings = append(findings, memoryFinding(FCInvalidTopics, "topics must not contain a blank entry"))
+		} else if hasLineBreak(tpc) {
+			findings = append(findings, memoryFinding(FCInvalidTopics, "each topic must be a single line: it must not contain a newline or carriage return"))
 		}
 	}
 	return findings
