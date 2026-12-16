@@ -19,13 +19,21 @@ it again at review, auto-groom reads it on Opus, and groom-next reads it at the 
 that needs a large model: choosing relevant memories and distilling a lesson from a PR thread are
 small, well-bounded jobs.
 
-The preceding change (#596, itself after the rename #595) made the Go side ready: the index re-renders on every write, `memory.record` and
-`memory.update` accept `promotion_state: candidate`, `repository.prepare`'s context says whether docket
-memory is on.
+The preceding change (#596, itself after the rename #595) made the Go side ready:
+- `memory.record` and `memory.update` regenerate the index (`memory/README.md`) in the same commit as
+  the memory they write;
+- both accept an optional `promotion_state` of `retained` or `candidate`, and refuse `promoted`
+  (`invalid-promotion_state`: promotion is a human edit);
+- both refuse a hook or topic containing a line break (`invalid-hook`, `invalid-topics`), because each
+  becomes one index row;
+- `repository.prepare`'s context carries `"memory": {"enabled": <bool>}`;
+- `docket status` counts the memories awaiting promotion;
+- the standing `memory.enabled` notice is narrowed to "automatic harvest is deferred".
 
-**Quoted prose is pre-rename.** Sentences quoted below were taken before the rename change landed; after
-it they say "memory" where they said "learning(s)" and "finding". Re-derive each target from the
-repository at build time.
+**Quoted prose is #596's wording.** Sentences quoted below are taken from #596's branch (PR #461, head
+`192cd3074`), which also rewrote the "no operation refreshes the index" prose in the convention, its
+memory reference, `docket-status`, the glossary and `docs/guide/remembering-why.md`. This change starts
+from that wording. Re-derive each target from the repository at build time.
 
 ## Goals
 
@@ -90,7 +98,9 @@ dispatch payload. Both run autonomously: an unmet precondition is a returned dia
 - Before proposing a new memory it checks the index for an existing one on the same lesson and prefers
   extending it (a new war story) over creating a near-duplicate.
 - It marks `candidate` when the rule must fire without anyone knowing to look for it (the promotion
-  test: "will the agent know to search for this?").
+  test: "will the agent know to search for this?"). It never proposes `promoted`, which the operations
+  refuse.
+- Each hook and each topic is a single line; the operations refuse a line break in either.
 - It returns a JSON array, each element one of:
   - `{"action": "create", "slug", "hook", "topics", "apply", "war_story", "promotion_state"}`
   - `{"action": "extend", "slug", "war_story", "promotion_state"?}`
@@ -167,54 +177,81 @@ dispatches nothing.
 
 - **`docket-implement-next`.** Dispatch the reader once, after reconcile and before the plan-writer
   dispatch. Pass the digest:
-  - to the plan-writer in its payload, **replacing** "learnings enablement plus the index path";
-    `agents/docket-plan-writer.md` step 2 changes from reading the store itself ("Selecting the relevant
-    findings is your judgment, not the parent's") to using the digest it was handed;
-  - to review, **replacing** "Re-read the learnings index … and pull the findings relevant to what this
-    change touched" in SKILL.md and the same sentence in `references/results-artifact.md`. Review reuses
-    the plan-time digest; there is no second read.
-  - Fix the inaccurate sentence "learnings enablement and every repo path come from the startup-check
-    prepared context": it becomes true with the preceding change's prepare-context field; reword to name
-    it.
-- **`docket-groom-next`** Step 2 and **`docket-auto-groom`** Step 2: replace "read the learnings index
-  … and any findings whose hook bears on the stub" with dispatching the reader on the stub (title, why,
-  what changes) and using its digest.
-- **`docket-brainstorm`** ("relevant learnings findings, drawn from the learnings index") and
-  **`agents/docket-brainstorm-consultant.md`**: the consultant receives the digest its caller obtained;
-  wording only.
-- `skills/docket-review/SKILL.md` already receives "the relevant … hooks the controller pulled"; reword
-  to "the memory digest" if the rename change didn't already.
+  - to the plan-writer in its payload, **replacing** "the `memory.enabled` value plus (when true)
+    `<changes_dir>/memory/README.md`"; `agents/docket-plan-writer.md` step 2 changes from reading the
+    store itself ("when `memory.enabled` is true — docket memory's index, then the memory files whose
+    hook + topics bear on this change. Selecting the relevant memories is your judgment, not the
+    parent's.") to using the digest it was handed;
+  - to review, **replacing** "Re-read docket memory's index `<changes_dir>/memory/README.md` first and
+    pull the memories relevant to what this change touched" in SKILL.md, and "Re-read docket memory's
+    index `<changes_dir>/memory/README.md` first and pull the hooks relevant to the work" in
+    `references/results-artifact.md`. The review payloads' "relevant memory hooks" (SKILL.md and
+    `references/results-artifact.md`) become the digest. Review reuses the plan-time digest; there is
+    no second read.
+  - The sentence "Resolve nothing new: the `memory.enabled` value and every repo path come from the
+    startup-check prepared context" is accurate since #596 added the context field; leave it.
+- **`docket-groom-next`** Step 2 ("plus docket memory's index `<changes_dir>/memory/README.md` and any
+  memories whose hook bears on the stub") and **`docket-auto-groom`** Step 2 ("Read docket memory's
+  index `<changes_dir>/memory/README.md` and pull any memories whose hook bears on the stub"): replace
+  each with dispatching the reader on the stub (title, why, what changes) and using its digest.
+- **`docket-brainstorm`** ("relevant memories, drawn from docket memory's index") and
+  **`agents/docket-brainstorm-consultant.md`** ("relevant memories, drawn from docket memory's index"):
+  the consultant receives the digest its caller obtained; wording only.
+- `skills/docket-review/SKILL.md` receives "the relevant memory hooks the controller pulled"; reword to
+  "the memory digest".
 
 ### 5. Prose that contradicts automatic writing
 
-These sentences forbid what this change adds and must change in the same diff:
+These sentences forbid what this change adds, or leave out what it adds, and must change in the same
+diff:
 - `skills/docket-convention/SKILL.md`, results-artifact paragraph: "never mints a change, issue, ADR, or
-  learning automatically" (pinned by `prose_contracts_test.go`'s `change_0510_convention_backlog_match`
-  sentinel; update the sentinel with it). Drop "learning" (memory) from the list and point at the
-  writer.
-- `skills/docket-implement-next/SKILL.md`: "the run never mints a change, issue, ADR, or learning
+  memory automatically" (pinned by `prose_contracts_test.go`'s `change_0510_convention_backlog_match`
+  sentinel; update the sentinel with it). Drop "memory" from the list and point at the writer.
+- `skills/docket-implement-next/SKILL.md`: "the run **never** mints a change, issue, ADR, or memory
   automatically" — same treatment.
-- The convention's memory reference: "kills are not recorded" → kills are harvested by the writer when a
-  docket agent kills; "Writers: the record and update operations …" → also name the writer agent and
-  the sites.
+- The convention's *Startup check* step 3: the list of the closed typed context's values ("…, the
+  `build` configuration (`gate`, `test_command`, `max_attempts`), and the finalize configuration") gains
+  the docket memory switch (`memory.enabled`). #596 added the field to the context but left this list
+  to this change.
+- The convention's *Docket memory* section. Keep #596's sentence "The memory files are written by the
+  `memory.record` and `memory.update` operations, which also regenerate the index (`memory/README.md`),
+  a **derived view**, in the same commit; readers consult its recorded bytes." Change "**Readers:**
+  `docket-implement-next` at plan time and at review; `docket-groom-next` before a brainstorm;
+  `docket-auto-groom` before its self-brainstorm." so they read through `docket-memory-reader`, and
+  "**Writers:** the `memory.record` operation creates a memory and the `memory.update` operation extends
+  one, both gated on `memory.enabled`; neither merges two distinct memories." so it also names
+  `docket-memory-writer` and its sites. The best-effort rule (section 2) goes here too.
+- The convention's memory reference: keep #596's "Both write only the one memory file and its index on
+  the metadata branch"; change "Zero memories is normal; kills are not recorded." → kills are harvested
+  by the writer when a docket agent kills.
 - The convention's *Agent layer*: add both agents to the list of wrappers that load no convention, and
   to the Composition paragraph.
-- `docs/concepts/memory.md`: "Nothing writes a finding automatically" and "Findings are written only on
-  purpose" → describe the automatic writer and its sites. Docs describe current behavior only.
+- `docs/concepts/memory.md`: "Memories are written deliberately, by a person or by an agent asked to:
+  … Nothing writes a memory automatically" and "Memories are written only on purpose, through
+  `docket memory record` or `docket memory update`; nothing writes one for you." → describe the
+  automatic writer and its sites. Docs describe current behavior only.
+- `docs/guide/remembering-why.md`: "Memories are written deliberately, by you or by an agent you ask" →
+  also describe the automatic writer. (#596 already fixed this file's index sentence.)
+
+Already correct after #596, so not edited here: the index wording in the convention's directory layout,
+its memory reference, `docket-status`, the glossary and `docs/guide/remembering-why.md`.
 
 ### 5a. The standing "deferred" notice
 
-Delete `config/capability.go`'s `memoryNotice()` (the info diagnostic on `memory.enabled` that says the
-automatic harvest is deferred) and the expectations that pin it (`status_corpus_test.go`, the
-status-corpus `PROVENANCE.md`, `capability_test.go`): with this change nothing about docket memory is
-deferred any more.
+Delete `config/capability.go`'s `memoryNotice()` (after #596 its message reads "docket memory is
+enabled: manual reads and explicit record/update of memories are supported and every write re-renders
+the memory index, but automatic harvest is deferred in Go v1") and the expectations that pin it: with
+this change nothing about docket memory is deferred any more. Find the pins with a whole-repo grep; at
+#596's head they include `capability_test.go`, `fixtures_test.go`, `obsolete_learnings_test.go`,
+`status_corpus_test.go` and the status-corpus `PROVENANCE.md`.
 
 ### 6. Size budgets
 
-Every skill file this touches is at its `TestSkillSizeBudgets` ceiling today, with zero headroom
-(implement-next 228/8892, finalize 244/6373, groom-next 81/2391, auto-groom 69/1678, brainstorm 83/722,
-review 127/1054, new-change 48/1552, convention 380/7767, its memory reference, agent-layer.md,
-edge-paths.md, results-artifact.md). Keep additions tight (reference the shared best-effort rule rather
+Every skill file this touches sits at or near its `TestSkillSizeBudgets` ceiling (implement-next,
+finalize, groom-next, auto-groom, brainstorm, review, new-change, the convention, its memory reference,
+agent-layer.md, edge-paths.md, results-artifact.md). Read the current ceilings from
+`internal/repoguard/budgets_test.go` at build time; #596 raised the memory reference's and
+`docket-status`'s. Keep additions tight (reference the shared best-effort rule rather
 than restating it) and raise each ceiling in the same diff with a row comment saying why, as earlier
 changes have done. `agents/*.md` have no budget.
 
@@ -235,7 +272,7 @@ model boundary: selection and distillation are judgment, so they stay in an agen
 - Harness goldens for both agents on all four harnesses; no skills key or preamble emitted.
 - Embedded bundle matches authored sources.
 - Prose sentinels: updated `change_0510_convention_backlog_match`; the memory section names both agents
-  and the best-effort rule; each writer and reader site references the shared rule. Mutation-test each
+  and the best-effort rule; the startup check's context list names `memory.enabled`; each writer and reader site references the shared rule. Mutation-test each
   new sentinel (strip the sentence, watch it redden).
 - Budgets: raised ceilings with row comments; read the budget report even when green.
 
