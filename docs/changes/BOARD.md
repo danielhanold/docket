@@ -1,11 +1,12 @@
 # Backlog
 
-**594 changes** — 🟡 4 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
+**595 changes** — 🟡 5 proposed · ⚪ 15 deferred · ✅ 430 done · 🗑️ 145 killed
 
-## 🟡 Proposed (4)
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0595](active/0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | `medium` | `refactor` | needs-grooming |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
@@ -52,6 +53,7 @@ graph TD
   0576
   0590
   0593
+  0595
   0192:::done
   0544:::done
   classDef done fill:#d3f9d8;
