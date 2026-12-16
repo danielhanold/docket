@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -56,3 +56,9 @@ This change brings those parts back as deterministic Go, with no agents and no s
 - The reader and writer agents and every skill change (the follow-up change).
 - A cap, index-drift detection or repair, and any automatic promotion.
 - An earlier-harvest check: each change is harvested at most once, so it would guard nothing.
+
+## Reconcile log
+
+### 2026-12-16
+
+Unchanged against `main` 135be6fe7: #595 rename has landed; spec names (memory_ops.go memoryRecordOp/memoryUpdateOp, memory.enabled, memoryNotice) match current code.
