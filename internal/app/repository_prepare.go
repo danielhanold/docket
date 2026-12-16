@@ -68,6 +68,7 @@ import (
 //     supported config.Effective finalize fields)
 //   - supported build gate configuration       → PrepareContext.Build (mirrors the
 //     supported config.Effective build fields; independent of finalize — change 0374)
+//   - memory.enabled                         → PrepareContext.Memory.Enabled
 //   - configuration diagnostics               → PrepareContext.ConfigDiagnostics
 
 // OperationRepositoryPrepare is the operation key `repository prepare` records.
@@ -123,6 +124,12 @@ type PrepareBuild struct {
 	MaxAttempts int `json:"max_attempts"`
 }
 
+// PrepareMemory reports whether docket memory is enabled (memory.enabled), so a
+// workflow reads the resolved switch from the startup context.
+type PrepareMemory struct {
+	Enabled bool `json:"enabled"`
+}
+
 // PrepareContext is the closed typed context a workflow carries forward (spec
 // §Structured result). It is a closed struct derived from the consumer inventory:
 // no generic string map, no DOCKET_* names, and no shell-quoted or eval-shaped
@@ -156,6 +163,7 @@ type PrepareContext struct {
 
 	Finalize PrepareFinalize `json:"finalize"`
 	Build    PrepareBuild    `json:"build"`
+	Memory   PrepareMemory   `json:"memory"`
 
 	ConfigDiagnostics []string `json:"config_diagnostics,omitempty"`
 }
@@ -553,6 +561,7 @@ func buildPrepareContext(cfg config.Effective, sc setupContext, f reposetup.Fact
 			TestCommand: cfg.Build.TestCommand.Value,
 			MaxAttempts: cfg.Build.MaxAttempts.Value,
 		},
+		Memory: PrepareMemory{Enabled: cfg.Memory.Enabled.Value},
 	}
 }
 

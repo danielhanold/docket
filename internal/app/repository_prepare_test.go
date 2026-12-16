@@ -789,3 +789,42 @@ func TestRepositoryPrepareResultOmitsContextOnRefusal(t *testing.T) {
 		t.Fatalf("a refusal must carry exactly one finding, got %d", len(res.Findings))
 	}
 }
+
+func TestRepositoryPrepareMemoryEnabled(t *testing.T) {
+	// The non-default false proves the wiring; the built-in default is true.
+	off := []config.Source{{
+		Layer: config.LayerRepository,
+		Name:  ".docket.yml",
+		Data:  []byte("memory:\n  enabled: false\n"),
+	}}
+	snap, _, err := config.Resolve(off, mainCtx())
+	if err != nil {
+		t.Fatalf("resolve: %v", err)
+	}
+	sc := setupContext{
+		cfg:               snap.Effective,
+		repo:              gitcli.Repository{PrimaryWorktree: "/repo"},
+		defaultBranch:     "main",
+		integrationBranch: "main",
+	}
+	pc := buildPrepareContext(snap.Effective, sc, preparableFacts(), "git@github.com:acme/widget.git")
+	if pc.Memory.Enabled {
+		t.Errorf("context.memory.enabled = true, want the resolved non-default false")
+	}
+	raw, err := json.Marshal(pc)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if !strings.Contains(string(raw), `"memory":{"enabled":false}`) {
+		t.Errorf("context JSON lacks \"memory\":{\"enabled\":false}: %s", raw)
+	}
+
+	defSnap, _, err := config.Resolve(nil, mainCtx())
+	if err != nil {
+		t.Fatalf("resolve defaults: %v", err)
+	}
+	defPC := buildPrepareContext(defSnap.Effective, sc, preparableFacts(), "git@github.com:acme/widget.git")
+	if !defPC.Memory.Enabled {
+		t.Errorf("default context.memory.enabled = false, want the built-in true")
+	}
+}
