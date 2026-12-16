@@ -52,6 +52,9 @@ type MemoryRecordRequest struct {
 	Changes   []int    `json:"changes"`
 	Apply     string   `json:"apply" docket:"required"`
 	WarStory  string   `json:"war_story" docket:"required"`
+	// PromotionState is optional: retained (the default when empty) or
+	// candidate. promoted is refused — promotion stays a human edit.
+	PromotionState string `json:"promotion_state"`
 }
 
 // MemoryUpdateRequest is the closed, caller-supplied request for one update.
@@ -59,7 +62,7 @@ type MemoryRecordRequest struct {
 // Topics (when non-nil), and Changes (when non-nil) are the complete desired
 // values; Sections carries the owned ## Apply / ## War story edits. A request
 // whose planned bytes match the current record commits nothing (the engine's
-// no-op).
+// no-op). PromotionState (when non-empty) is the desired promotion state.
 type MemoryUpdateRequest struct {
 	Path     string               `json:"path" docket:"required"`
 	Revision string               `json:"revision" docket:"required"`
@@ -67,6 +70,9 @@ type MemoryUpdateRequest struct {
 	Topics   []string             `json:"topics"`
 	Changes  []int                `json:"changes"`
 	Sections []SectionEditRequest `json:"sections"`
+	// PromotionState, when non-empty, is the desired state: retained or
+	// candidate. promoted is refused — promotion stays a human edit.
+	PromotionState string `json:"promotion_state"`
 }
 
 // MemoryResult is the protocol-v1 document both memory operations return. It
@@ -122,16 +128,24 @@ type memoryRecordPayload struct {
 	Changes  []int    `json:"changes"`
 	Apply    string   `json:"apply"`
 	WarStory string   `json:"war_story"`
+	// PromotionState is omitted for an absent or retained state, so a record
+	// request made before the field existed replays with the same digest.
+	PromotionState string `json:"promotion_state,omitempty"`
 }
 
 func memoryRecordSemanticPayload(req MemoryRecordRequest) memoryRecordPayload {
+	state := req.PromotionState
+	if state == string(domain.PromotionRetained) {
+		state = ""
+	}
 	return memoryRecordPayload{
-		Slug:     req.Slug,
-		Hook:     req.Hook,
-		Topics:   req.Topics,
-		Changes:  req.Changes,
-		Apply:    req.Apply,
-		WarStory: req.WarStory,
+		Slug:           req.Slug,
+		Hook:           req.Hook,
+		Topics:         req.Topics,
+		Changes:        req.Changes,
+		Apply:          req.Apply,
+		WarStory:       req.WarStory,
+		PromotionState: state,
 	}
 }
 
@@ -337,6 +351,7 @@ func validateMemoryRecordShape(req MemoryRecordRequest) []StatusFinding {
 	}
 	findings = append(findings, validateIDCollection("changes", req.Changes, FCInvalidChanges, FCDuplicateChanges)...)
 	findings = append(findings, validateTopics(req.Topics)...)
+	findings = append(findings, validatePromotionState(req.PromotionState)...)
 	return findings
 }
 
@@ -353,7 +368,24 @@ func validateMemoryUpdateShape(req MemoryUpdateRequest) []StatusFinding {
 	findings = append(findings, validateMemorySections(req.Sections)...)
 	findings = append(findings, validateIDCollection("changes", req.Changes, FCInvalidChanges, FCDuplicateChanges)...)
 	findings = append(findings, validateTopics(req.Topics)...)
+	findings = append(findings, validatePromotionState(req.PromotionState)...)
 	return findings
+}
+
+// validatePromotionState accepts an absent, retained, or candidate state.
+// promoted is refused with a message naming the human edit it needs; any other
+// value is outside the closed set.
+func validatePromotionState(s string) []StatusFinding {
+	switch domain.PromotionState(s) {
+	case "", domain.PromotionRetained, domain.PromotionCandidate:
+		return nil
+	case domain.PromotionPromoted:
+		return []StatusFinding{memoryFinding(FCInvalidPromotionState,
+			`promotion_state "promoted" is a human edit: promoting a memory needs promoted_to and an edit to the agent-instructions file, so record or update it as retained or candidate`)}
+	default:
+		return []StatusFinding{memoryFinding(FCInvalidPromotionState,
+			fmt.Sprintf("promotion_state %q must be retained or candidate", s))}
+	}
 }
 
 // validateTopics reports every blank topic entry — a topic must carry text.
@@ -433,13 +465,14 @@ func (o memoryRecordOp) Plan(ctx context.Context, st transaction.AttemptState) (
 	}
 
 	recordBytes, err := render.MemoryRecord(render.NewMemoryRecord{
-		Slug:     o.req.Slug,
-		Hook:     o.req.Hook,
-		Topics:   o.req.Topics,
-		Changes:  toChangeIDs(o.req.Changes),
-		Created:  o.clock.Now().UTC(),
-		Apply:    o.req.Apply,
-		WarStory: o.req.WarStory,
+		Slug:      o.req.Slug,
+		Hook:      o.req.Hook,
+		Topics:    o.req.Topics,
+		Changes:   toChangeIDs(o.req.Changes),
+		Created:   o.clock.Now().UTC(),
+		Apply:     o.req.Apply,
+		WarStory:  o.req.WarStory,
+		Promotion: domain.PromotionState(o.req.PromotionState),
 	})
 	if err != nil {
 		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory record: serializing record: %w", err)
@@ -511,6 +544,11 @@ func (o memoryUpdateOp) Plan(ctx context.Context, st transaction.AttemptState) (
 	if o.req.Changes != nil {
 		ps.SetField("changes", intSeqValue(o.req.Changes))
 	}
+	// A request that re-sends the record's current state patches nothing, so
+	// an unquoted `promotion_state: retained` is not rewritten into a commit.
+	if o.req.PromotionState != "" && !memoryHasPromotion(snap, slug, domain.PromotionState(o.req.PromotionState)) {
+		ps.SetField("promotion_state", document.String(o.req.PromotionState))
+	}
 	intermediate, err := doc1.Apply(ps)
 	if err != nil {
 		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("memory update: patching record fields: %w", err)
@@ -561,6 +599,13 @@ func memorySlugAtPath(snap domain.Snapshot, p string) string {
 		}
 	}
 	return ""
+}
+
+// memoryHasPromotion reports whether the memory with slug already carries
+// state in the attempt snapshot.
+func memoryHasPromotion(snap domain.Snapshot, slug string, state domain.PromotionState) bool {
+	l, out := snap.Memory(slug)
+	return out == domain.LookupFound && l.Promotion() == state
 }
 
 // refuseMemory builds a refusing OperationResult carrying one finding — a

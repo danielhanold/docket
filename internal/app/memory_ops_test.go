@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"github.com/danielhanold/docket/internal/config"
 	"github.com/danielhanold/docket/internal/domain"
 	"github.com/danielhanold/docket/internal/repository/transaction"
@@ -90,6 +91,8 @@ func TestMemoryRecordRejectsBadShapeWithoutEngineCall(t *testing.T) {
 		{"empty war story", func(r *MemoryRecordRequest) { r.WarStory = "" }, "empty-war_story"},
 		{"duplicate change", func(r *MemoryRecordRequest) { r.Changes = []int{3, 3} }, "duplicate-changes"},
 		{"blank topic", func(r *MemoryRecordRequest) { r.Topics = []string{"ok", "  "} }, "invalid-topics"},
+		{"promoted refused", func(r *MemoryRecordRequest) { r.PromotionState = "promoted" }, "invalid-promotion_state"},
+		{"unknown state", func(r *MemoryRecordRequest) { r.PromotionState = "bogus" }, "invalid-promotion_state"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -127,6 +130,8 @@ func TestMemoryUpdateRejectsBadShapeWithoutEngineCall(t *testing.T) {
 		}, "invalid-section-heading"},
 		{"duplicate change", func(r *MemoryUpdateRequest) { r.Changes = []int{4, 4} }, "duplicate-changes"},
 		{"blank topic", func(r *MemoryUpdateRequest) { r.Topics = []string{"  "} }, "invalid-topics"},
+		{"promoted refused", func(r *MemoryUpdateRequest) { r.PromotionState = "promoted" }, "invalid-promotion_state"},
+		{"unknown state", func(r *MemoryUpdateRequest) { r.PromotionState = "bogus" }, "invalid-promotion_state"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -458,4 +463,105 @@ func planFileBytes(t *testing.T, plan transaction.MutationPlan, path string) str
 	}
 	t.Fatalf("path %q not planned; files: %v", path, planPaths(plan))
 	return ""
+}
+
+// --- promotion_state -------------------------------------------------------
+
+// TestMemoryPromotedRefusalNamesHumanEdit pins that refusing `promoted` tells
+// the caller why: promotion is a human edit that needs promoted_to.
+func TestMemoryPromotedRefusalNamesHumanEdit(t *testing.T) {
+	for name, findings := range map[string][]StatusFinding{
+		"record": validateMemoryRecordShape(MemoryRecordRequest{RequestID: "learn-00000001", Slug: "a", Hook: "h", Apply: "a", WarStory: "w", PromotionState: "promoted"}),
+		"update": validateMemoryUpdateShape(MemoryUpdateRequest{Path: "p", Revision: "r", PromotionState: "promoted"}),
+	} {
+		if len(findings) != 1 || findings[0].Code != string(FCInvalidPromotionState) {
+			t.Fatalf("%s: findings = %v, want one invalid-promotion_state", name, findings)
+		}
+		for _, want := range []string{"human edit", "promoted_to"} {
+			if !strings.Contains(findings[0].Message, want) {
+				t.Errorf("%s: message %q missing %q", name, findings[0].Message, want)
+			}
+		}
+	}
+}
+
+func TestMemoryRecordPlanWritesCandidate(t *testing.T) {
+	files := map[string]string{"docs/changes/active/0003-three.md": fixtureChange(3, "three")}
+	op := baseMemoryRecordOp()
+	op.req.PromotionState = "candidate"
+	plan, _ := memoryRecordPlanFor(t, files, op)
+	rec := planFileBytes(t, plan, memoryPath("a-lesson"))
+	if !strings.Contains(rec, "promotion_state: 'candidate'") {
+		t.Errorf("record missing candidate state:\n%s", rec)
+	}
+}
+
+func TestMemoryUpdatePlanFlipsPromotionState(t *testing.T) {
+	candidateFixture := strings.Replace(fixtureMemory("a-lesson"), "promotion_state: retained\n", "promotion_state: candidate\n", 1)
+	cases := []struct {
+		name    string
+		fixture string
+		state   string
+		want    []string
+		noop    bool
+	}{
+		{"retained to candidate", fixtureMemory("a-lesson"), "candidate", []string{"promotion_state: 'candidate'", "updated: '2026-08-16'"}, false},
+		{"candidate to retained", candidateFixture, "retained", []string{"promotion_state: 'retained'", "updated: '2026-08-16'"}, false},
+		{"absent keeps line", fixtureMemory("a-lesson"), "", []string{"promotion_state: retained\n"}, true},
+		{"same state is a no-op", fixtureMemory("a-lesson"), "retained", nil, true},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			files := map[string]string{memoryPath("a-lesson"): c.fixture}
+			req := MemoryUpdateRequest{Path: memoryPath("a-lesson"), Revision: blobV, PromotionState: c.state}
+			plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
+			if opRes.Refused {
+				t.Fatalf("unexpected refusal: %v", opRes.Findings)
+			}
+			if c.noop {
+				if len(plan.Files) != 0 {
+					t.Fatalf("expected a no-op, planned %v", planPaths(plan))
+				}
+				for _, want := range c.want {
+					if !strings.Contains(c.fixture, want) {
+						t.Errorf("fixture line %q not preserved", want)
+					}
+				}
+				return
+			}
+			rec := planFileBytes(t, plan, memoryPath("a-lesson"))
+			for _, want := range c.want {
+				if !strings.Contains(rec, want) {
+					t.Errorf("record missing %q:\n%s", want, rec)
+				}
+			}
+		})
+	}
+}
+
+// TestMemoryRecordDigestIgnoresAbsentOrRetainedState pins that a record
+// request made before promotion_state existed replays with the same digest.
+func TestMemoryRecordDigestIgnoresAbsentOrRetainedState(t *testing.T) {
+	digest := func(state string) transaction.RequestDigest {
+		r := validMemoryRecordRequest()
+		r.PromotionState = state
+		d, err := canonicalDigest(OperationMemoryRecord, memoryRecordSemanticPayload(r))
+		if err != nil {
+			t.Fatalf("canonicalDigest: %v", err)
+		}
+		return d
+	}
+	if digest("") != digest("retained") {
+		t.Errorf("absent and retained digests differ")
+	}
+	if digest("") == digest("candidate") {
+		t.Errorf("candidate digest equals the absent digest")
+	}
+	b, err := json.Marshal(memoryRecordSemanticPayload(validMemoryRecordRequest()))
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if strings.Contains(string(b), "promotion_state") {
+		t.Errorf("absent state still serialized: %s", b)
+	}
 }

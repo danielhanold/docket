@@ -154,6 +154,28 @@ func TestMemoryRecordMatchesGolden(t *testing.T) {
 	}
 }
 
+// TestMemoryRecordWritesPromotionState pins that a candidate is written as
+// such and that an unset promotion renders retained.
+func TestMemoryRecordWritesPromotionState(t *testing.T) {
+	for _, c := range []struct {
+		state domain.PromotionState
+		want  string
+	}{
+		{domain.PromotionCandidate, "promotion_state: 'candidate'\n"},
+		{"", "promotion_state: 'retained'\n"},
+	} {
+		got, err := render.MemoryRecord(render.NewMemoryRecord{
+			Slug: "s", Hook: "h", Created: goldenDate, Apply: "a", WarStory: "w", Promotion: c.state,
+		})
+		if err != nil {
+			t.Fatalf("MemoryRecord: %v", err)
+		}
+		if !strings.Contains(string(got), c.want) {
+			t.Errorf("state %q: record missing %q:\n%s", c.state, c.want, got)
+		}
+	}
+}
+
 // TestADRRecordMatchesGolden pins the canonical Accepted-ADR shape.
 func TestADRRecordMatchesGolden(t *testing.T) {
 	change := domain.ChangeID(312)
