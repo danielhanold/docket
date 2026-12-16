@@ -538,6 +538,12 @@ func (o memoryUpdateOp) Plan(ctx context.Context, st transaction.AttemptState) (
 	if slug == "" {
 		return refuseMemory("not-a-memory", fmt.Sprintf("no memory is present at %q", o.req.Path))
 	}
+	// Demotion, like promotion, is a human edit: a promoted memory's state is
+	// never moved by a request, whatever state it asks for.
+	if o.req.PromotionState != "" && memoryHasPromotion(snap, slug, domain.PromotionPromoted) {
+		return refuseMemory(string(FCInvalidPromotionState), fmt.Sprintf(
+			`memory %q is promoted, and demoting it is a human edit: clear promoted_to and remove it from the agent-instructions file by hand, or omit promotion_state`, slug))
+	}
 
 	// Splice the owned authored sections first, over the exact source bytes.
 	edited, err := render.ApplySectionEdits(src, render.MemoryOwnedHeadings, toSectionEdits(o.req.Sections))

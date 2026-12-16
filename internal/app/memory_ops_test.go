@@ -698,3 +698,30 @@ func TestMemoryRecordDigestIgnoresAbsentOrRetainedState(t *testing.T) {
 		t.Errorf("absent state still serialized: %s", b)
 	}
 }
+
+// TestMemoryUpdatePlanRefusesDemotingPromoted pins that a promotion_state
+// request against a promoted memory is refused with nothing written: demotion,
+// like promotion, is a human edit.
+func TestMemoryUpdatePlanRefusesDemotingPromoted(t *testing.T) {
+	promotedFixture := strings.Replace(fixtureMemory("a-lesson"),
+		"promotion_state: retained\npromoted_to:\n", "promotion_state: promoted\npromoted_to: 'AGENTS.md'\n", 1)
+	for _, state := range []string{"candidate", "retained"} {
+		t.Run("promoted to "+state, func(t *testing.T) {
+			files := map[string]string{memoryPath("a-lesson"): promotedFixture}
+			req := MemoryUpdateRequest{Path: memoryPath("a-lesson"), Revision: blobV, PromotionState: state}
+			plan, opRes := memoryUpdatePlanFor(t, files, baseMemoryUpdateOp(req))
+			if !opRes.Refused {
+				t.Fatalf("expected a refusal, planned %v", planPaths(plan))
+			}
+			if len(plan.Files) != 0 {
+				t.Errorf("refusal planned files %v", planPaths(plan))
+			}
+			if len(opRes.Findings) != 1 || opRes.Findings[0].Code != string(FCInvalidPromotionState) {
+				t.Fatalf("findings = %v, want one invalid-promotion_state", opRes.Findings)
+			}
+			if msg := opRes.Findings[0].Detail["message"]; !strings.Contains(msg, "human edit") {
+				t.Errorf("message %q does not name the human edit", msg)
+			}
+		})
+	}
+}
