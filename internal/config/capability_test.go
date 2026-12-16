@@ -117,15 +117,19 @@ func TestClassifyMatrix(t *testing.T) {
 			want:    []capWant{{"finalize.skip_results_only_delta", Obsolete, false, false, LayerRepository}},
 		},
 
-		// Rows 11-12 — learnings.
+		// Row 11 — memory.enabled is supported policy.
 		{
-			name:    "learnings.enabled is supported policy",
-			sources: []Source{srcR("learnings:\n  enabled: true\n")},
+			name:    "memory.enabled is supported policy",
+			sources: []Source{srcR("memory:\n  enabled: true\n")},
 		},
+		// The retired learnings leaves are obsolete tombstones: inactive, never block.
 		{
-			name:    "learnings.cap is inert even with learnings enabled",
+			name:    "learnings leaves are obsolete",
 			sources: []Source{srcR("learnings:\n  enabled: true\n  cap: 42\n")},
-			want:    []capWant{{"learnings.cap", Inert, false, false, LayerRepository}},
+			want: []capWant{
+				{"learnings.cap", Obsolete, false, false, LayerRepository},
+				{"learnings.enabled", Obsolete, false, false, LayerRepository},
+			},
 		},
 
 		// Rows 13-14 — reclaim is an obsolete tombstone: inactive, never blocks.
@@ -403,11 +407,11 @@ func TestClassifyMultiBlockerCompleteSet(t *testing.T) {
 
 // TestClassifyNonBlockingNotices pins the three informational codes: an
 // explicitly disabled deferred switch, an explicit historical setting, and the
-// standing learnings notice.
+// standing docket memory notice.
 func TestClassifyNonBlockingNotices(t *testing.T) {
 	t.Run("explicit inactive deferred leaf", func(t *testing.T) {
 		snap := mustSnapshot(t, srcR("auto_groom: false\n"))
-		if got := diagPathsWithCode(snap, CodeDeferredSetting); !reflect.DeepEqual(got, []string{"auto_groom", "learnings.enabled"}) {
+		if got := diagPathsWithCode(snap, CodeDeferredSetting); !reflect.DeepEqual(got, []string{"auto_groom", "memory.enabled"}) {
 			t.Errorf("deferred-setting paths = %v", got)
 		}
 		for _, d := range snap.Diagnostics {
@@ -418,8 +422,8 @@ func TestClassifyNonBlockingNotices(t *testing.T) {
 	})
 
 	t.Run("explicit inert leaf", func(t *testing.T) {
-		snap := mustSnapshot(t, srcR("learnings:\n  cap: 5\ndelegation_observation_budget: 1\n"))
-		want := []string{"delegation_observation_budget", "learnings.cap"}
+		snap := mustSnapshot(t, srcR("delegation_observation_budget: 1\n"))
+		want := []string{"delegation_observation_budget"}
 		if got := diagPathsWithCode(snap, CodeInertSetting); !reflect.DeepEqual(got, want) {
 			t.Errorf("inert-setting paths = %v, want %v", got, want)
 		}
@@ -432,19 +436,19 @@ func TestClassifyNonBlockingNotices(t *testing.T) {
 		}
 	})
 
-	t.Run("learnings enabled carries one standing notice", func(t *testing.T) {
+	t.Run("docket memory enabled carries one standing notice", func(t *testing.T) {
 		snap := mustSnapshot(t)
 		got := diagPathsWithCode(snap, CodeDeferredSetting)
-		if !reflect.DeepEqual(got, []string{"learnings.enabled"}) {
-			t.Fatalf("deferred-setting paths = %v, want exactly the learnings notice", got)
+		if !reflect.DeepEqual(got, []string{"memory.enabled"}) {
+			t.Fatalf("deferred-setting paths = %v, want exactly the docket memory notice", got)
 		}
 		if len(snap.Capabilities) != 0 {
 			t.Errorf("a default configuration declares nothing, so it classifies to nothing; got %+v", snap.Capabilities)
 		}
 	})
 
-	t.Run("learnings disabled drops the notice", func(t *testing.T) {
-		snap := mustSnapshot(t, srcR("learnings:\n  enabled: false\n"))
+	t.Run("docket memory disabled drops the notice", func(t *testing.T) {
+		snap := mustSnapshot(t, srcR("memory:\n  enabled: false\n"))
 		if got := diagPathsWithCode(snap, CodeDeferredSetting); len(got) != 0 {
 			t.Errorf("deferred-setting paths = %v, want none", got)
 		}
@@ -456,7 +460,7 @@ func TestClassifyNonBlockingNotices(t *testing.T) {
 // the edit.
 func TestClassifyReasonsAndRemedies(t *testing.T) {
 	snap := mustSnapshot(t,
-		srcR("runtime:\n  bash: /bin/bash\nauto_groom: true\nlearnings:\n  cap: 5\n"),
+		srcR("runtime:\n  bash: /bin/bash\nauto_groom: true\ndelegation_observation_budget: 5\n"),
 	)
 	if len(snap.Capabilities) != 3 {
 		t.Fatalf("capabilities = %+v, want three", gotCaps(snap.Capabilities))

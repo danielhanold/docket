@@ -84,7 +84,7 @@ func translatePolicy(cfg config.Effective) domain.RepositoryPolicy {
 	return domain.RepositoryPolicy{
 		IntegrationBranch: cfg.IntegrationBranch.Value,
 		ChangeTypes:       cfg.ChangeTypes.Value,
-		LearningsEnabled:  cfg.Learnings.Enabled.Value,
+		LearningsEnabled:  cfg.Memory.Enabled.Value,
 	}
 }
 

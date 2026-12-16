@@ -80,10 +80,12 @@ func decodeAcceptanceCases() []decodeCase {
 			block: "finalize:\n  skip_results_only_delta: true\n",
 			flow:  "finalize: {skip_results_only_delta: true}\n", obsolete: true},
 
+		{row: "memory.enabled", path: "memory.enabled",
+			block: "memory:\n  enabled: false\n", flow: "memory: {enabled: false}\n", value: false},
 		{row: "learnings.enabled", path: "learnings.enabled",
-			block: "learnings:\n  enabled: false\n", flow: "learnings: {enabled: false}\n", value: false},
+			block: "learnings:\n  enabled: false\n", flow: "learnings: {enabled: false}\n", obsolete: true},
 		{row: "learnings.cap", path: "learnings.cap",
-			block: "learnings:\n  cap: 42\n", flow: "learnings: {cap: 42}\n", value: 42},
+			block: "learnings:\n  cap: 42\n", flow: "learnings: {cap: 42}\n", obsolete: true},
 
 		{row: "reclaim.lease_ttl", path: "reclaim.lease_ttl",
 			block: "reclaim:\n  lease_ttl: 24\n", flow: "reclaim: {lease_ttl: 24}\n", obsolete: true},

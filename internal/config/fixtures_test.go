@@ -179,7 +179,7 @@ func TestFixtureSparseDefaults(t *testing.T) {
 		{"finalize.gate", eff.Finalize.Gate.Explicit, eff.Finalize.Gate.Provenance.Layer},
 		{"finalize.test_command", eff.Finalize.TestCommand.Explicit, eff.Finalize.TestCommand.Provenance.Layer},
 		{"finalize.require_pr_approval", eff.Finalize.RequirePRApproval.Explicit, eff.Finalize.RequirePRApproval.Provenance.Layer},
-		{"learnings.enabled", eff.Learnings.Enabled.Explicit, eff.Learnings.Enabled.Provenance.Layer},
+		{"memory.enabled", eff.Memory.Enabled.Explicit, eff.Memory.Enabled.Provenance.Layer},
 		{"leak_check.match_word", eff.LeakCheck.MatchWord.Explicit, eff.LeakCheck.MatchWord.Provenance.Layer},
 		{"open.artifacts", eff.Open.Artifacts.Explicit, eff.Open.Artifacts.Provenance.Layer},
 		{"review.min_fix_severity", eff.Review.MinFixSeverity.Explicit, eff.Review.MinFixSeverity.Provenance.Layer},
@@ -251,7 +251,6 @@ func TestFixtureExampleActivated(t *testing.T) {
 	check("finalize.gate", eff.Finalize.Gate.Explicit, eff.Finalize.Gate.Provenance)
 	check("finalize.test_command", eff.Finalize.TestCommand.Explicit, eff.Finalize.TestCommand.Provenance)
 	check("finalize.require_pr_approval", eff.Finalize.RequirePRApproval.Explicit, eff.Finalize.RequirePRApproval.Provenance)
-	check("learnings.enabled", eff.Learnings.Enabled.Explicit, eff.Learnings.Enabled.Provenance)
 	check("review.min_fix_severity", eff.Review.MinFixSeverity.Explicit, eff.Review.MinFixSeverity.Provenance)
 	check("review.max_fix_tasks", eff.Review.MaxFixTasks.Explicit, eff.Review.MaxFixTasks.Provenance)
 	check("gate_observation_budget", eff.GateObservation.Explicit, eff.GateObservation.Provenance)
@@ -272,8 +271,10 @@ func TestFixtureExampleActivated(t *testing.T) {
 	if eff.IntegrationBranch.Value != "main" {
 		t.Errorf("integration_branch = %q, want the context's default branch", eff.IntegrationBranch.Value)
 	}
-	if !eff.Learnings.Enabled.Value {
-		t.Errorf("learnings drifted from the built-ins: %+v", eff.Learnings)
+	// The sample declares the retired learnings.enabled, which no longer
+	// resolves: docket memory stays at its built-in value and provenance.
+	if !eff.Memory.Enabled.Value || eff.Memory.Enabled.Explicit || eff.Memory.Enabled.Provenance.Layer != LayerBuiltIn {
+		t.Errorf("memory drifted from the built-ins: %+v", eff.Memory)
 	}
 	if eff.Review.MinFixSeverity.Value != def.Review.MinFixSeverity.Value || eff.Review.MaxFixTasks.Value != def.Review.MaxFixTasks.Value {
 		t.Errorf("review drifted from the built-ins: %+v", eff.Review)
@@ -288,9 +289,10 @@ func TestFixtureExampleActivated(t *testing.T) {
 		t.Errorf("preflight blocked a fully supported configuration: %v", blockerPaths(snap))
 	}
 
-	// The sample still declares the retired reclaim.* leaves: an old config
-	// keeps loading, each leaf is one obsolete warning, and neither blocks.
-	for _, p := range []string{"reclaim.lease_ttl", "reclaim.auto"} {
+	// The sample still declares the retired reclaim.* and learnings.enabled
+	// leaves: an old config keeps loading, each leaf is one obsolete warning,
+	// and none blocks.
+	for _, p := range []string{"reclaim.lease_ttl", "reclaim.auto", "learnings.enabled"} {
 		var obs []Diagnostic
 		for _, d := range snap.Diagnostics {
 			if d.Path == p && d.Code == CodeObsoleteSetting {
@@ -312,24 +314,27 @@ func TestFixtureFourLayerCollision(t *testing.T) {
 	snap := mustResolveFixture(t, "four-layer-collision")
 	eff := snap.Effective
 
-	// Scalar collision across all three file layers: the machine-local layer
-	// wins. learnings.cap is inert, so it never reaches Effective — its
-	// winning declaration is visible through its capability entry.
-	var capEntry *Capability
-	for i := range snap.Capabilities {
-		if snap.Capabilities[i].Path == "learnings.cap" {
-			capEntry = &snap.Capabilities[i]
+	// The sample's learnings.cap collision across all three file layers is now
+	// an obsolete setting: each declaring layer gets one obsolete warning and
+	// none resolves. Machine-local-beats-repository-beats-global for a scalar
+	// is carried by TestPrecedencePerLeaf.
+	capObs := map[LayerKind]int{}
+	for _, d := range snap.Diagnostics {
+		if d.Path == "learnings.cap" {
+			if d.Code != CodeObsoleteSetting || d.Classification != Obsolete || d.Provenance == nil {
+				t.Errorf("learnings.cap: unexpected diagnostic %s", formatDiags([]Diagnostic{d}))
+				continue
+			}
+			capObs[d.Provenance.Layer]++
 		}
 	}
-	if capEntry == nil {
-		t.Fatalf("learnings.cap has no capability entry; capabilities: %+v", snap.Capabilities)
+	if capObs[LayerRepositoryLocal] != 1 || capObs[LayerRepository] != 1 || capObs[LayerGlobal] != 1 || len(capObs) != 3 {
+		t.Errorf("learnings.cap obsolete warnings by layer = %v, want one each from repository-local, repository, and global", capObs)
 	}
-	if capEntry.Provenance.Layer != LayerRepositoryLocal {
-		t.Errorf("learnings.cap provenance layer %q, want %q (250 in .docket.local.yml beats 200 and 100)",
-			capEntry.Provenance.Layer, LayerRepositoryLocal)
-	}
-	if capEntry.Provenance.Source != ".docket.local.yml" {
-		t.Errorf("learnings.cap provenance source %q, want .docket.local.yml", capEntry.Provenance.Source)
+	for _, c := range snap.Capabilities {
+		if c.Path == "learnings.cap" && c.Active {
+			t.Errorf("learnings.cap capability is active: %+v", c)
+		}
 	}
 
 	// The sample's nested reclaim.lease_ttl collision (repository 200, global
@@ -623,10 +628,10 @@ func TestFixtureDeferredPairs(t *testing.T) {
 		}
 	}
 
-	// The standing learnings notice rides on the EFFECTIVE value, so it is
-	// present even though this fixture never mentions learnings.
-	if !notices["learnings.enabled"] {
-		t.Errorf("no deferred-setting notice for learnings.enabled; diagnostics: %s", formatDiags(snap.Diagnostics))
+	// The standing docket memory notice rides on the EFFECTIVE value, so it is
+	// present even though this fixture never mentions memory.
+	if !notices["memory.enabled"] {
+		t.Errorf("no deferred-setting notice for memory.enabled; diagnostics: %s", formatDiags(snap.Diagnostics))
 	}
 	for _, d := range snap.Diagnostics {
 		if d.Code == CodeDeferredSetting && d.Severity != SeverityInfo {

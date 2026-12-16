@@ -38,7 +38,7 @@ run:
 review:
   min_fix_severity: minor
   max_fix_tasks: 10
-learnings:
+memory:
   enabled: true              # false = read/write gate, never a purge
 gate_observation_budget: 30  # minutes; enforced by the gate driver
 agent_harnesses: [claude]    # no default; absent = install writes no repository dispatch surface
@@ -332,20 +332,20 @@ pointer stub to the earlier single-file ledger. The finding files are written by
 **derived view** that no operation refreshes, and its recorded bytes are what readers consult.
 
 **Full mechanics — finding-file frontmatter, recording (create/extend), promotion, and the
-off-switch — are in [references/learnings.md](references/learnings.md); read it before
+off-switch — are in [references/memory.md](references/memory.md); read it before
 recording, promoting, or curating findings.**
 
-**Read contract — read on demand.** Gated on `learnings.enabled`; when `false`, readers perform
+**Read contract — read on demand.** Gated on `memory.enabled`; when `false`, readers perform
 **zero** learnings reads:
 1. Load `learnings/README.md` (the index) always — a small, grouped hint surface.
 2. Read only the finding files whose index line (hook + topics) bears on the change at hand.
 
-**Readers:** `docket-implement-next` at plan time and at review; `docket-groom-next` before a brainstorm; `docket-auto-groom` before its self-brainstorm. **Writers:** the `learning.record` operation creates a finding and the `learning.update` operation extends one, both gated on `learnings.enabled`; neither merges two distinct findings.
+**Readers:** `docket-implement-next` at plan time and at review; `docket-groom-next` before a brainstorm; `docket-auto-groom` before its self-brainstorm. **Writers:** the `learning.record` operation creates a finding and the `learning.update` operation extends one, both gated on `memory.enabled`; neither merges two distinct findings.
 
 Compressed rules (detail in the reference): the promotion tiering criterion is
 *"will the agent know to search for this?"* — a rule that must fire unprompted graduates
 (`promotion_state: retained | candidate | promoted`; promotion and consolidation are human acts);
-`learnings.enabled: false` is a no-op **read/write gate, never a purge** — existing files stay byte-untouched, re-enabling resumes.
+`memory.enabled: false` is a no-op **read/write gate, never a purge** — existing files stay byte-untouched, re-enabling resumes.
 
 ### Derived views (shared definition)
 

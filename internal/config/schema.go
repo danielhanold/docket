@@ -290,11 +290,19 @@ func buildRegistry() []pathSpec {
 		{path: "finalize.skip_results_only_delta", kind: kindBool, merge: mergeScalar,
 			disp: dispObsolete, validate: boolLeaf()},
 
-		// 11-12: learnings.
-		{path: "learnings.enabled", kind: kindBool, def: true,
+		// 11: memory — docket memory's on/off switch.
+		{path: "memory.enabled", kind: kindBool, def: true,
 			merge: mergeScalar, scope: scopeAny, disp: dispSupported, validate: boolLeaf()},
-		{path: "learnings.cap", kind: kindInt, def: 300,
-			merge: mergeScalar, scope: scopeAny, disp: dispInert, validate: intLeaf(0)},
+		// learnings.enabled and learnings.cap are obsolete tombstones:
+		// learnings.enabled was renamed to memory.enabled, and learnings.cap
+		// never had an effect, so the whole learnings section is retired. Like
+		// reclaim.* they decode in every layer (default scopeAny) and decode
+		// excludes them as obsolete after the type check, so the old value never
+		// resolves, never overrides memory.enabled, and never blocks.
+		{path: "learnings.enabled", kind: kindBool, merge: mergeScalar,
+			disp: dispObsolete, validate: boolLeaf()},
+		{path: "learnings.cap", kind: kindInt, merge: mergeScalar,
+			disp: dispObsolete, validate: intLeaf(0)},
 
 		// reclaim.lease_ttl and reclaim.auto are obsolete tombstones: they set
 		// when a stale claim was returned to the backlog, and docket no longer

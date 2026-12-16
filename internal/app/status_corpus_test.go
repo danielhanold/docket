@@ -81,7 +81,7 @@ func loadCorpusBlobs(t *testing.T) (blobs []StatusBlob, docketYML []byte) {
 // way PinContext would, and returns the snapshot together with the diagnostics
 // the resolver raised. The frozen production config is faithful, not synthetic:
 // it requests two capabilities Go v1 has not implemented (build.checkpoint,
-// terminal_publish), one deferred setting (learnings.enabled), and two obsolete
+// terminal_publish), one deferred setting (memory.enabled), and two obsolete
 // settings (metadata_branch, finalize.skip_results_only_delta), so `docket
 // status` over this repo surfaces those five diagnostics as findings. Threading them is what makes the corpus the oracle
 // for the operation's REAL output on this tree, not a substitute config.
@@ -176,7 +176,7 @@ func TestStatusCorpusFrozenSemantics(t *testing.T) {
 	// Error tally: 2 deferred-capability config errors + change 36's dangling
 	// depends_on:[35]. Warning tally: the committed .docket.yml's obsolete
 	// metadata_branch and finalize.skip_results_only_delta keys + change 36's
-	// dangling related:[35]. (The deferred-setting learnings.enabled diagnostic
+	// dangling related:[35]. (The deferred-setting memory.enabled diagnostic
 	// is a NOTICE, counted in neither tally.)
 	if got.Summary.ErrorFindings != 3 {
 		t.Errorf("ErrorFindings = %d, want 3 (2 deferred-capability config errors + change 36 depends_on:[35])", got.Summary.ErrorFindings)
@@ -234,7 +234,7 @@ func TestStatusCorpusFrozenSemantics(t *testing.T) {
 		// setting path, not a repository entity.
 		{"deferred-capability-requested", "error", "build.checkpoint", ""}: false,
 		{"deferred-capability-requested", "error", "terminal_publish", ""}: false,
-		{"deferred-setting", "notice", "learnings.enabled", ""}:            false,
+		{"deferred-setting", "notice", "memory.enabled", ""}:               false,
 		// The committed .docket.yml still carries metadata_branch and
 		// finalize.skip_results_only_delta, both obsolete tombstones: one
 		// warning-severity obsolete-setting finding each.

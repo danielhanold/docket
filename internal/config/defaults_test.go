@@ -168,7 +168,7 @@ func TestBuiltinEffectiveMatchesRegistryDefaults(t *testing.T) {
 		"build.max_attempts":             eff.Build.MaxAttempts.Value,
 		"run.max_attempts":               eff.Run.MaxAttempts.Value,
 		"run.max_consecutive_halts":      eff.Run.MaxConsecutiveHalts.Value,
-		"learnings.enabled":              eff.Learnings.Enabled.Value,
+		"memory.enabled":                 eff.Memory.Enabled.Value,
 		"leak_check.match_word":          eff.LeakCheck.MatchWord.Value,
 		"open.artifacts":                 eff.Open.Artifacts.Value,
 		"review.min_fix_severity":        eff.Review.MinFixSeverity.Value,

@@ -87,8 +87,8 @@ func effectiveLeaf(t *testing.T, eff Effective, path string) (any, Provenance, b
 		return eff.Run.MaxAttempts.Value, eff.Run.MaxAttempts.Provenance, eff.Run.MaxAttempts.Explicit
 	case "run.max_consecutive_halts":
 		return eff.Run.MaxConsecutiveHalts.Value, eff.Run.MaxConsecutiveHalts.Provenance, eff.Run.MaxConsecutiveHalts.Explicit
-	case "learnings.enabled":
-		return eff.Learnings.Enabled.Value, eff.Learnings.Enabled.Provenance, eff.Learnings.Enabled.Explicit
+	case "memory.enabled":
+		return eff.Memory.Enabled.Value, eff.Memory.Enabled.Provenance, eff.Memory.Enabled.Explicit
 	case "leak_check.match_word":
 		return eff.LeakCheck.MatchWord.Value, eff.LeakCheck.MatchWord.Provenance, eff.LeakCheck.MatchWord.Explicit
 	case "open.artifacts":
@@ -560,20 +560,22 @@ func TestPrecedenceRunMaxConsecutiveHalts(t *testing.T) {
 	}
 }
 
-// A leaf outside Effective (learnings.cap is inert) still resolves through the
-// same precedence, because the classifier reads `declared`, not Effective.
+// A leaf outside Effective (delegation_observation_budget is inert) still
+// resolves through the same precedence, because the classifier reads
+// `declared`, not Effective.
 func TestPrecedenceForNonEffectiveLeaf(t *testing.T) {
-	capYAML := func(n int) string { return fmt.Sprintf("learnings:\n  cap: %d\n", n) }
-	res := mustResolve(t, []Source{srcG(capYAML(100)), srcR(capYAML(200)), srcL(capYAML(250))}, mainCtx)
-	d, ok := res.declared["learnings.cap"]
+	const path = "delegation_observation_budget"
+	budgetYAML := func(n int) string { return fmt.Sprintf("%s: %d\n", path, n) }
+	res := mustResolve(t, []Source{srcG(budgetYAML(100)), srcR(budgetYAML(200)), srcL(budgetYAML(250))}, mainCtx)
+	d, ok := res.declared[path]
 	if !ok {
-		t.Fatalf("learnings.cap missing from declared; have %v", res.declared)
+		t.Fatalf("%s missing from declared; have %v", path, res.declared)
 	}
 	if d.value != 250 {
-		t.Errorf("learnings.cap = %v, want 250", d.value)
+		t.Errorf("%s = %v, want 250", path, d.value)
 	}
 	if d.prov.Layer != LayerRepositoryLocal {
-		t.Errorf("learnings.cap layer = %q, want %q", d.prov.Layer, LayerRepositoryLocal)
+		t.Errorf("%s layer = %q, want %q", path, d.prov.Layer, LayerRepositoryLocal)
 	}
 	if n := len(res.allDecls); n != 3 {
 		t.Errorf("allDecls = %d declarations, want 3 (every layer's, not just the winner)", n)
@@ -1262,7 +1264,7 @@ func TestWarnOnlyUnknownKeysKeepTheSnapshotValid(t *testing.T) {
 
 func TestDiagnosticOrdering(t *testing.T) {
 	in := []Diagnostic{
-		{Code: CodeInertSetting, Severity: SeverityInfo, Path: "learnings.cap"},
+		{Code: CodeInertSetting, Severity: SeverityInfo, Path: "delegation_observation_budget"},
 		{Code: CodeSharedSettingIgnored, Severity: SeverityWarning, Path: "terminal_publish"},
 		{Code: CodeInvalidValue, Severity: SeverityError, Path: "metadata_branch"},
 		{Code: CodeDeferredSetting, Severity: SeverityInfo, Path: "auto_groom"},
@@ -1280,7 +1282,7 @@ func TestDiagnosticOrdering(t *testing.T) {
 		"warning/shared-setting-ignored/runtime.bash",
 		"warning/shared-setting-ignored/terminal_publish",
 		"info/deferred-setting/auto_groom",
-		"info/inert-setting/learnings.cap",
+		"info/inert-setting/delegation_observation_budget",
 	}
 	got := make([]string, 0, len(in))
 	for _, d := range in {

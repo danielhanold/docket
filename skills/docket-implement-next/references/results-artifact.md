@@ -42,7 +42,7 @@ gate-evidence references do not apply.
 ## 4. Review
 
 Re-read the learnings index `<changes_dir>/learnings/README.md` first and pull the hooks relevant
-to the work (skipped when `learnings.enabled` is `false`). The reviewer touches no docket metadata,
+to the work (skipped when `memory.enabled` is `false`). The reviewer touches no docket metadata,
 so everything it reads travels inline.
 
 <!-- docket:feature-dispatch:start targets=docket-review-standard -->

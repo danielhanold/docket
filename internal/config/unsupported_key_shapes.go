@@ -7,7 +7,7 @@ import (
 
 // UnsupportedKeyShape is one registry-derived spelling of an unsupported
 // configuration key: Name is its display name ("skills.build", "skills:",
-// "skills.<child>", "cap:") and Re matches the spelling in raw text.
+// "skills.<child>", "checkpoint:") and Re matches the spelling in raw text.
 type UnsupportedKeyShape struct {
 	Name string
 	Re   *regexp.Regexp

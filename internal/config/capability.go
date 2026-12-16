@@ -27,7 +27,7 @@ func classify(res *resolution) ([]Capability, []Diagnostic) {
 	for _, path := range sortedPaths(res.declared) {
 		c.declaration(res.declared[path])
 	}
-	c.learningsNotice()
+	c.memoryNotice()
 
 	sort.SliceStable(c.caps, func(i, j int) bool { return c.caps[i].Path < c.caps[j].Path })
 	return c.caps, c.diags
@@ -181,12 +181,12 @@ func (c *classifier) obsoleteCapabilities() {
 	}
 }
 
-// learningsNotice is the standing exception in the matrix: learnings themselves
-// are supported, but the automation around them is not, and a reader whose
-// learnings are on deserves to be told which half they are getting. It keys on
-// the EFFECTIVE value, so it appears for the built-in default too.
-func (c *classifier) learningsNotice() {
-	enabled := c.res.effective.Learnings.Enabled
+// memoryNotice is the standing exception in the matrix: docket memory itself is
+// supported, but the automation around it is not, and a reader whose docket
+// memory is on deserves to be told which half they are getting. It keys on the
+// EFFECTIVE value, so it appears for the built-in default too.
+func (c *classifier) memoryNotice() {
+	enabled := c.res.effective.Memory.Enabled
 	if !enabled.Value {
 		return
 	}
@@ -194,10 +194,10 @@ func (c *classifier) learningsNotice() {
 	c.diags = append(c.diags, Diagnostic{
 		Code:           CodeDeferredSetting,
 		Severity:       SeverityInfo,
-		Path:           "learnings.enabled",
+		Path:           "memory.enabled",
 		Classification: Deferred,
 		Provenance:     &prov,
-		Message: "learnings are enabled: manual learning reads and explicit record/update are supported, " +
+		Message: "docket memory is enabled: manual reads and explicit record/update of memories are supported, " +
 			"but automatic harvest, index rendering, capacity checks, and promotion are deferred in Go v1",
 	})
 }
