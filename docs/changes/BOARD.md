@@ -1,12 +1,12 @@
 # Backlog
 
-**599 changes** — 🟢 1 in progress · 🟡 7 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
+**599 changes** — 🔵 1 built · 🟡 7 proposed · ⚪ 15 deferred · ✅ 431 done · 🗑️ 145 killed
 
-## 🟢 In progress (1)
+## 🔵 Built (1)
 
-| # | Title | Priority | Type | Spec | Branch | State |
-|---|-------|----------|------|------|--------|-------|
-| [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-rebuild-the-index-on-every-write-mark-candidat-design.md) | `feat/docket-memory-rebuild-the-index-on-every-write-mark-candidat` | building |
+| # | Title | Priority | Type | PR | State |
+|---|-------|----------|------|----|-------|
+| [0596](active/0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | `medium` | `feat` | [#461](https://github.com/danielhanold/docket/pull/461) | awaiting merge |
 
 ## 🟡 Proposed (7)
 
@@ -14,7 +14,7 @@
 |---|-------|----------|------|-----------|
 | [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | needs-grooming |
 | [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | needs-grooming |
-| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | ⏳ waiting on #596 — not yet built |
+| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | ⏳ waiting on #596 — needs your merge |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |

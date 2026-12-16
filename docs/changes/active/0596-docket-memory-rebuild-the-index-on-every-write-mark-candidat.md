@@ -2,7 +2,7 @@
 id: 596
 slug: 'docket-memory-rebuild-the-index-on-every-write-mark-candidat'
 title: 'Docket memory: rebuild the index on every write, mark candidates, and show pending promotions'
-status: 'in-progress'
+status: 'implemented'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'feat/docket-memory-rebuild-the-index-on-every-write-mark-candidat'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/461'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -64,3 +64,12 @@ This change brings those parts back as deterministic Go, with no agents and no s
 ### 2026-12-16
 
 Unchanged against `main` 135be6fe7: #595 rename has landed; spec names (memory_ops.go memoryRecordOp/memoryUpdateOp, memory.enabled, memoryNotice) match current code.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: 192cd30740e7ae54946817bfe4dc84ed88492623
+ran_at:   2026-12-16T20:13:03Z
+<!-- docket:build-evidence:end -->
