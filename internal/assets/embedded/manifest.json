@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:031c9c022c8ba5092753174487975df421f1f905edcdacd129b41270169f172f",
+  "asset_set_id": "sha256:6459ce9c8cfb7c01611d97ee643221be3e3473198db82228e739b6c2dd21890b",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -336,8 +336,8 @@
       "path": "skills/docket-convention/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 57021,
-      "sha256": "606676e032614112cc07b8d03efa1b552df1cd3982e7a16873a031e5448fa8a0"
+      "size": 57191,
+      "sha256": "977c17ea92c64d2b7304545c9615dddef48175922412ec42d897493c4af88e2c"
     },
     {
       "path": "skills/docket-convention/references/agent-layer.md",

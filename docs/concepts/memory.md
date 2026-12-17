@@ -50,9 +50,11 @@ kept and written differently on purpose.
   proposes memories when a change merges through finalize or is killed by a
   docket workflow, and docket records them. People and agents can also record
   or update one directly: `docket memory record` adds one and
-  `docket memory update` edits one, each from a JSON request. A change closed
-  without a docket workflow — a hand-merged PR or a kill typed at the shell —
-  adds none, and `memory.enabled: false` turns docket memory off.
+  `docket memory update` edits one, each from a JSON request. Nothing else
+  adds one: a hand-merged PR, a kill typed at the shell, or a results-artifact
+  change completed with `docket change complete` — even when
+  `docket-implement-next` completes it — adds none, and `memory.enabled: false`
+  turns docket memory off.
 - A human decides whether a memory has become a standing rule, using one test:
   will an **agent** — a separately launched worker with its own context, pinned
   to a model and effort — know to search for this on its own? If not, the
@@ -73,9 +75,9 @@ kept and written differently on purpose.
 - Memories are written in two ways: a small writer agent,
   `docket-memory-writer`, proposes memories when a change merges through
   finalize or is killed by a docket workflow, and docket records them; anyone
-  can also run `docket memory record` or `docket memory update`. A change
-  closed without a docket workflow — a hand-merged PR or a kill typed at the
-  shell — adds none.
+  can also run `docket memory record` or `docket memory update`. Nothing else
+  adds one: a hand-merged PR, a kill typed at the shell, or a results-artifact
+  change completed with `docket change complete` adds none.
 - Point-in-time records — accepted ADRs, archived changes, results — are never
   rewritten to match the present; rewriting them would falsify history.
 
