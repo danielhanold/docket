@@ -2,7 +2,7 @@
 id: 597
 slug: 'docket-memory-cheap-reader-and-writer-agents-wired-into-fina'
 title: 'Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming'
-status: 'implemented'
+status: 'done'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md](../../superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md) |
+| Spec (merged) | [2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md) |
 | Plan | [2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md](../../superpowers/plans/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) |
 | Results | [2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-results.md](../../results/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-results.md) |
 | ADRs | [ADR-0005](../../adrs/0005-close-out-only-harvest.md), [ADR-0041](../../adrs/0041-learnings-findings-directory-and-promotion-valve.md), [ADR-0045](../../adrs/0045-auto-capture-is-best-effort.md), [ADR-0012](../../adrs/0012-docket-status-script-vs-model-boundary.md), [ADR-0167](../../adrs/0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md) |

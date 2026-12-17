@@ -1,12 +1,6 @@
 # Backlog
 
-**599 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 432 done · 🗑️ 145 killed
-
-## 🔵 Built (1)
-
-| # | Title | Priority | Type | PR | State |
-|---|-------|----------|------|----|-------|
-| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | [#462](https://github.com/danielhanold/docket/pull/462) | awaiting merge |
+**599 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
 
 ## 🟡 Proposed (6)
 
@@ -60,19 +54,18 @@ graph TD
   0576
   0590
   0593
-  0596 --> 0597
   0598
   0599
   0192:::done
   0544:::done
-  0596:::done
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (577)</summary>
+<details><summary>✅🗑️ Archive — done + killed (578)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
+| [0597](archive/2026-12-17-0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | 2026-12-17 |
 | [0596](archive/2026-12-16-0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | 2026-12-16 |
 | [0595](archive/2026-12-16-0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | 2026-12-16 |
 | [0588](archive/2026-11-27-0588-update-tickets-automatically-in-a-private-repository.md) | Update tickets automatically in a private repository | 2026-11-27 |
@@ -87,7 +80,6 @@ graph TD
 | [0583](archive/2026-11-10-0583-link-a-change-to-a-ticket.md) | Link a change to a ticket | 2026-11-10 |
 | [0582](archive/2026-11-09-0582-add-acceptance-criteria-to-changes-and-rename-export-s-issue.md) | Add acceptance criteria to changes and rename export's issue kind to ticket | 2026-11-09 |
 | [0581](archive/2026-11-09-0581-split-the-ticket-integration-design-into-buildable-changes.md) | Split the ticket integration design into buildable changes | 2026-11-09 |
-| [0514](archive/2026-11-08-0514-retire-the-saved-bash-upgrade-test-cases-when-stable-v1-0-0.md) | Retire the saved Bash upgrade test cases when stable v1.0.0 ships | 2026-11-08 |
 | [0273](archive/2026-11-08-0273-put-runtime-budgets-on-a-host-relative-basis-and-re-seed-the.md) | Put runtime budgets on a host-relative basis and re-seed the table | 2026-11-08 |
 | [0564](archive/2026-10-17-0564-check-groom-patch-overlap-on-records-without-updated-or-auto.md) | Check groom patch overlap on records without updated or auto_groomable | 2026-10-17 |
 | [0541](archive/2026-10-17-0541-the-implement-next-child-can-claim-without-run-context-so-a.md) | The implement-next child can claim without --run-context, so a tracked run loses attribution | 2026-10-17 |
@@ -238,6 +230,7 @@ graph TD
 
 | Month | Done |
 |-------|------|
+| [2026-11](archive/) | 1 done |
 | [2026-10](archive/) | 89 done |
 | [2026-09](archive/) | 92 done |
 | [2026-08](archive/) | 118 done |

@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0597 — Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming](../../changes/active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md)**
+> ↩ **[Change 0597 — Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming](../../changes/archive/2026-12-17-0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md)**
 <!-- docket:backlink:end -->
 
 # Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next and grooming
