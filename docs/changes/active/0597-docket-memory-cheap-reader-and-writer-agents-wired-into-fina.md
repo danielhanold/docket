@@ -63,3 +63,16 @@ Choosing relevant memories and distilling a lesson from a PR thread are small, b
 ### 2026-12-16
 
 Unchanged against main d3ba02159: #596 has landed (memoryNotice still carries the deferred-harvest text, 17 agents in agents/). One scope note: docs/reference/skills-and-agents.md also states the seventeen-agent count and is updated with the other count sites.
+
+## Run halted
+
+### 2026-12-17
+
+The Step 6 fix-pass suite gate did not reach a terminal result, so the run stopped before the PR.
+
+- Build gate (Step 5) was green at `dccdc020aa2649bf6a946131587671c1345549e6` (drive `4cc07788c1c033601b389da1cb1de1cb`, PASSED).
+- Deep review returned 9 findings (3 important, 6 minor). All were fixed in-branch: `05342c85d` (inline PR review comments in the harvest fetch), `e245b0f50` (results-artifact `change.complete` named as not harvested), `7553fd15c` (stale deferred-harvest and read-path wording in the playbook, glossary and concept docs), `03c8d489e` (minor batch: 19x4 comment and synthetic-agent wording, narrowed "No other agent reads the store", resumed-run reader trigger, archive date in the writer payload, promoted-row shape in writer dedup, "(if any)" on the brainstorm digest).
+- ADR-0167 (supersedes ADR-0005) is recorded and in `adrs:`.
+- Fix-pass gate drive `ecfe4102706ba5773149536a4c7039e6` returned `HALTED` / `owner-superseded`. Cause: the coordinator's shell capture of the `gate.drive.start` response failed (a caller-contract failure), and the gate contract forbids re-running start to recover. The raw run directory may still show a live supervisor; it was not stopped.
+
+Remedy: resume this change by id. On resume, run one build-owned gate drive at the current feature head `03c8d489e`, record evidence from a PASSED disposition, then continue at Step 6.5 (results) and Step 7 (publish, PR, mark implemented). No code work remains.
