@@ -72,9 +72,10 @@ var memoryContracts = []memoryContract{
 		present: []string{
 			"dispatch `docket-memory-reader` once",
 			"the memory digest",
-			"a run that reaches review without a digest (a resumed run) dispatches `docket-memory-reader` once there",
+			"a resumed run that skipped this Step-4 reader dispatch dispatches `docket-memory-reader` once at review",
 		},
 		absent: []string{
+			"a run that reaches review without a digest",
 			"Re-read docket memory's index",
 			"the `memory.enabled` value plus (when true)",
 			"issue, ADR, or memory automatically",

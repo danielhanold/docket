@@ -67,7 +67,7 @@ Two escape hatches:
 
 ### Step 4 — Worktree + plan
 
-**Memory digest.** First dispatch `docket-memory-reader` once, foreground, under the convention's *Docket memory* best-effort rule, with the change title, `## Why`, `## What changes`, the spec path, and the memory index and memory directory under `metadata_worktree_path`. Keep its `MEMORY_DIGEST` block as **the memory digest** for the plan-writer and for review; a failure line or an unparsable reply reports `Memory not read: <reason>` and the run continues with no digest. Likewise, a run that reaches review without a digest (a resumed run) dispatches `docket-memory-reader` once there.
+**Memory digest.** First dispatch `docket-memory-reader` once, foreground, under the convention's *Docket memory* best-effort rule, with the change title, `## Why`, `## What changes`, the spec path, and the memory index and memory directory under `metadata_worktree_path`. Keep its `MEMORY_DIGEST` block as **the memory digest** for the plan-writer and for review; a failure line or an unparsable reply reports `Memory not read: <reason>` and the run continues with no digest. Likewise, a resumed run that skipped this Step-4 reader dispatch dispatches `docket-memory-reader` once at review; a run whose Step-4 reader failed does not retry it there.
 
 Step 3's `applied` reconcile receipt proves its exact-lease push landed on the metadata branch. Prepare the owned feature workspace:
 
