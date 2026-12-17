@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:6459ce9c8cfb7c01611d97ee643221be3e3473198db82228e739b6c2dd21890b",
+  "asset_set_id": "sha256:d4774f65f27ce21d90f7bfbb793ce295b851c018f01d30c6a41dde1ad6b40c94",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -35,8 +35,8 @@
       "path": "agents/docket-brainstorm-consultant.md",
       "role": "agent-source",
       "mode": 420,
-      "size": 1257,
-      "sha256": "c694b89be9874eede3784e76118a9cbcf7bd434a7756bfbbc5a16776e5bb1e76"
+      "size": 1266,
+      "sha256": "0b37d6d747ac332b87f9ca0757df555085594a04d75df3a8eda808a96b3239d5"
     },
     {
       "path": "agents/docket-build-economy.md",
@@ -98,8 +98,8 @@
       "path": "agents/docket-memory-writer.md",
       "role": "agent-source",
       "mode": 420,
-      "size": 3564,
-      "sha256": "a79ca89f4d837f3bc94185a09e9564f0e413a8b06cd4fa84ba3ad05da502ed2c"
+      "size": 3828,
+      "sha256": "2a333eae2041d3ee245fc73455ac7698f379579b97aa39240d80d824082ff079"
     },
     {
       "path": "agents/docket-plan-writer.md",
@@ -182,8 +182,8 @@
       "path": "cursor-rules/dispatch/docket-brainstorm-consultant.md",
       "role": "dispatch",
       "mode": 420,
-      "size": 1002,
-      "sha256": "b79cb4fbdb0f6a6adcc790ef8fa62f5569049abfd7608f4fc6c59af496844684"
+      "size": 1011,
+      "sha256": "c6b692fcb4d377d5c9fcc60b6bd517febc8dc4ef8c1b005e6a25442ddb061326"
     },
     {
       "path": "cursor-rules/dispatch/docket-build-economy.md",
@@ -301,8 +301,8 @@
       "path": "skills/docket-brainstorm/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 4747,
-      "sha256": "d416fd4565730fe9541267c02b987abf2e7e2af7289f35baccebdcda4e6df557"
+      "size": 4756,
+      "sha256": "04c043e9e781549940bfc6366ce517540f1fc9f221553c9d302307c6346564b4"
     },
     {
       "path": "skills/docket-build-task/SKILL.md",
@@ -336,8 +336,8 @@
       "path": "skills/docket-convention/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 57191,
-      "sha256": "977c17ea92c64d2b7304545c9615dddef48175922412ec42d897493c4af88e2c"
+      "size": 57278,
+      "sha256": "bdc4b0d6f8279b825ab7172eb1b653d288a67a71da9c301e7871f6ef6ce9ae3d"
     },
     {
       "path": "skills/docket-convention/references/agent-layer.md",
@@ -357,8 +357,8 @@
       "path": "skills/docket-convention/references/memory.md",
       "role": "skill",
       "mode": 420,
-      "size": 5587,
-      "sha256": "c1c29bc6433e30cd161d951a52b99a2b21f094b79387acc720eac2152f0e8b4b"
+      "size": 5715,
+      "sha256": "ea9cef0c25c82b4ae1ddc5f12a42ce85701f1b26298d527a62cf4e7ab1d64d25"
     },
     {
       "path": "skills/docket-convention/references/stacked-changes.md",
@@ -399,8 +399,8 @@
       "path": "skills/docket-implement-next/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 61455,
-      "sha256": "fe0bb3318708b9cd09255706e4e040dd594448051ae848548f2cbea8877cd071"
+      "size": 61513,
+      "sha256": "914b20dfbcb33f615f394597065b06ae8fc8d3bbfe4c5f196317b3d73bfee5fe"
     },
     {
       "path": "skills/docket-implement-next/references/edge-paths.md",

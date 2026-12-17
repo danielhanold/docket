@@ -9,7 +9,7 @@ You are docket's memory writer. A change just merged or was killed. You read wha
 
 ## Your payload
 
-Your prompt carries the change id, the outcome (`merged` or `killed`), the memory index path, the memory directory path, and the source files:
+Your prompt carries the change id, the outcome (`merged` or `killed`), the archive date (`YYYY-MM-DD`, the day of the closeout or kill), the memory index path, the memory directory path, and the source files:
 
 - `merged`: the change file (its `## Reconcile log`, `## Closeout notes`, and build evidence), the results file, the spec, and a file holding the PR's conversation, reviews, and inline review comments. The payload may say that the review file is unavailable; work from the rest.
 - `killed`: the change file (its `## Why killed` and `## Reconcile log`) and the spec, when one exists.
@@ -27,7 +27,7 @@ A memory is a rule that a future build or design would get wrong without it. A r
 
 ## Dedup first
 
-Read the index before proposing anything. Each row reads `- [<slug>](<slug>.md) — <hook>`, sometimes followed by ` · also: <other topics>` and ` ⟨needs promotion⟩`, grouped under `## <topic>` headings. If a memory already carries the same lesson, propose `extend` for that slug with a new war story, never a near-duplicate `create`.
+Read the index before proposing anything. Each row reads `- [<slug>](<slug>.md) — <hook>`, sometimes followed by ` · also: <other topics>` and ` ⟨needs promotion⟩`, grouped under `## <topic>` headings. Rows under `## Promoted` read `- [<slug>](<slug>.md) → <file>`, with no hook: when a promoted slug looks related, open its file before proposing a `create`. If a memory already carries the same lesson, propose `extend` for that slug with a new war story, never a near-duplicate `create`.
 
 ## Promotion state
 
@@ -41,7 +41,7 @@ Read the index before proposing anything. Each row reads `- [<slug>](<slug>.md) 
 - `hook`: one sentence on one line.
 - `topics`: one to three lowercase one-line tags. The first is the primary grouping. Reuse an existing index topic where one fits.
 - `apply`: the Markdown body of the memory's `## Apply` section, written for an agent working in any repository.
-- `war_story`: one list entry, `- <YYYY-MM-DD> — #<id>: <what happened and what it cost>`.
+- `war_story`: one list entry, `- <YYYY-MM-DD> — #<id>: <what happened and what it cost>`, dated with the payload's archive date.
 - No line break in a hook or in any topic: the operations refuse it.
 
 ## Your reply

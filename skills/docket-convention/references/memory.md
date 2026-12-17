@@ -55,7 +55,9 @@ one line under the convention's *Docket memory* best-effort rule.
 
 1. **Payload.** Every path is absolute under `metadata_worktree_path`. The change file is the
    result's `archive_path` — for `stacked-merged`, the record's path from `status --records --json`.
-   Add the record's `spec:`, its `results:` when merged, the index, and the memory directory.
+   Add the record's `spec:`, its `results:` when merged, the index, the memory directory, and the
+   archive date — the `YYYY-MM-DD` prefix of the archived file's name — for the writer to date its
+   war stories with.
 2. **PR thread (merged only).** One read-only `gh api graphql` call fetching the PR's `comments`,
    `reviews`, and `reviewThreads` — inline review comments are the main source — into a scratch
    file outside both worktrees. A failed fetch marks the file unavailable in the
