@@ -48,7 +48,7 @@ before building, live under `.docket/` on the metadata branch. So does every
 **ADR**, an architecture decision record: one file per decision, immutable once
 accepted; the **board**, the generated overview of every change and its state,
 never edited by hand; and **docket memory**, the lessons from
-past builds, curated by a human. Where changes and ADRs sit inside `.docket/`
+past builds, proposed by an agent at close-out, promoted by a human. Where changes and ADRs sit inside `.docket/`
 follows the `changes_dir` and `adrs_dir` settings. The implementation plan, the
 results file, and the build evidence a build produces are written there too.
 Your code checkout sees none of them, except a copy of the change's spec, which

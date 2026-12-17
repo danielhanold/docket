@@ -18,7 +18,7 @@ reads. The two kinds of knowledge need different shapes and different curation.
 Docket keeps two separate records. An **ADR** — an architecture decision
 record: one file per decision, immutable once accepted — captures why a
 non-obvious decision was made. **Docket memory** — the lessons from past
-builds, one memory per lesson, curated by a human — captures what a build taught. They are
+builds, one memory per lesson, proposed by an agent and promoted by a human — captures what a build taught. They are
 kept and written differently on purpose.
 
 ## The moving parts
