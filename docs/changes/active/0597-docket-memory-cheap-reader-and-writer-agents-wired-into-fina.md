@@ -2,7 +2,7 @@
 id: 597
 slug: 'docket-memory-cheap-reader-and-writer-agents-wired-into-fina'
 title: 'Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming'
-status: 'in-progress'
+status: 'implemented'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'feat/docket-memory-cheap-reader-and-writer-agents-wired-into-fina'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/462'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -65,3 +65,11 @@ Choosing relevant memories and distilling a lesson from a PR thread are small, b
 
 Unchanged against main d3ba02159: #596 has landed (memoryNotice still carries the deferred-harvest text, 17 agents in agents/). One scope note: docs/reference/skills-and-agents.md also states the seventeen-agent count and is updated with the other count sites.
 
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: 03c8d489eba049e203690615033076d864978976
+ran_at:   2026-12-17T00:33:22Z
+<!-- docket:build-evidence:end -->

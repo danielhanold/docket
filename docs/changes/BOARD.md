@@ -1,12 +1,12 @@
 # Backlog
 
-**599 changes** — 🟢 1 in progress · 🟡 6 proposed · ⚪ 15 deferred · ✅ 432 done · 🗑️ 145 killed
+**599 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 432 done · 🗑️ 145 killed
 
-## 🟢 In progress (1)
+## 🔵 Built (1)
 
-| # | Title | Priority | Type | Spec | Branch | State |
-|---|-------|----------|------|------|--------|-------|
-| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | [spec](../superpowers/specs/2026-12-16-docket-memory-cheap-reader-and-writer-agents-wired-into-fina-design.md) | `feat/docket-memory-cheap-reader-and-writer-agents-wired-into-fina` | building |
+| # | Title | Priority | Type | PR | State |
+|---|-------|----------|------|----|-------|
+| [0597](active/0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | `medium` | `feat` | [#462](https://github.com/danielhanold/docket/pull/462) | awaiting merge |
 
 ## 🟡 Proposed (6)
 
