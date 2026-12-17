@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:3c0d8fd81a11b73f5da33cdbbe517e9be68baf473084db9dcf938f01c9186907",
+  "asset_set_id": "sha256:031c9c022c8ba5092753174487975df421f1f905edcdacd129b41270169f172f",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -98,8 +98,8 @@
       "path": "agents/docket-memory-writer.md",
       "role": "agent-source",
       "mode": 420,
-      "size": 3547,
-      "sha256": "b096c7d8006e571cf786c6df435327334e957fa97037547c55a8c400509467ae"
+      "size": 3564,
+      "sha256": "a79ca89f4d837f3bc94185a09e9564f0e413a8b06cd4fa84ba3ad05da502ed2c"
     },
     {
       "path": "agents/docket-plan-writer.md",
@@ -357,8 +357,8 @@
       "path": "skills/docket-convention/references/memory.md",
       "role": "skill",
       "mode": 420,
-      "size": 5509,
-      "sha256": "46b877a3d67826865c423fa6ae2ba05a4333694fbc4e5c21d25c1f3ccc6698e1"
+      "size": 5587,
+      "sha256": "c1c29bc6433e30cd161d951a52b99a2b21f094b79387acc720eac2152f0e8b4b"
     },
     {
       "path": "skills/docket-convention/references/stacked-changes.md",
