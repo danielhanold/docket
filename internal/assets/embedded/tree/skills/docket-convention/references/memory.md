@@ -56,8 +56,9 @@ one line under the convention's *Docket memory* best-effort rule.
 1. **Payload.** Every path is absolute under `metadata_worktree_path`. The change file is the
    result's `archive_path` — for `stacked-merged`, the record's path from `status --records --json`.
    Add the record's `spec:`, its `results:` when merged, the index, and the memory directory.
-2. **PR thread (merged only).** One read-only `gh` call (e.g. `gh pr view <pr> --json comments,reviews`)
-   into a scratch file outside both worktrees. A failed fetch marks the file unavailable in the
+2. **PR thread (merged only).** One read-only `gh api graphql` call fetching the PR's `comments`,
+   `reviews`, and `reviewThreads` — inline review comments are the main source — into a scratch
+   file outside both worktrees. A failed fetch marks the file unavailable in the
    payload; the writer still runs.
 3. **Parse.** The text between `MEMORY_PROPOSALS` and `END_MEMORY_PROPOSALS` must be a JSON array
    of `create`/`extend` elements; anything else is one best-effort line.
