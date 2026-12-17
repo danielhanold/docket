@@ -132,8 +132,26 @@ var memoryContracts = []memoryContract{
 		present: []string{"`docket-memory-reader`", "`docket-memory-writer`"},
 		absent:  []string{"all 17 wrappers", "The three deliberate exceptions"}},
 	{file: "docs/reference/glossary.md",
-		present: []string{"neither memory agent is dispatched, so nothing reads or writes docket memory"},
-		absent:  []string{"readers perform zero docket memory reads", "17 agents per harness"}},
+		present: []string{
+			"neither memory agent is dispatched, so nothing reads or writes docket memory",
+			"**`skip`** (the memory reader and writer)",
+			"through `docket-memory-reader`",
+			"`docket-memory-writer` proposes memories",
+		},
+		absent: []string{
+			"readers perform zero docket memory reads", "17 agents per harness",
+			"lessons from past builds, curated by a human",
+			"Readers are implement-next (at plan and review time)",
+		}},
+	{file: "docs/comparison/ai-native-sdlc-playbook.md",
+		present: []string{"`docket-memory-writer`", "`docket-memory-reader`"},
+		absent:  []string{"harvest and index are human curation today", "Harvest and index deferred"}},
+	{file: "docs/guide/capturing-work.md",
+		absent: []string{"curated by a human"}},
+	{file: "docs/concepts/two-branches.md",
+		absent: []string{"curated by a human"}},
+	{file: "docs/concepts/memory.md",
+		absent: []string{"curated by a human"}},
 }
 
 // memoryContractViolations returns one message per missing present phrase and

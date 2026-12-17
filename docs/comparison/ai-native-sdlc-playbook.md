@@ -98,7 +98,7 @@ fail-closed operations. In return docket has depth the playbook never mentions.
 | Review policy as a versioned file | `REVIEW.md` by the tech lead. | The review contract is docket's skill; `skills.review` is rebindable. | Playbook only (rebindable) |
 | Review tier chosen by rule | Not described. | Lean / standard / deep from the highest build tier; bumped above 1500 changed lines; refuses without green evidence at HEAD. | docket only |
 | Findings fixed by the agent | `@claude` on a PR comment pushes a fix. | Fixed before the PR opens by the fix loop (`review.min_fix_severity`, `review.max_fix_tasks`, blockers always); no PR-comment loop. | Both (pre-PR vs on-PR) |
-| Findings feed institutional memory | Into `CLAUDE.md`. | Docket memory with promotion to `AGENTS.md`; harvest and index are human curation today. | docket · deferred |
+| Findings feed institutional memory | Into `CLAUDE.md`. | Docket memory with promotion to `AGENTS.md`; `docket-memory-writer` proposes memories after a finalize merge or a docket-workflow kill, the index is regenerated on every write, and promotion stays a human act. | Both |
 | PR handoff | Code owner approves. | The implementer never merges; finalize merges only when authorised; branch-protection recipe. | Both |
 | Rebase-and-retest before merge | Not described. | `finalize.gate` local / ci / both / off; evidence-based skip only on a no-op rebase. | docket only |
 | Conflict and repair agents at the gate | Not described. | `docket-rebase-resolver` (≤2), `docket-integration-repair` (bounded by `finalize.repair_max_attempts`); a repair that greens the suite merges, named in the closeout notes. | docket only |
@@ -121,7 +121,7 @@ fail-closed operations. In return docket has depth the playbook never mentions.
 | Backlog hygiene and self-healing | Not described. | `docket status` (read-only), `maintenance sweep`, resume by id, `change resume-halted`. | docket only |
 | Health checks with typed findings | Not described. | Validation, artifact integrity, derived-view drift, topology, prepare-time refusals; two judgement checks warn-only. | docket only |
 | Decision ledger | Not described. | Immutable numbered ADRs; supersede and reverse as new records; 96 today. | docket only |
-| Build-loop memory with relevance-gated reads | `CLAUDE.md` always in context. | Findings read per relevance at groom, plan, review; only unprompted rules promoted. Harvest and index deferred. | docket · deferred |
+| Build-loop memory with relevance-gated reads | `CLAUDE.md` always in context. | `docket-memory-reader` reads findings per relevance at groom and plan time, and review reuses its digest; only unprompted rules promoted. | docket only |
 | Measurement | Breach-to-intent time; findings merged; repeat incidents. | None. | Playbook only |
 
 ### The committed artifact chain

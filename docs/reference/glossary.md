@@ -341,8 +341,9 @@ docket status --json | jq '.changes[] | {id, slug, path}'
 
 ### Docket memory / memory / promotion
 
-**Docket memory** holds the lessons from past builds, curated by a human. Each lesson is a
-**memory**: one file under `<changes_dir>/memory/`. **Promotion** moves a memory into the
+**Docket memory** holds the lessons from past builds. `docket-memory-writer` proposes memories
+when a change merges through finalize or is killed by a docket workflow; a human curates them.
+Each lesson is a **memory**: one file under `<changes_dir>/memory/`. **Promotion** moves a memory into the
 always-in-context rules (`AGENTS.md`) when the answer to *"will the agent know to search for
 this?"* is no.
 
@@ -360,8 +361,9 @@ The **memory index** is `memory/README.md`, a small grouped list of one line per
 topics). **Read on demand** is the read rule: always load the index, then open only the memories
 whose index line bears on the change at hand.
 
-**Used for:** a docket memory that grows without growing every run's context. Readers are
-implement-next (at plan and review time), groom-next, and auto-groom, and all are gated by
+**Used for:** a docket memory that grows without growing every run's context. Implement-next
+(at plan time), groom-next, and auto-groom read it through `docket-memory-reader`, which applies
+the read rule and returns a digest; implement-next's review reuses that digest. All are gated by
 `memory.enabled`. The index is generated: `memory record` and `memory update` rebuild it in the
 same commit as the memory they write, so it is never edited by hand.
 
@@ -1705,8 +1707,9 @@ same-name `docket-*` agent, dispatch it rather than running the workflow inline.
 What a workflow does when dispatch is genuinely unavailable; the fallback differs by kind.
 **`inline`** (status, ADR): run the same work inline as a first-class equivalent. **`abstain`**
 (the critic): abstain. **`halt`** (plan writer, build, review, fix workers): stop the run for a
-human. **`no-fallback`** (the finalize rebase resolver and integration repair): abort-and-report,
-never inline.
+human. **`skip`** (the memory reader and writer): best-effort — skip the memory step with one report
+line, never a halt. **`no-fallback`** (the finalize rebase resolver and integration repair):
+abort-and-report, never inline.
 
 ### docket-adr
 
