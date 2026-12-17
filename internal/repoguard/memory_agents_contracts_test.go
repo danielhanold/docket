@@ -35,6 +35,7 @@ var memoryContracts = []memoryContract{
 			"never a prompt, a wait, a retry loop, a halt, a blocked marker, or a changed disposition",
 			"neither agent is dispatched",
 			"and the memory switch (`memory.enabled`)",
+			"a results-artifact change completed through `change.complete` adds no memory",
 		},
 		absent: []string{
 			"never mints a change, issue, ADR, or memory automatically",
@@ -113,14 +114,15 @@ var memoryContracts = []memoryContract{
 	{file: "docs/concepts/memory.md",
 		present: []string{
 			"a small writer agent, `docket-memory-writer`, proposes memories when a change merges through finalize or is killed by a docket workflow, and docket records them",
-			"a hand-merged PR or a kill typed at the shell",
+			"a hand-merged PR, a kill typed at the shell, or a results-artifact change completed with `docket change complete`",
 		},
-		absent: []string{"Nothing writes a memory automatically", "nothing writes one for you"}},
+		absent: []string{"Nothing writes a memory automatically", "nothing writes one for you", "A change closed without a docket workflow"}},
 	{file: "docs/guide/remembering-why.md",
 		present: []string{
 			"a small writer agent, `docket-memory-writer`, proposes memories when a change merges through finalize or is killed by a docket workflow, and docket records them",
 			"`docket-memory-reader`",
 			"neither memory agent runs",
+			"a hand-merged PR, a kill typed at the shell, or a results-artifact change completed with `docket change complete`",
 		},
 		absent: []string{"Memories are never written for you when a change closes out"}},
 	{file: "docs/reference/skills-and-agents.md",
