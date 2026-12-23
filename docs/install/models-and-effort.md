@@ -110,7 +110,8 @@ headless drive is authorized by
 [naming ids](../guide/landing-changes.md) instead) do not, and neither does `docket-export`, which
 posts through your session's own tools and may ask you before a private-repository post, nor
 `docket-link-ticket`, which works with you and posts through your session's connector, nor
-`docket-update-ticket`, which posts through it too.
+`docket-update-ticket`, which runs in whichever session or workflow agent invokes it and posts with
+that agent's tools.
 
 **The two invocation paths.** **Dispatch** — launching a named agent to do a step and waiting for it
 to return — is one way to reach a pinned wrapper; a plain skill-invoke, forked, is the other. Both

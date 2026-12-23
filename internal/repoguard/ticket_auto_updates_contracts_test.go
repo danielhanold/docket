@@ -177,10 +177,22 @@ var autoTicketContracts = []autoTicketContract{
 			"An automatic update there is posted only when the leak check finds nothing in the comment or any attachment.",
 			"### Leak check",
 			"- [Leak check](#leak-check)",
+			"After an event, `docket-groom-next`, `docket-auto-groom`, `docket-implement-next`, and `docket-finalize-change` read it first, to see whether that event's switch is on and the change has a ticket.",
+			"`docket-export` and `docket-link-ticket` also stay inline, because they post with your session's own tools.",
+			"`docket-update-ticket` runs inline in whichever session or workflow agent invokes it, and posts with that agent's tools.",
 		},
 		absent: []string{
 			"to a change's linked ticket when you ask. It posts",
 			"An automatic update in a private repository posts nothing and reports one line.",
+			"The read-only bundle `docket-update-ticket` reads before posting",
+			"`docket-export`, `docket-link-ticket`, and `docket-update-ticket` also stay inline",
+		}},
+	{file: "docs/install/models-and-effort.md",
+		present: []string{
+			"nor `docket-update-ticket`, which runs in whichever session or workflow agent invokes it and posts with that agent's tools",
+		},
+		absent: []string{
+			"which posts through it too",
 		}},
 	{file: "docs/reference/skills-and-agents.md",
 		present: []string{
@@ -232,7 +244,7 @@ func TestAutoTicketUpdateContracts(t *testing.T) {
 		}
 	})
 
-	const floor = 108
+	const floor = 115
 	checks := 0
 	for _, c := range autoTicketContracts {
 		body := readRepoFile(t, c.file)

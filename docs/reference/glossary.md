@@ -855,9 +855,11 @@ docket context implementation --id 412 --json
 
 ### Ticket context
 
-The read-only bundle `docket-update-ticket` reads before posting: the change's ticket link, the
-repository's visibility, whether the event has happened, the facts behind it, and spec and results
-links pinned to the metadata commit the read took.
+The read-only bundle behind a ticket update: the change's ticket link, the repository's visibility,
+whether the event has happened, the facts behind it, and spec and results links pinned to the
+metadata commit the read took. `docket-update-ticket` reads it before posting. After an event,
+`docket-groom-next`, `docket-auto-groom`, `docket-implement-next`, and `docket-finalize-change` read
+it first, to see whether that event's switch is on and the change has a ticket.
 
 ```sh
 docket context ticket --id 412 --event pr_opened --json
@@ -1914,8 +1916,9 @@ every harness. It is program data, not user config, and each harness block is co
 abort-and-report rule: implement-next, auto-groom, finalize-change, status, adr, build-task, and
 review. **Interactive** skills (`docket-new-change`, `docket-groom-next`) stay inline at the session
 model, because the conversation with you is the point. They only advise a model at startup.
-`docket-export`, `docket-link-ticket`, and `docket-update-ticket` also stay inline, because they
-post with your session's own tools.
+`docket-export` and `docket-link-ticket` also stay inline, because they post with your session's
+own tools. `docket-update-ticket` runs inline in whichever session or workflow agent invokes it, and
+posts with that agent's tools.
 
 **Used for:** knowing which skills you can dispatch and walk away from, and which need you at the
 keyboard.
