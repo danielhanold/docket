@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -60,3 +60,9 @@ The guard's header comment names the gaps this leaves, and mutation tests prove 
 ## Out of scope
 
 Restoring the 16 reworded phrases. Redesigning how the capability catalog is read.
+
+## Reconcile log
+
+### 2026-12-23
+
+Unchanged against main at 00d5aa87f: the guard in internal/repoguard/capability_surface_test.go still matches docket <family> <word> everywhere, as the spec describes.
