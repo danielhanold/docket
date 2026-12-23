@@ -14,7 +14,7 @@ related: [588]
 discovered_from: [587]
 adrs: [162, 163]
 spec: 'docs/superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md'
-plan:
+plan: 'docs/superpowers/plans/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates.md'
 results:
 auto_groomable: false
 hold:
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md](../../superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md) |
+| Plan | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates.md](../../superpowers/plans/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates.md) |
 | ADRs | [ADR-0162](../../adrs/0162-ticket-work-is-two-inline-skills-split-by-attended-linking-v.md), [ADR-0163](../../adrs/0163-automatic-ticket-updates-are-per-event-switches-ticket-creat.md) |
 <!-- docket:artifacts:end -->
 
