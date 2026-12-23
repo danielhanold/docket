@@ -67,6 +67,11 @@ import (
 //     record") is still flagged; reword it rather than exempting it.
 //   - The scan reads one line at a time, so an inline code span that wraps across
 //     lines can be misjudged as prose or code.
+//   - Only single-backtick inline spans and triple-backtick (```) fences are
+//     recognised as code. A double-backtick span (`` docket change frob ``)
+//     leaves an even backtick count before `docket` and is judged as prose, and
+//     a `~~~` fence never toggles fence state; both get the prose rule. No
+//     current surface uses either form.
 //   - A bare, COMPLETE leaf command inside an inline-code span with NO third token
 //     (e.g. a lone `` `docket status` ``) is below the shape — the migration
 //     removed every such executable spelling, and a re-introduced invocation on
