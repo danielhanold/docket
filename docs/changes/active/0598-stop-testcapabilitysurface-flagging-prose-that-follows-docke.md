@@ -2,7 +2,7 @@
 id: 598
 slug: 'stop-testcapabilitysurface-flagging-prose-that-follows-docke'
 title: 'Stop TestCapabilitySurface flagging prose that follows "docket memory"'
-status: 'in-progress'
+status: 'implemented'
 priority: 'low'
 type: 'fix'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'fix/stop-testcapabilitysurface-flagging-prose-that-follows-docke'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/464'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -68,3 +68,12 @@ Restoring the 16 reworded phrases. Redesigning how the capability catalog is rea
 ### 2026-12-23
 
 Unchanged against main at 00d5aa87f: the guard in internal/repoguard/capability_surface_test.go still matches docket <family> <word> everywhere, as the spec describes.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: 89079a8b7fb8df29474ace4ea5cdd5bcd139892a
+ran_at:   2026-12-23T18:16:31Z
+<!-- docket:build-evidence:end -->
