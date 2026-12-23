@@ -2,7 +2,7 @@
 id: 598
 slug: 'stop-testcapabilitysurface-flagging-prose-that-follows-docke'
 title: 'Stop TestCapabilitySurface flagging prose that follows "docket memory"'
-status: 'proposed'
+status: 'in-progress'
 priority: 'low'
 type: 'fix'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'fix/stop-testcapabilitysurface-flagging-prose-that-follows-docke'
 pr:
 ticket_provider:
 ticket_id:

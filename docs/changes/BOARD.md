@@ -1,18 +1,13 @@
 # Backlog
 
-**599 changes** — 🟢 1 in progress · 🟣 1 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
+**599 changes** — 🟢 2 in progress · 🟡 4 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
 
-## 🟢 In progress (1)
+## 🟢 In progress (2)
 
 | # | Title | Priority | Type | Spec | Branch | State |
 |---|-------|----------|------|------|--------|-------|
 | [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [spec](../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) | `perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it` | building |
-
-## 🟣 Groomed (1)
-
-| # | Title | Priority | Type | Spec | Readiness |
-|---|-------|----------|------|------|-----------|
-| [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | [spec](../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) | build-ready |
+| [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | [spec](../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) | `fix/stop-testcapabilitysurface-flagging-prose-that-follows-docke` | building |
 
 ## 🟡 Proposed (4)
 
