@@ -1,6 +1,6 @@
 # Backlog
 
-**599 changes** — 🔵 2 built · 🟡 3 proposed · ⚪ 15 deferred · ✅ 434 done · 🗑️ 145 killed
+**600 changes** — 🔵 2 built · 🟡 4 proposed · ⚪ 15 deferred · ✅ 434 done · 🗑️ 145 killed
 
 ## 🔵 Built (2)
 
@@ -9,10 +9,11 @@
 | [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [#465](https://github.com/danielhanold/docket/pull/465) | awaiting merge |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | [#463](https://github.com/danielhanold/docket/pull/463) | awaiting merge |
 
-## 🟡 Proposed (3)
+## 🟡 Proposed (4)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
 | [0572](active/0572-let-a-finalize-loop-carry-on-past-a-blocked-change.md) | Let a finalize loop carry on past a blocked change | `medium` | `feat` | needs-grooming |
@@ -59,6 +60,7 @@ graph TD
   0590
   0593
   0599
+  0600
   0192:::done
   0544:::done
   classDef done fill:#d3f9d8;
