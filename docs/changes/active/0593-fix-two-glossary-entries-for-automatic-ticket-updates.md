@@ -64,6 +64,6 @@ Unchanged against origin/main 00d5aa87f: both glossary entries, the install clau
 <!-- docket:build-evidence:start -->
 command:  go run ./cmd/docket development test
 result:   green
-head_sha: cb0eed8980a00cc5eb0e0139e768f13eb7964ced
-ran_at:   2026-12-23T19:35:49Z
+head_sha: 66e136a15c1ab3560cfc575f8c6721e660a30031
+ran_at:   2026-12-23T20:59:59Z
 <!-- docket:build-evidence:end -->
