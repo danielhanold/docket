@@ -44,11 +44,11 @@ import (
 //   - `docket change create ...`, `docket repository migrate` DO match — a GROUP
 //     family followed by its verb is an invocation.
 //
-// THE FAMILY VOCABULARY IS DERIVED, NEVER HAND-LISTED (enumerated-floor): the
-// family set comes from the binary's own `docket capabilities --json` at test
-// time (catalogFamilies), so a family added to the tree later is covered
-// automatically and no spelling this file failed to anticipate can slip through
-// as its own house idiom.
+// THE VOCABULARY IS DERIVED, NEVER HAND-LISTED (enumerated-floor): both the
+// family set and each family's subcommand set come from one run of the binary's
+// own `docket capabilities --json` at test time (catalogVocabulary), so a family
+// or subcommand added to the tree later is covered automatically and no spelling
+// this file failed to anticipate can slip through as its own house idiom.
 //
 // RESIDUE this line-based shape deliberately does not see (byte-pattern-guard-
 // matches-a-spelling): a bare, COMPLETE leaf command sitting inside a pure inline-
@@ -123,17 +123,25 @@ func capabilitySurfaceCorpus(t *testing.T, root string) []string {
 	return out
 }
 
-// catalogFamilies derives the catalog command-family vocabulary from the binary's
-// own read-only bootstrap — the authoritative source, never a hand-maintained list
-// (enumerated-floor). It fails the test closed on any exec/parse error: a guard
-// that cannot establish its vocabulary must not silently pass vacuously.
-func catalogFamilies(t *testing.T, root string) []string {
+// capabilityVocab is the catalog vocabulary derived from one run of
+// `docket capabilities --json`.
+type capabilityVocab struct {
+	families    []string                   // sorted distinct argv[1]
+	subcommands map[string]map[string]bool // family -> set of argv[2], present only when len(argv) >= 3
+}
+
+// catalogVocabulary derives the catalog command-family vocabulary and each
+// family's subcommand set from the binary's own read-only bootstrap — the
+// authoritative source, never a hand-maintained list (enumerated-floor). One run
+// yields both. It fails the test closed on any exec/parse error: a guard that
+// cannot establish its vocabulary must not silently pass vacuously.
+func catalogVocabulary(t *testing.T, root string) capabilityVocab {
 	t.Helper()
 	cmd := exec.Command("go", "run", "./cmd/docket", "capabilities", "--json")
 	cmd.Dir = root
 	out, err := cmd.Output()
 	if err != nil {
-		t.Fatalf("derive catalog families via `go run ./cmd/docket capabilities --json`: %v (fail closed)", err)
+		t.Fatalf("derive catalog vocabulary via `go run ./cmd/docket capabilities --json`: %v (fail closed)", err)
 	}
 	var doc struct {
 		Commands []struct {
@@ -144,9 +152,16 @@ func catalogFamilies(t *testing.T, root string) []string {
 		t.Fatalf("parse capabilities catalog JSON: %v (fail closed)", err)
 	}
 	set := map[string]bool{}
+	subs := map[string]map[string]bool{}
 	for _, c := range doc.Commands {
 		if len(c.Argv) >= 2 {
 			set[c.Argv[1]] = true
+		}
+		if len(c.Argv) >= 3 {
+			if subs[c.Argv[1]] == nil {
+				subs[c.Argv[1]] = map[string]bool{}
+			}
+			subs[c.Argv[1]][c.Argv[2]] = true
 		}
 	}
 	fams := make([]string, 0, len(set))
@@ -154,7 +169,7 @@ func catalogFamilies(t *testing.T, root string) []string {
 		fams = append(fams, f)
 	}
 	sort.Strings(fams)
-	return fams
+	return capabilityVocab{families: fams, subcommands: subs}
 }
 
 // buildCapabilitySurfaceRe compiles the executable-position shape for the given
@@ -193,11 +208,18 @@ func scanCapabilitySurface(re *regexp.Regexp, rel, content string) (violations [
 func TestCapabilitySurface(t *testing.T) {
 	root := guardRoot(t)
 
-	families := catalogFamilies(t, root)
-	if len(families) < 10 {
-		t.Fatalf("vocabulary floor: derived only %d catalog families (expected >= 10) — the shape would be near-vacuous", len(families))
+	vocab := catalogVocabulary(t, root)
+	if len(vocab.families) < 10 {
+		t.Fatalf("vocabulary floor: derived only %d catalog families (expected >= 10) — the shape would be near-vacuous", len(vocab.families))
 	}
-	re := buildCapabilitySurfaceRe(families)
+	subTotal := 0
+	for _, s := range vocab.subcommands {
+		subTotal += len(s)
+	}
+	if subTotal < 40 {
+		t.Fatalf("vocabulary floor: derived only %d catalog subcommands (expected >= 40) — the prose arm would count only flags", subTotal)
+	}
+	re := buildCapabilitySurfaceRe(vocab.families)
 
 	corpus := capabilitySurfaceCorpus(t, root)
 	if len(corpus) < 40 {
