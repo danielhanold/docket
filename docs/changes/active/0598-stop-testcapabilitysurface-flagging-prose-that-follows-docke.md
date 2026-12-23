@@ -14,7 +14,7 @@ related: [394, 395]
 discovered_from: [595]
 adrs: [104]
 spec: 'docs/superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md'
-plan:
+plan: 'docs/superpowers/plans/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md'
 results:
 auto_groomable:
 hold:
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md](../../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) |
+| Plan | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md](../../superpowers/plans/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) |
 | ADRs | [ADR-0104](../../adrs/0104-the-capability-catalog-is-the-authoritative-executable-cli-s.md) |
 <!-- docket:artifacts:end -->
 
