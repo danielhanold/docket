@@ -61,16 +61,3 @@ The budget report should then show no confirmed breach for any of the three file
 
 Unchanged against `origin/main` 00d5aa87f: the file still holds the 22 `TestIntegrationFinalizeCleanup*` tests the spec lists, and the two new prefixes collide with no existing shard prefix.
 
-## Run halted
-
-### 2026-12-23
-
-The build role halted on Task 3 of 3: its standard-tier worker returned `BLOCKED` (unsafe condition). The plan requires solo timings of each wrapper on a quiet machine (no other `docket development test` running, 1-minute load at or below 4), but other changes' full-suite gates were running throughout (from `.worktrees/stop-testcapabilitysurface-flagging-prose-that-follows-docke` and `.worktrees/fix-two-glossary-entries-for-automatic-ticket-updates`); load was 29–52 on 11 CPUs. No reading was taken.
-
-State left for resume:
-
-- Tasks 1 and 2 are committed on `perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it`: `fc1dd413c` (stacked-change shard, provisional 35s row) and `b90b0108f` (leftover shard, provisional 30s row). The 22 tests split 9/8/5; the name-only diff check, repoguard, and the integration contract passed.
-- Task 3 Step 2 (the retitled header of `tests/test_go_integration_app_cleanup.sh`) is an uncommitted edit in the worktree; no stray commit exists. `tests/runtime-budgets.tsv` still has the old 40s cleanup row.
-- The worker may still have a background wait armed for a quiet machine. Confirm it is gone (and that HEAD is still `b90b0108f`) before resuming.
-
-To resume: on a quiet machine, re-dispatch change 599 by id; Task 3 times each wrapper serially, sizes rows with `max(10, ceil5(real)+5)`, and commits the header and TSV. No build gate, review, or PR has run.
