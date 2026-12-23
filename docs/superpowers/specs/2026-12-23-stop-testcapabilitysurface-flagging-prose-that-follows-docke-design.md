@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0598 — Stop TestCapabilitySurface flagging prose that follows "docket memory"](../../changes/active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md)**
+> ↩ **[Change 0598 — Stop TestCapabilitySurface flagging prose that follows "docket memory"](../../changes/archive/2026-12-23-0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md)**
 <!-- docket:backlink:end -->
 
 # Stop TestCapabilitySurface flagging prose that follows a docket family name

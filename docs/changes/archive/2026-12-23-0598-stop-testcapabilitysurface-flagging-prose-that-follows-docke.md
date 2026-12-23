@@ -2,7 +2,7 @@
 id: 598
 slug: 'stop-testcapabilitysurface-flagging-prose-that-follows-docke'
 title: 'Stop TestCapabilitySurface flagging prose that follows "docket memory"'
-status: 'implemented'
+status: 'done'
 priority: 'low'
 type: 'fix'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md](../../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) |
+| Spec (merged) | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) |
 | Plan | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md](../../superpowers/plans/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) |
 | Results | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-results.md](../../results/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-results.md) |
 | ADRs | [ADR-0104](../../adrs/0104-the-capability-catalog-is-the-authoritative-executable-cli-s.md) |
@@ -77,3 +78,9 @@ result:   green
 head_sha: 89079a8b7fb8df29474ace4ea5cdd5bcd139892a
 ran_at:   2026-12-23T18:16:31Z
 <!-- docket:build-evidence:end -->
+
+## Closeout notes
+
+### Verification
+
+- Merged with the GitHub summary check red only because the smoke (macos-15, darwin, arm64) job was never picked up by a hosted runner and ran no steps; every job that ran passed, including the full suite in source-gate. The human authorized the merge knowing this.
