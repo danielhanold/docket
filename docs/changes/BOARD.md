@@ -1,17 +1,12 @@
 # Backlog
 
-**599 changes** — 🟢 1 in progress · 🔵 1 built · 🟡 3 proposed · ⚪ 15 deferred · ✅ 434 done · 🗑️ 145 killed
+**599 changes** — 🔵 2 built · 🟡 3 proposed · ⚪ 15 deferred · ✅ 434 done · 🗑️ 145 killed
 
-## 🟢 In progress (1)
-
-| # | Title | Priority | Type | Spec | Branch | State |
-|---|-------|----------|------|------|--------|-------|
-| [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [spec](../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) | `perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it` | building |
-
-## 🔵 Built (1)
+## 🔵 Built (2)
 
 | # | Title | Priority | Type | PR | State |
 |---|-------|----------|------|----|-------|
+| [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [#465](https://github.com/danielhanold/docket/pull/465) | awaiting merge |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | [#463](https://github.com/danielhanold/docket/pull/463) | awaiting merge |
 
 ## 🟡 Proposed (3)

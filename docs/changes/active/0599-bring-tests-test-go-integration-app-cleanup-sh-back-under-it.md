@@ -2,7 +2,7 @@
 id: 599
 slug: 'bring-tests-test-go-integration-app-cleanup-sh-back-under-it'
 title: 'Bring tests/test_go_integration_app_cleanup.sh back under its time budget'
-status: 'in-progress'
+status: 'implemented'
 priority: 'low'
 type: 'perf'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/465'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -62,3 +62,11 @@ The budget report should then show no confirmed breach for any of the three file
 
 Unchanged against `origin/main` 00d5aa87f: the file still holds the 22 `TestIntegrationFinalizeCleanup*` tests the spec lists, and the two new prefixes collide with no existing shard prefix.
 
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: e71103c9ea4d4354b57d463adbae36287d1342bc
+ran_at:   2026-12-23T19:48:12Z
+<!-- docket:build-evidence:end -->
