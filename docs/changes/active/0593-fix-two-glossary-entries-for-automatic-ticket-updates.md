@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -50,3 +50,9 @@ The wording says whose tools are used, not whether they include a ticket connect
 ## Out of scope
 
 Any change to the automatic ticket-update behavior itself or to the tickets.auto.* switches. Running the live check, or documenting whether dispatched agents can reach a ticket connector. Glossary entries unrelated to ticket updates.
+
+## Reconcile log
+
+### 2026-12-23
+
+Unchanged against origin/main 00d5aa87f: both glossary entries, the install clause, and the prose-contract pin are still in their old form.
