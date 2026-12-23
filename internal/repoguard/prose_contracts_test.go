@@ -1731,7 +1731,6 @@ var alignmentContracts = []proseContract{
 			"- [docket-update-ticket](#docket-update-ticket)",
 			"### Ticket context",
 			"- [Ticket context](#ticket-context)",
-			"`docket-export`, `docket-link-ticket`, and `docket-update-ticket` also stay inline, because they\npost with your session's own tools.",
 		},
 		absent: []string{"work with you before posting"}},
 	{sentinel: "change_0585_update_ticket_skill", file: "docs/reference/config-keys.md",
