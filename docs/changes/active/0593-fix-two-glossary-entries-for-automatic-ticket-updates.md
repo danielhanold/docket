@@ -2,7 +2,7 @@
 id: 593
 slug: 'fix-two-glossary-entries-for-automatic-ticket-updates'
 title: 'Fix two glossary entries for automatic ticket updates'
-status: 'proposed'
+status: 'in-progress'
 priority: 'low'
 type: 'docs'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable: false
 hold:
 branch_prefix:
-branch:
+branch: 'docs/fix-two-glossary-entries-for-automatic-ticket-updates'
 pr:
 ticket_provider:
 ticket_id:
