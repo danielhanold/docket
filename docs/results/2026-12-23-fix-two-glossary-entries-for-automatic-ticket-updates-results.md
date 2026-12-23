@@ -8,18 +8,16 @@
 
 ## Outcome
 
-The *Ticket context* glossary entry now names the four workflows that read the bundle before an automatic update (`docket-groom-next`, `docket-auto-groom`, `docket-implement-next`, `docket-finalize-change`), alongside `docket-update-ticket`. The *Interactive vs autonomous skills* entry and the matching clause in `docs/install/models-and-effort.md` now say that `docket-update-ticket` runs in whichever session or workflow agent invokes it and posts with that agent's tools. The wording follows the spec word for word.
+The *Ticket context* glossary entry now names the four workflows that read the bundle before an automatic update (`docket-groom-next`, `docket-auto-groom`, `docket-implement-next`, `docket-finalize-change`), alongside `docket-update-ticket`. The *Interactive vs autonomous skills* entry and both mentions in `docs/install/models-and-effort.md` (the opening paragraph and the fork-frontmatter list) now say that `docket-update-ticket` runs in whichever session or workflow agent invokes it and posts with that agent's tools. The wording follows the spec word for word, except for the install page's opening paragraph: the spec missed that sentence, and it was fixed in a follow-up commit on the same PR at the human's request.
 
-The old pin in `internal/repoguard/prose_contracts_test.go` is removed. `autoTicketContracts` in `internal/repoguard/ticket_auto_updates_contracts_test.go` now requires each new sentence and forbids each old wording on both pages, and its check floor went from 108 to 115.
+The old pin in `internal/repoguard/prose_contracts_test.go` is removed. `autoTicketContracts` in `internal/repoguard/ticket_auto_updates_contracts_test.go` now requires each new sentence and forbids each old wording on both pages, and its check floor went from 108 to 117.
 
 ## Verification performed
 
 - The focused repoguard tests failed before the docs edit (4 missing, 3 forbidden) and passed after it.
 - Seven mutation probes each put an old wording back or deleted a new phrase, confirmed the edit landed with `grep -c`, and turned `TestAutoTicketUpdateContracts` red. Each was run with `go test -count=1`.
+- Two more probes covered the follow-up sentence: putting the old one back and deleting the new one each turned the test red.
+- A search of every maintained page that names `docket-update-ticket` found no other wording that ties it to the person's session.
 - A whole-repo grep found no other test pinning the removed wording.
-- The full suite (`go run ./cmd/docket development test`) passed at the branch head through the build gate.
-- The lean-tier review returned no findings.
-
-## Known issues and follow-ups
-
-- **Install page opening sentence.** Near the top of `docs/install/models-and-effort.md`, "`docket-update-ticket` runs inline as well, for the same reason." still ties the skill to the session's connector. The spec did not name this sentence, so it was left unchanged. Impact: small. A reader of that one paragraph may still think every update comes from their own session, but the corrected clause later on the same page says otherwise. Confirmed. Suggested next action: reword it in a small docs follow-up if a human thinks it matters. It is an in-scope limitation of this edit, so it gets no backlog verdict.
+- The full suite (`go run ./cmd/docket development test`) passed through the build gate at 197ce16, and again at the follow-up commit cb0eed898.
+- The lean-tier review of 197ce16 returned no findings. The follow-up commit was not reviewed again.
