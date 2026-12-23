@@ -2,7 +2,7 @@
 id: 593
 slug: 'fix-two-glossary-entries-for-automatic-ticket-updates'
 title: 'Fix two glossary entries for automatic ticket updates'
-status: 'in-progress'
+status: 'implemented'
 priority: 'low'
 type: 'docs'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable: false
 hold:
 branch_prefix:
 branch: 'docs/fix-two-glossary-entries-for-automatic-ticket-updates'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/463'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -58,3 +58,12 @@ Any change to the automatic ticket-update behavior itself or to the tickets.auto
 ### 2026-12-23
 
 Unchanged against origin/main 00d5aa87f: both glossary entries, the install clause, and the prose-contract pin are still in their old form.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: 197ce16a08b1b31205beb0926060e1f45c5b80e4
+ran_at:   2026-12-23T18:07:58Z
+<!-- docket:build-evidence:end -->

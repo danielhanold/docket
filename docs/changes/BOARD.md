@@ -1,14 +1,19 @@
 # Backlog
 
-**599 changes** — 🟢 3 in progress · 🟡 3 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
+**599 changes** — 🟢 2 in progress · 🔵 1 built · 🟡 3 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
 
-## 🟢 In progress (3)
+## 🟢 In progress (2)
 
 | # | Title | Priority | Type | Spec | Branch | State |
 |---|-------|----------|------|------|--------|-------|
 | [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [spec](../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) | `perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it` | run halted — needs you |
 | [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | [spec](../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) | `fix/stop-testcapabilitysurface-flagging-prose-that-follows-docke` | building |
-| [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | [spec](../superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md) | `docs/fix-two-glossary-entries-for-automatic-ticket-updates` | building |
+
+## 🔵 Built (1)
+
+| # | Title | Priority | Type | PR | State |
+|---|-------|----------|------|----|-------|
+| [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | [#463](https://github.com/danielhanold/docket/pull/463) | awaiting merge |
 
 ## 🟡 Proposed (3)
 
