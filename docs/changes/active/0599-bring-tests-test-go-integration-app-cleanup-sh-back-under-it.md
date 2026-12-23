@@ -67,6 +67,6 @@ Unchanged against `origin/main` 00d5aa87f: the file still holds the 22 `TestInte
 <!-- docket:build-evidence:start -->
 command:  go run ./cmd/docket development test
 result:   green
-head_sha: e71103c9ea4d4354b57d463adbae36287d1342bc
-ran_at:   2026-12-23T19:48:12Z
+head_sha: bf2b38c7e4440173dab2cec56399fa3d57857001
+ran_at:   2026-12-23T21:24:36Z
 <!-- docket:build-evidence:end -->
