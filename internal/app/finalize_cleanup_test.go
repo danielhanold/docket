@@ -259,7 +259,7 @@ func (f *closeoutFixture) seedStackChildBranch(t *testing.T, id int, slug, branc
 	runGit(t, f.repo.writer, "push", "-q", "origin", f.branch)
 }
 
-// --- TestFinalizeCleanupStackedRetained -----------------------------------
+// --- TestIntegrationFinalizeStackCleanupStackedRetained -------------------
 
 // setupStackedMergedCleanupFixture builds a closeout fixture whose record is
 // stacked-merged (a merged-but-retained state).

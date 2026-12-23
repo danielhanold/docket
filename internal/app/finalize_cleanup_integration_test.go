@@ -94,13 +94,13 @@ func TestIntegrationFinalizeCleanupBranchDeletion(t *testing.T) {
 	})
 }
 
-// TestFinalizeCleanupChildRemoteBranchIdentity proves the remote-ref open-child
+// TestIntegrationFinalizeStackCleanupChildRemoteBranchIdentity proves the remote-ref open-child
 // probe addresses each child by ITS OWN recorded branch, never a slug-derived
 // name: an open child PR on a NON-DERIVED recorded head that still targets the
 // parent branch retains the remote and reports children-retarget-required. Were
 // the probe to query the slug-derived feat/child instead, it would find no PR
 // and wrongly delete the remote — so the retention proves the recorded head.
-func TestIntegrationFinalizeCleanupChildRemoteBranchIdentity(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupChildRemoteBranchIdentity(t *testing.T) {
 	requireRealGit(t)
 	f := setupCloseoutFixture(t, planRepoModeDocket())
 	head, mergeCommit := f.archiveClosed(t)
@@ -245,7 +245,7 @@ func TestIntegrationFinalizeCleanupRetryable(t *testing.T) {
 	}
 }
 
-func TestIntegrationFinalizeCleanupStackedRetained(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupStackedRetained(t *testing.T) {
 	requireRealGit(t)
 	f := setupStackedMergedCleanupFixture(t)
 	gh := f.mergedCleanupFake(f.head, strings.Repeat("d", 40))
@@ -440,14 +440,14 @@ func TestIntegrationFinalizeCleanupPRBacklinkRetry(t *testing.T) {
 	})
 }
 
-// TestIntegrationFinalizeCleanupPRBacklinkRetryCarriedDescendant proves a
+// TestIntegrationFinalizeStackCleanupPRBacklinkRetryCarriedDescendant proves a
 // carried stacked descendant has a reachable PR-backlink retry: its PR merged
 // into the ROOT's branch (never the integration branch), and the
 // non-destructive PR-body repoint runs first, landing the edit close-out left
 // pending. The descendant's carry is proven, but it has no workspace of its own
 // on this machine, so cleanup stops at the workspace leg: nothing is removed and
 // the root's branches, which carry the descendant's merged work, stay intact.
-func TestIntegrationFinalizeCleanupPRBacklinkRetryCarriedDescendant(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupPRBacklinkRetryCarriedDescendant(t *testing.T) {
 	requireRealGit(t)
 	f := setupCloseoutFixture(t, planRepoModes()[0])
 	descPlan := "docs/superpowers/plans/2026-08-16-gadget-plan.md"
@@ -693,11 +693,11 @@ func setupCarriedStackFixture(t *testing.T, depth int) *carriedStackFixture {
 	return sf
 }
 
-// TestIntegrationFinalizeCleanupCarriedChildTwoLevel: once the root lands and is
+// TestIntegrationFinalizeStackCleanupCarriedChildTwoLevel: once the root lands and is
 // cleaned (deleting the branch the child merged into), the carried child's
 // cleanup proves its work reached main through the root and removes its folder,
 // local branch, and remote branch. A replay removes nothing and is not pending.
-func TestIntegrationFinalizeCleanupCarriedChildTwoLevel(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupCarriedChildTwoLevel(t *testing.T) {
 	requireRealGit(t)
 	sf := setupCarriedStackFixture(t, 2)
 	gh := sf.cleanupFake()
@@ -726,10 +726,10 @@ func TestIntegrationFinalizeCleanupCarriedChildTwoLevel(t *testing.T) {
 	}
 }
 
-// TestIntegrationFinalizeCleanupCarriedChildThreeLevel: a grandchild carried
+// TestIntegrationFinalizeStackCleanupCarriedChildThreeLevel: a grandchild carried
 // through an intermediate child is proven through the whole chain; cleaning the
 // root, then the child, then the grandchild leaves no folder and no branch.
-func TestIntegrationFinalizeCleanupCarriedChildThreeLevel(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupCarriedChildThreeLevel(t *testing.T) {
 	requireRealGit(t)
 	sf := setupCarriedStackFixture(t, 3)
 	gh := sf.cleanupFake()
@@ -758,10 +758,10 @@ func (p *probeErrOnPR) ProbeMerged(ctx context.Context, repo githubcli.Repositor
 	return p.fakeCleanupGitHub.ProbeMerged(ctx, repo, number)
 }
 
-// TestIntegrationFinalizeCleanupCarriedChildFailClosed: whenever a carried
+// TestIntegrationFinalizeStackCleanupCarriedChildFailClosed: whenever a carried
 // child's relationship or content can't be proven, or a probe can't be answered,
 // cleanup keeps its folder and both branches and reports pending.
-func TestIntegrationFinalizeCleanupCarriedChildFailClosed(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupCarriedChildFailClosed(t *testing.T) {
 	requireRealGit(t)
 	rows := []struct {
 		name   string
@@ -862,10 +862,10 @@ func TestIntegrationFinalizeCleanupCarriedChildFailClosed(t *testing.T) {
 	}
 }
 
-// TestIntegrationFinalizeCleanupCarriedChildBranchMoved: a commit made on the
+// TestIntegrationFinalizeStackCleanupCarriedChildBranchMoved: a commit made on the
 // child's branch after its merge keeps the local branch with the named
 // kept-branch warning, while the clean folder is still removed.
-func TestIntegrationFinalizeCleanupCarriedChildBranchMoved(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupCarriedChildBranchMoved(t *testing.T) {
 	requireRealGit(t)
 	sf := setupCarriedStackFixture(t, 2)
 	child := sf.members[1]
@@ -892,10 +892,10 @@ func TestIntegrationFinalizeCleanupCarriedChildBranchMoved(t *testing.T) {
 	}
 }
 
-// TestIntegrationFinalizeCleanupCarriedChildOpenStackedPR: an open pull request
+// TestIntegrationFinalizeStackCleanupCarriedChildOpenStackedPR: an open pull request
 // stacked on the carried child keeps the child's remote branch and reports
 // children-retarget-required, exactly as for any done change.
-func TestIntegrationFinalizeCleanupCarriedChildOpenStackedPR(t *testing.T) {
+func TestIntegrationFinalizeStackCleanupCarriedChildOpenStackedPR(t *testing.T) {
 	requireRealGit(t)
 	sf := setupCarriedStackFixture(t, 2)
 	child := sf.members[1]
