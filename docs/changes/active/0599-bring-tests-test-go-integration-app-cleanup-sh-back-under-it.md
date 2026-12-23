@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -53,3 +53,9 @@ The budget report should then show no confirmed breach for any of the three file
 - Speeding up the tests or sharing setup between them.
 - Raising the budget instead of splitting.
 - Changing the suite runner's budget policy, or other tests' budgets.
+
+## Reconcile log
+
+### 2026-12-23
+
+Unchanged against `origin/main` 00d5aa87f: the file still holds the 22 `TestIntegrationFinalizeCleanup*` tests the spec lists, and the two new prefixes collide with no existing shard prefix.
