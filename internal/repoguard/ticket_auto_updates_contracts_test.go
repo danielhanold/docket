@@ -190,9 +190,11 @@ var autoTicketContracts = []autoTicketContract{
 	{file: "docs/install/models-and-effort.md",
 		present: []string{
 			"nor `docket-update-ticket`, which runs in whichever session or workflow agent invokes it and posts with that agent's tools",
+			"`docket-update-ticket` runs inline in whichever session or workflow agent invokes it, and posts with that agent's tools.",
 		},
 		absent: []string{
 			"which posts through it too",
+			"`docket-update-ticket` runs inline as well, for the same reason",
 		}},
 	{file: "docs/reference/skills-and-agents.md",
 		present: []string{
@@ -244,7 +246,7 @@ func TestAutoTicketUpdateContracts(t *testing.T) {
 		}
 	})
 
-	const floor = 115
+	const floor = 117
 	checks := 0
 	for _, c := range autoTicketContracts {
 		body := readRepoFile(t, c.file)

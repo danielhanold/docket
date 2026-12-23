@@ -23,7 +23,8 @@ your strongest model at higher effort.
 
 `docket-export` also runs inline at your session's model and effort; it runs one export and needs
 no particular model. `docket-link-ticket` runs inline too, because it works with you and posts
-through your session's connector. `docket-update-ticket` runs inline as well, for the same reason.
+through your session's connector. `docket-update-ticket` runs inline in whichever session or workflow
+agent invokes it, and posts with that agent's tools.
 
 To change the model or effort an autonomous skill runs at:
 
