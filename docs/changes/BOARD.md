@@ -1,13 +1,12 @@
 # Backlog
 
-**600 changes** — 🔵 2 built · 🟡 4 proposed · ⚪ 15 deferred · ✅ 434 done · 🗑️ 145 killed
+**600 changes** — 🔵 1 built · 🟡 4 proposed · ⚪ 15 deferred · ✅ 435 done · 🗑️ 145 killed
 
-## 🔵 Built (2)
+## 🔵 Built (1)
 
 | # | Title | Priority | Type | PR | State |
 |---|-------|----------|------|----|-------|
 | [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [#465](https://github.com/danielhanold/docket/pull/465) | awaiting merge |
-| [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | [#463](https://github.com/danielhanold/docket/pull/463) | awaiting merge |
 
 ## 🟡 Proposed (4)
 
@@ -58,7 +57,6 @@ graph TD
   0572
   0576
   0590
-  0593
   0599
   0600
   0192:::done
@@ -66,11 +64,12 @@ graph TD
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (579)</summary>
+<details><summary>✅🗑️ Archive — done + killed (580)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
 | [0598](archive/2026-12-23-0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | 2026-12-23 |
+| [0593](archive/2026-12-23-0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | 2026-12-23 |
 | [0597](archive/2026-12-17-0597-docket-memory-cheap-reader-and-writer-agents-wired-into-fina.md) | Docket memory: cheap reader and writer agents, wired into finalize, kills, implement-next, and grooming | 2026-12-17 |
 | [0596](archive/2026-12-16-0596-docket-memory-rebuild-the-index-on-every-write-mark-candidat.md) | Docket memory: rebuild the index on every write, mark candidates, and show pending promotions | 2026-12-16 |
 | [0595](archive/2026-12-16-0595-rename-the-learnings-ledger-to-docket-memory.md) | Rename the learnings ledger to docket memory | 2026-12-16 |
@@ -84,7 +83,6 @@ graph TD
 | [0585](archive/2026-11-10-0585-post-a-ticket-update-on-request-shared-repositories.md) | Post a ticket update on request (shared repositories) | 2026-11-10 |
 | [0584](archive/2026-11-10-0584-create-a-ticket-from-a-change-or-a-change-from-a-ticket.md) | Create a ticket from a change, or a change from a ticket | 2026-11-10 |
 | [0583](archive/2026-11-10-0583-link-a-change-to-a-ticket.md) | Link a change to a ticket | 2026-11-10 |
-| [0582](archive/2026-11-09-0582-add-acceptance-criteria-to-changes-and-rename-export-s-issue.md) | Add acceptance criteria to changes and rename export's issue kind to ticket | 2026-11-09 |
 | [0273](archive/2026-11-08-0273-put-runtime-budgets-on-a-host-relative-basis-and-re-seed-the.md) | Put runtime budgets on a host-relative basis and re-seed the table | 2026-11-08 |
 | [0564](archive/2026-10-17-0564-check-groom-patch-overlap-on-records-without-updated-or-auto.md) | Check groom patch overlap on records without updated or auto_groomable | 2026-10-17 |
 | [0541](archive/2026-10-17-0541-the-implement-next-child-can-claim-without-run-context-so-a.md) | The implement-next child can claim without --run-context, so a tracked run loses attribution | 2026-10-17 |
@@ -235,7 +233,7 @@ graph TD
 
 | Month | Done |
 |-------|------|
-| [2026-11](archive/) | 2 done |
+| [2026-11](archive/) | 3 done |
 | [2026-10](archive/) | 89 done |
 | [2026-09](archive/) | 92 done |
 | [2026-08](archive/) | 118 done |

@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0593 — Fix two glossary entries for automatic ticket updates](../../changes/active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md)**
+> ↩ **[Change 0593 — Fix two glossary entries for automatic ticket updates](../../changes/archive/2026-12-23-0593-fix-two-glossary-entries-for-automatic-ticket-updates.md)**
 <!-- docket:backlink:end -->
 
 # Fix two glossary entries for automatic ticket updates — design

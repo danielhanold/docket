@@ -2,7 +2,7 @@
 id: 593
 slug: 'fix-two-glossary-entries-for-automatic-ticket-updates'
 title: 'Fix two glossary entries for automatic ticket updates'
-status: 'implemented'
+status: 'done'
 priority: 'low'
 type: 'docs'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md](../../superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md) |
+| Spec (merged) | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md) |
 | Plan | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates.md](../../superpowers/plans/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates.md) |
 | Results | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-results.md](../../results/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-results.md) |
 | ADRs | [ADR-0162](../../adrs/0162-ticket-work-is-two-inline-skills-split-by-attended-linking-v.md), [ADR-0163](../../adrs/0163-automatic-ticket-updates-are-per-event-switches-ticket-creat.md) |
