@@ -2,9 +2,9 @@
 slug: byte-pattern-guard-matches-a-spelling
 hook: "A grep-based ban or shape predicate matches a spelling, not the property — bound it on both sides, and where equivalent spellings survive, assert the limitation in the guard's header instead of writing it in a comment."
 topics: [guards, grep, testing]
-changes: [246, 276, 286]
+changes: [246, 276, 286, 598]
 created: 2026-08-08
-updated: 2026-08-10
+updated: '2026-12-23'
 promotion_state: candidate
 promoted_to:
 ---
@@ -41,6 +41,7 @@ Related: [[escape-ere-metacharacters-in-key]] (the pattern built *from* a key ne
 care), [[correspondence-guard-runs-one-way]].
 
 ## War story
+
 - 2026-08-08 (#246, PR #179) — Both directions, in one change, both found at review rather than by
   the suite. **Too narrow:** the new portability class banned the word-boundary escapes `\\b`,
   `\\<`, `\\>` in their double-quoted source spelling. The single-backslash spelling delivers the
@@ -69,3 +70,4 @@ care), [[correspondence-guard-runs-one-way]].
   *discusses* the thing it guards, prose and invocation are byte-identical — the assert must strip
   comments and match only executable lines. The build filed it as an accepted residual; review
   disagreed and proved the repair by A/B against the mutated file (old expression green, new red).
+- 2026-12-23 — #598: Too wide, across a whole surface. The TestCapabilitySurface guard matched docket <family> <word> with no right boundary, so any lowercase word after a family name counted as a CLI call. Change #595 reworded 16 correct sentences such as 'the docket memory index' to get past it instead of narrowing the guard, and every other family (status, change) carried the same false positive. The fix bounds prose matches to a real subcommand or a flag read from the capability catalog, never hand-listed; code spans and fences keep the old any-word rule; the four gaps the rule cannot see are named in the guard's header, which review then found missing the double-backtick and tilde-fence forms. The cost: the 16 phrases stayed reworded, and the repair took a further change.
