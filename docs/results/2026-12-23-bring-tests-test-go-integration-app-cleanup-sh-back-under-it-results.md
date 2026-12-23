@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0599 — Bring tests/test_go_integration_app_cleanup.sh back under its time budget](../changes/active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md)**
+> ↩ **[Change 0599 — Bring tests/test_go_integration_app_cleanup.sh back under its time budget](../changes/archive/2026-12-23-0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md)**
 <!-- docket:backlink:end -->
 
 # Results: Bring tests/test_go_integration_app_cleanup.sh back under its time budget

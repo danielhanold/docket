@@ -2,7 +2,7 @@
 id: 599
 slug: 'bring-tests-test-go-integration-app-cleanup-sh-back-under-it'
 title: 'Bring tests/test_go_integration_app_cleanup.sh back under its time budget'
-status: 'implemented'
+status: 'done'
 priority: 'low'
 type: 'perf'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md](../../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) |
+| Spec (merged) | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) |
 | Plan | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md](../../superpowers/plans/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) |
 | Results | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-results.md](../../results/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-results.md) |
 <!-- docket:artifacts:end -->
