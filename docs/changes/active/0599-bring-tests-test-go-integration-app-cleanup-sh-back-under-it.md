@@ -15,7 +15,7 @@ discovered_from: [595]
 adrs: []
 spec: 'docs/superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md'
 plan: 'docs/superpowers/plans/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md'
-results:
+results: 'docs/results/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-results.md'
 auto_groomable:
 hold:
 branch_prefix:
@@ -35,6 +35,7 @@ reconciled: true
 |---|---|
 | Spec | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md](../../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) |
 | Plan | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md](../../superpowers/plans/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) |
+| Results | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-results.md](../../results/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-results.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
