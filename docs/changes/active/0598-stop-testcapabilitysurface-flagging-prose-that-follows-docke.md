@@ -7,13 +7,13 @@ priority: 'low'
 type: 'fix'
 deliverable: 'pr'
 created: '2026-12-16'
-updated: '2026-12-16'
+updated: '2026-12-23'
 depends_on: []
 stacked_on:
-related: []
+related: [394, 395]
 discovered_from: [595]
-adrs: []
-spec:
+adrs: [104]
+spec: 'docs/superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md'
 plan:
 results:
 auto_groomable:
@@ -31,6 +31,10 @@ reconciled: false
 ## Artifacts
 
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
+| Artifact | Link |
+|---|---|
+| Spec | [2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md](../../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) |
+| ADRs | [ADR-0104](../../adrs/0104-the-capability-catalog-is-the-authoritative-executable-cli-s.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
@@ -39,11 +43,19 @@ Change 595 made `memory` a real docket command family. The TestCapabilitySurface
 
 ## What changes
 
-Narrow the guard so it flags "docket memory <word>" only when the word is one of the family's real subcommands (record, update), or otherwise tell a command invocation from prose. Check whether the other command families (for example `docket change`, `docket adr`) share the same weakness and fix them the same way. Keep the guard's ability to catch a real hard-coded call, and prove it with a mutation test.
+Narrow the guard for every docket command family, not only `memory`:
+
+- In code (backticks or a fenced block), nothing changes: any word after `docket <family>` is flagged.
+- In prose, the next word is flagged only when it is a flag or a real subcommand of that family, read from the capability catalog.
+
+The guard's header comment names the gaps this leaves, and mutation tests prove each half of the rule.
 
 ## Acceptance criteria
 
-Prose like "docket memory index" passes the guard. A hard-coded `docket memory record` in a skill still fails it.
+- Prose like "docket memory index", "a docket change record", or "docket status report" passes the guard.
+- A hard-coded `docket memory record` in a skill still fails it, in backticks or in prose.
+- A nonexistent subcommand in backticks or a fenced block still fails it.
+- The exemption counts are unchanged.
 
 ## Out of scope
 

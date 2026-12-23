@@ -1,6 +1,6 @@
 # Backlog
 
-**599 changes** — 🟢 1 in progress · 🟡 5 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
+**599 changes** — 🟢 1 in progress · 🟣 1 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
 
 ## 🟢 In progress (1)
 
@@ -8,11 +8,16 @@
 |---|-------|----------|------|------|--------|-------|
 | [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [spec](../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) | `perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it` | building |
 
-## 🟡 Proposed (5)
+## 🟣 Groomed (1)
+
+| # | Title | Priority | Type | Spec | Readiness |
+|---|-------|----------|------|------|-----------|
+| [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | [spec](../superpowers/specs/2026-12-23-stop-testcapabilitysurface-flagging-prose-that-follows-docke-design.md) | build-ready |
+
+## 🟡 Proposed (4)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | needs-grooming |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
