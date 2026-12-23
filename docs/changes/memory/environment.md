@@ -2,9 +2,9 @@
 slug: environment
 hook: "A RED suite in a build sandbox or an installed dev shell is a hypothesis, not a verdict — re-run it on the unmodified base."
 topics: [testing, environment, ci]
-changes: [34, 66, 311, 312, 314]
+changes: [34, 66, 311, 312, 314, 598]
 created: 2026-06-21
-updated: 2026-08-17
+updated: '2026-12-23'
 promotion_state: retained
 promoted_to:
 ---
@@ -17,6 +17,7 @@ results file, and let the merge gate's clean-env run confirm. Author fail-loud t
 their own sub-shells so an installed shell can't false-RED them.
 
 ## War story
+
 - 2026-06-21 / 2026-07-13 (#34 PR #45; #66 PR #73 — merged, one environment family) — Twice a suite
   ran RED where the failure was NOT a regression: (a) an ambient `DOCKET_SCRIPTS_DIR` export in the
   dev shell (written there by that very change's `install.sh`) was inherited by the test's sub-shells
@@ -50,3 +51,4 @@ their own sub-shells so an installed shell can't false-RED them.
   you *whose* finding it is: rows concentrated on the files the change touched are yours; a broad
   unrelated spread is the host's, and the remedy is a re-run on an unloaded machine, never a budget
   bump.
+- 2026-12-23 — #598: The GitHub mirror of the sandbox case. The merge's summary check went red only because the macos-15 arm64 smoke job was never picked up by a hosted runner and ran zero steps, while every job that did run, including the full suite, passed. A zero-step job reports a runner-assignment fact, not a test verdict, so read each job's step list before classifying a red summary. The cost: the Apple Silicon smoke surface went unexercised on this merge, which the human authorized knowing it.
