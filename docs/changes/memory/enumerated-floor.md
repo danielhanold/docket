@@ -2,9 +2,9 @@
 slug: enumerated-floor
 hook: "Every hand-written enumeration is a floor, not the set — derive the sites from a whole-repo grep, then treat that grep as a floor too."
 topics: [process, inventory, review]
-changes: [14, 32, 42, 52, 54, 56, 64, 67, 71, 74, 78, 84, 96, 98, 99, 167, 184, 255, 244, 208, 324]
+changes: [14, 32, 42, 52, 54, 56, 64, 67, 71, 74, 78, 84, 96, 98, 99, 167, 184, 255, 244, 208, 324, 593]
 created: 2026-06-12
-updated: 2026-08-15
+updated: '2026-12-23'
 promotion_state: promoted
 promoted_to: AGENTS.md
 ---
@@ -23,6 +23,7 @@ an explicit goal. And run the WHOLE suite at the merge/build gate, never only th
 enumerated.
 
 ## War story
+
 - 2026-08-05 (#78, PR #89 — merged) — **A prose warning about staleness is not a guard; the
   glob-derived assertion is.** The codex validation runbook hand-listed docket's "nine agents" in
   two places — a `.docket.local.yml` pin block and an enumerated built-in set. Sitting unmerged for
@@ -179,3 +180,4 @@ enumerated.
   scope-narrowing sentence in a spec as an enumeration awaiting its grep, and note that the shape is
   most dangerous where a repo spans languages: a roster expressed in YAML in one tree and compiled
   into a registry in another has no textual overlap for a same-language search to find.
+- 2026-12-23 — #593: The spec hand-listed the install-page sites for a wording change and named only the fork-frontmatter sentence in docs/install/models-and-effort.md, missing the same skill's sentence in that page's opening paragraph. The builder's own search of pages naming docket-update-ticket also reported nothing else, so the miss got through the build; the human caught it after the build and asked for a follow-up commit on PR #463, which the lean review never read.
