@@ -32,17 +32,24 @@ import (
 // NOT be allowed to absorb those — that is exemption laundering. So the shape is
 // narrowed to executable position:
 //
-//	docket <FAMILY> <flag-or-subcommand-token>
+//	docket <FAMILY> <token>
 //
 // i.e. `docket`, then a real catalog command FAMILY, then a THIRD token that is a
-// flag (`--x`) or a subcommand/verb word (`[a-z][a-z-]*`). This is what makes it
-// an invocation rather than a noun phrase:
+// flag (`--x`) or a word (`[a-z][a-z-]*`). Whether a match COUNTS then depends on
+// where it sits (capabilityMatchCounts):
+//   - IN CODE — a fenced block or an inline backtick span — every
+//     `docket <FAMILY> <token>` counts.
+//   - IN PROSE, it counts only when the third token is a flag or a real catalog
+//     subcommand of that family; both families and subcommands come from
+//     catalogVocabulary. So "the docket memory index" or "the docket status
+//     report" is English, while "run docket memory record" is an invocation.
+// Consequences of the shape:
 //   - "docket metadata" / "docket backlog" never match — the second word is not a
 //     catalog family.
 //   - A bare `docket gate` used as an English noun never matches — a GROUP family
-//     with no following subcommand/flag token is not a command.
-//   - `docket change create ...`, `docket repository migrate` DO match — a GROUP
-//     family followed by its verb is an invocation.
+//     with no following token is not a command.
+//   - `docket change create ...`, `docket repository migrate` DO count — a GROUP
+//     family followed by its real verb is an invocation in prose or code.
 //
 // THE VOCABULARY IS DERIVED, NEVER HAND-LISTED (enumerated-floor): both the
 // family set and each family's subcommand set come from one run of the binary's
@@ -51,12 +58,20 @@ import (
 // this file failed to anticipate can slip through as its own house idiom.
 //
 // RESIDUE this line-based shape deliberately does not see (byte-pattern-guard-
-// matches-a-spelling): a bare, COMPLETE leaf command sitting inside a pure inline-
-// code span with NO flag and NO subcommand token (e.g. a lone `` `docket status` ``)
-// is below the shape — telling it apart from prose would require a markdown parser,
-// and the migration removed every such executable spelling; a re-introduced
-// invocation on these surfaces essentially always carries a flag or subcommand and
-// is caught. Prose that merely NAMES a command in backticks is byte-identical to an
+// matches-a-spelling):
+//   - In prose, a nonexistent subcommand ("run docket change frob") is not
+//     caught — only a real catalog subcommand or a flag counts there.
+//   - In prose, a leaf command with a plain argument ("run docket export spec
+//     12") is not caught — the argument is not a subcommand of the leaf.
+//   - A noun phrase whose last word is a real subcommand ("a docket memory
+//     record") is still flagged; reword it rather than exempting it.
+//   - The scan reads one line at a time, so an inline code span that wraps across
+//     lines can be misjudged as prose or code.
+//   - A bare, COMPLETE leaf command inside an inline-code span with NO third token
+//     (e.g. a lone `` `docket status` ``) is below the shape — the migration
+//     removed every such executable spelling, and a re-introduced invocation on
+//     these surfaces essentially always carries a flag or subcommand and is caught.
+// Prose that merely NAMES a command in backticks is byte-identical to an
 // instruction to run it; this guard bans the executable SPELLING, not the intent,
 // and the asserted human-remedy exemption set is the sanctioned residue.
 //
@@ -182,15 +197,38 @@ func buildCapabilitySurfaceRe(families []string) *regexp.Regexp {
 	return regexp.MustCompile(`(^|[^[:alnum:]_./-])docket[[:space:]]+(` + alt + `)[[:space:]]+(--[a-z][a-z-]*|[a-z][a-z-]*)`)
 }
 
+// capabilityMatchCounts reports whether a `docket <fam> <third>` match counts:
+// always in code (a fenced block or an inline backtick span); in prose only when
+// third is a flag or a real catalog subcommand of fam. A leaf family has no
+// subcommand entry, and indexing its nil inner map is a safe false.
+func capabilityMatchCounts(inCode bool, subcommands map[string]map[string]bool, fam, third string) bool {
+	return inCode || strings.HasPrefix(third, "--") || subcommands[fam][third]
+}
+
 // scanCapabilitySurface returns the non-exempt violations on one file and the
-// per-spelling exemption hits it contributed. `docket capabilities ...` is the
-// permitted bootstrap and is neither a violation nor an exemption; a spelling in
-// capabilityExemptions is counted, not flagged; everything else is a violation.
-func scanCapabilitySurface(re *regexp.Regexp, rel, content string) (violations []string, exemptHits map[string]int) {
+// per-spelling exemption hits it contributed. A match counts per
+// capabilityMatchCounts; fence state follows the scanRawFencedMD idiom (a line
+// whose trimmed text starts with three backticks toggles it and is not scanned),
+// and a match is inside an inline code span when an odd number of backticks
+// precede `docket` on its line. Of the counted matches, `docket capabilities ...`
+// is the permitted bootstrap and is neither a violation nor an exemption; a
+// spelling in capabilityExemptions is counted, not flagged; everything else is a
+// violation.
+func scanCapabilitySurface(re *regexp.Regexp, subcommands map[string]map[string]bool, rel, content string) (violations []string, exemptHits map[string]int) {
 	exemptHits = map[string]int{}
+	inFence := false
 	for i, line := range strings.Split(content, "\n") {
-		for _, m := range re.FindAllStringSubmatch(line, -1) {
-			fam, third := m[2], m[3]
+		if strings.HasPrefix(strings.TrimSpace(line), "```") {
+			inFence = !inFence
+			continue
+		}
+		for _, m := range re.FindAllStringSubmatchIndex(line, -1) {
+			// m[3] is the end of the left-boundary group, i.e. where `docket` starts.
+			inCode := inFence || strings.Count(line[:m[3]], "`")%2 == 1
+			fam, third := line[m[4]:m[5]], line[m[6]:m[7]]
+			if !capabilityMatchCounts(inCode, subcommands, fam, third) {
+				continue
+			}
 			if fam == "capabilities" {
 				continue // the one permitted hard-coded bootstrap
 			}
@@ -242,7 +280,7 @@ func TestCapabilitySurface(t *testing.T) {
 	var violations []string
 	exemptTotals := map[string]int{}
 	for _, rel := range corpus {
-		v, e := scanCapabilitySurface(re, rel, readMaintained(t, root, rel))
+		v, e := scanCapabilitySurface(re, vocab.subcommands, rel, readMaintained(t, root, rel))
 		violations = append(violations, v...)
 		for k, n := range e {
 			exemptTotals[k] += n
@@ -280,16 +318,31 @@ func TestCapabilitySurface(t *testing.T) {
 	t.Run("non_vacuity", func(t *testing.T) {
 		// The scanner fires on an executable invocation and stays silent on the
 		// noun/prose forms the KNOWN IMPRECISION header carves out. Uses a synthetic
-		// family set so the shape, not the live vocabulary, is under test.
-		synth := buildCapabilitySurfaceRe([]string{"capabilities", "change", "gate", "repository", "status"})
+		// vocabulary so the shape and the counting rule, not the live catalog, are
+		// under test. "status" and "export" deliberately have no subcommand entry:
+		// they are leaf families, and a nil inner map must not panic.
+		synth := buildCapabilitySurfaceRe([]string{"capabilities", "change", "gate", "memory", "repository", "status", "export"})
+		synthSubs := map[string]map[string]bool{
+			"change":     {"reconcile": true, "resume-halted": true, "create": true},
+			"gate":       {"drive": true},
+			"memory":     {"record": true, "update": true},
+			"repository": {"migrate": true},
+		}
 
 		flags := []string{
 			"run `docket status --json` before proceeding",  // leaf + flag
 			"then `docket gate drive advance --run-dir $d`", // group + subcommand
 			"execute docket change reconcile --repo-dir .",  // unfenced invocation
+			"run docket memory record now",                  // prose, real subcommand
+			"run docket status --json",                      // prose, flag
+			"run docket change resume-halted --id 3",        // prose, hyphenated subcommand
+			"use `docket memory record` here",               // inline code, real subcommand
+			"use `docket change frob` here",                 // inline code, nonexistent subcommand
+			"```bash\ndocket export spec 12\n```",           // fenced, leaf + plain argument
+			"```\ndocket change frob\n```",                  // fenced, nonexistent subcommand
 		}
 		for _, s := range flags {
-			if v, _ := scanCapabilitySurface(synth, "x.md", s); len(v) == 0 {
+			if v, _ := scanCapabilitySurface(synth, synthSubs, "x.md", s); len(v) == 0 {
 				t.Errorf("scanner missed an executable invocation: %q", s)
 			}
 		}
@@ -300,18 +353,35 @@ func TestCapabilitySurface(t *testing.T) {
 			"drains the docket backlog into build-ready",    // product-name English
 			"how docket tracks a change through its states", // product-name English
 			"see dev/docket and the docket-status wrapper",  // boundary: path + hyphenated name
+			"the docket memory index is rebuilt",            // prose, not a subcommand
+			"a docket change record is written",             // prose, not a subcommand of change
+			"see the docket status report",                  // prose, leaf family with no subcommands
+			"the docket change records list",                // prose, near-miss of no real subcommand
+			"run docket change frob",                        // prose, nonexistent subcommand (documented gap)
+			"run docket export spec 12",                     // prose, leaf + plain argument (documented gap)
+			"`x` then docket status report",                 // prose after a closed inline span
+			"```\nls\n```\nthe docket memory index",         // prose after a closed fence
 		}
 		for _, s := range quiet {
-			if v, _ := scanCapabilitySurface(synth, "x.md", s); len(v) != 0 {
+			if v, _ := scanCapabilitySurface(synth, synthSubs, "x.md", s); len(v) != 0 {
 				t.Errorf("scanner wrongly flagged a non-invocation %q: %v", s, v)
 			}
 		}
 
+		// Mechanism pin (assert-pins-outcome-not-mechanism): the same words differ
+		// only in code-vs-prose position, so the in-code arm alone decides.
+		if v, _ := scanCapabilitySurface(synth, synthSubs, "x.md", "use `docket change frob` here"); len(v) != 1 || v[0] != "x.md:1: docket change frob" {
+			t.Errorf("in-code nonexistent subcommand: want exactly [x.md:1: docket change frob], got %v", v)
+		}
+		if v, _ := scanCapabilitySurface(synth, synthSubs, "x.md", "use docket change frob here"); len(v) != 0 {
+			t.Errorf("prose nonexistent subcommand: want no violation, got %v", v)
+		}
+
 		// The bootstrap is allowed; the human remedies are counted, not flagged.
-		if v, _ := scanCapabilitySurface(synth, "x.md", "run `docket capabilities --json`"); len(v) != 0 {
+		if v, _ := scanCapabilitySurface(synth, synthSubs, "x.md", "run `docket capabilities --json`"); len(v) != 0 {
 			t.Errorf("scanner wrongly flagged the permitted bootstrap: %v", v)
 		}
-		if v, e := scanCapabilitySurface(synth, "x.md", "the human runs `docket repository migrate`"); len(v) != 0 || e["docket repository migrate"] != 1 {
+		if v, e := scanCapabilitySurface(synth, synthSubs, "x.md", "the human runs `docket repository migrate`"); len(v) != 0 || e["docket repository migrate"] != 1 {
 			t.Errorf("exemption not counted as exempt: viol=%v hits=%v", v, e)
 		}
 	})
