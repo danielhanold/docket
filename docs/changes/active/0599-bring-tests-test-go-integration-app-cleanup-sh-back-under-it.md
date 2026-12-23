@@ -7,13 +7,13 @@ priority: 'low'
 type: 'perf'
 deliverable: 'pr'
 created: '2026-12-16'
-updated: '2026-12-16'
+updated: '2026-12-23'
 depends_on: []
 stacked_on:
-related: []
+related: [487]
 discovered_from: [595]
 adrs: []
-spec:
+spec: 'docs/superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md'
 plan:
 results:
 auto_groomable:
@@ -31,6 +31,9 @@ reconciled: false
 ## Artifacts
 
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
+| Artifact | Link |
+|---|---|
+| Spec | [2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md](../../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
@@ -39,8 +42,14 @@ The suite's budget report prints "SERIAL CONFIRMED OVER BUDGET" for tests/test_g
 
 ## What changes
 
-Find where the test spends its time and cut it under the threshold, for example by trimming redundant setup or splitting the test. If the test genuinely needs the time, raise its budget with a recorded reason. Re-run the budget report to confirm the line is gone.
+Split the cleanup integration tests into three files by topic: ordinary cleanup, stacked-change cleanup, and leftover-branch and results-artifact cleanup. Only test names, wrapper files and budget rows change; the tests themselves stay the same.
+
+The file has no single slow test. It holds 22 tests that mostly build their own real git repository, about 81s in total. Split three ways, each file takes 23–29s and gets a budget of 30–35s, below the current 40s.
+
+The budget report should then show no confirmed breach for any of the three files.
 
 ## Out of scope
 
-Changing the suite runner's budget policy for other tests.
+- Speeding up the tests or sharing setup between them.
+- Raising the budget instead of splitting.
+- Changing the suite runner's budget policy, or other tests' budgets.

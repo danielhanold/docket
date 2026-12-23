@@ -1,12 +1,17 @@
 # Backlog
 
-**599 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
+**599 changes** — 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 433 done · 🗑️ 145 killed
 
-## 🟡 Proposed (6)
+## 🟣 Groomed (1)
+
+| # | Title | Priority | Type | Spec | Readiness |
+|---|-------|----------|------|------|-----------|
+| [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | [spec](../superpowers/specs/2026-12-23-bring-tests-test-go-integration-app-cleanup-sh-back-under-it-design.md) | build-ready |
+
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0599](active/0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | `low` | `perf` | needs-grooming |
 | [0598](active/0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | `low` | `fix` | needs-grooming |
 | [0593](active/0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | `low` | `docs` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
