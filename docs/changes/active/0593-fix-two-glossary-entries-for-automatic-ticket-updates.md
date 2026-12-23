@@ -7,13 +7,13 @@ priority: 'low'
 type: 'docs'
 deliverable: 'pr'
 created: '2026-11-11'
-updated: '2026-11-11'
+updated: '2026-12-23'
 depends_on: []
 stacked_on:
 related: [588]
 discovered_from: [587]
-adrs: []
-spec:
+adrs: [162, 163]
+spec: 'docs/superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md'
 plan:
 results:
 auto_groomable: false
@@ -31,6 +31,10 @@ reconciled: false
 ## Artifacts
 
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
+| Artifact | Link |
+|---|---|
+| Spec | [2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md](../../superpowers/specs/2026-12-23-fix-two-glossary-entries-for-automatic-ticket-updates-design.md) |
+| ADRs | [ADR-0162](../../adrs/0162-ticket-work-is-two-inline-skills-split-by-attended-linking-v.md), [ADR-0163](../../adrs/0163-automatic-ticket-updates-are-per-event-switches-ticket-creat.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
@@ -39,8 +43,10 @@ Change 587 (PR #457) added an automatic ticket-update path: the groom-next, auto
 
 ## What changes
 
-Reword the "Ticket context" glossary entry so it names the five workflow sites as readers alongside docket-update-ticket. Reword the "Interactive vs autonomous skills" entry so it is accurate for the automatic path, and update the prose-contract test that pins the old sentence in the same commit. Do this only after the live ticket-integration check listed in change 587's results file (run from a shared scratch repository against a sandbox ticket project) has settled whether dispatched agents can reach the ticket connector, because the wording of the second entry depends on that answer.
+Reword the "Ticket context" glossary entry to name the four workflows that read the bundle (groom-next, auto-groom, implement-next, finalize-change) alongside docket-update-ticket. Reword the "Interactive vs autonomous skills" entry, and the matching clause in docs/install/models-and-effort.md, to say that docket-update-ticket posts with the tools of whichever session or workflow agent invokes it. Update the contract tests in the same commit: drop the pin on the old sentence, pin the new wording, and forbid the old.
+
+The wording says whose tools are used, not whether they include a ticket connector, so this does not wait for the live ticket-integration check in change 587's results file.
 
 ## Out of scope
 
-Any change to the automatic ticket-update behavior itself, to the tickets.auto.* switches, or to the live check. Glossary entries unrelated to ticket updates.
+Any change to the automatic ticket-update behavior itself or to the tickets.auto.* switches. Running the live check, or documenting whether dispatched agents can reach a ticket connector. Glossary entries unrelated to ticket updates.
