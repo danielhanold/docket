@@ -962,11 +962,11 @@ func assertResultsArtifactCleaned(t *testing.T, lw *leakWorkspace, deps Finalize
 	}
 }
 
-// TestIntegrationFinalizeCleanupResultsArtifactRealGit: a claimed results-artifact
+// TestIntegrationFinalizeLeftoverCleanupResultsArtifactRealGit: a claimed results-artifact
 // change with a prepared worktree and final results completes, then cleanup
 // removes the worktree and the local branch with no PR — and leaves a same-named
 // branch on origin alone.
-func TestIntegrationFinalizeCleanupResultsArtifactRealGit(t *testing.T) {
+func TestIntegrationFinalizeLeftoverCleanupResultsArtifactRealGit(t *testing.T) {
 	requireRealGit(t)
 	const (
 		id   = 3
@@ -987,11 +987,11 @@ func TestIntegrationFinalizeCleanupResultsArtifactRealGit(t *testing.T) {
 	}
 }
 
-// TestIntegrationFinalizeCleanupResultsArtifactPrivate: in a private repository a
+// TestIntegrationFinalizeLeftoverCleanupResultsArtifactPrivate: in a private repository a
 // results-artifact change completes with its metadata commit on the private
 // store, and cleanup removes the worktree and local branch while the shared
 // remote gains no branch or ref.
-func TestIntegrationFinalizeCleanupResultsArtifactPrivate(t *testing.T) {
+func TestIntegrationFinalizeLeftoverCleanupResultsArtifactPrivate(t *testing.T) {
 	requireRealGit(t)
 	create := validChangeCreateRequest()
 	create.Deliverable = string(domain.DeliverableResultsArtifact)
@@ -1072,12 +1072,12 @@ func sweepAssessOne(t *testing.T, node realNode, deps FinalizeDeps, svc *workspa
 	return nil, len(actionable) != 0
 }
 
-// TestIntegrationFinalizeCleanupResultsArtifactNeverPrepared: a results-artifact
+// TestIntegrationFinalizeLeftoverCleanupResultsArtifactNeverPrepared: a results-artifact
 // change claimed (its branch minted) but halted before workspace prepare, then
 // completed by a person, has no workspace manifest, worktree, or local branch on
 // this machine. Cleanup reads that as already-clean and the sweep as no work; a
 // leftover local branch with no manifest stays blocked in both.
-func TestIntegrationFinalizeCleanupResultsArtifactNeverPrepared(t *testing.T) {
+func TestIntegrationFinalizeLeftoverCleanupResultsArtifactNeverPrepared(t *testing.T) {
 	requireRealGit(t)
 	const (
 		id   = 3
@@ -1135,12 +1135,12 @@ func moveBranchPastMerge(t *testing.T, dir, branch string) {
 	runGit(t, dir, "branch", "-f", branch, c)
 }
 
-// TestIntegrationFinalizeCleanupLeftoverLocalBranchSweepRetry: a done change
+// TestIntegrationFinalizeLeftoverCleanupLocalBranchSweepRetry: a done change
 // whose first cleanup could not delete its local branch keeps that branch
 // behind a clean workspace and an absent remote. The sweep assessment reads the
 // branch from the shared local-branch inventory and dispatches a fresh cleanup,
 // which deletes it; a branch moved past the merge is kept and named instead.
-func TestIntegrationFinalizeCleanupLeftoverLocalBranchSweepRetry(t *testing.T) {
+func TestIntegrationFinalizeLeftoverCleanupLocalBranchSweepRetry(t *testing.T) {
 	requireRealGit(t)
 	firstRunKeepsBranch := func(t *testing.T) (*closeoutFixture, *fakeCleanupGitHub) {
 		t.Helper()
@@ -1205,12 +1205,12 @@ func TestIntegrationFinalizeCleanupLeftoverLocalBranchSweepRetry(t *testing.T) {
 	})
 }
 
-// TestIntegrationFinalizeCleanupLeftoverBranchFullSweep drives the production
+// TestIntegrationFinalizeLeftoverCleanupBranchFullSweep drives the production
 // MaintenanceSweep over a completed results-artifact change whose first cleanup
 // removed the worktree but could not delete the local branch: the full sweep
 // retries and deletes it, or, for a branch moved past the completion, keeps it
 // and names it with its delete command in the human summary.
-func TestIntegrationFinalizeCleanupLeftoverBranchFullSweep(t *testing.T) {
+func TestIntegrationFinalizeLeftoverCleanupBranchFullSweep(t *testing.T) {
 	requireRealGit(t)
 	const (
 		id   = 3
