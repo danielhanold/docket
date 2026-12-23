@@ -2,7 +2,7 @@
 id: 599
 slug: 'bring-tests-test-go-integration-app-cleanup-sh-back-under-it'
 title: 'Bring tests/test_go_integration_app_cleanup.sh back under its time budget'
-status: 'proposed'
+status: 'in-progress'
 priority: 'low'
 type: 'perf'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'perf/bring-tests-test-go-integration-app-cleanup-sh-back-under-it'
 pr:
 ticket_provider:
 ticket_id:
