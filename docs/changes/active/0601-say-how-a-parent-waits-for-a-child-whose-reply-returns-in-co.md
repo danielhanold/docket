@@ -1,16 +1,16 @@
 ---
 id: 601
 slug: 'say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co'
-title: 'Say how a parent waits for a child whose reply returns in-context when the harness dispatches it asynchronously'
+title: 'Stop finalize from sleeping and polling while the memory agent runs'
 status: 'proposed'
-priority: 'low'
+priority: 'high'
 type: 'fix'
 deliverable: 'pr'
 created: '2026-12-25'
-updated: '2026-12-25'
+updated: '2026-12-26'
 depends_on: []
 stacked_on:
-related: [412, 281]
+related: [412, 281, 597]
 discovered_from: []
 adrs: [24, 85]
 spec:
@@ -38,30 +38,58 @@ reconciled: false
 
 ## Why
 
-The convention says an in-context dispatch is foreground: the parent actively blocks on the child's return and never yields to wait for a notification. It does not say how to do that when the harness has no blocking dispatch and returns at once with a background child.
+After a merge, `docket-finalize-change` dispatches `docket-memory-writer` and needs its reply to save the memories. The convention tells the parent to block on the child and never yield. Claude Code has no blocking dispatch here: it starts the writer in the background, returns at once, and says the parent will be notified. Nothing in the skill says what to do then, so each finalize agent makes up its own wait, usually `sleep` or a loop over the writer's transcript, which the harness says not to read.
 
-Seen once, on 2026-12-25, in a finalize run in another repository (Claude Code reported version at capture: 2.1.358 (Claude Code)). `docket-finalize-change` dispatched `docket-memory-writer` as the skill requires. The harness launched it asynchronously, said the parent would be notified, and said not to read or tail the child's log. The parent polled the log anyway, with shell loops:
+All six finalize runs that dispatched the writer, found by searching the local transcripts on 2026-12-26 (Claude Code 2.1.355 and 2.1.358). Times are seconds after the writer was dispatched. "Other" is a second repository.
 
-- The last loop looked for `"stop_reason":"end_turn"`, up to 40 times, 10 seconds apart. The child had ended by calling its hand-back tool, so the marker probably never appeared (inferred, not checked in the child's raw log).
-- The child's reply arrived as a message about 48 seconds into that loop. The harness moved the loop to the background to deliver it.
-- The parent submitted both memories and sent its final report, but never stopped the loop. It ran to its limit and kept the parent showing as "waiting on its own background work" for about five minutes after the report.
+| Run | How the parent waited | Writer done | Reply reached parent | Report sent | Leftover wait ended |
+|---|---|---|---|---|---|
+| #598 | Three transcript polls; the last one worked | 100 | 100 | 133 | none |
+| #593 | `sleep 100` | 56 | 88 | 114 | 124 |
+| #599 | `sleep 5`, a message to the writer, `sleep 90` | 59 | 85 | 93 | 111 |
+| Other #16 | Two short checks, then a transcript loop of up to 400 s | 81 | 98 | 124 | 435 |
+| Other #18 | Did not wait; sent its report first | 41 | 41 | 10, follow-up at 57 | none |
+| Other #13 | A transcript loop, one check, then `sleep 240` | 93 | 101 | 142 | 277 |
 
-Nothing was lost: the merge, the archive and the memories were all correct. The cost was time and confusing status messages.
+What this shows:
 
-The "actively block" rule rests on the 2026-07-12 update to ADR-0024, that a dispatched agent has no channel to receive a notification. In this run the dispatched agent did receive its child's hand-back message mid-turn, and was later woken by its background loop's completion notice after it had already reported. So that premise may no longer hold for agent dispatch on Claude Code. The forked-skill path was not observed.
+- **Five of six runs polled or slept.** The one that did not finished fastest.
+- **Sleeping delays the reply.** In all four runs that were still sleeping or looping when the writer finished, the reply arrived 8 to 32 seconds late, each time about 64 seconds into the command. It looks as if the harness only interrupts a running command after about a minute (inferred from the timing).
+- **The wait outlives the work.** In those same four runs the parent never stopped its command. It kept the finished agent showing as "waiting on its own background work" for 10 to 311 seconds after the report, then woke the agent once more for nothing.
+- **Transcript polling gives false matches.** Two runs matched the `MEMORY_PROPOSALS` example in the writer's own instructions and took it for the reply.
+- **Not waiting works, with one flaw.** In the #18 run the parent ended its turn, was woken by the writer's reply, and saved the memory. But its report had already gone out saying there was no memory yet.
+
+No memory, merge or archive was lost in any run. The cost is time on every finalize, wasted turns, and a status that makes a finished run look unfinished. The writer itself needs 41 to 100 seconds, so a fixed sleep is always a guess.
+
+The never-yield rule rests on the 2026-07-12 update to ADR-0024: a dispatched agent has no channel to receive a notification. In all six runs the dispatched finalize agent did receive its child's reply, and in the #18 run it was woken by it after ending its turn. That premise no longer holds for agent dispatch on current Claude Code. Forked skills were not observed.
 
 ## What changes
 
-- Re-check on current Claude Code, for both agent dispatch and forked skills, whether a parent receives a child's hand-back, and whether yielding for it still makes the caller read a half-done run as `completed`.
-- State one way for a parent to wait for an in-context reply when dispatch is asynchronous. Likely shape: rely on the hand-back message, and never read or poll the child's log. Settle this against the never-yield rule instead of adding a line that contradicts it.
-- Require a parent to stop any background work it started and no longer needs before its final report.
-- Apply the rule to every in-context dispatch, not only the memory writer: the memory reader, the auto-groom critic, the rebase resolver and the integration repair agent.
-- If the ADR-0024 premise has changed, record that through the ADR workflow.
+- Tell `docket-finalize-change` exactly how to handle the memory writer when dispatch returns before the writer is done: take the reply from the message the harness delivers. Never `sleep`, never poll, never read the writer's transcript.
+- Do the remaining finalize work, such as cleanup and the integration sync, while the writer runs. #593 and #599 already did this on their own.
+- Settle what the parent does once only the writer is left, and how its caller learns about the memories (see Open questions).
+- Require the parent to stop any background command it started before it sends its final report.
+- Bring the convention's never-yield rule in line with this for the memory writer, and record the changed ADR-0024 premise through the ADR workflow.
+- Keep the step best-effort: a writer that never replies costs one report line and never holds up the closeout.
 
-Build trigger: wait for one more occurrence in any docket agent. If the next three to five runs that dispatch a child for an in-context reply are clean, consider killing this stub.
+## Acceptance criteria
+
+- A finalize run that dispatches the memory writer runs no `sleep`, no polling loop, and no read of the writer's transcript.
+- No background command from the memory step is still running when the final report is sent.
+- The writer's proposals are saved, and the caller is told which memories were recorded.
+- A writer that fails or never replies does not delay or change the outcome of the merge, archive or cleanup.
+- Checked on real finalize runs on current Claude Code, with the same timings recorded as in the table above.
 
 ## Out of scope
 
+- Other agents whose reply returns in-context: the memory reader, the auto-groom critic, the rebase resolver and the integration repair agent. They may have the same gap, and need their own change if it is seen there.
+- The memory writer after a kill, unless the finalize wording carries over unchanged.
 - The suite-gate wait and its supervisor, which #412 covers.
-- What the memory writer proposes, and how its proposals are submitted.
+- What the memory writer proposes, and its model.
 - Changes to the harness itself.
+
+## Open questions
+
+- When only the writer is left, should finalize end its turn and be woken by the reply, or send its report at once and follow up with the memories? Ending the turn worked in the #18 run, but the caller must not read the first stop as the end of the run.
+- Would it be simpler to take the writer out of finalize's path, for example by having the top-level session dispatch it after finalize reports, or by letting the writer save its own proposals? The second breaks today's rule that the writer performs no docket operations.
+- What do the other supported harnesses do: does dispatch block there, and does the same wording work?
