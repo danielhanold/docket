@@ -17,7 +17,7 @@ spec: 'docs/superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whos
 plan:
 results:
 auto_groomable:
-hold: true
+hold:
 branch_prefix:
 branch:
 pr:
@@ -56,7 +56,7 @@ The never-yield rule rests on ADR-0024's 2026-07-12 update: a dispatched agent h
 - One waiting rule in the convention, used by every dispatch: ask for a dispatch that blocks; otherwise end the turn without reporting, and let the child's report wake the parent.
 - Say what to do when something else wakes the parent: a paused child, a failed child, or a message from the person.
 - Tell callers not to check the run tracker until the run's final report has arrived.
-- In finalize, clean up while the memory writer runs, save the memories, then sync and rebuild once, and report once.
+- In finalize, move the memory step to the very end, after the merge, archive, cleanup, sync and rebuild, so the memory writer cannot block any of them.
 - Remove or limit the sentences in other skills that contradict the rule.
 - Record the decision in a new ADR and correct the docket memory that rests on the old premise.
 
@@ -66,7 +66,7 @@ The never-yield rule rests on ADR-0024's 2026-07-12 update: a dispatched agent h
 - A parent sends one final report, after its last child has reported. If the harness forces an earlier one, it says the child is still running.
 - A caller does not run `run.verdict` on a notice that the run has not reported yet.
 - A paused child finishes its whole task and is never replaced by a second agent.
-- In finalize, a memory writer that fails or never replies does not delay or change the merge, archive or cleanup, and the caller is told which memories were saved.
+- In finalize, a memory writer that is slow, fails or never replies does not delay or change the merge, archive, cleanup, integration sync or rebuild. The final report names which memories were saved.
 - Checked on real finalize, implement-next and auto-groom runs in a fresh terminal session.
 
 ## Out of scope
@@ -77,6 +77,3 @@ The never-yield rule rests on ADR-0024's 2026-07-12 update: a dispatched agent h
 - OpenCode's limit on nested agents, which #602 covers.
 - What the memory writer proposes, and its model.
 
-## Why on hold
-
-The finalize order must be tested before this change is built: a memory writer that is slow, fails or hangs must not block the merge, archive, cleanup, integration sync or rebuild.

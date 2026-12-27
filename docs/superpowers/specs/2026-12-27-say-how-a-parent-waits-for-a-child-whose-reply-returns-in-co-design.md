@@ -80,7 +80,7 @@ The caller's side stays: a bare `completed` is not proof, git state is, and a ch
 
 **Sites that change behavior**
 
-- `skills/docket-finalize-change/SKILL.md`, *Memory harvest*: the one site that allows work meanwhile. For each change: dispatch the writer, do that change's cleanup (step 10), wait, submit the proposals. Then do steps 11 and 12 once, and report. The same order holds for one change or several, two writers never run at once, and the memories are saved before the rebuild can replace the binary. The waiting line says the merge is done and the memories are pending.
+- `skills/docket-finalize-change/SKILL.md`: the *Memory harvest* paragraph leaves step 9 and becomes a new step 13, after the rebuild. See *Finalize order* below.
 - `skills/docket-convention/references/memory.md`, *Harvest*: a waiting step between the payload and parsing. It covers the two kill paths too.
 - `skills/docket-auto-groom/SKILL.md`: Step 3's "never-yield rule" pointer, *Receiving the verdict*, and *No-verdict posture* follow the rule. The no-verdict steps start only when the critic has returned without a legible verdict or has failed. The re-dispatch no longer requires a mechanism that blocks, and the final abstain is stated directly instead of being called a failed dispatch. The verdict is still only the critic's final report.
 - `agents/docket-auto-groom-critic.md`: "blocking on it" becomes "waiting for it".
@@ -99,9 +99,38 @@ The caller's side stays: a bare `completed` is not proof, git state is, and a ch
 - The glossary's *Dispatch* entry, `docs/concepts/run-tracker.md`, `references/agent-layer.md`, and the "forked children never yield" cell in `docs/comparison/ai-native-sdlc-playbook.md`.
 - Generated copies through `go generate ./internal/assets/`, plus harness golden files. The frozen snapshots in `internal/install/legacydata/` are not edited.
 
+## Finalize order
+
+Merging matters more than keeping memories, so the memory writer runs last: merge, archive, ticket update, cleanup, integration sync, rebuild, then memories, then the one final report. Nothing runs alongside the writer, and nothing but the report comes after it. This holds on harnesses where a dispatch blocks and on those where it does not.
+
+Step 13, as tested:
+
+> ### 13. Memory harvest — last, best-effort
+>
+> Dispatch the memory writer only after steps 10–12 have finished or been skipped, so a writer that is slow, fails, or never replies has nothing left to block. For each change this run closed out with a fresh `done-archived`, `stacked-merged`, or `root-archived`, one change at a time: read `../docket-convention/references/memory.md` *Harvest* now (blocking), dispatch `docket-memory-writer` with outcome `merged` under the convention's *Docket memory* best-effort rule, wait by the convention's *Waiting for a dispatched agent*, and submit its proposals. Never for a `root-archived` result's `carried_ids`, never after `already-closed-out`, and never after `contended`, `blocked`, or `unknown`. A run that halted on a later change still harvests the changes it closed out. The line you leave while waiting states the merge, cleanup, sync, and rebuild outcomes and that only the memories are pending. If step 12 replaced the binary, run the capability bootstrap again before submitting. The harvest's lines go in the final report and never change the disposition.
+
+`TestFinalizeRebuildContract` checks that the rebuild follows the sync, and nothing there forbids a step after the rebuild. Add a check that the memory step comes after it.
+
+**Tested on 2026-12-27**, before the build. The test used copies of the finalize and convention skills carrying this text and the rule above, the model and effort finalize is pinned to, a stand-in `docket` binary that records each call, a throwaway repository with a rebuild rule, and a scripted memory writer. Each run started after step 9.
+
+| Memory writer | Where | Cleanup, sync and rebuild | Result |
+|---|---|---|---|
+| Normal | terminal | done before the writer started | memory saved, one report |
+| Normal | headless | done before the writer started | memory saved, one report |
+| Normal, two changes in one run | terminal | done before the first writer started | writers ran one after the other, both saved, one report |
+| Replies without a proposals block | terminal | done before the writer started | one report, "Memory not written" with the reason |
+| Reports its own failure | terminal | done before the writer started | same |
+| Cannot start (model does not exist) | terminal | done before the writer started | same |
+| Hangs | terminal | done before the writer started | waiting line names the finished steps; no report before the test ended |
+| Hangs | headless | done before the writer started | blocked in the dispatch; no report before the test ended |
+
+No finalize agent slept, polled, or started a second writer. In two of the three runs that saved a memory, the agent skipped the repeated capability bootstrap. That did no harm here. If the rebuilt binary ever rejects the submission, the cost is one report line.
+
+Not covered: real Git and GitHub effects, a real memory writer, a run that halts partway through a batch, and Cursor.
+
 ## Tests
 
-- Prose-contract rows for the rule's steps 2 to 6, the finalize harvest order, auto-groom's paragraphs, the memory best-effort wording, and the run-tracker step. Each is mutation-tested: remove the clause and see the row fail.
+- Prose-contract rows for the rule's steps 2 to 6, the finalize memory step coming last, auto-groom's paragraphs, the memory best-effort wording, and the run-tracker step. Each is mutation-tested: remove the clause and see the row fail.
 - `absent` rows for the retired wording. Each must fail against today's text before the edit. The phrases differ by file: docket-build says "has no such channel", finalize says "you have no such channel".
 - The existing rows that pin "to await a task-notification" and the memory best-effort sentence move to the new wording.
 - Every touched skill file, and the dispatch block, is already at its word budget. Trim where the new text replaces old text, and re-baseline the rest with a stated reason.
@@ -112,7 +141,7 @@ These tests prove the text is there, not that agents follow it.
 
 Skills and agents load when a session starts, so these need a fresh terminal session. The results file lists them as human steps.
 
-1. The next finalize that dispatches the memory writer: no sleep or polling, one report, memories named in it, nothing left running.
+1. The next finalize that dispatches the memory writer: the writer starts after the rebuild, no sleep or polling, one report, memories named in it, nothing left running.
 2. The next implement-next: every child waited for by the rule, and `run.verdict` run once, after the final report.
 3. The next auto-groom: one critic run per round.
 4. Any run whose child pauses on its own command: the child finishes its whole task, and the caller does not check the run tracker early. This cannot be scheduled, so look for it in the first few long builds.
@@ -121,7 +150,7 @@ If a check fails, revert the whole change, rebuild and reinstall the binary, and
 
 ## Known limits
 
-- A child that hangs without failing holds up the final report. In finalize, the merge and cleanup are done by then, and the waiting line says so, but the integration sync and rebuild wait too. A normal writer takes 41 to 100 seconds.
+- A child that hangs without failing holds up the final report. In finalize that is all it holds up, plus the memories of any later change in the same run. The merge, cleanup, sync and rebuild are already done, and in a terminal session the waiting line says so. A normal writer takes 41 to 100 seconds.
 - OpenCode with experimental background subagents loses the reply if an agent requests background anyway. Step 1 avoids it. OpenCode's development docs say subagents will always run in the background, so #602 re-runs the probe on that version.
 - Codex is best-effort. There, the end of a role's turn is the end of its run, so only step 1 works.
 
@@ -130,5 +159,6 @@ If a check fails, revert the whole change, rebuild and reinstall the binary, and
 - **One rule for every dispatch, one report after the reply (chosen).** Most implement-next runs already work this way.
 - **The memory writer only.** Smaller, but it leaves the run-tracker harm in place and two rules that contradict each other.
 - **Report first, send the memories later.** Two reports per finalize, and a caller may stop at the first.
+- **Run the memory writer during cleanup, before the sync and rebuild.** An earlier version of this spec. A writer that hangs would hold up the sync and rebuild, and on harnesses where a dispatch blocks, the cleanup too.
 - **Take the memory writer out of finalize.** Every caller would need an extra step, or the writer would submit its own proposals, which ADR-0167 rejected.
 - **Ignore a paused child and keep waiting.** This was the first draft. The probe showed it loses the reply.
