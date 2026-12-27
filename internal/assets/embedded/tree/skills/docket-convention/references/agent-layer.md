@@ -105,7 +105,7 @@ Each harness gets its own wrapper shape:
 | claude | `.md` | `model:` | `effort:` | frontmatter list |
 | cursor | `.md` | `model: <id>[effort=<e>]` | *(inside the model value)* | body preamble |
 | codex | `.toml` | `model =` | `model_reasoning_effort =` | `developer_instructions` preamble |
-| opencode | `.md` | `model:` (`openrouter/<vendor>/<id>` passes through whole) | `reasoningEffort:` (a provider model option) | body preamble |
+| opencode | `.md` | `model: <id>#<e>` (existing `#` kept) | *(inside the model value)* | body preamble |
 
 Cursor's wrapper carries `name`, `description`, and `model`, leaving `readonly` and `is_background` at Cursor's
 defaults. On Cursor and opencode an effort with no resolved model has nowhere to attach and is dropped. Only the

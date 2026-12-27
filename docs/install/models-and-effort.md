@@ -70,7 +70,7 @@ it — so use exactly the IDs your harness reports:
 | Claude Code | `ant models list` |
 | Cursor | `cursor-agent models` |
 | Codex | `codex debug models \| jq -r '.models[] \| .slug'` |
-| opencode | `opencode models openrouter` |
+| opencode | `opencode models` |
 
 **2. Refresh the generated wrappers.** The resolved model and effort are baked into generated
 wrapper *copies* (not symlinks), so after editing your global config, regenerate them:
