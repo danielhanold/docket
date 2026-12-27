@@ -2,9 +2,9 @@
 slug: external-truth-needs-a-human-checkpoint
 hook: "When a value's truth lives outside the repo (a vendor model ID, an external API name), no in-repo test can be its oracle — route it to a named human verification item instead of writing an assert that can only ever pass."
 topics: [testing, verification, config]
-changes: [184, 192, 205, 304]
+changes: [184, 192, 205, 304, 604]
 created: 2026-08-01
-updated: 2026-08-13
+updated: '2026-12-27'
 promotion_state: candidate
 promoted_to:
 ---
@@ -51,6 +51,7 @@ for it to find something: a verify item that reddens has not gone wrong, it has 
 green suite could do.
 
 ## War story
+
 - 2026-08-01 (#184, PR #147) — The four-tier build-profile ladder introduced
   `cursor-grok-4.5-low`, the one shipped value in the change that was genuinely new: a
   boundary-anchored grep found no occurrence anywhere in the repo's history (the cursor family
@@ -104,3 +105,4 @@ green suite could do.
   from this state" rather than "confirm that X". The change's second item was the ordinary shape of
   this rule: ratifying that `docket help <unknown-topic>` exits 2 rather than Cobra's default
   exit 0, a behavioral choice the repo can assert but not *decide*.
+- 2026-12-27 — #604: The #192 entry above took `opencode debug agent`'s resolved config as confirming the `reasoningEffort:` spelling. That confirmed the spelling and nothing about the request: on OpenCode v2 the key was written into every agent file and never reached the model, and no error appeared. The renderer's golden files pinned that exact output, so no in-repo test could fail on it; only a probe plugin logging outgoing requests on 2.6.7 showed the effort missing. The same probes showed the silent failure runs both ways: a model value already carrying a `#effort` suffix plus a second one made OpenCode skip the whole agent file, leaving only a log warning. Cost: every OpenCode agent docket shipped ran without its configured effort on v2. For behavior that lives in the outside tool, the outgoing request is the oracle, not the resolved config.
