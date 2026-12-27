@@ -1,18 +1,18 @@
 # Backlog
 
-**603 changes** — 🟢 1 in progress · 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
+**603 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
 
-## 🟢 In progress (1)
+## 🔵 Built (1)
 
-| # | Title | Priority | Type | Spec | Branch | State |
-|---|-------|----------|------|------|--------|-------|
-| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | `high` | `fix` | [spec](../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) | `fix/say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co` | building |
+| # | Title | Priority | Type | PR | State |
+|---|-------|----------|------|----|-------|
+| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | `high` | `fix` | [#466](https://github.com/danielhanold/docket/pull/466) | awaiting merge |
 
 ## 🟡 Proposed (6)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | ⏳ waiting on #601 — not yet built |
+| [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | ⏳ waiting on #601 — needs your merge |
 | [0602](active/0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | `medium` | `fix` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |

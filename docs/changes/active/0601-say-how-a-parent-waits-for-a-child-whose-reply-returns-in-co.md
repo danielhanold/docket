@@ -2,7 +2,7 @@
 id: 601
 slug: 'say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co'
 title: 'Give every docket dispatch one rule for waiting on a child agent'
-status: 'in-progress'
+status: 'implemented'
 priority: 'high'
 type: 'fix'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'fix/say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/466'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -84,3 +84,12 @@ The never-yield rule rests on ADR-0024's 2026-07-12 update: a dispatched agent h
 ### 2026-12-27
 
 Unchanged against `236553f69`. Every quoted sentence and site the spec names was found in current code, #412 is deferred, and #602 (OpenCode nesting) and #603 (post-merge log review) stay separate.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: 9c84951a2db5fb0417f3f241ab4278ce4f6c8c03
+ran_at:   2026-12-27T07:14:11Z
+<!-- docket:build-evidence:end -->
