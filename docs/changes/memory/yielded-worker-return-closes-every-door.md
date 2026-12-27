@@ -1,48 +1,58 @@
 ---
 slug: yielded-worker-return-closes-every-door
-hook: "A worker that backgrounds its work and yields returns its pre-yield text as if it were an outcome — and because the worker may still be running, every cheap recovery door is closed; halt and preserve the worktree."
+hook: 'A worker that pauses on its own background command is alive: message that same worker and wait. A worker that returned without a valid outcome may still be running, so never race it, replace it, or adopt its files; halt and preserve the worktree.'
 topics: [subagents, process, worktrees]
-changes: [231, 309, 315]
+changes: [231, 309, 315, 601]
 created: 2026-08-07
-updated: 2026-08-18
+updated: '2026-12-27'
 promotion_state: candidate
 promoted_to:
 ---
 
 ## Apply
-A dispatched worker that backgrounds a long step (a full suite, a build) and yields to await a
-completion event never receives one — a subagent has no channel for a task notification. What the
-controller gets back is the worker's **pre-yield prose** — "Waiting for the suite to finish." —
-delivered through the same channel a finished worker uses. It is a malformed return, not a result,
-and the controller must classify it as one before deciding anything.
 
-The trap is what that classification rules out. The worker is **not known to be stopped**, so:
+A parent can be woken by a child agent's report, but not by the end of a child's background
+command. A worker that puts a long step (a full suite, a build) in the background and ends its turn
+is **paused**: the caller gets a notice that the worker is waiting on its own background work, or
+the worker's waiting line ("Waiting for the suite to finish."). A pause is not an outcome and not a
+malformed return. The worker is alive and has not reported.
+
+**A paused child: message that same child, and wait.** Follow the convention's *Waiting for a
+dispatched agent*. A dispatched or forked parent sends the child the message quoted there before it
+ends its turn again; a main session just ends its turn again. This is the way back in, because the
+child continues its own work with no second writer. Do not run the run tracker's verdict on a run
+that has only paused.
+
+**A child that returned without a valid outcome closes every other door.** You cannot know that it
+stopped, so:
 
 - **Re-dispatching it to repair its own return** races an agent that may still be writing.
-- **Discarding its uncommitted files and re-dispatching fresh** is the double-write: the original
-  wakes into a worktree a replacement is editing.
-- **Escalating** is not free — a malformed return carries no evidence the task needed a stronger
-  tier, so escalation would be spending budget on an unread signal.
+- **Discarding its uncommitted files and dispatching a fresh worker** is the double-write: the
+  original wakes into a worktree a replacement is editing.
+- **Escalating** spends budget on an unread signal: a malformed return is no evidence that the task
+  needed a stronger tier.
 - **Adopting the child's uncommitted files** is forbidden outright; they are another agent's work
   in an unknown state.
 
-Every door being closed is the correct outcome, not a design gap: **halt, preserve the worktree
-exactly as it stands, and report what was left staged.** Clearing a dead worker's uncommitted
-edits takes a human's authorization, because only a human can establish the worker is actually
-gone. Accept that a halted run cannot self-heal — that is the price of never racing.
-Related: [[capability-absence-needs-a-failed-attempt]], which is the same never-yield rule reached
-from the opposite direction (a yielded child reporting a capability gap it never probed).
+Then **halt, preserve the worktree exactly as it stands, and report what was left staged.**
+Clearing a dead worker's uncommitted edits takes a human's authorization, because only a human can
+establish that the worker is gone. Never replace a child that may still be running, paused or not.
+
+**If you are the worker, never end your turn while a command of your own is running.** Block on it
+with foreground calls until it exits.
+Related: [[capability-absence-needs-a-failed-attempt]], where a child that ended its turn reported a
+capability gap it never probed.
 
 **The pressure to break this rule peaks on the LAST task, and it arrives disguised as tidiness.**
-When the yield happens on a final task whose files are already written and whose suite is already
-green, adopting them costs one commit while closing the run costs a human round-trip — so the
-forbidden move is also the cheap, plausible, apparently harmless one. It is still forbidden, and
-green evidence is not the missing ingredient: the prohibition is about the *worker's* liveness,
-which a passing suite says nothing about. A run that adopts here ships a branch whose final commit
-no worker authored and no worker self-reviewed, and the only receipt for that gap is a prose note in
-a results file that no gate reads.
+When a final task's files are already written and its suite is already green, adopting them costs
+one commit while closing the run costs a human round-trip, so the forbidden move looks harmless.
+It is still forbidden. The prohibition is about whether the *worker* is still alive, and a passing
+suite says nothing about that. A run that adopts here ships a branch whose final commit no worker
+authored and no worker self-reviewed, and the only trace is a prose note in a results file that no
+gate reads.
 
 ## War story
+
 - 2026-08-07 (#231, PR #170) — The change exists because a worker on #223 woke after being presumed
   dead and committed into a worktree its replacement was editing, duplicating an assert group. On
   #231's *own* branch, during the Step 6 fix loop, a fix worker backgrounded the full suite,
@@ -91,3 +101,9 @@ a results file that no gate reads.
   contention symptoms mistaken all session for real defects. A surviving launch shape that leaks its
   children is a defective survival; the durable fix (0264) must pin a shape that both returns *and*
   reaps.
+- 2026-12-27 (#601) — **The premise was corrected.** This memory used to say that a subagent has no
+  channel for a notification, so a pause was treated as a malformed return. Probes on current Claude
+  Code showed that a parent that ends its turn is woken by its child's report, and that messaging a
+  paused child gets the whole task finished and reported. Ending the turn again without a message
+  forced a dispatched parent to report early and lost the child's reply. The closed doors stand for
+  a child that returned without a valid outcome. The decision is ADR-0168.

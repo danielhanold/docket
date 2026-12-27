@@ -139,7 +139,7 @@ One memory per file; this index is the hint surface. Load it, then read only the
 
 ## subagents
 
-- [yielded-worker-return-closes-every-door](yielded-worker-return-closes-every-door.md) — A worker that backgrounds its work and yields returns its pre-yield text as if it were an outcome — and because the worker may still be running, every cheap recovery door is closed; halt and preserve the worktree. · also: process, worktrees ⟨needs promotion⟩
+- [yielded-worker-return-closes-every-door](yielded-worker-return-closes-every-door.md) — A worker that pauses on its own background command is alive: message that same worker and wait. A worker that returned without a valid outcome may still be running, so never race it, replace it, or adopt its files; halt and preserve the worktree. · also: process, worktrees ⟨needs promotion⟩
 
 ## testing
 
