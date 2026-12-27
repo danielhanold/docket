@@ -34,12 +34,21 @@ const (
 	OpenCodePluginFile = "dckt-instructions.js"
 	OpenCodePlugin     = "// Adds a private repository's instructions to the system prompt.\n" +
 		"// `dckt instructions` prints nothing outside a private repository.\n" +
-		"export const DcktInstructions = async ({ $, directory }) => ({\n" +
-		"  \"experimental.chat.system.transform\": async (_input, output) => {\n" +
-		"    const text = await $`dckt instructions`.cwd(directory).quiet().nothrow().text()\n" +
-		"    if (text.trim()) output.system.push(text)\n" +
+		"import { execFile } from \"node:child_process\"\n" +
+		"\n" +
+		"export default {\n" +
+		"  id: \"dckt.instructions\",\n" +
+		"  async setup(ctx) {\n" +
+		"    await ctx.session.hook(\"context\", async (event) => {\n" +
+		"      const text = await new Promise((resolve) =>\n" +
+		"        execFile(\"dckt\", [\"instructions\"], { cwd: ctx.location.directory }, (error, stdout) =>\n" +
+		"          resolve(error ? \"\" : stdout),\n" +
+		"        ),\n" +
+		"      )\n" +
+		"      if (text.trim()) event.system.push({ type: \"text\", text })\n" +
+		"    })\n" +
 		"  },\n" +
-		"})\n"
+		"}\n"
 
 	// The Codex pointer: a managed block in the neutral dckt: namespace asking
 	// the model to run `dckt instructions` once per session (best effort).
