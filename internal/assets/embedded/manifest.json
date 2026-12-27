@@ -1,14 +1,14 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:bd54cf2d7d26991e256d17d493a348899afc85278b6002ff557d5cdfc788da55",
+  "asset_set_id": "sha256:1afc2009c7c972ca44ad2e14e5e4a99eecd0de3b5250e6c147e43c647bad5283",
   "entries": [
     {
       "path": ".docket.example.yml",
       "role": "config-schema",
       "mode": 420,
-      "size": 25458,
-      "sha256": "e395444afb678fdc12e7c23f1ef8622c663ca0f9211e5ac4b90e9fb6c02a0c1e"
+      "size": 25480,
+      "sha256": "16133b30c6967273b92852526eee46b65cd6597c095a713ab538e8f06688e35e"
     },
     {
       "path": "agents/docket-adr.md",
@@ -147,8 +147,8 @@
       "path": "agents/harness-defaults.yml",
       "role": "harness-defaults",
       "mode": 420,
-      "size": 10625,
-      "sha256": "8a19fccb762542f31b79dc0bc32fdabbf174bba25a497497830d67777111326b"
+      "size": 10670,
+      "sha256": "d03cb05776c95f6dde2b4c4b72e86bf48035f70ef7c652fbda0fc5b28b12ed2a"
     },
     {
       "path": "cursor-rules/dispatch.head.md",
