@@ -2,7 +2,7 @@
 id: 602
 slug: 'let-docket-workflows-start-their-own-agents-on-opencode'
 title: 'Let docket workflows start their own agents on OpenCode'
-status: 'proposed'
+status: 'killed'
 priority: 'medium'
 type: 'fix'
 deliverable: 'pr'
@@ -76,3 +76,9 @@ Docket's generated OpenCode files mark every workflow as a subagent.
 - Which setting and value? OpenCode 1.19.6 takes a top-level `subagent_depth`, default 1. OpenCode's development source reads `experimental.subagent_depth` instead, and its docs give the default as 1 in one place and 2 in another. Check the released version at grooming.
 - Would running a workflow as the main agent (`opencode run --agent …`) avoid the limit? Docket's generated files currently mark every workflow as a subagent.
 - The development docs also say subagents always run in the background and the parent gets a message when the child goes idle. That affects how #601's waiting rule works there. Re-run its probe on that version.
+
+## Why killed
+
+OpenCode v2 already does what this change asked for. Its default nesting limit is 2, which is the depth docket needs, so a workflow started from the main session can start its own agents with nothing set. A probe on OpenCode 2.6.7 on 2026-12-27, with stand-in agents and default settings, returned the nested agent's reply. The limit remains only on v1.
+
+On 2026-12-27 the human decided docket needs to support only OpenCode v2. #604 replaces this change: it makes docket's OpenCode files work on v2 and names v2 as the required version.

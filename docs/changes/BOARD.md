@@ -1,14 +1,13 @@
 # Backlog
 
-**604 changes** — 🟡 7 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 145 killed
+**604 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
 
-## 🟡 Proposed (7)
+## 🟡 Proposed (6)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
 | [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | needs-grooming |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
-| [0602](active/0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | `medium` | `fix` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
@@ -55,7 +54,6 @@ graph TD
   0576
   0590
   0600
-  0602
   0601 --> 0603
   0604
   0192:::done
@@ -64,10 +62,11 @@ graph TD
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (582)</summary>
+<details><summary>✅🗑️ Archive — done + killed (583)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
+| [0602](archive/2026-12-27-0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | 2026-12-27 |
 | [0601](archive/2026-12-27-0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | 2026-12-27 |
 | [0599](archive/2026-12-23-0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | 2026-12-23 |
 | [0598](archive/2026-12-23-0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | 2026-12-23 |
