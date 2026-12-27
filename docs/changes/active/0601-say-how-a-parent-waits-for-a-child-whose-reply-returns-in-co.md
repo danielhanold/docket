@@ -17,7 +17,7 @@ spec: 'docs/superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whos
 plan:
 results:
 auto_groomable:
-hold:
+hold: true
 branch_prefix:
 branch:
 pr:
@@ -77,3 +77,6 @@ The never-yield rule rests on ADR-0024's 2026-07-12 update: a dispatched agent h
 - OpenCode's limit on nested agents, which #602 covers.
 - What the memory writer proposes, and its model.
 
+## Why on hold
+
+The finalize order must be tested before this change is built: a memory writer that is slow, fails or hangs must not block the merge, archive, cleanup, integration sync or rebuild.
