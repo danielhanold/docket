@@ -156,3 +156,31 @@ func TestTriggerTargets(t *testing.T) {
 		t.Errorf("OpenCodePluginFile %q is not a bare file name", harness.OpenCodePluginFile)
 	}
 }
+
+// TestOpenCodePluginHasTheV2Shape pins the parts OpenCode v2 needs to load the
+// plugin: a default export with an id and a setup function, and the context
+// hook. It compares bytes and cannot prove that OpenCode loads the file; that
+// takes a real session.
+func TestOpenCodePluginHasTheV2Shape(t *testing.T) {
+	for _, want := range []string{
+		"\nexport default {\n",
+		"\n  id: \"dckt.instructions\",\n",
+		"\n  async setup(ctx) {\n",
+		"ctx.session.hook(\"context\", async (event) => {",
+		"execFile(\"dckt\", [\"instructions\"], { cwd: ctx.location.directory }",
+		"event.system.push({ type: \"text\", text })",
+	} {
+		if !strings.Contains(harness.OpenCodePlugin, want) {
+			t.Errorf("the plugin lacks %q:\n%s", want, harness.OpenCodePlugin)
+		}
+	}
+	for _, banned := range []string{
+		"export const",                       // v1's named export, which v2 does not load
+		"experimental.chat.system.transform", // v1's hook
+		"@opencode/plugin",                   // would add a dependency to the user's config directory
+	} {
+		if strings.Contains(harness.OpenCodePlugin, banned) {
+			t.Errorf("the plugin still contains %q:\n%s", banned, harness.OpenCodePlugin)
+		}
+	}
+}
