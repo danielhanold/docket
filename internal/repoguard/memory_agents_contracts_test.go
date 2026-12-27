@@ -59,7 +59,7 @@ var memoryContracts = []memoryContract{
 		present: []string{
 			"dispatch `docket-memory-writer` with outcome `merged`",
 			"never after `already-closed-out`",
-			"never for a `root-archived` result's `carried_ids`",
+			"Never for a `root-archived` result's `carried_ids`",
 		}},
 	{file: "skills/docket-new-change/SKILL.md",
 		present: []string{

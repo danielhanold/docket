@@ -1851,6 +1851,12 @@ var alignmentContracts = []proseContract{
 			"A notice that the worker has not reported yet, or is waiting on its own background work, means the run is alive",
 		},
 		absent: []string{"then a completion notification arrives"}},
+	{sentinel: "change_0601_gate_yield", file: "skills/docket-finalize-change/SKILL.md",
+		present: []string{
+			"you may **never** yield to wait for a gate — a gate is a command (the convention's *Waiting for a dispatched agent*, step 5)",
+			"(a dispatched agent never yields to wait for a gate)",
+		},
+		absent: []string{"you have no such channel", "(a dispatched agent never yields)", "**Memory harvest.** After"}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.

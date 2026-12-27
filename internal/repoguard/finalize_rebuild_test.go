@@ -94,7 +94,8 @@ const (
 	agentsRel          = "AGENTS.md"
 	syncStepAnchor     = "### 11. Integration sync"
 	rebuildStepAnchor  = "### 12. Repository-required post-merge rebuild"
-	rebuildTerminator  = "## Link check"
+	memoryStepAnchor   = "### 13. Memory harvest"
+	memoryTerminator   = "## Link check"
 	agentsRebuildStart = "## Rebuild the binary after a merge to main"
 	// The rebuild section is bounded by the heading that follows it. AGENTS.md
 	// leads with the managed dispatch block, so the rebuild rule sits between
@@ -124,7 +125,7 @@ func TestFinalizeRebuildContract(t *testing.T) {
 		t.Errorf("%s: rebuild step precedes the integration sync step — the rebuild must be the post-sync suffix", finalizeSkillRel)
 	}
 
-	sec := collapseWS(sliceSection(t, finalizeSkillRel, content, rebuildStepAnchor, rebuildTerminator))
+	sec := collapseWS(sliceSection(t, finalizeSkillRel, content, rebuildStepAnchor, memoryStepAnchor))
 
 	assertBindings(t, finalizeSkillRel, sec, []binding{
 		// (1) ordering, in prose: bound to step 11 and to the never-per-change rule.
@@ -156,6 +157,32 @@ func TestFinalizeRebuildContract(t *testing.T) {
 	if strings.Contains(sec, "/Users/homer/dev/docket") {
 		t.Errorf("%s: the shipped skill hard-codes a repo-local source path", finalizeSkillRel)
 	}
+}
+
+// TestFinalizeMemoryHarvestIsLast pins that the memory writer is dispatched
+// only in the last numbered step, after the rebuild, so a writer that is slow,
+// fails, or never replies has nothing left to block (change 0601).
+func TestFinalizeMemoryHarvestIsLast(t *testing.T) {
+	content := readGuarded(t, guardRoot(t), finalizeSkillRel)
+	// sliceSection fails when the memory heading is missing or does not follow
+	// the rebuild heading.
+	sliceSection(t, finalizeSkillRel, content, rebuildStepAnchor, memoryStepAnchor)
+	sec := sliceSection(t, finalizeSkillRel, content, memoryStepAnchor, memoryTerminator)
+	if strings.Contains(sec, "\n### ") {
+		t.Errorf("%s: a step follows the memory harvest — the harvest must be the last step", finalizeSkillRel)
+	}
+	before, _, _ := strings.Cut(content, memoryStepAnchor)
+	if strings.Contains(before, "docket-memory-writer") {
+		t.Errorf("%s: docket-memory-writer is named before the memory-harvest step", finalizeSkillRel)
+	}
+	assertBindings(t, finalizeSkillRel, collapseWS(sec), []binding{
+		{"dispatch only after steps 10-12", "only after steps 10–12 have finished or been skipped"},
+		{"waits by the convention", "wait by the convention's \\*Waiting for a dispatched agent\\*, and submit its proposals"},
+		{"waiting line states the finished steps", "line you leave while waiting states the merge, cleanup, sync, and rebuild outcomes and that only the memories are pending"},
+		{"halted run still harvests", "halted on a later change still harvests the changes it closed out"},
+		{"bootstrap again after a rebuild", "If step 12 replaced the binary, run the capability bootstrap again before submitting"},
+		{"never changes the disposition", "go in the final report and never change the disposition"},
+	})
 }
 
 // TestFinalizeRebuildAgentsRule pins the concrete Docket policy in AGENTS.md:
