@@ -1,12 +1,12 @@
 # Backlog
 
-**603 changes** — 🟣 1 groomed · 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
+**603 changes** — 🟢 1 in progress · 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
 
-## 🟣 Groomed (1)
+## 🟢 In progress (1)
 
-| # | Title | Priority | Type | Spec | Readiness |
-|---|-------|----------|------|------|-----------|
-| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | `high` | `fix` | [spec](../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) | build-ready |
+| # | Title | Priority | Type | Spec | Branch | State |
+|---|-------|----------|------|------|--------|-------|
+| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | `high` | `fix` | [spec](../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) | `fix/say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co` | building |
 
 ## 🟡 Proposed (6)
 

@@ -2,7 +2,7 @@
 id: 601
 slug: 'say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co'
 title: 'Give every docket dispatch one rule for waiting on a child agent'
-status: 'proposed'
+status: 'in-progress'
 priority: 'high'
 type: 'fix'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'fix/say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co'
 pr:
 ticket_provider:
 ticket_id:
