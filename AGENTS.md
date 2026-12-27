@@ -27,8 +27,13 @@ broken: surface it, never rebuild the run tracker by hand.
    the `<run-context>` into the dispatch prompt. Add `--resume <id>` to
    start a run that resumes an already-in-progress change. `run-untracked` still lets you dispatch,
    but keyless (step 2's fallback) and can never authorize a re-dispatch.
-2. After the run returns, or its completion notification arrives, run `run.verdict`
-   with `<key>`; without a key, run it with `--unattributed` plus any change id the notification
+2. The run has returned when its **final report has reached you**. Then run `run.verdict` with
+   `<key>`, even if the notice also mentions leftover background work. A notice that the agent
+   failed or was stopped counts as a return too. A notice that the agent has **not reported yet**, or
+   is waiting on its own background work, is not a return: the run is alive and wakes itself. End
+   your turn again and leave it alone, because a verdict on a live run can take its test suite away
+   or spend its only retry. If the person asks before the report arrives, say the run has not
+   reported yet. Without a key, run the verdict with `--unattributed` plus any change id the report
    names. Obey the resulting `run-*` report line exactly, never its exit code or the child's prose.
 3. Only `run-retry-once` authorizes another dispatch: the same `docket-implement-next`, once, for
    the id and unmet conditions it names, keeping the same key. `run-continue <key> run-waiting

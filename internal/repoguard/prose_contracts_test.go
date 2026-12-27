@@ -1834,6 +1834,23 @@ var alignmentContracts = []proseContract{
 	{sentinel: "change_0601_docs", file: "docs/comparison/ai-native-sdlc-playbook.md",
 		present: []string{"dispatched agents never end a turn to wait for a command"},
 		absent:  []string{"forked children never yield"}},
+	{sentinel: "change_0601_run_tracker_step", file: "cursor-rules/run-tracker.md",
+		present: []string{
+			"2. The run has returned when its **final report has reached you**. Then run `run.verdict` with `<key>`, even if the notice also mentions leftover background work.",
+			"A notice that the agent failed or was stopped counts as a return too.",
+			"A notice that the agent has **not reported yet**, or is waiting on its own background work, is not a return: the run is alive and wakes itself. End your turn again and leave it alone",
+			"Without a key, run the verdict with `--unattributed` plus any change id the report names.",
+		},
+		absent: []string{"or its completion notification arrives"}},
+	{sentinel: "change_0601_docs", file: "skills/docket-convention/references/agent-layer.md",
+		present: []string{"Once the coordinator's final report has arrived, the parent asks that keyed run tracker for the verdict"},
+		absent:  []string{"After foreground completion"}},
+	{sentinel: "change_0601_docs", file: "docs/concepts/run-tracker.md",
+		present: []string{
+			"worker runs, then its final report arrives",
+			"A notice that the worker has not reported yet, or is waiting on its own background work, means the run is alive",
+		},
+		absent: []string{"then a completion notification arrives"}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.
