@@ -1,11 +1,12 @@
 # Backlog
 
-**601 changes** — 🟡 5 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
+**602 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
 
-## 🟡 Proposed (5)
+## 🟡 Proposed (6)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0602](active/0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | `medium` | `fix` | needs-grooming |
 | [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Stop finalize from sleeping and polling while the memory agent runs | `high` | `fix` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
@@ -54,6 +55,7 @@ graph TD
   0590
   0600
   0601
+  0602
   0192:::done
   0544:::done
   classDef done fill:#d3f9d8;
