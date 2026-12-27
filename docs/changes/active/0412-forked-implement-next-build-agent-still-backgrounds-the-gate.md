@@ -2,7 +2,7 @@
 id: 412
 slug: 'forked-implement-next-build-agent-still-backgrounds-the-gate'
 title: 'Forked implement-next/build agent still backgrounds the gate driver and yields (recurring suite-gate yield-wedge)'
-status: 'proposed'
+status: 'deferred'
 priority: 'medium'
 type: 'fix'
 created: '2026-09-08'
@@ -170,4 +170,15 @@ separate, related inputs. Merely lowering `productionSlice` is not an acceptable
 
 ## Why deferred
 
-Not observed in several weeks, and the proposed implementation is far from YAGNI and extremely involved; revisit only if the behavior recurs.
+Not observed for several weeks when it was deferred, and the proposed implementation is far from YAGNI and extremely involved; revisit only if the behavior recurs.
+
+**Update 2026-12-27: it has recurred, and it stays deferred for now.** Found while grooming #601.
+
+- **#597 (2026-12-17) and #598 (2026-12-23):** implement-next paused on its own background suite run, and its caller got a "waiting on its own background work" notice. The caller checked the run tracker, which took the running suite away from the live agent (`owner-superseded`). #597 halted and needed a resume. #598 ran a second full suite. In #598 the pause followed a foreground call that hit its 600-second limit and was moved to the background.
+- **Another run, 2026-11-29:** a build worker paused on its own background command, and its parent was forced to report before the worker finished.
+
+What a later design should know:
+
+- On Claude Code 2.1.358 an agent that pauses on its own command is woken when that command finishes. The premise above that a forked agent can never be notified no longer holds there. The harm now comes from the caller or parent acting on the pause.
+- #601 addresses that harm: callers stop checking the run tracker on a pause notice, and a parent tells a paused child to block and carry on. It does not stop agents from pausing.
+- #601 is also only instructions, the kind of fix that has failed here before. If pauses still cause lost suites after it ships, that is the evidence for reviving this change. Start with the smallest code fix that removes the harm, not the full supervisor.
