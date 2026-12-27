@@ -111,7 +111,7 @@ Step 13, as tested:
 
 `TestFinalizeRebuildContract` checks that the rebuild follows the sync, and nothing there forbids a step after the rebuild. Add a check that the memory step comes after it.
 
-**Tested on 2026-12-27**, before the build. The test used copies of the finalize and convention skills carrying this text and the rule above, the model and effort finalize is pinned to, a stand-in `docket` binary that records each call, a throwaway repository with a rebuild rule, and a scripted memory writer. Each run started after step 9.
+**Tested on 2026-12-27**, before the build. The test used copies of the finalize and convention skills carrying this text and the rule above, Opus 5.5 at low effort (the installed pin at the time), a stand-in `docket` binary that records each call, a throwaway repository with a rebuild rule, and a scripted memory writer. Each run started after step 9.
 
 | Memory writer | Where | Cleanup, sync and rebuild | Result |
 |---|---|---|---|
@@ -124,7 +124,9 @@ Step 13, as tested:
 | Hangs | terminal | done before the writer started | waiting line names the finished steps; no report before the test ended |
 | Hangs | headless | done before the writer started | blocked in the dispatch; no report before the test ended |
 
-No finalize agent slept, polled, or started a second writer. In two of the three runs that saved a memory, the agent skipped the repeated capability bootstrap. That did no harm here. If the rebuilt binary ever rejects the submission, the cost is one report line.
+No finalize agent slept, polled, or started a second writer. In two of the three Opus 5.5 runs that saved a memory, the agent skipped the repeated capability bootstrap, without harm. If the rebuilt binary ever rejects the submission, the cost is one report line.
+
+Six of the eight cases were repeated on Opus 5.6 at low effort, the pin since the reinstall on 2026-12-27, with the same results: every case except the headless normal writer and the writer that reports its own failure. Both runs that saved memories repeated the bootstrap first.
 
 Not covered: real Git and GitHub effects, a real memory writer, a run that halts partway through a batch, and Cursor.
 
