@@ -14,7 +14,7 @@ related: [195, 513, 601, 602]
 discovered_from: [602]
 adrs: [15, 64, 77, 145]
 spec: 'docs/superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md'
-plan:
+plan: 'docs/superpowers/plans/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2.md'
 results:
 auto_groomable:
 hold:
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md](../../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) |
+| Plan | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2.md](../../superpowers/plans/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2.md) |
 | ADRs | [ADR-0015](../../adrs/0015-harness-portable-agent-config.md), [ADR-0064](../../adrs/0064-shipped-agent-defaults-live-in-a-harness-indexed-sidecar.md), [ADR-0077](../../adrs/0077-orphan-effort-dropped-as-docket-policy-not-vendor-constraint.md), [ADR-0145](../../adrs/0145-private-repository-parent-facing-rules-load-through-content.md) |
 <!-- docket:artifacts:end -->
 
