@@ -96,7 +96,7 @@ Move each model to its newest version, and replace `medium`, which none of the K
 | `integration-repair` | `moonshotai/kimi-k3.1-pro` | high | K3, high |
 | `memory-reader` | `deepseek/deepseek-v4.1-flash-1214` | low | V4 Flash, low |
 | `memory-writer` | `deepseek/deepseek-v4.1-flash-1214` | high | V4 Flash, low |
-| `plan-writer` | `deepseek/deepseek-v4-pro-0813` | high | same model, medium |
+| `plan-writer` | `deepseek/deepseek-v4-pro-0813` | high | V4 Pro 0813, medium |
 | `rebase-resolver` | `moonshotai/kimi-k3.1-pro` | high | K3, high |
 | `review-lean` | `deepseek/deepseek-v4.1-flash-1214` | high | V4 Flash, high |
 | `review-standard` | `moonshotai/kimi-k3.1-pro` | high | K3, medium |
