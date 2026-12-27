@@ -2,9 +2,9 @@
 slug: sole-channel
 hook: "When a channel becomes the SOLE source of some state, re-prove on the survivor every property the fallback used to give you free."
 topics: [design, contracts, retries]
-changes: [69, 71, 271]
+changes: [69, 71, 271, 601]
 created: 2026-07-13
-updated: 2026-08-09
+updated: '2026-12-27'
 promotion_state: retained
 promoted_to:
 ---
@@ -19,6 +19,7 @@ retry contract by its RETRYABLE set, never its terminal set: the terminal set is
 legitimate line you forgot becomes an infinite loop.
 
 ## War story
+
 - 2026-07-13/14 (#69 PR #77; #71 PR #81 — merged, one sole-channel family) — When a channel becomes the
   SOLE source of some state, every property you used to get for free from the fallback has to be
   re-proven on the survivor. Both changes shipped a hole here, in both directions.
@@ -47,3 +48,4 @@ legitimate line you forgot becomes an infinite loop.
   it, so a smoke test over the git-state agents proves nothing. The relay is now sentinel-gated —
   it fires only where the child is finished and its output complete, never on the still-running poll
   path and never on the own-group refusal where the child is still writing.
+- 2026-12-27 — #601: A blocking dispatch returned the child's reply inside the same call, so a return was proof that the child had finished. Once the reply began to arrive later as a message, the same channel also carried pause notices ('waiting on its own background work'), and the property that a return meant the child had finished was lost: callers read any notice as a return and ran the run tracker's verdict on live runs. That took the running test suite away from a live agent in #597 and #598; #598's agent then had to run a second full suite.
