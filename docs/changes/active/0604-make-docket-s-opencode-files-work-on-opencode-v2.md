@@ -2,7 +2,7 @@
 id: 604
 slug: 'make-docket-s-opencode-files-work-on-opencode-v2'
 title: 'Make docket''s OpenCode files work on OpenCode v2'
-status: 'in-progress'
+status: 'implemented'
 priority: 'medium'
 type: 'fix'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'fix/make-docket-s-opencode-files-work-on-opencode-v2'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/467'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -79,3 +79,12 @@ The only OpenCode user docket has to support runs v2, so v1 support can go.
 ### 2026-12-27
 
 Unchanged against `c0102981f`. Every model in the spec table is listed by `opencode models` on 2.6.7. #601 merged after the draft and does not touch the OpenCode adapter. #602 was killed in favor of this change.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: 648a0b62c7a5a9c8f7519d564a750bfe169c51f4
+ran_at:   2026-12-27T13:19:22Z
+<!-- docket:build-evidence:end -->

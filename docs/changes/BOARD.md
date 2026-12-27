@@ -1,12 +1,12 @@
 # Backlog
 
-**604 changes** — 🟢 1 in progress · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
+**604 changes** — 🔵 1 built · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
 
-## 🟢 In progress (1)
+## 🔵 Built (1)
 
-| # | Title | Priority | Type | Spec | Branch | State |
-|---|-------|----------|------|------|--------|-------|
-| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [spec](../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) | `fix/make-docket-s-opencode-files-work-on-opencode-v2` | building |
+| # | Title | Priority | Type | PR | State |
+|---|-------|----------|------|----|-------|
+| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [#467](https://github.com/danielhanold/docket/pull/467) | awaiting merge |
 
 ## 🟡 Proposed (5)
 
