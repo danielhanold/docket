@@ -12,7 +12,7 @@ depends_on: []
 stacked_on:
 related: [281, 412, 597, 602]
 discovered_from: []
-adrs: [24, 85, 167]
+adrs: [24, 85, 167, 168]
 spec: 'docs/superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md'
 plan: 'docs/superpowers/plans/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md'
 results: 'docs/results/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-results.md'
@@ -36,7 +36,7 @@ reconciled: true
 | Spec | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md](../../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) |
 | Plan | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md](../../superpowers/plans/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) |
 | Results | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-results.md](../../results/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-results.md) |
-| ADRs | [ADR-0024](../../adrs/0024-claude-context-fork-skill-dispatch.md), [ADR-0085](../../adrs/0085-critic-verdict-travels-on-one-channel-the-foreground-return.md), [ADR-0167](../../adrs/0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md) |
+| ADRs | [ADR-0024](../../adrs/0024-claude-context-fork-skill-dispatch.md), [ADR-0085](../../adrs/0085-critic-verdict-travels-on-one-channel-the-foreground-return.md), [ADR-0167](../../adrs/0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md), [ADR-0168](../../adrs/0168-a-parent-may-end-its-turn-to-wait-for-a-child-agent-a-dispat.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
