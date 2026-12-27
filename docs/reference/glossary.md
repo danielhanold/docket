@@ -1698,8 +1698,10 @@ it actually suppressed such a prompt.
 
 ### Dispatch
 
-Launching a named agent to do a step and waiting for it to return. Foreground dispatch means the
-parent actively blocks — it never backgrounds a child and yields.
+Launching a named agent to do a step and waiting for it to return. A child has returned when its
+final report has reached the parent. Where the harness blocks, the report comes back with the call;
+where it launches the child in the background, the parent ends its turn and the report wakes it. The
+parent never sleeps, polls, or launches a second child because the first has not answered.
 
 **Used for:** every workflow step that runs in its own agent. When a workflow has a registered
 same-name `docket-*` agent, dispatch it rather than running the workflow inline.

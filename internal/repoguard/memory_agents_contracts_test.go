@@ -32,7 +32,7 @@ var memoryContracts = []memoryContract{
 			"`docket-memory-writer`",
 			"Memory not written for #<id>: <reason>",
 			"Memory not read: <reason>",
-			"never a prompt, a wait, a retry loop, a halt, a blocked marker, or a changed disposition",
+			"never a prompt, a wait beyond the child's own reply, a retry loop, a halt, a blocked marker, or a changed disposition",
 			"neither agent is dispatched",
 			"and the memory switch (`memory.enabled`)",
 			"a results-artifact change completed through `change.complete` adds no memory",
@@ -41,6 +41,7 @@ var memoryContracts = []memoryContract{
 			"never mints a change, issue, ADR, or memory automatically",
 			"**Readers:** `docket-implement-next` at plan time and at review",
 			"1. Load `memory/README.md` (the index) always",
+			"never a prompt, a wait, a retry loop",
 		}},
 	{file: "skills/docket-convention/references/memory.md",
 		present: []string{
@@ -48,6 +49,8 @@ var memoryContracts = []memoryContract{
 			"`harvest-<id>-<slug>`",
 			"for `stacked-merged`, the record's path from `status --records --json`",
 			"each element is submitted on its own",
+			"Dispatch the writer with that payload, then wait by the convention's *Waiting for a dispatched agent*",
+			"nothing below starts before its final report has reached you",
 		},
 		absent: []string{
 			"kills are not recorded",

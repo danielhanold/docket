@@ -146,7 +146,7 @@ is current when build starts; docket assumes it is not.
 | Human judgement points | Intent, plan approval, design review, PR approval, findings triage, policy changes. | Change creation and grooming, the PR merge, finalize confirmations, memory promotion, filing discovered work, abstained stubs. Plan approval deliberately not a human point. | Both |
 | Audit trail | Git history; logged hook decisions; incident conversations. | Every transition a metadata commit; marker sections; receipts; frozen plan/results records; ADR supersessions as new files. | Both |
 | Legacy tracker integration | One system of record per artifact. | One-way GitHub Issues mirror; Projects v2 guarded but unwired. | Both (GitHub issues only) |
-| Autonomy without a human channel | Scoped subagents; gates ask a human. | Abort-and-report wrappers; autonomy precedence; forked children never yield; four dispositions drive any loop. | docket only |
+| Autonomy without a human channel | Scoped subagents; gates ask a human. | Abort-and-report wrappers; autonomy precedence; dispatched agents never end a turn to wait for a command; four dispositions drive any loop. | docket only |
 | Run-tracker bracketing for dispatched runs | Not described. | `run start` / `run verdict` / `run continue`; retry-once accounting in durable records. | docket only |
 | Persona-calibrated human prose | Not described. | `dummy_mode`; rejected at the config gate today. | docket · deferred |
 | Archived records on the code branch | Everything on one branch. | `terminal_publish`; parseable, guarded, inert. | docket · deferred |

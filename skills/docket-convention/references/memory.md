@@ -62,18 +62,20 @@ one line under the convention's *Docket memory* best-effort rule.
    `reviews`, and `reviewThreads` — inline review comments are the main source — into a scratch
    file outside both worktrees. A failed fetch marks the file unavailable in the
    payload; the writer still runs.
-3. **Parse.** The text between `MEMORY_PROPOSALS` and `END_MEMORY_PROPOSALS` must be a JSON array
+3. **Dispatch and wait.** Dispatch the writer with that payload, then wait by the convention's
+   *Waiting for a dispatched agent*; nothing below starts before its final report has reached you.
+4. **Parse.** The text between `MEMORY_PROPOSALS` and `END_MEMORY_PROPOSALS` must be a JSON array
    of `create`/`extend` elements; anything else is one best-effort line.
-4. **`create`.** Write a request file `{"request_id":"harvest-<id>-<slug>", "slug", "hook", "topics",
+5. **`create`.** Write a request file `{"request_id":"harvest-<id>-<slug>", "slug", "hook", "topics",
    "changes":[<id>], "apply", "war_story", "promotion_state"}` — the key is `harvest-<id>-<slug>` —
    and run `memory.record --request <file>`.
-5. **`extend`.** Look up the memory's `path` and `revision` (`kind: memory`, `identity: <slug>`) in
+6. **`extend`.** Look up the memory's `path` and `revision` (`kind: memory`, `identity: <slug>`) in
    `status --records --json` and read the file. Run `memory.update` with that `path` and `revision`,
    `changes` = existing ∪ {id}, `sections: [{"heading":"## War story","intent":"replace","markdown":
    <existing body + "\n" + new entry>}]`, and `promotion_state` when given.
-6. **One at a time.** each element is submitted on its own: a refusal or a missing slug is one
+7. **One at a time.** each element is submitted on its own: a refusal or a missing slug is one
    `Memory not written for #<id>: <reason>` line, then the next element.
-7. **Report.** One line per submitted memory — `Memory recorded for #<id>: <slug>` or
+8. **Report.** One line per submitted memory — `Memory recorded for #<id>: <slug>` or
    `Memory extended for #<id>: <slug>` — or `No memories for #<id>.`
 
 ## Promotion — the shrink valve
