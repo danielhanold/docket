@@ -10,10 +10,10 @@ created: '2026-12-27'
 updated: '2026-12-27'
 depends_on: []
 stacked_on:
-related: [513, 601, 602]
+related: [195, 513, 601, 602]
 discovered_from: [602]
-adrs: []
-spec:
+adrs: [15, 64, 77, 145]
+spec: 'docs/superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md'
 plan:
 results:
 auto_groomable:
@@ -31,37 +31,43 @@ reconciled: false
 ## Artifacts
 
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
+| Artifact | Link |
+|---|---|
+| Spec | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md](../../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) |
+| ADRs | [ADR-0015](../../adrs/0015-harness-portable-agent-config.md), [ADR-0064](../../adrs/0064-shipped-agent-defaults-live-in-a-harness-indexed-sidecar.md), [ADR-0077](../../adrs/0077-orphan-effort-dropped-as-docket-policy-not-vendor-constraint.md), [ADR-0145](../../adrs/0145-private-repository-parent-facing-rules-load-through-content.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
 
-OpenCode v2 is a released major version (2.6.7 on 2026-12-22), and docket's OpenCode files were written for v1. Two things stop working, according to the v2.6.7 source and migration guide:
+OpenCode v2 is a released major version, and docket's OpenCode files were written for v1. Tests on 2.6.7 on 2026-12-27 showed what breaks:
 
-- **The plugin does not run.** Docket installs `plugins/dckt-instructions.js`, which adds a private repository's instructions to the system prompt. It uses the v1 plugin API, and v2 does not run v1 plugins. The instructions would no longer load in a private repository.
-- **The effort setting likely has no effect.** Docket writes `reasoningEffort:` into each agent file. v2 reads that as a v1 option, keeps it, and does not send it to the model. v2 expects the effort as part of the model name, as in `model: openrouter/vendor/name#high`.
+- **The plugin does not load.** It adds a private repository's instructions to the system prompt, so those instructions are missing on v2.
+- **The effort setting is never sent.** Docket writes `reasoningEffort:` into each agent file, and v2 does not pass it to the model. v2 takes the effort as part of the model name, as in `model: openrouter/vendor/name#high`.
+- **`medium` is not available on most of the models docket ships.** Seven of the 19 OpenCode agents use it. Written in v2's form, it stops the agent from starting.
 
-Neither was seen in a live docket run on v2.
+The nesting limit that #602 was about is gone on v2, which lets a subagent start its own agents by default.
 
-The nesting limit that #602 was about is gone on v2, which lets a subagent start its own agents by default. A probe on 2.6.7 with stand-in agents confirmed it.
-
-The only OpenCode user docket has to support is moving to v2, so v1 support can go.
+The only OpenCode user docket has to support runs v2, so v1 support can go.
 
 ## What changes
 
-- Rewrite the OpenCode plugin for the v2 plugin API, with the same behavior: it adds what `dckt instructions` prints, and does nothing outside a private repository.
-- Write each agent's effort in the form v2 sends to the model.
-- Say on the OpenCode install page that docket needs OpenCode v2, how to move from v1, and drop the v1-only details.
+- Rewrite the OpenCode plugin for v2 with the same behavior: it adds what `dckt instructions` prints, and does nothing outside a private repository.
+- Write each agent's effort as a suffix on its model.
+- Move the shipped OpenCode agents to the newest versions of their DeepSeek and Kimi models, and replace every `medium` effort with one the model offers.
+- Say on the OpenCode install page that docket needs OpenCode v2, and drop the v1 details.
 
 ## Acceptance criteria
 
 - On OpenCode v2, a session in a private repository gets that repository's docket instructions, and a session elsewhere gets nothing extra.
-- On OpenCode v2, a docket agent runs with the model and effort docket resolved for it.
+- On OpenCode v2, every docket agent starts, with the model and effort docket resolved for it.
+- A model setting that already names an effort still produces a working agent.
 - A docket agent started from the main session can start its own agent and gets the reply.
+- Reinstalling docket replaces the v1 plugin and agent files.
 - The install page names v2 as the required version.
 
 ## Out of scope
 
 - Support for OpenCode v1.
 - The upgrade guide, full human test and release that #513 covers.
-- Changing which models or effort levels docket ships.
+- Moving agents to a different model family, which #195 covers.
 - Codex.

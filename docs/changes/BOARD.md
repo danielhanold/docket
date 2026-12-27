@@ -1,12 +1,17 @@
 # Backlog
 
-**604 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
+**604 changes** — 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
 
-## 🟡 Proposed (6)
+## 🟣 Groomed (1)
+
+| # | Title | Priority | Type | Spec | Readiness |
+|---|-------|----------|------|------|-----------|
+| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [spec](../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) | build-ready |
+
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | needs-grooming |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
