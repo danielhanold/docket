@@ -14,7 +14,7 @@ related: [281, 412, 597, 602]
 discovered_from: []
 adrs: [24, 85, 167]
 spec: 'docs/superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md'
-plan:
+plan: 'docs/superpowers/plans/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md'
 results:
 auto_groomable:
 hold:
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md](../../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) |
+| Plan | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md](../../superpowers/plans/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) |
 | ADRs | [ADR-0024](../../adrs/0024-claude-context-fork-skill-dispatch.md), [ADR-0085](../../adrs/0085-critic-verdict-travels-on-one-channel-the-foreground-return.md), [ADR-0167](../../adrs/0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md) |
 <!-- docket:artifacts:end -->
 
