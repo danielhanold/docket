@@ -102,6 +102,9 @@ halt, naming a re-run of the `install` operation plus a fresh session as the rem
 
 ## Reading a worker's return
 
+Read a return only once the worker **has returned or failed**, per the convention's *Waiting for a
+dispatched agent*. A worker that has not reported yet has no outcome to judge: keep waiting for it.
+
 Valid outcomes are `COMPLETE`, `NEEDS_ESCALATION`, and `BLOCKED`; any other token, or a **missing or
 malformed outcome, halts** the build. Never infer success from a child reporting it finished: a completion report
 is unreliable in **both** directions, so every claim is settled against git state, never the return's
@@ -177,7 +180,8 @@ disposition.
   it. Remedy: re-run the `install` operation, then start a fresh session.
 - **An explicit plan `Build tier:` value is invalid** — a plan contract error; never fall back
   to a default.
-- **A worker return is malformed or unverifiable** — a missing, unparsable, or unknown outcome, a `COMPLETE`
+- **A worker that has returned or failed left a malformed or unverifiable return** (one that has not
+  reported yet is waited for, never halted on) — a missing, unparsable, or unknown outcome, a `COMPLETE`
   whose commit is absent, unresolvable, or not an ancestor of the branch tip, or a
   `NEEDS_ESCALATION` with no concrete reason. Never re-dispatch a task to repair its own return,
   and never discard the worktree and dispatch a fresh worker for that task either: a worker you
@@ -294,7 +298,8 @@ define the maximum duration of the build gate.
 4. Whether you may **yield** while the gate runs is decided by *your own* dispatch posture, never by
    the gate's. Only a **top-level session agent**, able to receive a resumption signal, may yield and
    then make short observations of that artifact. A build role running as a **dispatched or forked
-   child** has no such channel, so it may **never** yield: it observes by *blocking* instead —
+   child** may **never** yield to wait for a gate — a gate is a command, so step 5 of the
+   convention's *Waiting for a dispatched agent* applies: it observes by *blocking* instead —
    repeated short foreground reads of the artifact, control never handed back to its caller mid-gate.
 5. Observation is **bounded** by a finite budget — never wait indefinitely. The gate driver enforces
    that budget itself and fails closed when it is spent; no skill reads or passes it. It is docket
@@ -339,13 +344,14 @@ completion signal carrying pre-yield text resolves the run's state from git and 
 before concluding. *Reading a worker's return* states this for a worker's report; it holds for the
 gate.
 
-**This does not relax the never-yield rule for dispatched subagents (clause 4).** An external **gate
-process** continuing while the responsible agent makes bounded observations of its durable result is
-permitted; a **dispatched subagent** yielding control across execution phases is not. Which branch
-applies is settled by *who observes*, not by what is running — the yield belongs to a **top-level
-session agent** only, and docket's default path has none: this role runs inside
+**Waiting for a gate is not waiting for a worker (clause 4).** An external **gate process**
+continuing while the responsible agent makes bounded observations of its durable result is
+permitted; a dispatched or forked agent ending its turn to wait for that gate is not. Which branch
+applies is settled by *who observes*, not by what is running — yielding on a gate belongs to a
+**top-level session agent** only, and docket's default path has none: this role runs inside
 `docket-implement-next` Step 5, itself dispatched. Not hypothetical — dispatched build workers here
-have yielded to await a gate completion event and gone unresumed.
+have yielded to await a gate completion event and gone unresumed. Waiting for a dispatched worker
+follows the convention's *Waiting for a dispatched agent* instead.
 
 ### Build-findings checkpoint
 

@@ -38,7 +38,7 @@ step to the right worker without rewriting a line of the instructions.
         ▼                                    ▼
    named agent  ── loads ──►  skill (the instruction set for one job)
         │
-        ├── most results come back as the dispatch return
+        ├── most results come back in the child's final report
         └── ADR, status, and plan-writer results land as git state
 ```
 

@@ -87,11 +87,12 @@ one worktree, so two concurrent workers would collide. The fix-worker payload ca
 (the prepare context's `visibility`); in a private repository fix commits follow the
 private-repository writing rule.
 
-A fix worker that returns without a schema-valid outcome may still be **running**: never discard
-the worktree and dispatch a fresh worker for that finding, however dead the first one looks. Halt
-instead — abort-and-report, the change staying `in-progress` with the reason
+A fix worker that has not reported yet is waited for, per the convention's *Waiting for a dispatched
+agent*. One that **has returned or failed** without a schema-valid outcome may still be **running**:
+never discard the worktree and dispatch a fresh worker for that finding, however dead the first one
+looks. Halt instead — abort-and-report, the change staying `in-progress` with the reason
 recorded, the worktree left exactly as it stands. The trigger is the malformed return you
-observed, never elapsed time; a blocked foreground controller has no clock.
+observed, never elapsed time; a waiting controller has no clock.
 
 **If tier dispatch is unavailable** — established only per the convention's
 *Dispatch-capability resolution*, **never from a tool name**; an unregistered tier wrapper is

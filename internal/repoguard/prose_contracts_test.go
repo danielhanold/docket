@@ -1881,6 +1881,28 @@ var alignmentContracts = []proseContract{
 			"**Never end your turn while a command of your own is running.**",
 			"keep blocking on that same command with foreground calls until it exits",
 		}},
+	{sentinel: "change_0601_unreported_worker", file: "skills/docket-build/SKILL.md",
+		present: []string{
+			"Read a return only once the worker **has returned or failed**, per the convention's *Waiting for a dispatched agent*. A worker that has not reported yet has no outcome to judge: keep waiting for it.",
+			"**A worker that has returned or failed left a malformed or unverifiable return** (one that has not reported yet is waited for, never halted on)",
+			"may **never** yield to wait for a gate — a gate is a command",
+			"**Waiting for a gate is not waiting for a worker (clause 4).**",
+			"Waiting for a dispatched worker follows the convention's *Waiting for a dispatched agent* instead.",
+		},
+		absent: []string{
+			"has no such channel",
+			"does not relax the never-yield rule",
+			"yielding control across execution phases",
+		}},
+	{sentinel: "change_0601_unreported_worker", file: "skills/docket-implement-next/references/fix-pass.md",
+		present: []string{
+			"A fix worker that has not reported yet is waited for, per the convention's *Waiting for a dispatched agent*. One that **has returned or failed** without a schema-valid outcome may still be **running**",
+		},
+		absent: []string{"a blocked foreground controller has no clock"}},
+	{sentinel: "change_0601_unreported_worker", file: "skills/docket-implement-next/SKILL.md",
+		present: []string{
+			"Verify only once the plan-writer has returned or failed (convention, *Waiting for a dispatched agent*); one that has not reported yet is waited for.",
+		}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.
