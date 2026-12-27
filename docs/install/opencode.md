@@ -1,5 +1,9 @@
 # opencode: running docket under opencode
 
+docket needs **OpenCode v2**. Install it as `anomalyco/tap/opencode-v2` with Homebrew or
+`@opencode/cli` with npm. Homebrew's `anomalyco/tap/opencode` and npm's `opencode-ai` are v1, which
+docket does not support. `opencode --version` shows which one you have.
+
 opencode installs with docket but is untested. An install writes three kinds of opencode artifact:
 
 - **User-level skills and agent definitions**, under
@@ -42,21 +46,29 @@ only (a pin in `.docket.yml` or `.docket.local.yml` makes docket refuse to chang
 until you move it there), and your value overrides the shipped pin. **Models are reached through OpenRouter**,
 so authenticate that provider first (`opencode auth login`). OpenRouter model IDs are
 **double-prefixed** — `openrouter/<vendor>/<model>`, e.g.
-`openrouter/deepseek/deepseek-v4-flash-0731`. opencode splits that into a provider id (`openrouter`)
+`openrouter/deepseek/deepseek-v4.1-flash-1214`. opencode splits that into a provider id (`openrouter`)
 and a model id itself; docket passes the whole string through untouched and validates nothing
-(ADR-0015). Use exactly the IDs opencode reports:
+(ADR-0015). Use exactly the IDs opencode reports; the OpenRouter ones start with `openrouter/`:
 
 ```sh
-opencode models openrouter
+opencode models
 ```
 
-**Effort is a provider model option, not a first-class opencode field.** opencode has no
-reasoning-effort field of its own; it forwards unrecognized agent-frontmatter keys to the provider as
-model options. Docket therefore emits effort as `reasoningEffort:`, and it arrives as a real
-per-agent reasoning effort. Two consequences: it only applies when a model resolves (docket
-silently drops the effort when the model is unset or is the `model: inherit` sentinel, which has no
-opencode equivalent), and the vocabulary is model-specific — `high` is the ceiling docket ships; if
-your model rejects docket's token, pin `effort` explicitly alongside your model.
+**Effort is a suffix on the model.** docket writes the two as one value:
+
+```yaml
+model: openrouter/moonshotai/kimi-k3.1-pro#high
+```
+
+- **The effort needs a model.** With no model, or with `model: inherit` (which has no opencode
+  equivalent), docket writes neither.
+- **A model you set with its own suffix wins.** docket writes an ID that already contains `#`
+  unchanged and does not add the effort.
+- **Each model offers its own set of efforts, and docket does not check yours.** An effort the model
+  does not offer stops the agent when it starts, with
+  `Variant unavailable for <model>: <effort>`.
+- **Overriding only the model keeps the built-in effort.** If your model does not offer that effort,
+  set `effort` to one it does, or set `effort: auto` to write the model with no suffix.
 
 ### Verifying it works
 
@@ -64,20 +76,20 @@ After opting a repo in and running the install:
 
 1. `${XDG_CONFIG_HOME:-~/.config}/opencode/agents/docket-*.md` exist — 19 of them.
 2. The opted-in repository's `AGENTS.md` contains the marker-bounded `docket` dispatch block.
-3. Ask opencode to resolve one definition and read back what it actually applied:
+3. Ask opencode what it loaded:
 
 ```sh
-opencode debug agent docket-build-economy
+opencode debug agents
 ```
 
-It prints the fully resolved config; `model` split into `providerID` + `modelID` confirms the
-double-prefixed ID parsed, and the effort appearing under `options` (not as a top-level field) is
-exactly the passthrough described above. Compare the values against the `opencode:` block in
-`agents/harness-defaults.yml`, the shipped mirror of the built-in table — a field you set in your
-global config wins over the shipped value.
+It prints every agent as JSON and should include 19 `docket-*` entries. In each one, `model` holds
+the provider (`providerID`), the model (`id`), and the effort (`variant`). Compare them with the
+`opencode:` block in `agents/harness-defaults.yml`, the shipped mirror of the built-in table — a
+field you set in your global config wins over the shipped value. The command lists an effort the
+model does not offer without complaint; only starting the agent shows that error.
 
 ### Restart after (re)generating
 
-opencode loads its config once at process start and does **not** hot-reload. After an install writes
-new definitions, quit and restart opencode before invoking a docket skill — an already-open session
+opencode loads its agents and plugins when it starts. After an install writes new files, quit
+opencode and run `opencode service restart` before invoking a docket skill — a running opencode
 keeps the old definitions.
