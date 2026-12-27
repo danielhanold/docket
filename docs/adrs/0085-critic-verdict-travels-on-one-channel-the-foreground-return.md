@@ -91,3 +91,10 @@ to flip a flag back to `true` that was never `false`).
 Surfaces changed by change 0281: `agents/docket-auto-groom-critic.md`, `skills/docket-auto-groom/SKILL.md`
 Step 3, the `**Composition (change 0017).**` paragraph of `skills/docket-convention/SKILL.md`, and the new
 guard `tests/test_critic_return_channel.sh`.
+
+## Update — 2026-12-27
+
+ADR-0168 (change #0601) replaces one part of the Decision above: "while the dispatcher actively
+blocks". The dispatcher now waits by the convention's *Waiting for a dispatched agent*, which lets it
+end its turn until the critic's report arrives. The single channel (the critic's final report), the
+ban on message-back, and the bounded no-verdict posture stand.

@@ -113,3 +113,10 @@ absence of the human channel is a property of a fork; absence of the dispatch ch
 and the original #0127/#0136 defect was exactly this conflation — inferring "no dispatch" from
 what should only ever have implied "no human channel." See ADR-[[0059]] for the capability-
 resolution rule and the tiered unavailability posture this evidence backs.
+
+## Update — 2026-12-27
+
+ADR-0168 (change #0601) replaces the first "Update — 2026-07-12" above: the never-yield rule for a
+parent waiting on a child agent, and its premise that a fork has no channel to receive a
+notification. A parent may now end its turn to wait for a child agent; a dispatched agent still
+never ends its turn to wait for a command. The rest of this ADR stands.
