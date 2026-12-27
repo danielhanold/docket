@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -77,3 +77,8 @@ The never-yield rule rests on ADR-0024's 2026-07-12 update: a dispatched agent h
 - OpenCode's limit on nested agents, which #602 covers.
 - What the memory writer proposes, and its model.
 
+## Reconcile log
+
+### 2026-12-27
+
+Unchanged against `236553f69`. Every quoted sentence and site the spec names was found in current code, #412 is deferred, and #602 (OpenCode nesting) and #603 (post-merge log review) stay separate.
