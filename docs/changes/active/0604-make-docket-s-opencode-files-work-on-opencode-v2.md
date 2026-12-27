@@ -2,7 +2,7 @@
 id: 604
 slug: 'make-docket-s-opencode-files-work-on-opencode-v2'
 title: 'Make docket''s OpenCode files work on OpenCode v2'
-status: 'proposed'
+status: 'in-progress'
 priority: 'medium'
 type: 'fix'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'fix/make-docket-s-opencode-files-work-on-opencode-v2'
 pr:
 ticket_provider:
 ticket_id:

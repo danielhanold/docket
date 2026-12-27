@@ -1,12 +1,12 @@
 # Backlog
 
-**604 changes** — 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
+**604 changes** — 🟢 1 in progress · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
 
-## 🟣 Groomed (1)
+## 🟢 In progress (1)
 
-| # | Title | Priority | Type | Spec | Readiness |
-|---|-------|----------|------|------|-----------|
-| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [spec](../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) | build-ready |
+| # | Title | Priority | Type | Spec | Branch | State |
+|---|-------|----------|------|------|--------|-------|
+| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [spec](../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) | `fix/make-docket-s-opencode-files-work-on-opencode-v2` | building |
 
 ## 🟡 Proposed (5)
 
