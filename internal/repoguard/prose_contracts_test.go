@@ -72,9 +72,9 @@ var proseContracts = []proseContract{
 	// tests/test_auto_groom.sh — autonomous-groom contract.
 	{sentinel: "test_auto_groom", file: "skills/docket-auto-groom/SKILL.md",
 		present: []string{"Kill and defer are NEVER autonomous", "docket-auto-groom-critic"}},
-	// tests/test_composition_wiring.sh — never-yield composition rule (change 0066).
+	// tests/test_composition_wiring.sh — how a parent waits for a dispatched agent.
 	{sentinel: "test_composition_wiring", file: "skills/docket-convention/SKILL.md",
-		present: []string{"to await a task-notification"}, absent: []string{"will spawn"}},
+		present: []string{"**Waiting for a dispatched agent.**"}, absent: []string{"will spawn"}},
 	// tests/test_consultant_brainstorm.sh — single-dispatch consultant flow (change 0056).
 	{sentinel: "test_consultant_brainstorm", file: "skills/docket-brainstorm/SKILL.md",
 		present: []string{"docket-brainstorm-consultant"}},
@@ -1797,6 +1797,43 @@ var alignmentContracts = []proseContract{
 			"change_created",
 			"does not act on them yet",
 		}},
+	// change 0601 — one rule for waiting on a dispatched agent. The convention
+	// owns it; every other file points at it. Each present phrase binds one
+	// step to its claim; each absent phrase is wording the rule replaced.
+	{sentinel: "change_0601_waiting_rule", file: "skills/docket-convention/SKILL.md",
+		present: []string{
+			"**A child has returned when its final report has reached you.** A launch acknowledgement is not a return, and neither is a notice that it has not reported yet.",
+			"1. **Ask for a blocking dispatch** wherever the harness offers one.",
+			"2. **If the child was launched in the background, end your turn** and let its report wake you.",
+			"make sure no command of your own is still running. Do not send your final report.",
+			"If the report has already reached you, do not wait.",
+			"Ignore a late report from a child you already treated as failed.",
+			"*A message from the person or your caller:* handle it normally. The child is still pending.",
+			"*A notice that the child is waiting on its own background work and has not reported:* the child is healthy and still working. If you are the main session, end your turn again.",
+			"If you were dispatched or forked yourself, first send that child this message, once for each such notice: \"Do not end your turn while a command of yours is running: block until it exits, then carry on with your task from where you were. Send your final report only when the whole task is finished.\"",
+			"*A notice that the child failed or was stopped:* it returned nothing usable. Follow the site's own handling for that. If the site has none, use its unavailable-dispatch posture, except that `inline` becomes a halt.",
+			"4. **Never** sleep, poll, read the child's transcript, or watch git or files for its result. Never dispatch a second child because the first has not answered.",
+			"5. **If you were dispatched or forked, never end your turn while a command of your own is running,** whether you are the parent or the child. If the harness moves your command to the background, keep blocking on that same command with foreground calls until it exits",
+			"6. **If the harness makes you report before the child has returned,** say that the child is still running and name it. Never present the child's work as finished.",
+			"A caller must **not** read a bare `completed` as proof the child finished",
+			"**never adopts or commits a child's uncommitted working-tree files**",
+		},
+		absent: []string{
+			"to await a task-notification",
+			"has no channel to receive one",
+			"the parent suspends until the child returns",
+			"on the same blocking terms",
+			"in-context as the dispatch's return",
+		}},
+	{sentinel: "change_0601_docs", file: "docs/reference/glossary.md",
+		present: []string{"A child has returned when its final report has reached the parent."},
+		absent:  []string{"it never backgrounds a child and yields"}},
+	{sentinel: "change_0601_docs", file: "docs/concepts/skills-agents-dispatch.md",
+		present: []string{"hand their result back in their final report"},
+		absent:  []string{"back in the dispatch return"}},
+	{sentinel: "change_0601_docs", file: "docs/comparison/ai-native-sdlc-playbook.md",
+		present: []string{"dispatched agents never end a turn to wait for a command"},
+		absent:  []string{"forked children never yield"}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.
