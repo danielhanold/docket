@@ -39,7 +39,7 @@ verdict, not the worker's report, says what may happen next.
   the parent dispatches implement-next (the prompt carries the run context)
        │
        ▼
-  worker runs, then a completion notification arrives
+  worker runs, then its final report arrives
        │                         (the worker's own claim)
        ▼
   docket run verdict <key> ──reads the tracker's durable state, not the prose──►
@@ -80,6 +80,11 @@ verdict, not the worker's report, says what may happen next.
   with `docket run verdict --unattributed`, which never authorizes a
   re-dispatch. A later `docket run start implement-next --resume <id>`
   starts a tracked resume of the stopped change.
+- **When to ask.** The parent asks for a verdict once the worker's final
+  report has arrived, or the harness says the worker failed or was stopped.
+  A notice that the worker has not reported yet, or is waiting on its own
+  background work, means the run is alive: a verdict then can take its test
+  suite away or spend its only retry.
 - **The verdict** (`docket run verdict <key>`) reads the tracker's own
   record of the run and prints exactly one decision line. It always exits
   0: the decision is in the line, never in the exit code. Without a key,
@@ -184,7 +189,7 @@ blocks as `mutation-pending:<op>`.
 
 ## The invariants
 
-- A completion notification is the worker's claim, never the parent's
+- The worker's final report is the worker's claim, never the parent's
   verdict; only the tracker's durable state authorizes a re-dispatch.
 - Every verdict is read against the key that started the run; with no
   key, the tracker falls back to an unattributed read against named change
