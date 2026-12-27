@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0601 — Give every docket dispatch one rule for waiting on a child agent](../../changes/active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md)**
+> ↩ **[Change 0601 — Give every docket dispatch one rule for waiting on a child agent](../../changes/archive/2026-12-27-0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md)**
 <!-- docket:backlink:end -->
 
 # One Rule for Waiting on a Dispatched Agent Implementation Plan

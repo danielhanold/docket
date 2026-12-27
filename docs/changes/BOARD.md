@@ -1,18 +1,12 @@
 # Backlog
 
-**603 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
-
-## 🔵 Built (1)
-
-| # | Title | Priority | Type | PR | State |
-|---|-------|----------|------|----|-------|
-| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | `high` | `fix` | [#466](https://github.com/danielhanold/docket/pull/466) | awaiting merge |
+**603 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 145 killed
 
 ## 🟡 Proposed (6)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | ⏳ waiting on #601 — needs your merge |
+| [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0602](active/0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | `medium` | `fix` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
@@ -60,18 +54,19 @@ graph TD
   0576
   0590
   0600
-  0601
   0602
   0601 --> 0603
   0192:::done
   0544:::done
+  0601:::done
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (581)</summary>
+<details><summary>✅🗑️ Archive — done + killed (582)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
+| [0601](archive/2026-12-27-0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | 2026-12-27 |
 | [0599](archive/2026-12-23-0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | 2026-12-23 |
 | [0598](archive/2026-12-23-0598-stop-testcapabilitysurface-flagging-prose-that-follows-docke.md) | Stop TestCapabilitySurface flagging prose that follows "docket memory" | 2026-12-23 |
 | [0593](archive/2026-12-23-0593-fix-two-glossary-entries-for-automatic-ticket-updates.md) | Fix two glossary entries for automatic ticket updates | 2026-12-23 |
@@ -86,7 +81,6 @@ graph TD
 | [0589](archive/2026-11-10-0589-make-export-its-own-command-docket-export-type-change-id.md) | Make export its own command: docket export <type> <change_id> | 2026-11-10 |
 | [0586](archive/2026-11-10-0586-post-a-ticket-update-on-request-in-a-private-repository.md) | Post a ticket update on request in a private repository | 2026-11-10 |
 | [0585](archive/2026-11-10-0585-post-a-ticket-update-on-request-shared-repositories.md) | Post a ticket update on request (shared repositories) | 2026-11-10 |
-| [0584](archive/2026-11-10-0584-create-a-ticket-from-a-change-or-a-change-from-a-ticket.md) | Create a ticket from a change, or a change from a ticket | 2026-11-10 |
 | [0273](archive/2026-11-08-0273-put-runtime-budgets-on-a-host-relative-basis-and-re-seed-the.md) | Put runtime budgets on a host-relative basis and re-seed the table | 2026-11-08 |
 | [0564](archive/2026-10-17-0564-check-groom-patch-overlap-on-records-without-updated-or-auto.md) | Check groom patch overlap on records without updated or auto_groomable | 2026-10-17 |
 | [0541](archive/2026-10-17-0541-the-implement-next-child-can-claim-without-run-context-so-a.md) | The implement-next child can claim without --run-context, so a tracked run loses attribution | 2026-10-17 |
@@ -237,7 +231,7 @@ graph TD
 
 | Month | Done |
 |-------|------|
-| [2026-11](archive/) | 4 done |
+| [2026-11](archive/) | 5 done |
 | [2026-10](archive/) | 89 done |
 | [2026-09](archive/) | 92 done |
 | [2026-08](archive/) | 118 done |

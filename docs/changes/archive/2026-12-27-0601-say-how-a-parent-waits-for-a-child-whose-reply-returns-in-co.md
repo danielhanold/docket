@@ -2,7 +2,7 @@
 id: 601
 slug: 'say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co'
 title: 'Give every docket dispatch one rule for waiting on a child agent'
-status: 'implemented'
+status: 'done'
 priority: 'high'
 type: 'fix'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md](../../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) |
+| Spec (merged) | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) |
 | Plan | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md](../../superpowers/plans/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) |
 | Results | [2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-results.md](../../results/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-results.md) |
 | ADRs | [ADR-0024](../../adrs/0024-claude-context-fork-skill-dispatch.md), [ADR-0085](../../adrs/0085-critic-verdict-travels-on-one-channel-the-foreground-return.md), [ADR-0167](../../adrs/0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md), [ADR-0168](../../adrs/0168-a-parent-may-end-its-turn-to-wait-for-a-child-agent-a-dispat.md) |
