@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -71,3 +71,9 @@ The only OpenCode user docket has to support runs v2, so v1 support can go.
 - The upgrade guide, full human test and release that #513 covers.
 - Moving agents to a different model family, which #195 covers.
 - Codex.
+
+## Reconcile log
+
+### 2026-12-27
+
+Unchanged against `c0102981f`. Every model in the spec table is listed by `opencode models` on 2.6.7. #601 merged after the draft and does not touch the OpenCode adapter. #602 was killed in favor of this change.
