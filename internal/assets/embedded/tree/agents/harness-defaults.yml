@@ -110,39 +110,39 @@ agents:
     review-deep:           { model: gpt-5.6-sol, effort: medium }
     status:                { model: gpt-5.6-luna, effort: xhigh }
 
-  # opencode's full wrapper set. opencode has no first-class effort token; it passes
-  # unrecognized agent-frontmatter keys through to the provider as model options, so docket emits
-  # the effort as `reasoningEffort:` and it arrives as a real per-agent reasoning effort. Verified
-  # against opencode 1.18.11 via `opencode debug agent`, which reports it under `options`.
+  # opencode's full wrapper set, for OpenCode v2. The effort is a suffix on the model, so docket
+  # writes `model: <id>#<effort>`. The vocabulary is model-specific, and an effort the model does
+  # not offer stops the agent when it starts: no Kimi or DeepSeek model here offers `medium`.
+  # Every pair below was started on opencode 2.6.7 with its effort seen in the request.
   #
   # Models are reached through OpenRouter, so IDs are double-prefixed (`openrouter/<vendor>/<id>`).
-  # The table is three models, chosen for very cheap
-  # high intelligence: DeepSeek V4 Flash carries every volume row (sweep, grooming, orchestration,
-  # the economy and standard build tiers, the lean review tier), Kimi K3 carries the judgment rows
-  # — design prose, ADRs, merge-intent reconstruction, red-suite repair — and the ladder top,
-  # appearing at two efforts exactly as Sol does in the codex block, and GPT-5.6 Luna is one
-  # deliberate diversity row so the adversarial critic does not share the drafter's blind spots.
+  # The table is chosen for very cheap high intelligence: DeepSeek V4.1 Flash carries every volume
+  # row (sweep, grooming, orchestration, the memory agents, the economy and standard build tiers,
+  # the lean review tier), DeepSeek V4 Pro writes plans, Kimi K3.1 Pro carries the judgment rows —
+  # design prose, ADRs, merge-intent reconstruction, red-suite repair — and the upper tiers, and
+  # GPT-6 Luna is one deliberate diversity row so the adversarial critic does not share the
+  # drafter's blind spots.
   #
-  # As in every other block the PAIR is the role, not the model: `high` on Flash is not "stronger
-  # than" `medium` on Kimi. Efforts cap at `high` — reasoning-effort vocabularies are
-  # model-specific and xhigh-class tokens are not assumed portable here.
+  # As in every other block the PAIR is the role, not the model. Tiers that share a model differ by
+  # effort: build-economy runs Flash at `low` and build-standard at `high`; build-max and
+  # review-deep run Kimi at `max`, one step above build-premium and review-standard.
   opencode:
-    adr:                   { model: openrouter/moonshotai/kimi-k3, effort: medium }
-    auto-groom:            { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: medium }
-    auto-groom-critic:     { model: openrouter/openai/gpt-5.6-luna, effort: high }
-    brainstorm-consultant: { model: openrouter/moonshotai/kimi-k3, effort: medium }
-    build-economy:         { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: medium }
-    build-standard:        { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }
-    build-premium:         { model: openrouter/moonshotai/kimi-k3, effort: medium }
-    build-max:             { model: openrouter/moonshotai/kimi-k3, effort: high }
-    finalize-change:       { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }
-    implement-next:        { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }
-    integration-repair:    { model: openrouter/moonshotai/kimi-k3, effort: high }
-    memory-reader:         { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: low }
-    memory-writer:         { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: low }
-    plan-writer:           { model: openrouter/deepseek/deepseek-v4-pro-0813, effort: medium }
-    rebase-resolver:       { model: openrouter/moonshotai/kimi-k3, effort: high }
-    review-lean:           { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: high }
-    review-standard:       { model: openrouter/moonshotai/kimi-k3, effort: medium }
-    review-deep:           { model: openrouter/moonshotai/kimi-k3, effort: high }
-    status:                { model: openrouter/deepseek/deepseek-v4-flash-0731, effort: low }
+    adr:                   { model: openrouter/moonshotai/kimi-k3.1-pro, effort: high }
+    auto-groom:            { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: high }
+    auto-groom-critic:     { model: openrouter/openai/gpt-6-luna, effort: high }
+    brainstorm-consultant: { model: openrouter/moonshotai/kimi-k3.1-pro, effort: high }
+    build-economy:         { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: low }
+    build-standard:        { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: high }
+    build-premium:         { model: openrouter/moonshotai/kimi-k3.1-pro, effort: high }
+    build-max:             { model: openrouter/moonshotai/kimi-k3.1-pro, effort: max }
+    finalize-change:       { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: high }
+    implement-next:        { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: high }
+    integration-repair:    { model: openrouter/moonshotai/kimi-k3.1-pro, effort: high }
+    memory-reader:         { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: low }
+    memory-writer:         { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: high }
+    plan-writer:           { model: openrouter/deepseek/deepseek-v4-pro-0813, effort: high }
+    rebase-resolver:       { model: openrouter/moonshotai/kimi-k3.1-pro, effort: high }
+    review-lean:           { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: high }
+    review-standard:       { model: openrouter/moonshotai/kimi-k3.1-pro, effort: high }
+    review-deep:           { model: openrouter/moonshotai/kimi-k3.1-pro, effort: max }
+    status:                { model: openrouter/deepseek/deepseek-v4.1-flash-1214, effort: low }
