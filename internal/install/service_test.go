@@ -1613,3 +1613,76 @@ func TestInstallClaudeAllowRulesKeepEveryUserByte(t *testing.T) {
 		t.Errorf("Uninstall: err %v; settings now\n%s", u.Err, readFile(t, settings))
 	}
 }
+
+// TestInstallReplacesV1OpenCodeFiles proves the upgrade from docket's OpenCode
+// v1 files: a recorded, unmodified plugin and agent file are rewritten, and an
+// edited plugin is kept and named.
+func TestInstallReplacesV1OpenCodeFiles(t *testing.T) {
+	const v1Plugin = "export const DcktInstructions = async ({ $, directory }) => ({\n" +
+		"  \"experimental.chat.system.transform\": async (_input, output) => {},\n" +
+		"})\n"
+	const v1Agent = "---\ndescription: 'x'\nmode: subagent\nmodel: openrouter/x/y\nreasoningEffort: medium\n---\n\nbody\n"
+	agents := config.AgentsTable{"opencode": {"status": {
+		Model:  config.Value[string]{Value: "openrouter/x/y"},
+		Effort: config.Value[string]{Value: "low"},
+	}}}
+	setup := func(t *testing.T) (*world, string, string) {
+		t.Helper()
+		w := newWorld(t, ".config/opencode")
+		plugin := w.path(".config", "opencode", "plugins", harness.OpenCodePluginFile)
+		agent := w.path(".config", "opencode", "agents", "docket-status.md")
+		o := w.options(agents)
+		for i := range o.Planners {
+			if o.Planners[i].Name != opencode.Name {
+				continue
+			}
+			plan := o.Planners[i].Plan
+			o.Planners[i].Plan = func(mode install.Mode, assetsDir string, cat assets.Catalog) ([]install.Target, error) {
+				targets, err := plan(mode, assetsDir, cat)
+				for j := range targets {
+					switch targets[j].Path {
+					case plugin:
+						targets[j].Content = []byte(v1Plugin)
+					case agent:
+						targets[j].Content = []byte(v1Agent)
+					}
+				}
+				return targets, err
+			}
+		}
+		if out := install.Install(o); out.Err != nil {
+			t.Fatalf("v1 Install: %v (reason %q)", out.Err, out.Reason)
+		}
+		if readFile(t, plugin) != v1Plugin || readFile(t, agent) != v1Agent {
+			t.Fatalf("the v1 fixture did not land")
+		}
+		return w, plugin, agent
+	}
+
+	t.Run("unmodified files are replaced", func(t *testing.T) {
+		w, plugin, agent := setup(t)
+		if out := install.Install(w.options(agents)); out.Err != nil || !out.Applied {
+			t.Fatalf("v2 Install: applied=%v err=%v (reason %q)", out.Applied, out.Err, out.Reason)
+		}
+		if got := readFile(t, plugin); got != harness.OpenCodePlugin {
+			t.Errorf("plugin not replaced:\n%s", got)
+		}
+		body := readFile(t, agent)
+		if !strings.Contains(body, "\nmodel: openrouter/x/y#low\n") || strings.Contains(body, "reasoningEffort") {
+			t.Errorf("agent file not replaced:\n%s", body)
+		}
+	})
+
+	t.Run("an edited plugin is kept and named", func(t *testing.T) {
+		w, plugin, _ := setup(t)
+		edited := v1Plugin + "// mine\n"
+		writeFile(t, plugin, edited)
+		out := install.Install(w.options(agents))
+		if out.Reason != install.ReasonOwnershipConflict || !hasAction(out, install.OpConflict, plugin) {
+			t.Fatalf("reason = %q, actions %v; want a conflict naming %s", out.Reason, out.Actions, plugin)
+		}
+		if got := readFile(t, plugin); got != edited {
+			t.Errorf("the user's edit was overwritten:\n%s", got)
+		}
+	})
+}

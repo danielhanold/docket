@@ -371,6 +371,7 @@ func TestLeafValidators(t *testing.T) {
 
 		// agents/runners leaves: opaque but space-free.
 		{"model opaque", "agents.*.*.model", "openrouter/moonshotai/kimi-k3", "openrouter/moonshotai/kimi-k3", ""},
+		{"model with an effort suffix", "agents.*.*.model", "openrouter/moonshotai/kimi-k3.1-pro#low", "openrouter/moonshotai/kimi-k3.1-pro#low", ""},
 		{"model with space", "agents.*.*.model", `"claude opus"`, nil, CodeInvalidValue},
 		{"effort auto is opaque", "agents.*.*.effort", "auto", "auto", ""},
 		{"cache_ttl opaque", "agents.*.*.cache_ttl", "1h", "1h", ""},

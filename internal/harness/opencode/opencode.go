@@ -160,32 +160,36 @@ func GlobalDispatchTarget(r install.UserRoots) install.Target {
 	}
 }
 
-// renderAgent maps one agent source onto an opencode agent definition,
-// mirroring sync-agents.sh's emit_opencode_md exactly:
+// modelValue joins a resolved model and effort into opencode's one model
+// value, `<id>#<effort>`. The suffix goes after the whole ID, colons included.
+//
+// A model that already carries a `#` keeps it and the effort is ignored. Model
+// and effort resolve separately, so someone who sets only `model: x#low` still
+// inherits the built-in effort, and opencode skips a file whose model has two
+// suffixes: the agent would not exist.
+func modelValue(model, effort string) string {
+	if model == "" || effort == "" || strings.Contains(model, "#") {
+		return model
+	}
+	return model + "#" + effort
+}
+
+// renderAgent maps one agent source onto an opencode agent definition:
 //
 //	frontmatter description: -> description
 //	(constant)               -> mode: subagent
-//	resolved model           -> model            (omitted when unpinned)
-//	resolved effort          -> reasoningEffort  (only alongside a model)
+//	resolved model + effort  -> model: <id>#<effort>  (omitted when unpinned)
 //	skills preamble + body   -> body
 //
 // There is no `name:` key: opencode identifies an agent by its FILENAME, so a
-// name field would be a key the harness does not read. opencode has no
-// first-class reasoning-effort field either — it forwards unrecognized
-// frontmatter keys to the provider as model options, which is what makes
-// `reasoningEffort` a real per-agent effort rather than decoration.
+// name field would be a key the harness does not read.
 //
-// An effort resolved with no model is dropped. That is docket's own policy and
-// not an opencode limitation — opencode would honor an orphan effort — but
+// An effort resolved with no model is dropped. That is docket's own policy:
 // docket refuses to pin an effort it cannot attribute to a resolved model. The
 // drop is silent here because an adapter is pure computation with no
-// diagnostic stream; the shell emitter's WARN has no equivalent to write to.
+// diagnostic stream to warn on.
 func renderAgent(s harness.AgentSource, model, effort string) ([]byte, error) {
-	// An effort with no model has nowhere to go; normalizing it here keeps
-	// the round-trip check below asserting what was actually rendered.
-	if model == "" {
-		effort = ""
-	}
+	model = modelValue(model, effort)
 
 	var b strings.Builder
 	b.WriteString("---\n")
@@ -199,9 +203,6 @@ func renderAgent(s harness.AgentSource, model, effort string) ([]byte, error) {
 	// shipped.
 	if model != "" {
 		b.WriteString("model: " + model + "\n")
-		if effort != "" {
-			b.WriteString("reasoningEffort: " + effort + "\n")
-		}
 	}
 	b.WriteString("---\n\n")
 
@@ -218,7 +219,7 @@ func renderAgent(s harness.AgentSource, model, effort string) ([]byte, error) {
 	b.WriteString(body + "\n")
 
 	out := []byte(b.String())
-	if err := verifyRoundTrip(out, s, model, effort); err != nil {
+	if err := verifyRoundTrip(out, s, model); err != nil {
 		return nil, err
 	}
 	return out, nil
@@ -228,8 +229,9 @@ func renderAgent(s harness.AgentSource, model, effort string) ([]byte, error) {
 // back as the value it was rendered from. Quoting correctness is thereby a
 // checked property of each write rather than a claim about the escaping
 // helper, which is what keeps a hostile description — or an unusual vendor
-// model string — from shipping as a file that parses into something else.
-func verifyRoundTrip(rendered []byte, s harness.AgentSource, model, effort string) error {
+// model string — from shipping as a file that parses into something else. model
+// is the combined value modelValue returns.
+func verifyRoundTrip(rendered []byte, s harness.AgentSource, model string) error {
 	doc, err := document.Parse(rendered)
 	if err != nil {
 		return fmt.Errorf("%w: %s does not reparse: %w", ErrRender, s.Name, err)
@@ -239,7 +241,6 @@ func verifyRoundTrip(rendered []byte, s harness.AgentSource, model, effort strin
 		Description string `yaml:"description"`
 		Mode        string `yaml:"mode"`
 		Model       string `yaml:"model"`
-		Effort      string `yaml:"reasoningEffort"`
 	}
 	if err := doc.DecodeFrontmatter(&fm); err != nil {
 		return fmt.Errorf("%w: %s does not decode: %w", ErrRender, s.Name, err)
@@ -249,13 +250,12 @@ func verifyRoundTrip(rendered []byte, s harness.AgentSource, model, effort strin
 		Description string
 		Mode        string
 		Model       string
-		Effort      string
-	}{fm.Name, fm.Description, fm.Mode, fm.Model, fm.Effort}
+	}{fm.Name, fm.Description, fm.Mode, fm.Model}
 	want := got
 	// The empty Name is asserted alongside the rest: a name key reintroduced
 	// by a future edit is a rendering defect, not a harmless extra.
 	want.Name, want.Description, want.Mode = "", s.Description, subagentMode
-	want.Model, want.Effort = model, effort
+	want.Model = model
 	if !reflect.DeepEqual(got, want) {
 		return fmt.Errorf("%w: %s round-trips as %+v, want %+v", ErrRender, s.Name, got, want)
 	}
