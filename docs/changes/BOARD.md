@@ -1,24 +1,18 @@
 # Backlog
 
-**605 changes** — 🔵 1 built · 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
+**605 changes** — 🟣 2 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
 
-## 🔵 Built (1)
-
-| # | Title | Priority | Type | PR | State |
-|---|-------|----------|------|----|-------|
-| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [#467](https://github.com/danielhanold/docket/pull/467) | awaiting merge |
-
-## 🟣 Groomed (1)
+## 🟣 Groomed (2)
 
 | # | Title | Priority | Type | Spec | Readiness |
 |---|-------|----------|------|------|-----------|
+| [0605](active/0605-test-docket-s-whole-workflow-on-opencode-v2.md) | Test docket's whole workflow on OpenCode v2 | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-test-docket-s-whole-workflow-on-opencode-v2-design.md) | on hold |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-run-the-release-candidate-workflow-only-on-prs-that-touch-pa-design.md) | build-ready |
 
-## 🟡 Proposed (5)
+## 🟡 Proposed (4)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0605](active/0605-test-docket-s-whole-workflow-on-opencode-v2.md) | Test docket's whole workflow on OpenCode v2 | `medium` | `chore` | ⏳ waiting on #604 — needs your merge |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
@@ -66,18 +60,19 @@ graph TD
   0590
   0600
   0601 --> 0603
-  0604
   0604 --> 0605
   0192:::done
   0544:::done
   0601:::done
+  0604:::done
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (583)</summary>
+<details><summary>✅🗑️ Archive — done + killed (584)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
+| [0604](archive/2026-12-27-0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | 2026-12-27 |
 | [0602](archive/2026-12-27-0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | 2026-12-27 |
 | [0601](archive/2026-12-27-0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | 2026-12-27 |
 | [0599](archive/2026-12-23-0599-bring-tests-test-go-integration-app-cleanup-sh-back-under-it.md) | Bring tests/test_go_integration_app_cleanup.sh back under its time budget | 2026-12-23 |
@@ -93,7 +88,6 @@ graph TD
 | [0587](archive/2026-11-11-0587-update-tickets-automatically-after-each-event.md) | Update tickets automatically after each event | 2026-11-11 |
 | [0589](archive/2026-11-10-0589-make-export-its-own-command-docket-export-type-change-id.md) | Make export its own command: docket export <type> <change_id> | 2026-11-10 |
 | [0586](archive/2026-11-10-0586-post-a-ticket-update-on-request-in-a-private-repository.md) | Post a ticket update on request in a private repository | 2026-11-10 |
-| [0585](archive/2026-11-10-0585-post-a-ticket-update-on-request-shared-repositories.md) | Post a ticket update on request (shared repositories) | 2026-11-10 |
 | [0273](archive/2026-11-08-0273-put-runtime-budgets-on-a-host-relative-basis-and-re-seed-the.md) | Put runtime budgets on a host-relative basis and re-seed the table | 2026-11-08 |
 | [0564](archive/2026-10-17-0564-check-groom-patch-overlap-on-records-without-updated-or-auto.md) | Check groom patch overlap on records without updated or auto_groomable | 2026-10-17 |
 | [0541](archive/2026-10-17-0541-the-implement-next-child-can-claim-without-run-context-so-a.md) | The implement-next child can claim without --run-context, so a tracked run loses attribution | 2026-10-17 |
@@ -244,7 +238,7 @@ graph TD
 
 | Month | Done |
 |-------|------|
-| [2026-11](archive/) | 5 done |
+| [2026-11](archive/) | 6 done |
 | [2026-10](archive/) | 89 done |
 | [2026-09](archive/) | 92 done |
 | [2026-08](archive/) | 118 done |

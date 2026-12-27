@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0604 — Make docket's OpenCode files work on OpenCode v2](../../changes/active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md)**
+> ↩ **[Change 0604 — Make docket's OpenCode files work on OpenCode v2](../../changes/archive/2026-12-27-0604-make-docket-s-opencode-files-work-on-opencode-v2.md)**
 <!-- docket:backlink:end -->
 
 # Make docket's OpenCode files work on OpenCode v2 Implementation Plan

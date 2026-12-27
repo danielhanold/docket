@@ -2,7 +2,7 @@
 id: 604
 slug: 'make-docket-s-opencode-files-work-on-opencode-v2'
 title: 'Make docket''s OpenCode files work on OpenCode v2'
-status: 'implemented'
+status: 'done'
 priority: 'medium'
 type: 'fix'
 deliverable: 'pr'
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md](../../superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) |
+| Spec (merged) | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md](https://github.com/danielhanold/docket/blob/main/docs/superpowers/specs/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-design.md) |
 | Plan | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2.md](../../superpowers/plans/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2.md) |
 | Results | [2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-results.md](../../results/2026-12-27-make-docket-s-opencode-files-work-on-opencode-v2-results.md) |
 | ADRs | [ADR-0015](../../adrs/0015-harness-portable-agent-config.md), [ADR-0064](../../adrs/0064-shipped-agent-defaults-live-in-a-harness-indexed-sidecar.md), [ADR-0077](../../adrs/0077-orphan-effort-dropped-as-docket-policy-not-vendor-constraint.md), [ADR-0145](../../adrs/0145-private-repository-parent-facing-rules-load-through-content.md) |
