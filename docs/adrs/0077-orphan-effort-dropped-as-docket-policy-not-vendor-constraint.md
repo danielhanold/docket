@@ -67,3 +67,12 @@ WARN is their only signal.
 **Given up.** The ability to justify this behavior by pointing at the vendor. It is now docket's
 position, so it must be re-argued (not merely re-probed) if a future harness makes orphan effort
 the natural configuration.
+
+## Update — 2026-12-27 (change 0604)
+
+OpenCode v2 takes the effort as a suffix on the model (`model: <id>#<effort>`), and docket now
+writes it that way instead of as `reasoningEffort:` (change 0604). The decision is unchanged: an
+effort with no resolved model is dropped. The context above describes OpenCode v1, where an orphan
+effort could be written and honored. In the v2 form there is no model value to attach it to. If the
+configured model already contains `#`, docket writes it unchanged and does not add the effort,
+because OpenCode 2.6.7 skips an agent file whose model has two suffixes.
