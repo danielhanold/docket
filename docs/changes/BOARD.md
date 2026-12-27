@@ -1,13 +1,18 @@
 # Backlog
 
-**602 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
+**602 changes** — 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 436 done · 🗑️ 145 killed
 
-## 🟡 Proposed (6)
+## 🟣 Groomed (1)
+
+| # | Title | Priority | Type | Spec | Readiness |
+|---|-------|----------|------|------|-----------|
+| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | `high` | `fix` | [spec](../superpowers/specs/2026-12-27-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co-design.md) | build-ready |
+
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
 | [0602](active/0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | `medium` | `fix` | needs-grooming |
-| [0601](active/0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Stop finalize from sleeping and polling while the memory agent runs | `high` | `fix` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
