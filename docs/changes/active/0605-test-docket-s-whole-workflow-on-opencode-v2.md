@@ -13,7 +13,7 @@ stacked_on:
 related: [195, 513, 604]
 discovered_from: [604]
 adrs: []
-spec:
+spec: 'docs/superpowers/specs/2026-12-27-test-docket-s-whole-workflow-on-opencode-v2-design.md'
 plan:
 results:
 auto_groomable:
@@ -31,6 +31,9 @@ reconciled: false
 ## Artifacts
 
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
+| Artifact | Link |
+|---|---|
+| Spec | [2026-12-27-test-docket-s-whole-workflow-on-opencode-v2-design.md](../../superpowers/specs/2026-12-27-test-docket-s-whole-workflow-on-opencode-v2-design.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
