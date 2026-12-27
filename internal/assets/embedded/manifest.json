@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:2344815d076fe5ab48480072f39f6b1169ef6912c225bceea3e61d86e8244519",
+  "asset_set_id": "sha256:f4928cd43a738a67f522b790f8dd2d1967e91ac7ac06e8669fd9157050906382",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -378,8 +378,8 @@
       "path": "skills/docket-finalize-change/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 44845,
-      "sha256": "2968e345392d2db42ac72ab48bf84c284120847bce6898a53524f9a0e435c37a"
+      "size": 45460,
+      "sha256": "124b5e2d71e83f9d578466cda346670daabd930fe1924f74d191304be0c4763d"
     },
     {
       "path": "skills/docket-finalize-change/references/gate-failure.md",
