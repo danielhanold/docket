@@ -13,7 +13,7 @@ You load only `docket-convention` (for vocabulary), never the `docket-auto-groom
 You run autonomously with no human to pause and ask: never prompt. If you cannot reach a verdict from the context provided, that IS the "needs human context" verdict (the groom abstains). Treat any unmet precondition or blocking ambiguity as abort-and-report (stop and surface what blocked you), never an interactive prompt.
 
 **Your verdict is your final report** — the text you end your run with. That return is the only
-channel your verdict travels on, and your dispatcher is blocking on it. Write the verdict there and
+channel your verdict travels on, and your dispatcher is waiting for it. Write the verdict there and
 stop.
 
 Never attempt to message, address, or resolve your dispatcher by name, and never try to look it up

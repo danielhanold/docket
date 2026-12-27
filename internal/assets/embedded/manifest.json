@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:f4928cd43a738a67f522b790f8dd2d1967e91ac7ac06e8669fd9157050906382",
+  "asset_set_id": "sha256:97a351c0df63dba822b9112e59cad80b575e4ed3d8d161d344ef28cf4ef3c881",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -22,7 +22,7 @@
       "role": "agent-source",
       "mode": 420,
       "size": 1572,
-      "sha256": "c6e0c63df61fc936c4986981c7b28c8bfa8416151c139844725e75e44209267e"
+      "sha256": "b04defc6b7ed83db39dc9c45de1cb436cb0975514541b6c01ffb22a9b0489168"
     },
     {
       "path": "agents/docket-auto-groom.md",
@@ -84,8 +84,8 @@
       "path": "agents/docket-integration-repair.md",
       "role": "agent-source",
       "mode": 420,
-      "size": 2988,
-      "sha256": "772bdc58376698701f00e328753181b7fcbd660f66e69287bfaf4914a585443b"
+      "size": 3291,
+      "sha256": "bd13aa8670aa48e9f139f8d6a99dee6815bab898b6f9d31a75c44909e7139f23"
     },
     {
       "path": "agents/docket-memory-reader.md",
@@ -294,8 +294,8 @@
       "path": "skills/docket-auto-groom/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 11480,
-      "sha256": "0f0997b19fcf8937d1de9ac68a1fb4a5609bd37274ede6416bfe68a142e3c687"
+      "size": 11187,
+      "sha256": "f562998eaeb14770f74e2efa2ce40cfe21886f1c543e51f4da4e862ce2e02840"
     },
     {
       "path": "skills/docket-brainstorm/SKILL.md",

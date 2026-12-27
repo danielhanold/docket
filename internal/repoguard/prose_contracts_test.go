@@ -1857,6 +1857,30 @@ var alignmentContracts = []proseContract{
 			"(a dispatched agent never yields to wait for a gate)",
 		},
 		absent: []string{"you have no such channel", "(a dispatched agent never yields)", "**Memory harvest.** After"}},
+	{sentinel: "change_0601_auto_groom_critic", file: "skills/docket-auto-groom/SKILL.md",
+		present: []string{
+			"this re-check is dispatched and waited for exactly like the first pass, per the convention's *Waiting for a dispatched agent*",
+			"The verdict is the critic's **final report** and nothing else. Wait for it by the convention's *Waiting for a dispatched agent*",
+			"These steps start only when the critic has **returned without a legible verdict or has failed** — never while it has not reported yet.",
+			"Still no verdict ⇒ the groom **abstains** for this stub",
+			"Never a third dispatch",
+		},
+		absent: []string{
+			"never-yield rule",
+			"actively blocking on",
+			"The groom never waits for a message, a notification",
+			"whatever mechanism makes the parent block",
+			"treat it as a failed dispatch attempt",
+			"never an indefinite wait",
+		}},
+	{sentinel: "change_0601_auto_groom_critic", file: "agents/docket-auto-groom-critic.md",
+		present: []string{"your dispatcher is waiting for it"},
+		absent:  []string{"your dispatcher is blocking on it"}},
+	{sentinel: "change_0601_child_commands", file: "agents/docket-integration-repair.md",
+		present: []string{
+			"**Never end your turn while a command of your own is running.**",
+			"keep blocking on that same command with foreground calls until it exits",
+		}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.
