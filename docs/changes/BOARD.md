@@ -1,6 +1,6 @@
 # Backlog
 
-**605 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
+**605 changes** — 🔵 1 built · 🟣 1 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
 
 ## 🔵 Built (1)
 
@@ -8,13 +8,18 @@
 |---|-------|----------|------|----|-------|
 | [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [#467](https://github.com/danielhanold/docket/pull/467) | awaiting merge |
 
-## 🟡 Proposed (6)
+## 🟣 Groomed (1)
+
+| # | Title | Priority | Type | Spec | Readiness |
+|---|-------|----------|------|------|-----------|
+| [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-run-the-release-candidate-workflow-only-on-prs-that-touch-pa-design.md) | build-ready |
+
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
 | [0605](active/0605-test-docket-s-whole-workflow-on-opencode-v2.md) | Test docket's whole workflow on OpenCode v2 | `medium` | `chore` | ⏳ waiting on #604 — needs your merge |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
-| [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
 | [0572](active/0572-let-a-finalize-loop-carry-on-past-a-blocked-change.md) | Let a finalize loop carry on past a blocked change | `medium` | `feat` | needs-grooming |
