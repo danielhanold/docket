@@ -1,11 +1,12 @@
 # Backlog
 
-**603 changes** — 🟡 6 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 145 killed
+**604 changes** — 🟡 7 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 145 killed
 
-## 🟡 Proposed (6)
+## 🟡 Proposed (7)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | needs-grooming |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0602](active/0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | `medium` | `fix` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
@@ -56,6 +57,7 @@ graph TD
   0600
   0602
   0601 --> 0603
+  0604
   0192:::done
   0544:::done
   0601:::done
