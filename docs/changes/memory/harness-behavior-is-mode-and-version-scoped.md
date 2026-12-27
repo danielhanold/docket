@@ -2,7 +2,7 @@
 slug: harness-behavior-is-mode-and-version-scoped
 hook: "An observation about a harness guard is scoped to the mode and version it was seen in — re-probe in the exact mode you will run before designing against it."
 topics: [process, spike, environment]
-changes: [62, 85, 95, 601, 602]
+changes: [62, 85, 95, 601, 602, 604]
 created: 2026-07-17
 updated: '2026-12-27'
 promotion_state: candidate
@@ -81,3 +81,4 @@ oracle.
   the probe. See [[relax-the-policy-before-building-the-workaround]], minted from this change.
 - 2026-12-27 — #601: A never-yield rule was built on a harness limit that had already moved. ADR-0024's 2026-07-12 update said a dispatched agent has no channel to receive a notification, so every docket dispatch was told to block and never end its turn. Probes on current Claude Code showed the premise was false: a dispatched child's reply arrives later as a message, and a parent that ends its turn is woken by it. The rule was treated as current for about five months. Parents could not follow it, so six finalize runs and seven of 17 implement-next runs slept, polled, or reported before the reply arrived, and a docket memory that rested on the same premise had to be corrected.
 - 2026-12-27 — #602: The stub recorded a probe on the installed OpenCode 1.19.6 and labelled the newer behavior "OpenCode's development source". At grooming, the GitHub releases showed v2 (2.6.7, 2026-12-22) had already shipped under new package names, while the old package channels still reported 1.19.6 as latest. v2's default nesting limit is 2, so the limit the change was written to work around did not exist on the current release. Cost: a change captured for a superseded version, killed at grooming before any build and replaced by #604.
+- 2026-12-27 — #604: The #602 entry above was not the only thing the OpenCode release moved: docket's own shipped plugin was written in the v1 export shape and did not load on 2.6.7, failing with `Plugin must export a default definition with an id and an effect or setup function`, so no v2 session received the private repository's instructions. The repo's checks read the plugin's text and never load it in a harness, so they stayed green. The install docs also named two commands v2 does not serve: `opencode models openrouter` prints only help, and `opencode debug agent` is gone. Cost: a shipped integration was wrong for every v2 session with no red test to catch it, and the fix was a rewrite of the plugin plus a v2 requirement on the install page. A shipped file carries the harness version it was written for, and a green suite says nothing about whether a newer release still loads it.
