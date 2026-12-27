@@ -2,9 +2,9 @@
 slug: harness-behavior-is-mode-and-version-scoped
 hook: "An observation about a harness guard is scoped to the mode and version it was seen in — re-probe in the exact mode you will run before designing against it."
 topics: [process, spike, environment]
-changes: [62, 85, 95]
+changes: [62, 85, 95, 601]
 created: 2026-07-17
-updated: 2026-07-18
+updated: '2026-12-27'
 promotion_state: candidate
 promoted_to:
 ---
@@ -38,6 +38,7 @@ never is. See [[verify-the-claim]]: a prior finding asserting harness behavior i
 oracle.
 
 ## War story
+
 - 2026-07-17 (#62, PR #94) — This change was designed twice against harness behavior and the
   behavior moved both times. (a) The first design rested on a documented fact — that `autoMode` is
   honored from a repo's `.claude/settings.local.json` — which its own mandated build-time spike
@@ -78,3 +79,4 @@ oracle.
   attended, and its replacement is a setting. When a finding says harness behavior is
   mode-and-version-scoped, the strongest response is not a better probe — it is to stop needing
   the probe. See [[relax-the-policy-before-building-the-workaround]], minted from this change.
+- 2026-12-27 — #601: A never-yield rule was built on a harness limit that had already moved. ADR-0024's 2026-07-12 update said a dispatched agent has no channel to receive a notification, so every docket dispatch was told to block and never end its turn. Probes on current Claude Code showed the premise was false: a dispatched child's reply arrives later as a message, and a parent that ends its turn is woken by it. The rule was treated as current for about five months. Parents could not follow it, so six finalize runs and seven of 17 implement-next runs slept, polled, or reported before the reply arrived, and a docket memory that rested on the same premise had to be corrected.
