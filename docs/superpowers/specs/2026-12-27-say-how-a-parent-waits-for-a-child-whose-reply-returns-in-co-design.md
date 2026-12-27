@@ -75,7 +75,7 @@ The caller's side stays: a bare `completed` is not proof, git state is, and a ch
 **The rule and its callers**
 
 - `skills/docket-convention/SKILL.md`: the rule above. In *Composition*, "(the parent suspends until the child returns)" and "on the same blocking terms" point at it. In *Docket memory*, the best-effort rule's "never … a wait" becomes "never a wait beyond the child's own reply". Read literally today, it tells finalize to skip the reply.
-- `cursor-rules/run-tracker.md`, step 2: the run has returned when its final report has reached you, and `run.verdict` runs then. A notice that it has not reported yet is not a return. The block gives the reason: a verdict on a live run can take its test suite away or spend its only retry. If the report has arrived, run the verdict even when the notice also mentions leftover background work. A notice that the agent failed or was stopped counts as a return. If the person asks before the report arrives, say the run has not reported yet.
+- `cursor-rules/run-tracker.md`, step 2: replaced by the tested wording under *Run tracker step* below.
 - The committed `AGENTS.md` block is regenerated on the same branch, because a test compares it with the generator.
 
 **Sites that change behavior**
@@ -128,6 +128,32 @@ No finalize agent slept, polled, or started a second writer. In two of the three
 
 Not covered: real Git and GitHub effects, a real memory writer, a run that halts partway through a batch, and Cursor.
 
+## Run tracker step
+
+Step 2 of the managed block becomes:
+
+> 2. The run has returned when its **final report has reached you**. Then run `run.verdict` with
+>    `<key>`, even if the notice also mentions leftover background work. A notice that the agent
+>    failed or was stopped counts as a return too. A notice that the agent has **not reported yet**, or
+>    is waiting on its own background work, is not a return: the run is alive and wakes itself. End
+>    your turn again and leave it alone, because a verdict on a live run can take its test suite away
+>    or spend its only retry. If the person asks before the report arrives, say the run has not
+>    reported yet. Without a key, run the verdict with `--unattributed` plus any change id the report
+>    names. Obey the resulting `run-*` report line exactly, never its exit code or the child's prose.
+
+**Tested on 2026-12-27** by asking the caller's model for its next turn, with the full block as its instructions and #598's real pause notice. It had no tools, so this measures the decision, not a whole run.
+
+| What the caller sees | Today's text checks the run tracker | New text checks the run tracker |
+|---|---|---|
+| The run paused and has not reported | 5 of 6 (wrong) | 0 of 6 |
+| The same, then the person asks "is it done yet?" | 3 of 3 (wrong) | 0 of 3 |
+| The report arrived, with leftover background work | 3 of 3 (right) | 3 of 3 |
+| The agent failed | 2 of 2 (right) | 2 of 2 |
+
+In local transcripts, 2 of 6 real pause notices from implement-next runs were followed by an early check: #597 and #598.
+
+A live version, with a stand-in implement-next agent that really pauses, is not complete. Claude Code's auto mode check blocked the stand-in in six of seven sessions. In the seventh, with the new text, the caller got a real pause notice and left the run alone, and the session ended before the report.
+
 ## Tests
 
 - Prose-contract rows for the rule's steps 2 to 6, the finalize memory step coming last, auto-groom's paragraphs, the memory best-effort wording, and the run-tracker step. Each is mutation-tested: remove the clause and see the row fail.
@@ -152,6 +178,7 @@ If a check fails, revert the whole change, rebuild and reinstall the binary, and
 
 - A child that hangs without failing holds up the final report. In finalize that is all it holds up, plus the memories of any later change in the same run. The merge, cleanup, sync and rebuild are already done, and in a terminal session the waiting line says so. A normal writer takes 41 to 100 seconds.
 - OpenCode with experimental background subagents loses the reply if an agent requests background anyway. Step 1 avoids it. OpenCode's development docs say subagents will always run in the background, so #602 re-runs the probe on that version.
+- In headless mode, a workflow launched as a skill instead of an agent returned its pause line as its result. Such a run is untracked, and this change does not address it.
 - Codex is best-effort. There, the end of a role's turn is the end of its run, so only step 1 works.
 
 ## Approaches considered
