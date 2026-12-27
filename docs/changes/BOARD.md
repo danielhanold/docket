@@ -1,6 +1,6 @@
 # Backlog
 
-**604 changes** — 🔵 1 built · 🟡 5 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
+**605 changes** — 🔵 1 built · 🟡 6 proposed · ⚪ 15 deferred · ✅ 437 done · 🗑️ 146 killed
 
 ## 🔵 Built (1)
 
@@ -8,10 +8,11 @@
 |---|-------|----------|------|----|-------|
 | [0604](active/0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | `medium` | `fix` | [#467](https://github.com/danielhanold/docket/pull/467) | awaiting merge |
 
-## 🟡 Proposed (5)
+## 🟡 Proposed (6)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0605](active/0605-test-docket-s-whole-workflow-on-opencode-v2.md) | Test docket's whole workflow on OpenCode v2 | `medium` | `chore` | ⏳ waiting on #604 — needs your merge |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
@@ -61,6 +62,7 @@ graph TD
   0600
   0601 --> 0603
   0604
+  0604 --> 0605
   0192:::done
   0544:::done
   0601:::done
