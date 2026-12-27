@@ -53,7 +53,7 @@ The only OpenCode user docket has to support runs v2, so v1 support can go.
 
 - Rewrite the OpenCode plugin for v2 with the same behavior: it adds what `dckt instructions` prints, and does nothing outside a private repository.
 - Write each agent's effort as a suffix on its model.
-- Move the shipped OpenCode agents to the newest versions of their DeepSeek and Kimi models, and replace every `medium` effort with one the model offers.
+- Move the shipped OpenCode agents to the newest versions of their DeepSeek, Kimi and GPT Luna models, and replace every `medium` effort with one the model offers.
 - Say on the OpenCode install page that docket needs OpenCode v2, and drop the v1 details.
 
 ## Acceptance criteria

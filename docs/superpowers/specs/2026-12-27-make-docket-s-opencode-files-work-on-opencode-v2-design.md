@@ -85,9 +85,9 @@ Move each model to its newest version, and replace `medium`, which none of the K
 |---|---|---|---|
 | `adr` | `moonshotai/kimi-k3.1-pro` | high | K3, medium |
 | `auto-groom` | `deepseek/deepseek-v4.1-flash-1214` | high | V4 Flash, medium |
-| `auto-groom-critic` | `openai/gpt-5.6-luna` | high | unchanged |
+| `auto-groom-critic` | `openai/gpt-6-luna` | high | GPT-5.6 Luna, high |
 | `brainstorm-consultant` | `moonshotai/kimi-k3.1-pro` | high | K3, medium |
-| `build-economy` | `deepseek/deepseek-v4.1-flash-1214` | high | V4 Flash, medium |
+| `build-economy` | `deepseek/deepseek-v4.1-flash-1214` | low | V4 Flash, medium |
 | `build-standard` | `deepseek/deepseek-v4.1-flash-1214` | high | V4 Flash, high |
 | `build-premium` | `moonshotai/kimi-k3.1-pro` | high | K3, medium |
 | `build-max` | `moonshotai/kimi-k3.1-pro` | max | K3, high |
@@ -104,9 +104,9 @@ Move each model to its newest version, and replace `medium`, which none of the K
 | `status` | `deepseek/deepseek-v4.1-flash-1214` | low | V4 Flash, low |
 
 - `build-max` and `review-deep` move to `max` so they stay stronger than the tier below them.
-- `build-economy` and `build-standard` are the same pair on purpose. The human chose `high` for economy.
+- `build-economy` goes to `low` so it stays a cheaper tier than `build-standard`, which runs the same model at `high`.
 - V4 Pro 0813 is still the newest DeepSeek Pro. Kimi K3.2 Flash is newer than K3.1 Pro but is the smaller model, so it does not replace K3.
-- Prices per million tokens on OpenRouter on 2026-12-27, input / output: Flash goes from $0.06 / $0.18 to $0.02 / $0.10, and Kimi from $0.19 / $15.90 to $0.30 / $8.00.
+- Prices per million tokens on OpenRouter on 2026-12-27, input / output: Flash goes from $0.06 / $0.18 to $0.02 / $0.10, Kimi from $0.19 / $15.90 to $0.30 / $8.00, and Luna from $0.20 / $1.20 to $0.10 / $0.50.
 
 The table lives in `internal/config/defaults.go`. Update its mirrors in `agents/harness-defaults.yml` and `.docket.example.yml`, then regenerate the embedded copies with `go generate ./internal/assets/`. Rewrite the comment above the `opencode:` block in `harness-defaults.yml`, which describes the v1 effort key, `opencode debug agent` and the old models.
 
