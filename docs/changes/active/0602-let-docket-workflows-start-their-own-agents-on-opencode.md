@@ -69,3 +69,10 @@ Docket's generated OpenCode files mark every workflow as a subagent.
 - How a parent waits for a child's reply, which #601 covers.
 - The upgrade guide, full human test and release that #513 covers.
 - Codex.
+
+## Open questions
+
+- Who sets the limit? Options: `docket install` adds the setting when it is absent, docket only documents it, or `docket-status` reports it as a finding. New checks inform; they never block a run.
+- Which setting and value? OpenCode 1.19.6 takes a top-level `subagent_depth`, default 1. OpenCode's development source reads `experimental.subagent_depth` instead, and its docs give the default as 1 in one place and 2 in another. Check the released version at grooming.
+- Would running a workflow as the main agent (`opencode run --agent …`) avoid the limit? Docket's generated files currently mark every workflow as a subagent.
+- The development docs also say subagents always run in the background and the parent gets a message when the child goes idle. That affects how #601's waiting rule works there. Re-run its probe on that version.
