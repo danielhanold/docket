@@ -16,6 +16,7 @@ No ending fits today. Finalize needs a recorded PR. `change.complete` needs a re
 - Catch the "approved but not merged" mistake before closing.
 - Always let the person close anyway, including when docket cannot read the PR or there is none.
 - Record whether docket verified the merge or a person confirmed it.
+- Keep the lessons from an outside PR that merged in this repository.
 
 ## Non-goals
 
@@ -117,7 +118,16 @@ A verified close says `Merge: verified by docket, merged into <branch>` and has 
 - **docket-groom-next** offers this as an exit and points to that sub-path, as it does for kill.
 - **docket-finalize-change** stays an agent that cannot ask questions. When it is named a `proposed` change with no PR, it still halts, and its report says how to close a change whose work was done outside docket. The `not-finalizable` message from the finalize context says the same for a `proposed` change. The skill never proposes switching the deliverable and writing a results file as a workaround.
 - Autonomous workflows never call the operation.
-- The convention and its close-out reference describe the third ending. No memory harvest and no automatic ticket update runs for it.
+- The convention and its close-out reference describe the third ending. No automatic ticket update runs for it.
+
+### Memory
+
+After a fresh close that docket verified, where the PR is in this repository, docket-new-change runs the existing harvest: it dispatches `docket-memory-writer` with outcome `merged`, following the memory reference's *Harvest*, and submits what the writer proposes. The PR to read is the one the operation checked, not `pr:`, which is empty. There is no results file, and a spec only when one is linked, so the payload omits what does not exist.
+
+- The operation's result says whether the close was verified and whether the PR is in this repository, so the skill never works that out itself.
+- Every other close harvests nothing and says nothing about it: a PR in another repository (its lessons are about other code, and could carry that repository's private details into this one), a close a person confirmed, and an already-closed replay.
+- The existing best-effort rule applies unchanged. `memory.enabled: false` skips it silently, and any failure costs one report line and never affects the close.
+- Update the places that list what is harvested: the convention's *Docket memory* section, the memory reference, the memory writer's own instructions if they assume a results file or a recorded PR, and the memory concept page.
 
 ### Docs
 
@@ -132,6 +142,7 @@ Record an ADR for the third ending. It extends ADR-0151 and does not replace it:
 - Refusals for each non-`proposed` status, and for a recorded branch or PR.
 - `change.create` and `change.groom` refuse `external`, and an archived `external` record validates cleanly.
 - Cleanup and the sweep on an `external` change whose section names an outside PR make no GitHub call.
+- The memory step is directed only for a verified close in this repository; the result distinguishes that case from a verified close elsewhere and from a confirmed close.
 - A change that depended on the closed one becomes build-ready, and the confirmation result named it.
 - The capability catalog has a byte budget. One entry should fit; measure it.
 - For a person, in the results file: close one change against a real PR in another repository, and one against a repository the `gh` login cannot see. No test can prove how GitHub answers those reads.

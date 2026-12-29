@@ -58,6 +58,8 @@ Add `docket change close-external`, which closes a `proposed` change as `done` w
 - **If docket cannot read the PR, or there is none,** it shows a short checklist for the person to confirm: any PR is merged, needed code is on the main branch, and nothing is left undone.
 - **The record says how docket knows:** merge verified, or confirmed by a person. The outside PR link lives in its own section, never in `pr:`.
 
+When docket verified the merge and the PR is in this repository, the usual memory step runs after the close, so lessons from its review are kept. No other outside close saves memories.
+
 The change gets a third deliverable value, `external`, which only this command sets. This extends ADR-0151 and adds no new final status. A person asks for it in plain words through docket-new-change or while grooming; finalize points to it instead of only halting. Agents never confirm on a person's behalf.
 
 ## Acceptance criteria
@@ -68,6 +70,7 @@ The change gets a third deliverable value, `external`, which only this command s
 - An answer given for one PR state does not count after the state changes.
 - `change.create` and `change.groom` refuse `external`; changes that are not `proposed` are refused.
 - Cleanup and the sweep never touch or look up the outside PR.
+- Memories are saved only after a close docket verified against a PR in this repository; a memory failure never affects the close.
 - When named such a change, finalize's report points to this path.
 
 ## Out of scope
