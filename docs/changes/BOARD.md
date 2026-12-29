@@ -1,19 +1,19 @@
 # Backlog
 
-**606 changes** — 🟣 2 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
+**606 changes** — 🟣 3 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
 
-## 🟣 Groomed (2)
+## 🟣 Groomed (3)
 
 | # | Title | Priority | Type | Spec | Readiness |
 |---|-------|----------|------|------|-----------|
+| [0606](active/0606-close-out-a-change-whose-work-was-done-outside-docket.md) | Close out a change whose work was done outside docket | `medium` | `feat` | [spec](../superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md) | build-ready |
 | [0605](active/0605-test-docket-s-whole-workflow-on-opencode-v2.md) | Test docket's whole workflow on OpenCode v2 | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-test-docket-s-whole-workflow-on-opencode-v2-design.md) | on hold |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-run-the-release-candidate-workflow-only-on-prs-that-touch-pa-design.md) | build-ready |
 
-## 🟡 Proposed (5)
+## 🟡 Proposed (4)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
-| [0606](active/0606-close-out-a-change-whose-work-was-done-outside-docket.md) | Close out a change whose work was done outside docket | `medium` | `feat` | needs-grooming |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |

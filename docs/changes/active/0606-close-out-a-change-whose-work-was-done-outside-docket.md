@@ -13,7 +13,7 @@ stacked_on:
 related: [559, 583, 587]
 discovered_from: []
 adrs: [151]
-spec:
+spec: 'docs/superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md'
 plan:
 results:
 auto_groomable:
@@ -33,6 +33,7 @@ reconciled: false
 <!-- docket:artifacts:start (generated — do not hand-edit) -->
 | Artifact | Link |
 |---|---|
+| Spec | [2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md](../../superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md) |
 | ADRs | [ADR-0151](../../adrs/0151-a-change-s-deliverable-decides-how-it-reaches-done-done-no-l.md) |
 <!-- docket:artifacts:end -->
 
@@ -50,22 +51,29 @@ In a typical case, the outside work was finished and its PR was approved, but fi
 
 ## What changes
 
-Add a supported way to close a change as finished when its work was done outside docket. The person says the work is done, and docket archives the change with an honest record that it was completed elsewhere, without requiring a spec, plan, branch, docket-built PR, or made-up results file.
+Add `docket change close-external`, which closes a `proposed` change as `done` when its work was done outside docket. It needs no spec, plan, branch, docket PR, or results file, and works with or without a linked ticket. The person may give a link to the outside PR and a short note.
 
-It should work with or without a linked ticket, and with or without an outside PR to point to.
+- **Docket checks the PR first.** If it is merged, the change closes with no questions.
+- **If the PR is not merged, docket warns** and names the changes that closing would unblock. The person can close anyway.
+- **If docket cannot read the PR, or there is none,** it shows a short checklist for the person to confirm: any PR is merged, needed code is on the main branch, and nothing is left undone.
+- **The record says how docket knows:** merge verified, or confirmed by a person. The outside PR link lives in its own section, never in `pr:`.
 
-This is a stub. The mechanism is not decided. Questions for grooming:
+The change gets a third deliverable value, `external`, which only this command sets. This extends ADR-0151 and adds no new final status. A person asks for it in plain words through docket-new-change or while grooming; finalize points to it instead of only halting. Agents never confirm on a person's behalf.
 
-- Should this extend an existing ending, such as `change.complete`, or be its own operation? ADR-0151 gives each deliverable exactly one legal ending and rejected a separate final status, so the design must fit that decision or revise it.
-- What should the record keep: a short note, a link to the outside PR or other evidence, who did the work? Is any of it required?
-- If an outside PR is given and has not merged yet, should docket refuse, warn, or accept the person's word?
-- Which statuses can be closed this way: only `proposed`, or also `in-progress`, `blocked`, and `deferred`?
-- How should the board and archive distinguish these changes from ones built through docket?
-- Should closing this way post an update to a linked ticket? The existing automatic ticket events cover a merged PR and completed results, not this case.
-- When finalize is asked to close such a change, should it point to the new path instead of only halting?
+## Acceptance criteria
+
+- A change with a merged outside PR closes in one step, and its record says docket verified the merge.
+- An open or closed-without-merging PR produces a warning that names the dependent changes; nothing is written until a person confirms.
+- A PR docket cannot read, or no PR at all, produces the checklist and can still be closed. A failed read is never reported as "not merged".
+- An answer given for one PR state does not count after the state changes.
+- `change.create` and `change.groom` refuse `external`; changes that are not `proposed` are refused.
+- Cleanup and the sweep never touch or look up the outside PR.
+- When named such a change, finalize's report points to this path.
 
 ## Out of scope
 
 - Detecting on its own that outside work has finished, for example by watching tickets or PRs.
 - Changing how changes built through docket are finalized, completed, or killed.
-- Changing the status of the linked ticket.
+- Changing the status of the linked ticket, or posting to it automatically.
+- Closing in-progress, blocked, or deferred changes this way.
+- Showing on the board how a change ended.
