@@ -53,7 +53,8 @@ In a typical case, the outside work was finished and its PR was approved, but fi
 
 Add `docket change close-external`, which closes a `proposed` change as `done` when its work was done outside docket. It needs no spec, plan, branch, docket PR, or results file, and works with or without a linked ticket. The person may give a link to the outside PR and a short note.
 
-- **Docket checks the PR first.** If it is merged, the change closes with no questions.
+- **Docket checks the PR first.** If it is merged in this repository, the change closes with no questions.
+- **If it is merged in another repository,** docket asks once whether the work is ready to use, but only when other changes are waiting on this one, and it names them. Otherwise the change closes with no questions.
 - **If the PR is not merged, docket warns** and names the changes that closing would unblock. The person can close anyway.
 - **If docket cannot read the PR, or there is none,** it shows a short checklist for the person to confirm: any PR is merged, needed code is on the main branch, and nothing is left undone.
 - **The record says how docket knows:** merge verified, or confirmed by a person. The outside PR link lives in its own section, never in `pr:`.
@@ -64,7 +65,8 @@ The change gets a third deliverable value, `external`, which only this command s
 
 ## Acceptance criteria
 
-- A change with a merged outside PR closes in one step, and its record says docket verified the merge.
+- A change whose outside PR merged into this repository's main branch closes in one step, and its record says docket verified the merge.
+- A change whose PR merged in another repository closes in one step when no unfinished change directly depends on or is stacked on it. Otherwise docket lists those changes and needs one confirmation, and the record keeps both the verified merge and the confirmation.
 - An open or closed-without-merging PR produces a warning that names the dependent changes; nothing is written until a person confirms.
 - A PR docket cannot read, or no PR at all, produces the checklist and can still be closed. A failed read is never reported as "not merged".
 - An answer given for one PR state does not count after the state changes.
