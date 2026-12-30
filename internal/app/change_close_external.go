@@ -114,7 +114,7 @@ func (r ChangeCloseExternalResult) HumanText() string {
 	case r.Confirmation != nil:
 		return strings.Join(append([]string{r.Confirmation.Message}, r.Confirmation.Checklist...), "\n- ")
 	default:
-		return fmt.Sprintf("change close-external: %s", r.Result)
+		return unappliedText("change close-external", r.Result, r.Findings)
 	}
 }
 

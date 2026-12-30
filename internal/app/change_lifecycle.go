@@ -114,6 +114,20 @@ func (r ChangeLifecycleResult) HumanText() string {
 	}
 }
 
+// unappliedText renders an outcome that wrote nothing: the command and its
+// result, followed by each finding's message (when it has one) on its own
+// indented line, so a refusal typed without --json still says why.
+func unappliedText(command string, result Result, findings []StatusFinding) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s: %s", command, result)
+	for _, f := range findings {
+		if f.Message != "" {
+			b.WriteString("\n  " + f.Message)
+		}
+	}
+	return b.String()
+}
+
 // newChangeLifecycleResult stamps the envelope for opKey and normalizes Findings
 // to an empty slice so the array marshals as [] on every path.
 func newChangeLifecycleResult(opKey string, result Result, r ChangeLifecycleResult) ChangeLifecycleResult {
@@ -551,6 +565,8 @@ func illegalSourceVerb(action string) string {
 		return "revived"
 	case "kill":
 		return "killed"
+	case "complete":
+		return "completed"
 	case "close-external":
 		return "closed as done outside docket"
 	}

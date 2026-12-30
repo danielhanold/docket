@@ -229,6 +229,9 @@ func TestChangeCloseExternalRefusesBeforeGitHub(t *testing.T) {
 			if len(res.Findings) != 1 || res.Findings[0].Code != c.code || res.Findings[0].Message != c.message {
 				t.Errorf("findings = %+v\nwant %s: %s", res.Findings, c.code, c.message)
 			}
+			if got, want := res.HumanText(), "change close-external: invalid-state\n  "+c.message; got != want {
+				t.Errorf("HumanText = %q, want %q", got, want)
+			}
 		})
 	}
 
