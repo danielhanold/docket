@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:d2d97b40760814718582d72c3131f5c0b054277b3704f0acbdc60b068f4c3aee",
+  "asset_set_id": "sha256:1d7788bc20370aa06bcb91aecbb6dec6b621a4f74b70cc91101a45fe38fdc206",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -364,8 +364,8 @@
       "path": "skills/docket-convention/references/stacked-changes.md",
       "role": "skill",
       "mode": 420,
-      "size": 14893,
-      "sha256": "6ee36fdb39e1fc16cf8088e3aca841c2d2b3ed49e6ec8e1e0aafaecc27bb0724"
+      "size": 15256,
+      "sha256": "4a093221fcdad0c75305dfdbbf230e38d865ff28dd5caf9e3e8f143f9845b29a"
     },
     {
       "path": "skills/docket-export/SKILL.md",

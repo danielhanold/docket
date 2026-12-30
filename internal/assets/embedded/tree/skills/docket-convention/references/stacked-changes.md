@@ -8,11 +8,15 @@
 
 ## The governing invariant
 
-**`done` means the change's code is reachable from the integration branch.** A change merged only
-into its stack parent is not `done`, however green its PR looks. Every rule below is downstream of
-that one sentence: the extra state exists because a merge happened, the promotion exists because
-reachability arrived later, and the finalize gate exists because deleting a parent branch early
-destroys the path by which reachability was going to arrive.
+**`done` means the change's code is reachable from the integration branch**, with one exception in a
+stack: an `external` change (`deliverable: external`), closed because docket verified a merge or a
+person confirmed the work. Its code may live elsewhere, and its `## Closed outside docket` section
+says what is known.
+
+A change merged only into its stack parent is not `done`, however green its PR looks. Every rule
+below is downstream of that reachability: the extra state exists because a merge happened, the
+promotion exists because reachability arrived later, and the finalize gate exists because deleting a
+parent branch early destroys the path by which reachability was going to arrive.
 
 ## Declaring the stack — `stacked_on:`
 
@@ -81,12 +85,13 @@ The walk applies four rules, upward from the change:
    remote ref must actually exist: `branch:` is stamped at *claim* and the branch is pushed at the
    *PR* step, so an `in-progress` parent routinely carries a valid-looking name with nothing behind
    it.
-2. **A parent that already merged contributes no branch** — and *where* it merged decides the
-   answer. A `done` parent's code is on the **integration branch** (that is what `done` means), so
-   that is the base; a still-open grandparent's branch was cut before that merge and lacks the
-   parent's own work. A `stacked-merged` parent whose branch is gone merged into **its parent**
-   instead, so the answer is whatever *its* base resolves to, recursively, until the walk reaches a
-   live branch or an unstacked ancestor.
+2. **A parent that is `done` or already merged contributes no branch** — and its status decides the
+   answer. A `done` parent resolves to the **integration branch**: its code is there, while a
+   still-open grandparent's branch was cut before that merge and lacks the parent's own work. An
+   `external` parent resolves there too, though its code may live elsewhere; its
+   `## Closed outside docket` section says what is known. A `stacked-merged` parent whose branch is
+   gone merged into **its parent** instead, so the answer is whatever *its* base resolves to,
+   recursively, until the walk reaches a live branch or an unstacked ancestor.
 3. **A `killed` parent stops the walk.**
 4. **Anything else is invalid** — a missing parent, a cycle, or a parent branch with no remote ref.
 
