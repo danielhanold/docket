@@ -7,7 +7,7 @@ priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
 created: '2026-12-29'
-updated: '2026-12-29'
+updated: '2026-12-30'
 depends_on: []
 stacked_on:
 related: [559, 583, 587]
@@ -53,10 +53,11 @@ In a typical case, the outside work was finished and its PR was approved, but fi
 
 Add `docket change close-external`, which closes a `proposed` change as `done` when its work was done outside docket. It needs no spec, plan, branch, docket PR, or results file, and works with or without a linked ticket. The person may give a link to the outside PR and a short note.
 
-- **Docket checks the PR first.** If it is merged in this repository, the change closes with no questions.
+- **Docket checks the PR first.** If it is merged into this repository's main branch, the change closes with no questions.
 - **If it is merged in another repository,** docket asks once whether the work is ready to use, but only when other changes are waiting on this one, and it names them. Otherwise the change closes with no questions.
-- **If the PR is not merged, docket warns** and names the changes that closing would unblock. The person can close anyway.
+- **If the PR is not merged, merged into another branch here, or merged somewhere docket cannot identify, docket warns** and names the changes that closing would unblock. The person can close anyway.
 - **If docket cannot read the PR, or there is none,** it shows a short checklist for the person to confirm: any PR is merged, needed code is on the main branch, and nothing is left undone.
+- **An answer counts only for the warning it was given to.** If the PR's state or the waiting changes differ by then, docket asks again.
 - **The record says how docket knows:** merge verified, or confirmed by a person. The outside PR link lives in its own section, never in `pr:`.
 
 When docket verified the merge and the PR is in this repository, the usual memory step runs after the close, so lessons from its review are kept. No other outside close saves memories.
@@ -69,11 +70,12 @@ The change gets a third deliverable value, `external`, which only this command s
 - A change whose PR merged in another repository closes in one step when no unfinished change directly depends on or is stacked on it. Otherwise docket lists those changes and needs one confirmation, and the record keeps both the verified merge and the confirmation.
 - An open or closed-without-merging PR produces a warning that names the dependent changes; nothing is written until a person confirms.
 - A PR docket cannot read, or no PR at all, produces the checklist and can still be closed. A failed read is never reported as "not merged".
-- An answer given for one PR state does not count after the state changes.
+- A PR merged into another branch of this repository, or merged where docket cannot tell the repository, always needs a confirmation.
+- A change cannot be confirmed before its warning was issued. An answer stops counting when the PR, its state, or the waiting changes differ from the warning.
 - `change.create` and `change.groom` refuse `external`; changes that are not `proposed` are refused.
 - Cleanup and the sweep never touch or look up the outside PR.
 - Memories are saved only after a close docket verified against a PR in this repository; a memory failure never affects the close.
-- When named such a change, finalize's report points to this path.
+- When named such a change, finalize's report points the person to docket-new-change, not to the raw command.
 
 ## Out of scope
 

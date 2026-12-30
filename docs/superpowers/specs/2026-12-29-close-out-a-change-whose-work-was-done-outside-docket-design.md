@@ -48,35 +48,42 @@ No ending fits today. Finalize needs a recorded PR. `change.complete` needs a re
 | `change_id`, `path`, `revision` | yes | pins the record, as every lifecycle operation does |
 | `pr_url` | no | the outside PR or merge request, a full `http(s)` URL |
 | `note` | no | short text about the outside work |
-| `confirmed` | no | the confirmation code a person answered |
+| `confirmed` | no | the token of the warning a person answered |
 
 Its cataloged effect is `metadata-write`. GitHub is only read.
 
 It refuses, writing nothing, when the change is not `proposed`, when `branch:` or `pr:` is recorded, or when `pr_url` is not an `http(s)` URL. A `spec:` is allowed and stays linked. The change's own unmet dependencies, readiness, and `hold` do not matter, because a person is saying the work is finished.
 
-### The PR check
+### Order of work
 
-The check runs before the transaction and has exactly one outcome:
+1. **Replay.** A change already archived as `done` and `external` returns the already-closed result and writes nothing.
+2. **Refusals.** Status, recorded branch or PR, and request shape are refused before any GitHub call, so nobody is asked to confirm a change that cannot close.
+3. **The GitHub read.** It returns facts only: whether the PR could be read, its state, its base branch, and whether it is in this repository, in another one, or unknown.
+4. **The transaction.** On the state it commits to, it repeats the refusals, works out the waiting changes, picks the one outcome below, and checks the confirmation.
+
+### The PR check
 
 | Code | When | Confirmation |
 |---|---|---|
-| (verified) | the PR is merged, and neither merged case below applies | none |
+| (verified) | the PR is merged, and none of the three merged cases below applies | none |
 | `pr-open` | the PR is open; the message says whether it is approved or a draft | needed |
 | `pr-closed-unmerged` | the PR was closed without merging | needed |
 | `pr-merged-elsewhere` | the PR is in this repository and merged into a branch other than the integration branch | needed |
 | `pr-merged-other-repo` | the PR is merged in another repository, and at least one change is waiting on this one | needed |
+| `pr-merged-repo-unknown` | the PR is merged, but docket could not tell whether it is in this repository | needed, always |
 | `pr-unverified` | docket could not read the PR | needed |
 | `no-pr` | no `pr_url` was given | needed |
 
-- Use the existing GitHub client. `ViewPullRequest` and `ProbeMerged` already accept any repository, so build the repository from the URL (host, owner, name) instead of from the checkout. Read the number through `parsePRRef`.
+- Read the PR with one `ViewPullRequest` call. It accepts any repository and returns the state, draft and approval flags, and base branch. Build the repository from the URL (host, owner, name) and read the number through `parsePRRef`. Do not add a second merge read, which could disagree with the first.
 - `pr-unverified` covers every failed or impossible read: no access, not found, `gh` missing or signed out, a timeout, or a URL that is not a GitHub PR. A failed read is never reported as "not merged" and never as merged. The message gives the reason.
-- "This repository" means the discovered repository identity equals the URL's, ignoring case. When discovery fails, treat the PR as being in another repository. For another repository, the message and result name the repository and the branch the PR merged into.
+- "This repository" means the discovered repository identity equals the PR's, ignoring case. Take the PR's identity from the URL GitHub returns, not the one the person typed, so a link that uses a renamed repository's old name is still judged correctly.
+- Discovering this repository is a separate call that can fail on its own. A failed discovery is never read as "another repository": it gives `pr-merged-repo-unknown`, whose message names the branch the PR merged into and says docket could not tell which repository it is in.
+- For another repository, the message and result name the repository and the branch the PR merged into.
 - A change is waiting on this one when it is not final and names this change directly in `depends_on` or `stacked_on`. Changes further down the chain do not count: they still wait on those. Every warning lists changes by this one rule.
-- Decide `pr-merged-other-repo` on the state the transaction commits to, so a dependent added after the PR check still causes the question.
 
 ### Confirmation
 
-When confirmation is needed and `confirmed` does not equal the current code, nothing is written. The result is `invalid-state` with disposition `confirmation-required`, and it carries the code, a plain message, the changes waiting on this one, and, for `pr-unverified` and `no-pr`, the checklist:
+When confirmation is needed and `confirmed` does not match, nothing is written. The result is `invalid-state` with disposition `confirmation-required`. It carries the code, a plain message, the changes waiting on this one, a confirmation token, and, for `pr-unverified` and `no-pr`, the checklist:
 
 - Any PR for this work is merged, not just approved.
 - Any code later changes need is on the main branch.
@@ -90,9 +97,13 @@ Closing #650 unblocks #700 and #712.
 Is that work ready for them to use?
 ```
 
-Every call checks the PR again. If the code changed since the person answered (the PR was open and has now been closed without merging), the old answer does not count and docket asks again. A PR that has merged in the meantime is judged as merged: it closes with no confirmation, ignoring any `confirmed` value, unless one of the two merged cases applies, which asks its own question.
+**The token ties an answer to the warning it answers.** It is opaque and derived from the outcome code, the record revision, the PR (or its absence), the branch it merged into, and the ids of the waiting changes. The caller sends it back as `confirmed`, and the transaction recomputes it. A missing token, a bare code, or a token from any other warning does not match, and docket returns the current warning with its own token. So the warning must be issued before a close can be confirmed, and docket asks again when the PR's outcome changes, a different PR is named, or a change starts or stops waiting on this one.
 
-The other dispositions follow `change.complete`: closed, already closed (a safe replay for a `done` `external` change), `contended`, and `failed`.
+The token does not prove that a person answered. That rule lives in the skills below.
+
+Every call reads the PR again. When the fresh outcome needs no confirmation, the change closes and any `confirmed` value is ignored.
+
+The other dispositions follow `change.complete`: closed, already closed, `contended`, and `failed`.
 
 ### The record
 
@@ -114,22 +125,23 @@ One transaction, modelled on `change.kill` and `change.complete`, does the follo
 - Note: Platform team shipped this in their own repo.
 ```
 
-A verified close says `Merge: verified by docket, merged into <branch>` and has no confirmation line. A `pr-merged-other-repo` close carries both facts: the verified merge, naming the repository and branch, and that a person confirmed the work was ready for the listed changes. For the checklist codes, the confirmation line says the checklist was confirmed. Omit the PR and note lines when there is nothing to put in them. The note is authored text, so bound and validate it as other authored fields are; it must not be able to open a section or a managed block.
+A verified close says `Merge: verified by docket, merged into <branch>` and has no confirmation line. A `pr-merged-other-repo` close carries both facts: the verified merge, naming the repository and branch, and that a person confirmed the work was ready for the listed changes. A `pr-merged-repo-unknown` close says the PR merged into the named branch and that docket could not tell whether that was this repository. For the checklist codes, the confirmation line says the checklist was confirmed. Omit the PR and note lines when there is nothing to put in them. The note is authored text, so bound and validate it as other authored fields are; it must not be able to open a section or a managed block.
 
 ### The `external` value
 
 - `external` is a member of the stored deliverable set, so records decode and validate.
-- `change.create` and `change.groom` refuse it. Their published schema vocabulary lists only `pr` and `results-artifact`. The two uses of `AllDeliverables` and `ParseDeliverable` (what may be stored, what may be requested) must therefore be separated.
+- `change.create` and `change.groom` refuse it, so what may be stored and what may be requested must be separated. Keep the published `deliverables` vocabulary as the full stored set: `TestVocabularyConstCompleteness` requires it to match the `Deliverable` constants in both directions, and that guard must not be loosened. Add a second vocabulary for the requestable values, point both request fields at it, and test that it equals the full set without `external`. The refusal text from `deliverableList` lists the requestable values.
 - `change.mark-implemented` and `change.complete` already refuse any deliverable but their own. Fix the wording of mark-implemented's refusal, which assumes the only other value is `results-artifact`.
 - Find every reader that tests for `DeliverableResultsArtifact` or `DeliverablePR` with a whole-repository search, and decide each one. Those that mean "ended without a docket PR" must include `external`: finalize cleanup, the sweep's PR read and its assessment, and the legacy-row rule in the artifact renderer. Those that mean "has a results file" must not: run verification and the `results_completed` ticket event.
 - Cleanup and the sweep find no recorded branch on an `external` change and report nothing to clean. They make no GitHub call for it.
 
 ### Skills
 
-- **docket-new-change** gains an outside-close sub-path beside its proposed-kill sub-path, and its description says it covers closing a change whose work was done outside docket. The agent collects the PR link and note when the person offers them, calls the operation, and on `confirmation-required` shows the message, the changes that would unblock, and the checklist. It sends `confirmed` only after the person answers in that conversation. It never answers for them, and it asks nothing when the operation closed the change without needing confirmation.
+- **docket-new-change** gains an outside-close sub-path beside its proposed-kill sub-path, and its description says it covers closing a change whose work was done outside docket. The agent collects the PR link and note when the person offers them, calls the operation, and on `confirmation-required` shows the message, the changes that would unblock, and the checklist. It sends the warning's token only after the person answers that warning in that conversation. It never answers for them. With no person in the conversation, it stops and reports the warning. The person never sees or types the token, and it asks nothing when the operation closed the change without needing confirmation.
 - **docket-groom-next** offers this as an exit and points to that sub-path, as it does for kill.
-- **docket-finalize-change** stays an agent that cannot ask questions. When it is named a `proposed` change with no PR, it still halts, and its report says how to close a change whose work was done outside docket. The `not-finalizable` message from the finalize context says the same for a `proposed` change. The skill never proposes switching the deliverable and writing a results file as a workaround.
+- **docket-finalize-change** stays an agent that cannot ask questions. When it is named a `proposed` change with no PR, it still halts, and its report tells the person to ask for the change to be closed as done outside docket, which `docket-new-change` handles. The `not-finalizable` message from the finalize context says the same for a `proposed` change. Neither names the operation or its `confirmed` field, because the session that receives the report may not have loaded the rule about waiting for a person. The skill never proposes switching the deliverable and writing a results file as a workaround.
 - Autonomous workflows never call the operation.
+- Pin the wait-for-a-person rule, the no-person stop, and finalize's pointer in the existing `internal/repoguard` prose-contract tests.
 - The convention and its close-out reference describe the third ending. No automatic ticket update runs for it.
 
 ### Memory
@@ -139,26 +151,28 @@ After a fresh close that docket verified, where the PR is in this repository, do
 - The operation's result says whether the close was verified and whether the PR is in this repository, so the skill never works that out itself.
 - Every other close harvests nothing and says nothing about it: a PR in another repository (its lessons are about other code, and could carry that repository's private details into this one), a close a person confirmed, and an already-closed replay.
 - The existing best-effort rule applies unchanged. `memory.enabled: false` skips it silently, and any failure costs one report line and never affects the close.
-- Update the places that list what is harvested: the convention's *Docket memory* section, the memory reference, the memory writer's own instructions if they assume a results file or a recorded PR, and the memory concept page.
+- Update the places that list what is harvested: the convention's *Docket memory* section, the memory reference, the memory writer's own instructions if they assume a results file or a recorded PR, the memory concept page, and `docs/guide/remembering-why.md`. `internal/repoguard/memory_agents_contracts_test.go` pins some of those sentences, so update it with them.
 
 ### Docs
 
-Update the lifecycle concept page, including its rule that a `pr` change is never done on a person's say-so (still true) and the new ending beside it. Update the CLI reference, the fields and outcomes references, the glossary, and the memory and ticket pages where they list the endings. Regenerate the embedded assets.
+Update the lifecycle concept page, including its rule that a `pr` change is never done on a person's say-so (still true) and the new ending beside it. Update the CLI reference, the fields and outcomes references, the glossary, `docs/guide/capturing-work.md` (its deliverable values, lifecycle, and when a dependency clears), and the memory and ticket pages where they list the endings. Regenerate the embedded assets.
 
 Record an ADR for the third ending. It extends ADR-0151 and does not replace it: `done` can now rest on a person's confirmation, and the record always says so.
 
 ## Verification
 
-- One test per check outcome, plus: a stale `confirmed` code asks again, a PR merged into this repository's integration branch needs no confirmation, and a replay writes nothing.
-- A PR merged in another repository: closes with no question when nothing is waiting; asks and names the changes when a `depends_on` or `stacked_on` change is waiting; ignores final changes and changes further down the chain; and is treated as another repository when discovery fails.
+- One test per check outcome, plus: a token from an earlier outcome asks again, a PR merged into this repository's integration branch needs no confirmation, and a replay writes nothing.
+- A PR merged in another repository: closes with no question when nothing is waiting; asks and names the changes when a `depends_on` or `stacked_on` change is waiting; ignores final changes and changes further down the chain; and still asks when a dependent is added after the PR read.
+- The token: a bare outcome code on the first call is refused with the warning; a token stops matching when a waiting change is added or removed, when a different PR is named, and when the PR's outcome changes.
+- A failed repository discovery with a merged PR always asks, even when nothing is waiting, and is never recorded as verified. A PR in this repository linked by the repository's old name is judged as this repository.
 - Inject a failing PR read and assert `pr-unverified`, never `pr-open` or a verified close.
-- Refusals for each non-`proposed` status, and for a recorded branch or PR.
+- Refusals for each non-`proposed` status, and for a recorded branch or PR, each with no GitHub call.
 - `change.create` and `change.groom` refuse `external`, and an archived `external` record validates cleanly.
 - Cleanup and the sweep on an `external` change whose section names an outside PR make no GitHub call.
 - The memory step is directed only for a verified close in this repository; the result distinguishes that case from a verified close elsewhere and from a confirmed close.
 - A change that depended on the closed one becomes build-ready, and the confirmation result named it.
 - The capability catalog has a byte budget. One entry should fit; measure it.
-- For a person, in the results file: close one change against a real PR in another repository, and one against a repository the `gh` login cannot see. No test can prove how GitHub answers those reads.
+- For a person, in the results file: close one change against a real PR in another repository, one against a repository the `gh` login cannot see, and one through a renamed repository's old link. No test can prove how GitHub answers those reads.
 
 ## Left to the builder
 
