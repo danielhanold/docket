@@ -20,10 +20,10 @@ Each line names one skill directory under `skills/` and its job.
 - **docket-convention** — the shared contract: config, layout, manifest and ADR format, lifecycle, branch model (pure reference).
 - **docket-export** — export a change, spec, plan, or results file through docket's own export, or put one into a document, message, or email; in a private repository it also rewrites docket references out and shows you before posting.
 - **docket-finalize-change** — close a change out: merge if approved, verify, archive, clean up, refresh the board.
-- **docket-groom-next** — groom the next needs-grooming change to build-ready through an interactive brainstorm.
+- **docket-groom-next** — groom the next needs-grooming change to build-ready through an interactive brainstorm, or kill, defer, or close it as done outside docket.
 - **docket-implement-next** — implement the next build-ready change end to end to an open PR with no human interaction.
 - **docket-link-ticket** — link a change to a ticket in your team's ticket system, create a ticket from a change, or make a change from a ticket; always with you present.
-- **docket-new-change** — capture a new unit of planned work into the backlog through up-front design.
+- **docket-new-change** — capture a new unit of planned work into the backlog through up-front design, or close a proposed change whose work was done outside docket.
 - **docket-review** — the bounded read-only whole-branch reviewer role.
 - **docket-status** — refresh the backlog, sweep merged changes to done, and run health checks.
 - **docket-update-ticket** — post a short update to a change's linked ticket when you ask, or automatically after an event whose `tickets.auto` switch is on (spec written, PR opened, PR merged, results completed; a revision, blocker, or kill only when you ask), with links pinned to the commit that holds them; in a private repository it attaches cleaned copies of the spec and results instead, and an automatic update there is posted only when a final leak check finds nothing in it.
@@ -61,7 +61,7 @@ nineteen, installed for your user only.
 - **docket-implement-next** — dispatch wrapper for the autonomous backlog-drainer.
 - **docket-integration-repair** — re-green the suite after finalize's rebase within the configured repair-attempt budget (default 6).
 - **docket-memory-reader** — pick the memories that bear on a change or stub and return them verbatim.
-- **docket-memory-writer** — propose memories after a change merges through finalize or is killed.
+- **docket-memory-writer** — propose memories after a change merges through finalize, is killed by a docket workflow, or is closed as done outside docket on a merge docket verified in this repository.
 - **docket-plan-writer** — write the implementation plan and attach it on the metadata branch.
 - **docket-rebase-resolver** — resolve rebase conflicts during finalize's rebase gate.
 - **docket-review-deep** — the deep tier of the whole-branch reviewer.

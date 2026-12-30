@@ -33,6 +33,15 @@ operation has its own disposition vocabulary — for example, `docket run cancel
 `cancelled`, `cancellation-pending`, `already-cancelled`, or `refused`. `docket schema --json`
 lists them all under `vocabularies`.
 
+`confirmation-required`, from `docket change close-external`, is the one that asks a person a
+question. It comes with `result: invalid-state`, and nothing was written: the change is still open,
+even when the result's PR fields are filled in. The `confirmation` object holds the message, the
+changes waiting on this one, a token, and sometimes a checklist. The caller shows a person the
+message, the waiting changes, and the checklist, and sends the same request again with the token as
+`confirmed` only after that person says to go ahead. The caller must not answer for the person, send
+the token back before they answer, or reuse a token from an earlier warning. With no person to ask,
+it stops and reports the warning.
+
 `applied` | `no-op` | `refused` | `error` is the disposition set of `repository prepare` (the
 startup check every workflow runs first) and of nothing else. The `docket-convention` skill
 ([`../../skills/docket-convention/SKILL.md`](../../skills/docket-convention/SKILL.md)) states what

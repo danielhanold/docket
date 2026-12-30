@@ -16,9 +16,10 @@ skill is reorganized).
   convention section **"Change manifest (frontmatter at the top of each change file)"**. That
   section is the live list of every manifest key and its meaning: identity and title, lifecycle
   status, priority and type, dependencies (`depends_on`), the claim field that records which branch
-  will carry the work, and the spec/plan/results/pr links.
+  will carry the work, what the change ends in (`deliverable`), and the spec/plan/results/pr links.
 - **Change body sections** (the headings the manifest's prose body may carry) — owned by the
-  convention section **"Change body sections"**.
+  convention section **"Change body sections"**, including `## Closed outside docket`, which says
+  how a change whose work was done outside docket was closed.
 - **ADR fields and body** — owned by the convention section **"ADR file (`<adrs_dir>/<NNNN>-<slug>.md`)"**,
   which fixes the frontmatter an ADR carries and the required body sections (`## Context`,
   `## Decision`, `## Consequences`).

@@ -305,13 +305,17 @@ docket repository repair   # re-renders the stale or missing ones in one metadat
 
 What a change ends in. `pr` (the default; an absent field reads as `pr`) ends in a merged pull
 request. `results-artifact` ends in its [results](#results) file alone: findings, measurements, or
-preparation work with nothing to merge. Allowed values `deliverables` in `docket schema`.
+preparation work with nothing to merge. `external` means the work was done outside docket. It is
+never requested: only `change close-external` sets it, when it closes the change. `docket schema`
+lists all three as `deliverables`, and the two a request may name as `requestable_deliverables`.
 
 **Used for:** choosing the ending. A `pr` change closes through `change mark-implemented` and
 finalize; a `results-artifact` change closes through [`change complete`](#complete-change-complete),
-and each ending refuses the other deliverable. A `results-artifact` change is built from a feature
-worktree but never commits to, publishes, or merges its branch, so it takes no part in stacking
-(`stacked_on`). Set by `change create` and changed on a `proposed` change by `change groom`.
+and each of those endings refuses the other deliverable.
+[`change close-external`](#close-as-done-outside-docket-change-close-external) accepts a `proposed`
+change with either value and replaces it with `external`. A `results-artifact` change is built from
+a feature worktree but never commits to, publishes, or merges its branch, so it takes no part in
+stacking (`stacked_on`). Set by `change create` and changed on a `proposed` change by `change groom`.
 
 ```sh
 docket status --json | jq '.changes[] | {id, deliverable}'
@@ -342,7 +346,8 @@ docket status --json | jq '.changes[] | {id, slug, path}'
 ### Docket memory / memory / promotion
 
 **Docket memory** holds the lessons from past builds. `docket-memory-writer` proposes memories
-when a change merges through finalize or is killed by a docket workflow; a human curates them.
+when a change merges through finalize, is killed by a docket workflow, or is closed as done outside
+docket on a merge docket verified in this repository; a human curates them.
 Each lesson is a **memory**: one file under `<changes_dir>/memory/`. **Promotion** moves a memory into the
 always-in-context rules (`AGENTS.md`) when the answer to *"will the agent know to search for
 this?"* is no.
@@ -471,7 +476,7 @@ Statuses: `proposed` · `in-progress` · `blocked` · `deferred` · `implemented
 | `deferred` | Consciously shelved, may revive | `change defer` |
 | `implemented` | Built, PR open — the PR handoff | `change mark-implemented` |
 | `stacked-merged` | Merged into its stack parent, awaiting the stack root | finalize close-out |
-| `done` | PR merged, or results artifact completed, and archived (happy final status) | finalize close-out / sweep / `change complete` |
+| `done` | PR merged, results artifact completed, or work done outside docket, and archived (happy final status) | finalize close-out / sweep / `change complete` / `change close-external` |
 | `killed` | Abandoned as obsolete (sad final status) | `change kill`, reconcile |
 
 ### `## Why deferred` / `## Why killed`
@@ -487,6 +492,15 @@ killed one in the archive.
 docket change defer --request defer.json   # {change_id, path, revision, why_deferred}
 docket change kill  --request kill.json    # {change_id, path, revision, why_killed}
 ```
+
+### `## Closed outside docket`
+
+The body section `change close-external` writes on the change it closes. It gives the PR link when
+there was one, whether docket verified the merge and into which branch, what a person confirmed when
+docket had to ask, and the note when one was given.
+
+**Used for:** seeing later how docket knew the work was finished. It is the only place the outside
+PR is recorded, because `pr:` stays empty. It is never hand-edited.
 
 ### Archive
 
@@ -528,6 +542,51 @@ docket change complete --request complete.json   # {change_id, path, revision}
 docket finalize cleanup --id 412
 ```
 
+### Close as done outside docket (`change close-external`)
+
+The ending for a change whose work was done outside docket. It moves a `proposed` change straight to
+`done` and archives it, with no spec, plan, branch, or results file needed. It refuses a change in
+any other status, or one that records a `branch:` or a `pr:`. Hold, readiness, and the change's own
+unmet dependencies do not matter.
+
+The request pins the record with `change_id`, `path`, and `revision`. Three keys are optional:
+`pr_url` (a full `http` or `https` link to the outside PR), `note` (one line about the work), and
+`confirmed` (the token of a warning a person answered).
+
+Docket reads the PR on GitHub and never writes to it. The change closes with no question when the PR
+is merged into this repository's integration branch, or is merged in another repository and no other
+open change names this one in `depends_on` or `stacked_on`. Otherwise it writes nothing and returns
+`confirmation-required` with one of these warnings:
+
+| Warning | When |
+|---|---|
+| `pr-open` | The PR is open, even if it is approved |
+| `pr-closed-unmerged` | The PR was closed without merging |
+| `pr-merged-elsewhere` | The PR merged in this repository, into a branch other than the integration branch |
+| `pr-merged-other-repo` | The PR merged in another repository, and other changes are waiting on this one |
+| `pr-merged-repo-unknown` | The PR merged, but docket could not tell which repository it is in |
+| `pr-unverified` | Docket could not read the PR; the message says why |
+| `no-pr` | No `pr_url` was given |
+
+Each warning names the changes that closing this one would unblock. `pr-unverified` and `no-pr` also
+carry a short checklist to confirm. The warning's token is the caller's business: the agent sends it
+back as `confirmed` after the person answers, and the person never sees or types it. A token fits
+only the warning it came with, so docket asks again when the record, the PR's outcome, or the list
+of waiting changes is different.
+
+The closed record has `deliverable: external`, an empty `pr:`, and a
+[`## Closed outside docket`](#-closed-outside-docket) section that says whether docket verified the
+merge or a person confirmed it. A retry on a change already closed this way reports `already-closed`
+and writes nothing.
+
+**Used for:** finishing a change that only tracked work done elsewhere. Ask for it in plain words;
+`docket-new-change` runs it with you present, and no autonomous workflow does. It posts no ticket
+update.
+
+```sh
+docket change close-external --request close.json   # {change_id, path, revision, pr_url, note}
+```
+
 ### Claim
 
 A **claim** is the moment a change is picked up for building; it records which branch will carry
@@ -567,9 +626,9 @@ operation refuses and writes nothing.
 A **hold** (`hold: true` on the change record) keeps an otherwise build-ready change out of
 autonomous build selection; its readiness reads `on-hold` and the board shows **on hold**. A
 malformed value reads as held, with a warning. Naming the change alone overrides the hold: a named
-run, a claim, or `change complete` proceeds. Grooming and finalize ignore it. `change.groom` and
-`change.create` set it with `hold: true` (an optional `hold_reason` writes `## Why on hold`) and
-`change.groom` lifts it with `hold: false`.
+run, a claim, `change complete`, or `change close-external` proceeds. Grooming and finalize ignore it.
+`change.groom` and `change.create` set it with `hold: true` (an optional `hold_reason` writes
+`## Why on hold`) and `change.groom` lifts it with `hold: false`.
 
 **Used for:** a groomed change that needs manual steps, so a drain does not pick it up.
 
@@ -716,8 +775,9 @@ self-critiquing.
 
 ### Groom
 
-Taking a stub through design to build-ready. Exits: a linked spec, a kill, a defer, a
-revise of a `proposed` change (it keeps its groom state), or (autonomous only) an abstain.
+Taking a stub through design to build-ready. Exits: a linked spec, a kill, a defer, a close as done
+outside docket, a revise of a `proposed` change (it keeps its groom state), or (autonomous only) an
+abstain.
 
 **Used for:** the step between capturing and building. Interactive grooming is
 `docket-groom-next`; the typed write underneath is `change.groom` with an `outcome` of `spec`,
@@ -1808,8 +1868,8 @@ skip. See *Finalize*.
 ### docket-groom-next
 
 The interactive groomer. It selects the next needs-grooming stub (or the id you name), opens with a
-cold-start recap, and brainstorms it with you. It exits with spec, kill, defer, revise, or
-re-enable. It never takes a claim and never mints ids.
+cold-start recap, and brainstorms it with you. It exits with spec, kill, defer, revise,
+re-enable, or a close as done outside docket. It never takes a claim and never mints ids.
 
 **Used for:** designing stubs together with you. Naming an already-groomed id, or asking to edit a
 stub rather than groom it, routes to `revise`. It runs inline at the session model.
@@ -1834,7 +1894,8 @@ itself ([why](../concepts/tickets.md#why-docket-never-creates-a-ticket-by-itself
 
 The interactive producer, and the entry point a human runs to propose work. It allocates the change
 through `change.create`, brainstorms the design with you, and grooms it to a spec in one step. Scan
-mode mints stubs.
+mode mints stubs. It also closes a `proposed` change as done when you say its work was finished
+outside docket.
 
 **Used for:** capturing an idea as a tracked change. It writes markdown only, never branches or
 code, and it stops at the spec. To adjust a spec afterwards, use `docket-groom-next <id>` rather than
@@ -2175,6 +2236,7 @@ below.
 | `cancel_dispositions` | `cancelled` `already-cancelled` `cancellation-pending` `refused` | `run cancel` |
 | `claim_dispositions` | `applied` `already-claimed` `contended` `failed` `run-context-invalid` `run-context-conflict` | `change claim` |
 | `cleanup_dispositions` | `cleaned` `already-clean` `pending` `retained` `children-retarget-required` `rebase-scratch-cleared` | `finalize cleanup`, `gate cleanup` |
+| `close_external_dispositions` | `closed` `already-closed` `confirmation-required` `contended` `failed` | `change close-external` |
 | `closeout_dispositions` | `done-archived` `stacked-merged` `root-archived` `already-closed-out` `contended` `blocked` `unknown` `failed` | `finalize closeout` |
 | `complete_dispositions` | `completed` `already-completed` `contended` `failed` | `change complete` |
 | `groom_outcomes` | `spec` `revise` `abstain` `re-enable` | `change groom` (request `outcome`) |
@@ -2185,7 +2247,8 @@ below.
 | `sync_dispositions` | `advanced` `already-current` `failed` `refused` `skipped` | `repository sync-integration`, `maintenance sweep` |
 | `section_intents` | `preserve` `replace` `remove` | `change groom` (request `sections[].intent`) |
 | `priorities` | `critical` `high` `medium` `low` | `change create` (request `priority`), `change groom` (request `priority`), `status --priority` |
-| `deliverables` | `pr` `results-artifact` | `change create` (request `deliverable`), `change groom` (request `deliverable`) |
+| `deliverables` | `pr` `results-artifact` `external` | `status` (`deliverable`) |
+| `requestable_deliverables` | `pr` `results-artifact` | `change create` (request `deliverable`), `change groom` (request `deliverable`) |
 
 **Used for:** writing drivers that branch on outcomes safely. Read an `unknown` as "state
 unobservable; retain", which authorizes nothing destructive.
@@ -2368,6 +2431,7 @@ docket development install --source ~/dev/docket
 ## Alphabetical index
 
 - [## Artifacts block](#-artifacts-block)
+- [## Closed outside docket](#-closed-outside-docket)
 - [## Why deferred / ## Why killed](#-why-deferred---why-killed)
 - [Abort-and-report](#abort-and-report)
 - [Abstain / re-enable](#abstain--re-enable)
@@ -2402,6 +2466,7 @@ docket development install --source ~/dev/docket
 - [Change](#change)
 - [Change types](#change-types)
 - [Claim](#claim)
+- [Close as done outside docket (change close-external)](#close-as-done-outside-docket-change-close-external)
 - [Close-out](#closeout--closeout-notes) — see Closeout / closeout notes
 - [Closeout / closeout notes](#closeout--closeout-notes)
 - [Complete (change complete)](#complete-change-complete)

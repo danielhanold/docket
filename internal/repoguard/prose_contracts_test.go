@@ -1928,6 +1928,8 @@ var alignmentContracts = []proseContract{
 			"No autonomous workflow calls it",
 			"No automatic ticket update runs",
 		}},
+	{sentinel: "external_close", file: "docs/concepts/change-lifecycle.md",
+		present: []string{"An `external` change becomes done only through `docket change close-external`"}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.
