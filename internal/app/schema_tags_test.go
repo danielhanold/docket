@@ -43,6 +43,9 @@ func TestRequiredTagMatchesValidator(t *testing.T) {
 		{"change.complete", ChangeCompleteRequest{}, func() []StatusFinding {
 			return ChangeComplete(context.Background(), PlanningDeps{}, "", ChangeCompleteRequest{}).Findings
 		}},
+		{"change.close-external", ChangeCloseExternalRequest{}, func() []StatusFinding {
+			return ChangeCloseExternal(context.Background(), PlanningDeps{}, nil, "", ChangeCloseExternalRequest{}).Findings
+		}},
 		{"memory.record", MemoryRecordRequest{}, func() []StatusFinding {
 			return MemoryRecordOp(context.Background(), PlanningDeps{}, "", MemoryRecordRequest{}).Findings
 		}},

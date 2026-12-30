@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/danielhanold/docket/internal/config"
 	"github.com/danielhanold/docket/internal/document"
@@ -320,45 +321,15 @@ func (o changeCompleteOp) Plan(ctx context.Context, st transaction.AttemptState)
 		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("change complete: patching record fields: %w", err)
 	}
 
-	archivePath := path.Join(o.changesDir, "archive",
-		fmt.Sprintf("%s-%04d-%s.md", now.Format("2006-01-02"), o.changeID, c.Slug()))
-	candidate, err := buildKillCandidate(o.eff, st.State.Documents, o.path, archivePath, intermediate)
+	archivePath, files, refusal, err := doneArchiveMove{
+		op: "change complete", changeID: o.changeID, slug: c.Slug(), activePath: o.path, date: now,
+		record: intermediate, eff: o.eff, inline: o.inline, link: o.link, changesDir: o.changesDir,
+	}.plan(ctx, st)
 	if err != nil {
 		return transaction.MutationPlan{}, transaction.OperationResult{}, err
 	}
-	gc, gout := candidate.Change(domain.ChangeID(o.changeID))
-	if gout != domain.LookupFound {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("change complete: completed record %04d absent from candidate snapshot", o.changeID)
-	}
-
-	body, err := render.ArtifactBlockContent(gc, candidate, o.link)
-	if err != nil {
-		return refuseLifecycle(FCArtifactRenderFailed, err.Error())
-	}
-	doc2, err := document.Parse(intermediate)
-	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("change complete: reparsing patched record: %w", err)
-	}
-	var ps2 document.PatchSet
-	ps2.ReplaceBlock("artifacts", body)
-	finalBytes, err := doc2.Apply(ps2)
-	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("change complete: writing artifact block: %w", err)
-	}
-
-	files := []transaction.FileMutation{
-		{Path: gitcli.RepoPath(archivePath), Kind: transaction.MutationCreate, Bytes: finalBytes},
-		{Path: gitcli.RepoPath(o.path), Kind: transaction.MutationDelete},
-	}
-	files, err = retargetArtifactBacklinks(ctx, st.Tree, gc, files)
-	if err != nil {
-		return transaction.MutationPlan{}, transaction.OperationResult{}, err
-	}
-	if o.inline {
-		boardPath := path.Join(o.changesDir, "BOARD.md")
-		if err := includeBoard(ctx, st.Tree, boardPath, candidate, boardUnrenderable(st.State, o.changesDir), boardPresentation(o.eff), &files); err != nil {
-			return transaction.MutationPlan{}, transaction.OperationResult{}, fmt.Errorf("change complete: %w", err)
-		}
+	if refusal != nil {
+		return transaction.MutationPlan{}, *refusal, nil
 	}
 
 	receipt, err := json.Marshal(changeCompleteReceipt{
@@ -372,4 +343,68 @@ func (o changeCompleteOp) Plan(ctx context.Context, st transaction.AttemptState)
 		CommitSubject: fmt.Sprintf("change %04d completed (done, archived)", o.changeID),
 		Receipt:       receipt,
 	}, transaction.OperationResult{}, nil
+}
+
+// doneArchiveMove relocates a record that has just been patched to done into the
+// archive. change complete and change close-external share it.
+type doneArchiveMove struct {
+	op         string // the operation's name, for error prefixes
+	changeID   int
+	slug       string
+	activePath string
+	date       time.Time // UTC; dates the archive file name
+	record     []byte    // the patched record, before its artifact block is re-rendered
+	eff        config.Effective
+	inline     bool
+	link       render.LinkContext
+	changesDir string
+}
+
+// plan re-renders the record's artifact block against the relocated candidate
+// snapshot and returns the archive path and the file set: the archive create,
+// the active delete, each metadata-resident artifact's retargeted backlink, and
+// the board when inline is enabled. A non-nil refusal is final.
+func (m doneArchiveMove) plan(ctx context.Context, st transaction.AttemptState) (string, []transaction.FileMutation, *transaction.OperationResult, error) {
+	archivePath := path.Join(m.changesDir, "archive",
+		fmt.Sprintf("%s-%04d-%s.md", m.date.Format("2006-01-02"), m.changeID, m.slug))
+	candidate, err := buildKillCandidate(m.eff, st.State.Documents, m.activePath, archivePath, m.record)
+	if err != nil {
+		return "", nil, nil, err
+	}
+	gc, out := candidate.Change(domain.ChangeID(m.changeID))
+	if out != domain.LookupFound {
+		return "", nil, nil, fmt.Errorf("%s: archived record %04d absent from candidate snapshot", m.op, m.changeID)
+	}
+
+	body, err := render.ArtifactBlockContent(gc, candidate, m.link)
+	if err != nil {
+		_, refusal, _ := refuseLifecycle(FCArtifactRenderFailed, err.Error())
+		return "", nil, &refusal, nil
+	}
+	doc, err := document.Parse(m.record)
+	if err != nil {
+		return "", nil, nil, fmt.Errorf("%s: reparsing patched record: %w", m.op, err)
+	}
+	var ps document.PatchSet
+	ps.ReplaceBlock("artifacts", body)
+	finalBytes, err := doc.Apply(ps)
+	if err != nil {
+		return "", nil, nil, fmt.Errorf("%s: writing artifact block: %w", m.op, err)
+	}
+
+	files := []transaction.FileMutation{
+		{Path: gitcli.RepoPath(archivePath), Kind: transaction.MutationCreate, Bytes: finalBytes},
+		{Path: gitcli.RepoPath(m.activePath), Kind: transaction.MutationDelete},
+	}
+	files, err = retargetArtifactBacklinks(ctx, st.Tree, gc, files)
+	if err != nil {
+		return "", nil, nil, err
+	}
+	if m.inline {
+		boardPath := path.Join(m.changesDir, "BOARD.md")
+		if err := includeBoard(ctx, st.Tree, boardPath, candidate, boardUnrenderable(st.State, m.changesDir), boardPresentation(m.eff), &files); err != nil {
+			return "", nil, nil, fmt.Errorf("%s: %w", m.op, err)
+		}
+	}
+	return archivePath, files, nil, nil
 }

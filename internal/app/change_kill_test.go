@@ -477,11 +477,11 @@ func TestChangeKillPlanReceiptRecordsLeftBranch(t *testing.T) {
 // (legal in git refs) must still produce a receipt the engine accepts as
 // canonical — re-encoding with HTML escaping off yields the same bytes.
 func TestKillReceiptCanonicalWithHTMLCharacters(t *testing.T) {
-	b, err := marshalKillReceipt(changeKillReceipt{
+	b, err := marshalReceipt(changeKillReceipt{
 		ArchivePath: killArchivePath(3, "widget"), Branch: "feat/a&b<c>", ID: 3, Op: OperationChangeKill,
 	})
 	if err != nil {
-		t.Fatalf("marshalKillReceipt: %v", err)
+		t.Fatalf("marshalReceipt: %v", err)
 	}
 	var decoded any
 	if err := json.Unmarshal(b, &decoded); err != nil {
@@ -503,11 +503,11 @@ func TestKillReceiptCanonicalWithHTMLCharacters(t *testing.T) {
 
 func killOutcome(t *testing.T, branch string) transaction.Result {
 	t.Helper()
-	receipt, err := marshalKillReceipt(changeKillReceipt{
+	receipt, err := marshalReceipt(changeKillReceipt{
 		ArchivePath: killArchivePath(3, "widget"), Branch: branch, ID: 3, Op: OperationChangeKill,
 	})
 	if err != nil {
-		t.Fatalf("marshalKillReceipt: %v", err)
+		t.Fatalf("marshalReceipt: %v", err)
 	}
 	return transaction.Result{
 		Disposition:   transaction.DispositionApplied,

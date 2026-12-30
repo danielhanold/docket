@@ -111,7 +111,7 @@ func newChangeKillResult(result Result, r ChangeKillResult) ChangeKillResult {
 }
 
 // changeKillReceipt is the canonical receipt persisted with a kill commit. Field
-// order is alphabetical so marshalKillReceipt emits the canonical, sorted-key
+// order is alphabetical so marshalReceipt emits the canonical, sorted-key
 // compact form the engine's receipt validator requires. Branch is the pre-kill
 // record's branch: value: it rides the commit receipt, never the archived
 // record, so the result can name the branch the kill leaves behind.
@@ -122,10 +122,10 @@ type changeKillReceipt struct {
 	Op          string `json:"op"`
 }
 
-// marshalKillReceipt encodes a kill receipt with HTML escaping disabled, the
-// form validateReceipt compares against: json.Marshal would rewrite a &, <, or
-// > in a branch name (legal in git refs) to \uXXXX and fail that check.
-func marshalKillReceipt(r changeKillReceipt) ([]byte, error) {
+// marshalReceipt encodes a receipt with HTML escaping disabled, the form
+// validateReceipt compares against: json.Marshal would rewrite a &, <, or > in a
+// branch name (legal in git refs) to \uXXXX and fail that check.
+func marshalReceipt(r any) ([]byte, error) {
 	var buf bytes.Buffer
 	enc := json.NewEncoder(&buf)
 	enc.SetEscapeHTML(false)
@@ -409,7 +409,7 @@ func (o changeKillOp) Plan(ctx context.Context, st transaction.AttemptState) (tr
 
 	// Branch is read from the pre-kill record c: the patched record no longer
 	// carries it.
-	receipt, err := marshalKillReceipt(changeKillReceipt{
+	receipt, err := marshalReceipt(changeKillReceipt{
 		ArchivePath: archivePath, Branch: c.Branch().Value, ID: o.changeID, Op: OperationChangeKill,
 	})
 	if err != nil {

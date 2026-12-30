@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -22,11 +23,11 @@ func runCLIStdin(t *testing.T, stdin string, args ...string) (stdout, stderr str
 }
 
 // TestChangeCommandsRegistered is the registration assertion: `docket change`
-// carries the seven settled authoring subcommands, each with a required --request
+// carries every settled authoring subcommand, each with a required --request
 // flag and a --repo-dir flag, and the bare group reports a missing command.
 func TestChangeCommandsRegistered(t *testing.T) {
 	root := captureTree(t)
-	for _, sub := range []string{"create", "groom", "block", "defer", "unblock", "revive", "kill", "complete", "link-ticket"} {
+	for _, sub := range []string{"create", "groom", "block", "defer", "unblock", "revive", "kill", "complete", "close-external", "link-ticket"} {
 		cmd, _, err := root.Find([]string{"change", sub})
 		if err != nil || cmd == nil || cmd.Name() != sub {
 			t.Fatalf("change %s not registered: cmd=%v err=%v", sub, cmd, err)
@@ -87,6 +88,7 @@ func TestChangeCommandsReachOperation(t *testing.T) {
 		{"revive", "change.revive"},
 		{"kill", "change.kill"},
 		{"complete", "change.complete"},
+		{"close-external", "change.close-external"},
 		{"link-ticket", "change.link-ticket"},
 	}
 	for _, c := range cases {
@@ -102,6 +104,32 @@ func TestChangeCommandsReachOperation(t *testing.T) {
 		}
 		if strings.Count(out, "\n") != 1 || !strings.HasSuffix(out, "\n") {
 			t.Fatalf("%s: must be exactly one newline-terminated document, got %q", c.sub, out)
+		}
+	}
+}
+
+// TestChangeCloseExternalWithoutGitHubCLI: a missing gh is the operation's to
+// report as a PR it could not read, so the command must not fail up front.
+func TestChangeCloseExternalWithoutGitHubCLI(t *testing.T) {
+	git, err := exec.LookPath("git")
+	if err != nil {
+		t.Skip("git not on PATH")
+	}
+	bin := testsupport.TempDir(t)
+	if err := os.Symlink(git, filepath.Join(bin, "git")); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	if _, err := exec.LookPath("gh"); err == nil {
+		t.Fatal("gh is still on PATH")
+	}
+	out, errS, code := runCLIStdin(t, `{}`, "change", "close-external", "--request", "-", "--repo-dir", testsupport.TempDir(t), "--json")
+	if errS != "" || code != 2 {
+		t.Fatalf("out=%q err=%q code=%d", out, errS, code)
+	}
+	for _, want := range []string{`"operation":"change.close-external"`, `"result":"invalid-input"`, `"code":"invalid-change_id"`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("document lacks %s: %s", want, out)
 		}
 	}
 }
@@ -140,7 +168,7 @@ func TestChangeRequestFileMissing(t *testing.T) {
 // never installed assets), so they are not refused on a machine with no
 // installation.
 func TestChangeCommandsAssetIndependent(t *testing.T) {
-	for _, key := range []string{"change", "change create", "change groom", "change block", "change defer", "change unblock", "change revive", "change kill", "change complete", "change link-ticket", "change claim", "change reconcile"} {
+	for _, key := range []string{"change", "change create", "change groom", "change block", "change defer", "change unblock", "change revive", "change kill", "change complete", "change close-external", "change link-ticket", "change claim", "change reconcile"} {
 		if !assetIndependent[key] {
 			t.Errorf("%q is not registered asset-independent", key)
 		}
