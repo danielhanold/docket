@@ -1,6 +1,6 @@
 # Backlog
 
-**606 changes** — 🔵 1 built · 🟣 2 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
+**607 changes** — 🔵 1 built · 🟣 2 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
 
 ## 🔵 Built (1)
 
@@ -15,10 +15,11 @@
 | [0605](active/0605-test-docket-s-whole-workflow-on-opencode-v2.md) | Test docket's whole workflow on OpenCode v2 | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-test-docket-s-whole-workflow-on-opencode-v2-design.md) | on hold |
 | [0600](active/0600-run-the-release-candidate-workflow-only-on-prs-that-touch-pa.md) | Run the release-candidate workflow only on PRs that touch packaging or installation | `medium` | `chore` | [spec](../superpowers/specs/2026-12-27-run-the-release-candidate-workflow-only-on-prs-that-touch-pa-design.md) | build-ready |
 
-## 🟡 Proposed (4)
+## 🟡 Proposed (5)
 
 | # | Title | Priority | Type | Readiness |
 |---|-------|----------|------|-----------|
+| [0607](active/0607-check-that-kill-and-complete-are-given-the-named-change-s-ow.md) | Check that kill and complete are given the named change's own file | `medium` | `fix` | needs-grooming |
 | [0603](active/0603-review-session-logs-to-check-that-the-waiting-rule-from-601.md) | Review session logs to check that the waiting rule from #601 works | `medium` | `chore` | needs-grooming |
 | [0590](active/0590-have-reviewers-check-a-build-against-its-acceptance-criteria.md) | Have reviewers check a build against its acceptance criteria when the change has them | `medium` | `feat` | needs-grooming |
 | [0576](active/0576-run-the-brainstorm-builder-check-on-a-pinned-cheaper-model-a.md) | Run the brainstorm builder check on a pinned, cheaper model and effort | `high` | `feat` | needs-grooming |
@@ -68,6 +69,7 @@ graph TD
   0601 --> 0603
   0604 --> 0605
   0606
+  0607
   0192:::done
   0544:::done
   0601:::done
