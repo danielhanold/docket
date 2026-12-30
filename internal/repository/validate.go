@@ -25,8 +25,9 @@ const (
 	// a warning: an unreadable priority sorts as medium and stalls nothing.
 	CodeChangePriorityUnknown = "change-priority-unknown"
 	// CodeChangeDeliverableUnknown marks a deliverable outside the closed set.
-	// It is a warning: both endings (change complete, mark-implemented) refuse
-	// an unknown value rather than guess, so nothing closes on a typo.
+	// It is a warning: change complete and mark-implemented refuse an unknown
+	// value rather than guess, so neither acts on a typo. change close-external
+	// ignores the stored value and replaces it.
 	CodeChangeDeliverableUnknown = "change-deliverable-unknown"
 	// CodeChangeFilenameMismatch marks a filename that disagrees with the
 	// frontmatter identity it is supposed to name.
@@ -213,8 +214,9 @@ func changeIdentity(c domain.Change) []domain.Finding {
 		findings = append(findings, finding(CodeChangePriorityUnknown, domain.SeverityWarning, ref, "priority",
 			map[string]string{"raw": c.RawPriority(), "status": string(c.Status())}))
 	}
-	// A warning, not an error: both endings refuse an unknown deliverable, so
-	// the typo stalls only the close, never the board or selection.
+	// A warning, not an error: change complete and mark-implemented refuse an
+	// unknown deliverable, so the typo stalls only those, never the board or
+	// selection.
 	if c.Deliverable() == "" {
 		findings = append(findings, finding(CodeChangeDeliverableUnknown, domain.SeverityWarning, ref, "deliverable",
 			map[string]string{"raw": c.RawDeliverable(), "status": string(c.Status())}))

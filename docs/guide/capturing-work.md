@@ -25,7 +25,8 @@ write in prose. As you meet them, the manifest fields are:
 - `type` — which category of work this is (see [Typing your work](#typing-your-work), below).
 - `deliverable` — what the change ends in: `pr` (the default, a merged pull request) or
   `results-artifact` (a results file alone, for research or measurement work with nothing to
-  merge).
+  merge). A third value, `external`, is never one you ask for: docket sets it when it closes a
+  change whose work was done outside docket.
 - `depends_on` — the ids of other changes that must be `done` before this one can start.
 - `spec`, `plan`, `results` — the design document a change links to, written before building;
   the task-by-task breakdown a build follows, written on the metadata branch; and the required
@@ -51,11 +52,23 @@ proposed  →  in-progress  →  implemented  →  done
   until it is groomed — see [Designing before building](./designing-before-building.md).
 - **in-progress** — a run has claimed it and is building.
 - **implemented** — a pull request is open, waiting for your merge.
-- **done** — merged and closed out.
+- **done** — finished and closed out, normally because its pull request merged.
 
 A change whose `deliverable` is `results-artifact` skips `implemented`: it opens no pull request,
 and `docket change complete` moves it from `proposed` or `in-progress` straight to `done` once its
 results file is attached.
+
+Some changes only track work that someone does outside docket: a PR docket did not open, work in
+another repository, or work with no PR at all. When that work is finished, say so in plain words:
+*"close the upload-retry change as done outside docket"*, with the PR link if you have one. The
+change must still be `proposed`. If you give a link, docket checks it, and a PR that is merged into
+this repository's integration branch closes the change with no question. Docket asks you first when
+the PR is still open, was closed without merging, or merged into a different branch, when docket
+cannot read it or cannot tell which repository it is in, and when there is no link. For a PR merged
+in another repository, it asks only when other changes are waiting on this one, because docket
+cannot know whether they can use that work yet. Nothing is written until you answer, and you can
+always say to close it anyway. The change then goes straight to `done`, and its record says whether
+docket verified the merge or you confirmed it.
 
 Three off-ramps leave the happy path: `blocked` (an external blocker is recorded), `deferred`
 (consciously shelved, may revive later), and `killed` (abandoned — kept in the archive as a
@@ -84,7 +97,9 @@ Every docket write re-renders the board, so there is no separate step to regener
 
 One honest caveat about dependencies: chains serialize on the PR handoff. A change that depends
 on another cannot start until that dependency is `done` — its pull request merged and the change
-closed out, or, for a results-artifact dependency, the change completed. Unrelated changes keep draining around it — only the dependent one waits.
+closed out, or, for a results-artifact dependency, the change completed, or, for work done outside
+docket, the change closed that way. Unrelated changes keep draining around it — only the dependent
+one waits.
 
 ## Priorities, types, and dependencies
 
@@ -98,7 +113,7 @@ Three manifest fields shape *what gets built when*, and none of them is a hard s
 - **`depends_on`** is the one hard constraint. Listing `depends_on: [12]` means this change may
   not start until that dependency is `done` — not merely built, but merged into your integration
   branch (the branch code lands on, usually `main`) and closed out, or, for a results-artifact
-  dependency, completed. This is why the board shows a
+  dependency, completed, or, for work done outside docket, closed that way. This is why the board shows a
   "waiting on" note: the dependency is a real gate, and the concrete consequence of ignoring it is
   that the second change would be built against code that is not there yet.
 

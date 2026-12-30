@@ -90,7 +90,10 @@ a status refresh closes out gets no update, and neither does a change that
 was asked to build. When a stack root lands, only the root's ticket is
 updated, not its stacked children's; a stacked child gets its own merge
 update when `docket-finalize-change` merges it into its parent's branch, and
-that update says the work is not yet in the integration branch. A revised
+that update says the work is not yet in the integration branch. Closing a
+change as done outside docket posts no update either. You can ask for one,
+saying what the ticket should hear; it cannot be a PR-merged update, because
+the change has no pull request of its own on record. A revised
 spec, a blocker, a needed decision, and a killed change are updated on
 request only. A change designed in the same run that creates it gets no
 spec-written update, because it has no ticket yet. A run that is retried

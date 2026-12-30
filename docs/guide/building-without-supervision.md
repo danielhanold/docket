@@ -171,8 +171,9 @@ docket keeps itself is the halt limit below. The one invariant the driver never 
 on a `pr` change therefore only clears between drains, once its pull request is merged outside the
 drain — you clicking Merge, or a separate close-out drain
 ([Landing changes safely](./landing-changes.md)) — and the change reaches `done`. A dependency on a
-results-artifact change clears as soon as that change is completed. Confirm the driver composes cleanly in your own setup before relying on it
-unattended; `/loop` behavior is version- and mode-specific. The bookkeeping that decides whether a stopped run may be retried at all — who
+results-artifact change clears as soon as that change is completed, and a dependency on a change
+whose work was done outside docket clears when you have it closed that way. Confirm the driver
+composes cleanly in your own setup before relying on it unattended; `/loop` behavior is version- and mode-specific. The bookkeeping that decides whether a stopped run may be retried at all — who
 launched it, whether it finished, whether a re-dispatch is allowed — is the run tracker, described in
 [The run tracker and attribution](../concepts/run-tracker.md).
 

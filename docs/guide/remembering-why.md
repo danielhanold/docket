@@ -37,10 +37,11 @@ loads for one job.
 The repo gets smarter as changes ship — when someone writes the lesson down. Each lesson in
 docket memory is a **memory** that records what a build taught you: *on this change, this bit us,
 and here is what we did.* Usually it is written for you: a small writer agent,
-`docket-memory-writer`, proposes memories when a change merges through finalize or is killed by a
-docket workflow, and docket records them; a change that taught nothing worth keeping adds none.
-Nothing else adds one: a hand-merged PR, a kill typed at the shell, or a results-artifact change
-completed with `docket change complete` — even when `docket-implement-next` completes it — adds
+`docket-memory-writer`, proposes memories when a change merges through finalize, is killed by a
+docket workflow, or is closed as done outside docket on a merge docket verified in this repository,
+and docket records them; a change that taught nothing worth keeping adds none. Nothing else adds
+one: any other outside close, a hand-merged PR, a kill typed at the shell, or a results-artifact
+change completed with `docket change complete` — even when `docket-implement-next` completes it — adds
 none. You, or an agent you ask, can also write one directly: `docket memory record` adds a new
 memory and `docket memory update` edits an existing one, each from a JSON request.
 

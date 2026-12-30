@@ -44,6 +44,10 @@ human has to memorize a flowchart to file a piece of work.
                               ▼                              ▼                        │
                       stacked-merged ──(stack root lands)──► done ◄───────────────────┘
 
+   work done outside docket:
+      proposed ──(change close-external: a verified merge,
+                  or a person's confirmation)──────────────► done
+
    off-ramps:
       blocked   — an external blocker is recorded; unblocking returns to in-progress
       deferred  — a proposed change consciously shelved; may be revived to proposed
@@ -65,14 +69,20 @@ human has to memorize a flowchart to file a piece of work.
 - **done** is written by `docket finalize closeout`, the close-out step of
   **finalize** (rebase, retest, publish, merge, close out, clean up), only after it
   has proved the pull request merged. `docket maintenance sweep` is the safety
-  net: it moves a merged change that finalize never closed out to `done`.
-- A change's **deliverable** decides which of those endings it takes. A `pr`
+  net: it moves a merged change that finalize never closed out to `done`. The
+  other two endings, `docket change complete` and `docket change close-external`,
+  need no pull request opened by docket.
+- A change's **deliverable** records which ending it takes. A `pr`
   change (the default) goes through `implemented` to a merged pull request. A
   `results-artifact` change delivers findings rather than code: it never opens a
   pull request and never reaches `implemented`. `docket change complete` moves it
   straight from build-ready `proposed` or from `in-progress` to `done` once a
   final results file is attached, and `docket finalize cleanup` (or the sweep)
-  then removes its worktree and local branch.
+  then removes its worktree and local branch. An `external` change is one whose
+  work was done outside docket: `docket change close-external` moves it straight
+  from `proposed` to `done`, with no spec, branch, or results file needed. Nobody
+  requests `external` in advance; that operation sets it when it closes the
+  change.
 - **blocked**, **deferred**, and **killed** are the off-ramps. `done` and
   `killed` are the two final statuses.
 
@@ -98,7 +108,9 @@ and it moves to `done` once the root of its stack lands.
   proved by finalize's closeout or by the maintenance sweep — never on a human's
   say-so alone. A `results-artifact` change becomes done only through
   `docket change complete`, which refuses without a final, valid results file
-  linked to the change.
+  linked to the change. An `external` change becomes done only through
+  `docket change close-external`: docket verifies the merge, or a person confirms
+  a warning, and the record says which.
 
 ## Decided in
 
