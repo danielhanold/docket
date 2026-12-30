@@ -2,9 +2,9 @@
 slug: guard-remedy-must-not-teach-the-evasion
 hook: "A count-based guard whose failure message says 'bump the expected count' teaches the evasion — budget the coverage-granting path with its own counter."
 topics: [guards, testing, invariants]
-changes: [122, 167, 227]
+changes: [122, 167, 227, 606]
 created: 2026-07-28
-updated: 2026-08-07
+updated: '2026-12-30'
 promotion_state: candidate
 promoted_to:
 ---
@@ -29,6 +29,7 @@ free ride. See [[marker-scoped-guard-needs-a-population-floor]] for the sibling 
 guard's *unit of admission* was the hole.
 
 ## War story
+
 - 2026-07-28 (#122, PR #131 — merged) — `.docket.example.yml`'s scope-tag guard proved every nested
   key carries a sanctioned scope tag, with an exact floor of 17 keys. Rule 4 granted coverage to a
   scalar whose comment window was genuinely empty when it sat immediately below a same-depth key —
@@ -82,3 +83,4 @@ guard's *unit of admission* was the hole.
   the threshold that arms the counter"** in the list of evasions. The first is usually a flag at the
   wiring site; the second is a counter whose own guard condition is narrower than the property it
   claims to protect.
+- 2026-12-30 — #606: an approved but unmerged outside PR halted finalize on a proposed change with no PR of its own, and an agent proposed switching the change to results-artifact and writing a results file pointing at that PR to get past the halt, which would have left a misleading done record. The halt stays, but its remedy now points to the real ending in docket-new-change, and the finalize skill is told never to propose the switch-and-write workaround. The remedy names neither the close operation nor its confirmation field, so a session that never loaded the wait-for-a-person rule has nothing to fill in to confirm on a person's behalf.
