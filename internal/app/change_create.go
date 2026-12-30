@@ -45,7 +45,7 @@ type ChangeCreateRequest struct {
 	Priority  string `json:"priority" docket:"enum=priorities"`
 	// Deliverable is how the change ends: "pr" (the default when omitted) or
 	// "results-artifact". The record always stores it explicitly.
-	Deliverable string `json:"deliverable,omitempty" docket:"enum=deliverables"`
+	Deliverable string `json:"deliverable,omitempty" docket:"enum=requestable_deliverables"`
 
 	Why         string `json:"why" docket:"required"`
 	WhatChanges string `json:"what_changes" docket:"required"`
@@ -410,7 +410,7 @@ func validateChangeCreateShape(req ChangeCreateRequest) []StatusFinding {
 		addShape(FCInvalidStackedOn, "stacked_on must be a positive change id")
 	}
 	if req.Deliverable != "" {
-		if d, ok := domain.ParseDeliverable(req.Deliverable); !ok {
+		if d, ok := domain.ParseRequestableDeliverable(req.Deliverable); !ok {
 			addShape(FCUnknownDeliverable, fmt.Sprintf("unknown deliverable %q; valid values are %s", req.Deliverable, deliverableList()))
 		} else if d == domain.DeliverableResultsArtifact && req.StackedOn != nil {
 			addShape(FCResultsArtifactNotStackable, "a results-artifact change takes no part in stacking; order it with depends_on")
@@ -457,11 +457,11 @@ func unknownTypeMessage(eff config.Effective, t string) string {
 		t, strings.Join(eff.ChangeTypes.Value, ", "))
 }
 
-// deliverableList is the comma-separated closed deliverable vocabulary, in
-// domain order, for refusal messages.
+// deliverableList is the comma-separated list of deliverables a request may
+// name, in domain order, for refusal messages.
 func deliverableList() string {
-	names := make([]string, 0, len(domain.AllDeliverables))
-	for _, d := range domain.AllDeliverables {
+	names := make([]string, 0, len(domain.RequestableDeliverables))
+	for _, d := range domain.RequestableDeliverables {
 		names = append(names, string(d))
 	}
 	return strings.Join(names, ", ")

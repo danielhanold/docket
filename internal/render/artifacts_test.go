@@ -559,6 +559,43 @@ func TestArtifactBlockCompletedResultsArtifactLinksMetadataBranch(t *testing.T) 
 	}
 }
 
+// TestArtifactBlockExternalLinksMetadataBranch: a change closed outside docket
+// merged nothing of docket's, so any plan or results it carries stay on the
+// metadata branch beside the record, exactly as for a results-artifact change.
+func TestArtifactBlockExternalLinksMetadataBranch(t *testing.T) {
+	c := domain.NewChange(domain.ChangeSpec{
+		ID:             10,
+		Slug:           "delta-change",
+		Title:          "Delta change",
+		Status:         domain.StatusDone,
+		Deliverable:    domain.DeliverableExternal,
+		RawDeliverable: string(domain.DeliverableExternal),
+		Branch:         optString("fix/delta-change"),
+		Spec:           optString("docs/superpowers/specs/2026-08-16-delta-change-design.md"),
+		Plan:           optString("docs/superpowers/plans/2026-08-16-delta-change.md"),
+		Results:        optString("docs/results/2026-08-16-delta-change-results.md"),
+		Location:       domain.LocationArchive,
+		Path:           deltaArchivePath,
+	})
+	privateLink := render.LinkContext{RepoWebURL: "", MetadataBranch: "dckt", IntegrationBranch: "main"}
+	want := "| Artifact | Link |\n|---|---|\n" +
+		"| Spec | [2026-08-16-delta-change-design.md](../../superpowers/specs/2026-08-16-delta-change-design.md) |\n" +
+		"| Plan | [2026-08-16-delta-change.md](../../superpowers/plans/2026-08-16-delta-change.md) |\n" +
+		"| Results | [2026-08-16-delta-change-results.md](../../results/2026-08-16-delta-change-results.md) |\n"
+	for name, link := range map[string]render.LinkContext{"shared": githubLink, "private": privateLink} {
+		got, err := render.ArtifactBlockContent(c, adrSnapshot(), link)
+		if err != nil {
+			t.Fatalf("%s: ArtifactBlockContent: %v", name, err)
+		}
+		if strings.Contains(got, "/blob/main/") || strings.Contains(got, "`") || strings.Contains(got, "Spec (merged)") {
+			t.Fatalf("%s: external block links off the metadata branch:\n%s", name, got)
+		}
+		if got != want {
+			t.Fatalf("%s: block mismatch:\n--- got ---\n%s\n--- want ---\n%s", name, got, want)
+		}
+	}
+}
+
 // TestArtifactBlockLegacyDonePRUnchanged: a done change with no deliverable
 // key reads as a pr change, so the legacy rule still holds — with no
 // "## Build evidence" its Results row stays absolute on the integration branch.

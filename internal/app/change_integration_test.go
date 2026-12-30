@@ -1991,36 +1991,44 @@ func TestIntegrationChangeRuntimeMarkImplementedConditions(t *testing.T) {
 	}
 }
 
-// TestIntegrationChangeRuntimeMarkImplementedRefusesResultsArtifactChange: the
+// TestIntegrationChangeRuntimeMarkImplementedRefusesNonPRDeliverable: the
 // implemented transition is the pr ending, so a change whose deliverable is
-// results-artifact refuses with not-pr-deliverable before any workspace or
+// anything else refuses with not-pr-deliverable before any workspace or
 // GitHub probe and never opens a transaction — every other condition holds.
-func TestIntegrationChangeRuntimeMarkImplementedRefusesResultsArtifactChange(t *testing.T) {
+func TestIntegrationChangeRuntimeMarkImplementedRefusesNonPRDeliverable(t *testing.T) {
 	requireRealGit(t)
-	repo := newWorkingRepo(t, nil)
-	head := miAdvanceHead(t, repo)
-	client := newGitClient(t)
+	for _, d := range []string{"results-artifact", "external"} {
+		t.Run(d, func(t *testing.T) {
+			repo := newWorkingRepo(t, nil)
+			head := miAdvanceHead(t, repo)
+			client := newGitClient(t)
 
-	deps, wdeps, gdeps, inv, req, engine := buildMI(t, client, repo.invocation, miKit{
-		reconciled: true, plan: miPlanPath(), results: miResultsPath, revision: miRevision, reqRevision: miRevision,
-		reqHead: head, localHead: head, evidence: prEvidenceBytes(t, head),
-		probePRs: []githubcli.PullRequest{happyPR(head)}, reqPR: prRepo().Spec() + "#42",
-		deliverable: "results-artifact",
-	})
+			deps, wdeps, gdeps, inv, req, engine := buildMI(t, client, repo.invocation, miKit{
+				reconciled: true, plan: miPlanPath(), results: miResultsPath, revision: miRevision, reqRevision: miRevision,
+				reqHead: head, localHead: head, evidence: prEvidenceBytes(t, head),
+				probePRs: []githubcli.PullRequest{happyPR(head)}, reqPR: prRepo().Spec() + "#42",
+				deliverable: d,
+			})
 
-	res := ChangeMarkImplemented(context.Background(), deps, wdeps, gdeps, inv, req)
-	if res.Result != ResultInvalidState {
-		t.Fatalf("result = %q, want invalid-state (findings %v)", res.Result, res.Findings)
-	}
-	if code := firstStatusFindingCode(res.Findings); code != ReasonImplementedNotPRDeliverable {
-		t.Fatalf("refusal reason = %q, want %q", code, ReasonImplementedNotPRDeliverable)
-	}
-	if len(engine.calls) != 0 {
-		t.Fatalf("engine was called %d times on a refusal", len(engine.calls))
-	}
-	gh := gdeps.Service.(*fakeGitHub)
-	if gh.discoverCalls != 0 || len(gh.probeCalls) != 0 {
-		t.Fatalf("GitHub was consulted (discover %d, probe %d); the refusal must precede it", gh.discoverCalls, len(gh.probeCalls))
+			res := ChangeMarkImplemented(context.Background(), deps, wdeps, gdeps, inv, req)
+			if res.Result != ResultInvalidState {
+				t.Fatalf("result = %q, want invalid-state (findings %v)", res.Result, res.Findings)
+			}
+			if code := firstStatusFindingCode(res.Findings); code != ReasonImplementedNotPRDeliverable {
+				t.Fatalf("refusal reason = %q, want %q", code, ReasonImplementedNotPRDeliverable)
+			}
+			want := fmt.Sprintf("change 0003 has deliverable %q, not pr; only a pr change can be marked implemented", d)
+			if msg := res.Findings[0].Message; msg != want {
+				t.Fatalf("refusal message = %q, want %q", msg, want)
+			}
+			if len(engine.calls) != 0 {
+				t.Fatalf("engine was called %d times on a refusal", len(engine.calls))
+			}
+			gh := gdeps.Service.(*fakeGitHub)
+			if gh.discoverCalls != 0 || len(gh.probeCalls) != 0 {
+				t.Fatalf("GitHub was consulted (discover %d, probe %d); the refusal must precede it", gh.discoverCalls, len(gh.probeCalls))
+			}
+		})
 	}
 }
 

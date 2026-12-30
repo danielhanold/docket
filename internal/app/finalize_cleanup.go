@@ -48,10 +48,11 @@ import (
 // metadata, transaction, sibling, or foreign worktree, and never recursively
 // deletes by pathname except where workspace.Cleanup finishes a removal Git
 // already committed to (a leftover it cannot delete is reported as a
-// workspace-remnant warning, never a stop). A done results-artifact change has
-// no PR, so its cleanup (finalizeCleanupResultsArtifact) skips every GitHub call
-// and the remote ref, removing only the workspace and a local branch whose tip
-// the integration branch already contains.
+// workspace-remnant warning, never a stop). A done results-artifact or
+// external change has no docket PR, so its cleanup
+// (finalizeCleanupResultsArtifact) skips every GitHub call and the remote ref,
+// removing only the workspace and a local branch whose tip the integration
+// branch already contains.
 //
 // `gate cleanup` removes ONE exact private run directory's logs only after
 // validating ownership (a manifest whose run id matches the slot), a durable
@@ -301,7 +302,7 @@ func FinalizeCleanup(ctx context.Context, deps FinalizeDeps, repoDir string, id 
 
 	switch cc.change.Status() {
 	case domain.StatusDone:
-		if cc.change.Deliverable() == domain.DeliverableResultsArtifact {
+		if cc.change.Deliverable().EndsWithoutPR() {
 			return finalizeCleanupResultsArtifact(ctx, deps, cc)
 		}
 		return finalizeCleanupDone(ctx, deps, cc)
@@ -735,9 +736,10 @@ func finalizeCleanupLocalRef(ctx context.Context, deps FinalizeDeps, git Finaliz
 	return true, "local:" + featureBranch, nil
 }
 
-// finalizeCleanupResultsArtifact cleans up a done results-artifact change, which
-// closed without a pull request: it never calls GitHub and never touches a remote
-// ref. A change completed with no recorded branch has nothing to clean. Otherwise
+// finalizeCleanupResultsArtifact cleans up a done change that closed without a
+// docket pull request — a results-artifact change, or an external one whose work
+// was done outside docket: it never calls GitHub and never touches a remote ref.
+// A change closed with no recorded branch has nothing to clean. Otherwise
 // it removes the owned workspace exactly as the PR path does (a workspace that is
 // not clean retains the branch), then deletes the local feature branch only under
 // finalizeCleanupLocalRefNoPR's proofs. Any finding is pending; a removed

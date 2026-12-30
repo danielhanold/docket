@@ -135,10 +135,11 @@ func sweepAssessHistorical(ctx context.Context, deps FinalizeDeps, wdeps Workspa
 		// Validate the done record's identity: an unusable branch, a missing
 		// canonical PR reference, an unresolved base, or a malformed workspace target
 		// is snapshot-invalid — distinguishable from a clean absence, never a no-op.
-		// A completed results-artifact change closed without a PR: it has no PR
+		// A done results-artifact or external change closed without a docket PR (an
+		// external one names any outside PR only in its body): it has no PR
 		// reference, PR backlink, or remote ref to assess, and with no recorded
 		// branch it has nothing to clean at all.
-		completed := c.Deliverable() == domain.DeliverableResultsArtifact
+		completed := c.Deliverable().EndsWithoutPR()
 		branch, berr := recordedBranch(c)
 		if completed && errors.Is(berr, errBranchMissing) {
 			entries = append(entries, sweepEntry(it.id, it.kind, SweepDispSkipped, "", ReasonSweepSnapshotNoWork,
@@ -289,9 +290,9 @@ func sweepAssessPRBacklinkLeg(shared sweepSharedFacts, c domain.Change, link ren
 // (workspace.Service.Inspect never fetches). A cleaned tombstone certifies the
 // checkout is already gone; a missing or foreign manifest does NOT certify clean —
 // it is a blocker, never a no-op; a probe error is unresolved; any other legible
-// owned state is possible work. The one exception is a completed results-artifact
-// change (completed): one claimed but never prepared on this machine, or cleaned
-// on another, has no workspace here, so a proven-absent inspection is a no-op for
+// owned state is possible work. The one exception is a change that closed
+// without a docket PR (completed): one claimed but never prepared on this
+// machine, or cleaned on another, has no workspace here, so a proven-absent inspection is a no-op for
 // it — exactly as finalizeCleanupResultsArtifact reads it — while a foreign
 // leftover still blocks.
 //

@@ -555,7 +555,7 @@ func TestFinalLifecycleFindingSpellings(t *testing.T) {
 // are silent.
 func TestChangeIdentityDeliverableUnknown(t *testing.T) {
 	const path = "docs/changes/active/0042-widget.md"
-	for _, line := range []string{"", "deliverable: ''", "deliverable: pr", "deliverable: results-artifact"} {
+	for _, line := range []string{"", "deliverable: ''", "deliverable: pr", "deliverable: results-artifact", "deliverable: external"} {
 		var extra []string
 		if line != "" {
 			extra = append(extra, line)
@@ -604,6 +604,16 @@ func TestArchivedFinalRecordWithClaimStampHasNoFinding(t *testing.T) {
 		if f.Field == "claimed_at" {
 			t.Fatalf("unexpected %s/%s on %+v", f.Code, f.Field, f.Entity)
 		}
+	}
+}
+
+// TestArchivedExternalRecordHasNoFinding: a change closed outside docket has no
+// PR, results file, or branch, and none of them is missing.
+func TestArchivedExternalRecordHasNoFinding(t *testing.T) {
+	const path = "docs/changes/archive/2026-08-01-0042-widget.md"
+	if findings := buildRecords(t, record(t, KindChange, LocationArchive, path,
+		minimalChange(42, "widget", "done", "deliverable: external"))).Report.Findings(); len(findings) != 0 {
+		t.Fatalf("findings = %+v, want none", findings)
 	}
 }
 

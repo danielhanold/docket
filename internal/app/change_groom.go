@@ -162,12 +162,12 @@ type ChangeGroomRequest struct {
 	// next claim names its branch (change 0559). Like Title and Priority, the
 	// spec, revise, and re-enable outcomes accept each and abstain
 	// refuses each. An empty Deliverable or Type leaves the field unchanged;
-	// Deliverable draws on change.create's closed vocabulary and Type must be one
+	// Deliverable draws on change.create's requestable vocabulary and Type must be one
 	// of the configured change_types. BranchPrefix is three-state: nil leaves it
 	// unchanged, "" clears it, and a value sets it after
 	// domain.NormalizeBranchPrefix. Nothing is renamed: branch: is minted only at
 	// claim, so the next claim builds the branch name from the new values.
-	Deliverable  string  `json:"deliverable,omitempty" docket:"enum=deliverables"`
+	Deliverable  string  `json:"deliverable,omitempty" docket:"enum=requestable_deliverables"`
 	Type         string  `json:"type,omitempty" docket:"enum=change_types"`
 	BranchPrefix *string `json:"branch_prefix,omitempty"`
 
@@ -503,7 +503,7 @@ func validateChangeGroomShape(req ChangeGroomRequest) []StatusFinding {
 			addShape(FCInvalidStackedOn, "stacked_on must be a positive change id, or 0 to clear")
 		}
 		if req.Deliverable != "" {
-			if d, ok := domain.ParseDeliverable(req.Deliverable); !ok {
+			if d, ok := domain.ParseRequestableDeliverable(req.Deliverable); !ok {
 				addShape(FCUnknownDeliverable, fmt.Sprintf("unknown deliverable %q; valid values are %s", req.Deliverable, deliverableList()))
 			} else if d == domain.DeliverableResultsArtifact && req.StackedOn != nil && *req.StackedOn != 0 {
 				addShape(FCResultsArtifactNotStackable, "a results-artifact change takes no part in stacking; order it with depends_on")

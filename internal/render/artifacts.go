@@ -126,11 +126,11 @@ func ticketRow(t domain.Ticket) string {
 // metadata branch, the rendering such a record has always had). Every other
 // change's plan and results are on the metadata branch.
 //
-// A results-artifact change is never legacy, with or without the section: a
-// results artifact never lives on the integration branch, because the change
-// closes without a PR (refines ADR-0141's legacy-row rule).
+// A results-artifact or external change is never legacy, with or without the
+// section: it closes without a docket PR, so none of its files ever merged to
+// the integration branch (refines ADR-0141's legacy-row rule).
 func legacyArtifactBranch(c domain.Change, link LinkContext) (string, bool) {
-	if c.Deliverable() == domain.DeliverableResultsArtifact {
+	if c.Deliverable().EndsWithoutPR() {
 		return "", false
 	}
 	if c.HasBuildEvidence() {

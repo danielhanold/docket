@@ -104,6 +104,8 @@ func TestContextTicketEventsNotHappened(t *testing.T) {
 		{"pr_merged on implemented", TicketEventPRMerged, ReasonTicketMergeNotRecorded, ticketRecordBlob(1, "a", "implemented", "pr: '"+ticketPR+"'\n")},
 		{"pr_merged on proposed", TicketEventPRMerged, ReasonTicketNoPR, ticketRecordBlob(1, "a", "proposed", "")},
 		{"results_completed on pr change", TicketEventResultsCompleted, ReasonTicketNotResultsArtifact, ticketRecordBlob(1, "a", "done", "pr: '"+ticketPR+"'\n")},
+		{"pr_merged on external", TicketEventPRMerged, ReasonTicketNoPR, ticketRecordBlob(1, "a", "done", "deliverable: external\n")},
+		{"results_completed on external", TicketEventResultsCompleted, ReasonTicketNotResultsArtifact, ticketRecordBlob(1, "a", "done", "deliverable: external\n")},
 		{"results_completed in progress", TicketEventResultsCompleted, ReasonTicketNotCompleted,
 			ticketRecordBlob(1, "a", "in-progress", "deliverable: results-artifact\nbranch: 'feat/a'\nclaimed_at: '2026-01-03T00:00:00Z'\n")},
 	}

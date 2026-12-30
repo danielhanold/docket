@@ -122,8 +122,8 @@ const (
 	// invalid-state.
 	ReasonImplementedResultsInvalid = "results-content-invalid"
 	// ReasonImplementedNotPRDeliverable: the change's deliverable is not pr (a
-	// results-artifact change, or an unknown stored value), so the implemented
-	// transition — the pr ending — does not apply to it (change 0559).
+	// results-artifact or external change, or an unknown stored value), so the
+	// implemented transition — the pr ending — does not apply to it (change 0559).
 	ReasonImplementedNotPRDeliverable = "not-pr-deliverable"
 )
 
@@ -221,12 +221,12 @@ func ChangeMarkImplemented(ctx context.Context, deps PlanningDeps, wdeps Workspa
 	}
 
 	// The implemented transition is the pr ending: a change whose deliverable is
-	// not pr (results-artifact, or an unknown stored value) refuses here, before
+	// not pr (results-artifact, external, or an unknown value) refuses here, before
 	// any workspace or GitHub probe. domain.MarkImplemented re-checks it inside
 	// the transaction.
 	if c.Deliverable() != domain.DeliverablePR {
 		return implementedRefusal(ResultInvalidState, ReasonImplementedNotPRDeliverable,
-			fmt.Sprintf("change %04d has deliverable %q, not pr; a results-artifact change closes with change complete", req.ID, c.RawDeliverable()), req.ID)
+			fmt.Sprintf("change %04d has deliverable %q, not pr; only a pr change can be marked implemented", req.ID, c.RawDeliverable()), req.ID)
 	}
 
 	// (Condition 1) exact in-progress revision, reconciled, linked to a plan.

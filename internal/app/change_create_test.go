@@ -660,25 +660,30 @@ func TestChangeCreateWritesDeliverable(t *testing.T) {
 }
 
 func TestChangeCreateRejectsUnknownDeliverable(t *testing.T) {
-	req := validChangeCreateRequest()
-	req.Deliverable = "research"
-	engine := &recordingEngine{}
-	reader := &fakeChangeReader{pin: mainModePin([]string{"inline"})}
-	res := ChangeCreate(context.Background(), PlanningDeps{Engine: engine, Reader: reader, Clock: testClock()}, "", req)
-	if res.Result != ResultInvalidInput {
-		t.Fatalf("result = %q, want invalid-input", res.Result)
-	}
-	if len(engine.calls) != 0 {
-		t.Errorf("engine called %d times on an unknown deliverable, want 0", len(engine.calls))
-	}
-	var msg string
-	for _, f := range res.Findings {
-		if f.Code == string(FCUnknownDeliverable) {
-			msg = f.Message
-		}
-	}
-	if want := `unknown deliverable "research"; valid values are pr, results-artifact`; msg != want {
-		t.Errorf("unknown-deliverable message = %q, want %q (findings %v)", msg, want, res.Findings)
+	// external is a stored value no request may ask for.
+	for _, d := range []string{"research", "external"} {
+		t.Run(d, func(t *testing.T) {
+			req := validChangeCreateRequest()
+			req.Deliverable = d
+			engine := &recordingEngine{}
+			reader := &fakeChangeReader{pin: mainModePin([]string{"inline"})}
+			res := ChangeCreate(context.Background(), PlanningDeps{Engine: engine, Reader: reader, Clock: testClock()}, "", req)
+			if res.Result != ResultInvalidInput {
+				t.Fatalf("result = %q, want invalid-input", res.Result)
+			}
+			if len(engine.calls) != 0 {
+				t.Errorf("engine called %d times on an unknown deliverable, want 0", len(engine.calls))
+			}
+			var msg string
+			for _, f := range res.Findings {
+				if f.Code == string(FCUnknownDeliverable) {
+					msg = f.Message
+				}
+			}
+			if want := `unknown deliverable "` + d + `"; valid values are pr, results-artifact`; msg != want {
+				t.Errorf("unknown-deliverable message = %q, want %q (findings %v)", msg, want, res.Findings)
+			}
+		})
 	}
 }
 

@@ -65,6 +65,9 @@ func SchemaVocabularies(effects []string) map[string]Vocabulary {
 	v["deliverables"] = Vocabulary{Members: members(len(domain.AllDeliverables), func(i int) string {
 		return string(domain.AllDeliverables[i])
 	})}
+	v["requestable_deliverables"] = Vocabulary{Members: members(len(domain.RequestableDeliverables), func(i int) string {
+		return string(domain.RequestableDeliverables[i])
+	})}
 	v["statuses"] = Vocabulary{Members: members(len(domain.AllStatuses), func(i int) string {
 		return string(domain.AllStatuses[i])
 	})}
