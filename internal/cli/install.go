@@ -44,6 +44,7 @@ var assetIndependent = map[string]bool{
 	"change revive":           true,
 	"change kill":             true,
 	"change complete":         true,
+	"change close-external":   true,
 	"change link-ticket":      true,
 	"change claim":            true,
 	"change reconcile":        true,

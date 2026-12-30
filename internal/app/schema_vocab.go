@@ -94,6 +94,11 @@ func SchemaVocabularies(effects []string) map[string]Vocabulary {
 		CompleteDispCompleted, CompleteDispAlreadyCompleted,
 		CompleteDispContended, CompleteDispFailed,
 	}}
+	v["close_external_dispositions"] = Vocabulary{Members: []string{
+		CloseExternalDispClosed, CloseExternalDispAlreadyClosed,
+		CloseExternalDispConfirmationRequired,
+		CloseExternalDispContended, CloseExternalDispFailed,
+	}}
 	v["reconcile_dispositions"] = Vocabulary{Members: []string{
 		ReconcileDispositionApplied, ReconcileDispositionContended,
 		ReconcileDispositionFailed,

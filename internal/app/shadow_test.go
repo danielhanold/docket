@@ -74,6 +74,7 @@ func TestEnvelopeNotShadowed(t *testing.T) {
 		{"change.link-ticket", newChangeLinkTicketResult(ResultApplied, ChangeLinkTicketResult{})},
 		{"change.kill", newChangeKillResult(ResultApplied, ChangeKillResult{})},
 		{"change.complete", newChangeCompleteResult(ResultApplied, ChangeCompleteResult{})},
+		{"change.close-external", newChangeCloseExternalResult(ResultApplied, ChangeCloseExternalResult{})},
 		{"memory.record", newMemoryResult(OperationMemoryRecord, ResultApplied, MemoryResult{})},
 		{"memory.update", newMemoryResult(OperationMemoryUpdate, ResultApplied, MemoryResult{})},
 		{"adr.record", newADRResult(OperationADRRecord, ResultApplied, ADRResult{})},

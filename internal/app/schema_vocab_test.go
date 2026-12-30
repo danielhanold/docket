@@ -168,6 +168,7 @@ func TestVocabularyConstCompleteness(t *testing.T) {
 		{vocab: "halt_dispositions", byPrefix: "HaltDisp"},
 		{vocab: "reconcile_dispositions", byPrefix: "ReconcileDisposition"},
 		{vocab: "complete_dispositions", byPrefix: "CompleteDisp"},
+		{vocab: "close_external_dispositions", byPrefix: "CloseExternalDisp"},
 		{vocab: "block_dispositions", byPrefix: "BlockDisp"},
 		{vocab: "cleanup_dispositions", byPrefix: "CleanupDisp"},
 		{vocab: "closeout_dispositions", byPrefix: "CloseoutDisp"},

@@ -13,6 +13,7 @@ import (
 
 	"github.com/danielhanold/docket/internal/app"
 	"github.com/danielhanold/docket/internal/gitcli"
+	"github.com/danielhanold/docket/internal/githubcli"
 	"github.com/danielhanold/docket/internal/repository/transaction"
 )
 
@@ -96,6 +97,21 @@ func newChangeCommand(setResult func(app.OperationResult)) *cobra.Command {
 			setResult(app.ChangeComplete(c.Context(), deps, repoDir, req))
 		}, EffectMetadataWrite)
 
+	closeExternal := changeSubcommand("change", "close-external",
+		"Close a proposed change as done when its work was done outside docket, from a JSON request",
+		func(c *cobra.Command, deps app.PlanningDeps, repoDir string, req app.ChangeCloseExternalRequest) {
+			// The GitHub client is opened only when a PR is read: opening it up front
+			// would turn a missing gh into a command error.
+			open := func() (app.ExternalPRReader, error) {
+				gh, err := githubcli.NewClient()
+				if err != nil {
+					return nil, err
+				}
+				return gh, nil
+			}
+			setResult(app.ChangeCloseExternal(c.Context(), deps, open, repoDir, req))
+		}, EffectMetadataWrite)
+
 	linkTicket := changeSubcommand("change", "link-ticket",
 		"Link a change to a ticket, replace that link on request, or clear it, from a JSON request",
 		func(c *cobra.Command, deps app.PlanningDeps, repoDir string, req app.ChangeLinkTicketRequest) {
@@ -150,7 +166,7 @@ func newChangeCommand(setResult func(app.OperationResult)) *cobra.Command {
 
 	relink := newRelinkSubcommand(setResult)
 
-	changeCmd.AddCommand(create, groom, block, deferCmd, unblock, revive, kill, complete, linkTicket, claim, reconcile, attachPlan, attachResults, halt, resumeHalted, markImplemented, relink)
+	changeCmd.AddCommand(create, groom, block, deferCmd, unblock, revive, kill, complete, closeExternal, linkTicket, claim, reconcile, attachPlan, attachResults, halt, resumeHalted, markImplemented, relink)
 	return changeCmd
 }
 
