@@ -1,12 +1,6 @@
 # Backlog
 
-**607 changes** — 🔵 1 built · 🟣 2 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
-
-## 🔵 Built (1)
-
-| # | Title | Priority | Type | PR | State |
-|---|-------|----------|------|----|-------|
-| [0606](active/0606-close-out-a-change-whose-work-was-done-outside-docket.md) | Close out a change whose work was done outside docket | `medium` | `feat` | [#468](https://github.com/danielhanold/docket/pull/468) | awaiting merge |
+**607 changes** — 🟣 2 groomed · 🟡 5 proposed · ⚪ 15 deferred · ✅ 439 done · 🗑️ 146 killed
 
 ## 🟣 Groomed (2)
 
@@ -68,7 +62,6 @@ graph TD
   0600
   0601 --> 0603
   0604 --> 0605
-  0606
   0607
   0192:::done
   0544:::done
@@ -77,10 +70,11 @@ graph TD
   classDef done fill:#d3f9d8;
 ```
 
-<details><summary>✅🗑️ Archive — done + killed (584)</summary>
+<details><summary>✅🗑️ Archive — done + killed (585)</summary>
 
 | # | Title | Closed |
 |---|-------|--------|
+| [0606](archive/2026-12-30-0606-close-out-a-change-whose-work-was-done-outside-docket.md) | Close out a change whose work was done outside docket | 2026-12-30 |
 | [0604](archive/2026-12-27-0604-make-docket-s-opencode-files-work-on-opencode-v2.md) | Make docket's OpenCode files work on OpenCode v2 | 2026-12-27 |
 | [0602](archive/2026-12-27-0602-let-docket-workflows-start-their-own-agents-on-opencode.md) | Let docket workflows start their own agents on OpenCode | 2026-12-27 |
 | [0601](archive/2026-12-27-0601-say-how-a-parent-waits-for-a-child-whose-reply-returns-in-co.md) | Give every docket dispatch one rule for waiting on a child agent | 2026-12-27 |
@@ -96,7 +90,6 @@ graph TD
 | [0591](archive/2026-11-11-0591-follow-the-team-s-own-ticket-skill-for-project-specific-tick.md) | Follow a companion skill when creating a ticket | 2026-11-11 |
 | [0587](archive/2026-11-11-0587-update-tickets-automatically-after-each-event.md) | Update tickets automatically after each event | 2026-11-11 |
 | [0589](archive/2026-11-10-0589-make-export-its-own-command-docket-export-type-change-id.md) | Make export its own command: docket export <type> <change_id> | 2026-11-10 |
-| [0586](archive/2026-11-10-0586-post-a-ticket-update-on-request-in-a-private-repository.md) | Post a ticket update on request in a private repository | 2026-11-10 |
 | [0273](archive/2026-11-08-0273-put-runtime-budgets-on-a-host-relative-basis-and-re-seed-the.md) | Put runtime budgets on a host-relative basis and re-seed the table | 2026-11-08 |
 | [0564](archive/2026-10-17-0564-check-groom-patch-overlap-on-records-without-updated-or-auto.md) | Check groom patch overlap on records without updated or auto_groomable | 2026-10-17 |
 | [0541](archive/2026-10-17-0541-the-implement-next-child-can-claim-without-run-context-so-a.md) | The implement-next child can claim without --run-context, so a tracked run loses attribution | 2026-10-17 |
@@ -247,7 +240,7 @@ graph TD
 
 | Month | Done |
 |-------|------|
-| [2026-11](archive/) | 6 done |
+| [2026-11](archive/) | 7 done |
 | [2026-10](archive/) | 89 done |
 | [2026-09](archive/) | 92 done |
 | [2026-08](archive/) | 118 done |

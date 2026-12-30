@@ -1,5 +1,5 @@
 <!-- docket:backlink:start (generated — do not hand-edit) -->
-> ↩ **[Change 0606 — Close out a change whose work was done outside docket](../../changes/active/0606-close-out-a-change-whose-work-was-done-outside-docket.md)**
+> ↩ **[Change 0606 — Close out a change whose work was done outside docket](../../changes/archive/2026-12-30-0606-close-out-a-change-whose-work-was-done-outside-docket.md)**
 <!-- docket:backlink:end -->
 
 # Close out a change whose work was done outside docket
