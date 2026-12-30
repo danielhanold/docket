@@ -1928,6 +1928,15 @@ var alignmentContracts = []proseContract{
 			"No autonomous workflow calls it",
 			"No automatic ticket update runs",
 		}},
+	{sentinel: "external_close", file: "skills/docket-convention/references/stacked-changes.md",
+		present: []string{
+			"an `external` change (`deliverable: external`), closed because docket verified a merge or a person confirmed the work",
+			"An `external` parent resolves there too, though its code may live elsewhere",
+		},
+		absent: []string{
+			"reachable from the integration branch.**",
+			"that is what `done` means",
+		}},
 	{sentinel: "external_close", file: "docs/concepts/change-lifecycle.md",
 		present: []string{"An `external` change becomes done only through `docket change close-external`"}},
 }

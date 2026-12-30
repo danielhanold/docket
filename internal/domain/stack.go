@@ -62,9 +62,10 @@ type EffectiveBase struct {
 //     integration branch;
 //  2. a killed parent returns parent-killed naming that exact ancestor, even
 //     when a branch with its recorded name still exists;
-//  3. a done parent resolves directly and terminally to the integration branch
-//     — its code is reachable there — and the walk never recurses past it
-//     (ADR-0092), so a killed ancestor above a done parent is never reached;
+//  3. a done parent resolves directly and terminally to the integration
+//     branch, and the walk never recurses past it (ADR-0092), so a killed ancestor
+//     above a done parent is never reached. The parent's code is reachable
+//     there, except that an external parent's code may live elsewhere;
 //  4. any other parent whose recorded branch is in facts resolves to that
 //     branch;
 //  5. a branchless stacked-merged parent recurses into its own effective base,
