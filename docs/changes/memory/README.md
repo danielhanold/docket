@@ -10,6 +10,10 @@ One memory per file; this index is the hint surface. Load it, then read only the
 
 - [probe-error-is-not-clean-absence](probe-error-is-not-clean-absence.md) — A probe that errors and a probe that cleanly reports 'not there' are different answers — collapsing them makes the destructive branch the one that fires when the system is least understood. · also: error-handling, resources ⟨needs promotion⟩
 
+## cli
+
+- [refusal-reason-must-reach-plain-text](refusal-reason-must-reach-plain-text.md) — A refusal's reason must reach a command's plain-text output, not only its --json result, or a person at the terminal sees a refusal with no reason. · also: ux ⟨needs promotion⟩
+
 ## config
 
 - [absent-target-certifies-permission](absent-target-certifies-permission.md) — A resolver that treats every absent config layer as 'use the default' reads a NONEXISTENT target as a fully-defaulted one — so the most permissive verdict is what absence produces. · also: validation, cli ⟨needs promotion⟩
