@@ -19,7 +19,7 @@ You can now ask, in plain words, for such a `proposed` change to be closed as do
 
 The closed record has a new `## Closed outside docket` section that says what docket verified and what a person confirmed. `pr:` stays empty, so cleanup and the maintenance sweep never touch the outside PR. When docket verified the merge in this repository, the usual step that saves lessons from the PR runs afterwards.
 
-The design was followed. Two refusals were added while building: a request whose `path` belongs to a different change, and an id that two records share.
+The design was followed. After the PR opened, one gap was fixed on it: when `docket change close-external` or `docket change complete` refuses, the plain-text output now gives the reason, not only `--json`. Two refusals were added while building: a request whose `path` belongs to a different change, and an id that two records share.
 
 One consequence to know: `done` no longer always means the code is on the main branch. ADR-0169 records that decision, and the stacking reference now says so.
 
@@ -81,10 +81,6 @@ Cleanup: `cd ~ && rm -rf ~/tmp/outside-close-test`, then delete the `outside-clo
 
 ## Known issues and follow-ups
 
-### Refusals show no reason in plain-text output
-
-When `docket change close-external` is typed by hand without `--json` and is refused (for example, because the change is already in progress), it prints only `change close-external: invalid-state`. The reason appears with `--json`, which is what the skills use, so the normal path is unaffected. Confirmed. `docket change complete` behaves the same way, while `docket change kill` prints the reason. Suggested action: print the reasons in both commands together. No existing change fits (checked 21); capture a new change.
-
 ### Kill and complete do not check that the path belongs to the named change
 
-If a request to `docket change kill` or `docket change complete` names one change's id with another change's file path, neither command compares the two before planning its write. The new command does. Agents build both values from the same record, so this should not happen in practice. The missing check is confirmed by reading the code; whether later validation stops the bad write is not known. Suggested action: test it, and add the same check if needed. No existing change fits (checked 21); capture a new change.
+If a request to `docket change kill` or `docket change complete` names one change's id with another change's file path, neither command compares the two before planning its write. The new command does. Agents build both values from the same record, so this should not happen in practice. The missing check is confirmed by reading the code; whether later validation stops the bad write is not known. Suggested action: test it, and add the same check if needed. Captured as change #607.
