@@ -402,6 +402,40 @@ func Complete(c Change) (ActionResult, *PolicyFailure) {
 	return b.result(), nil
 }
 
+// CloseExternal is the ending for work done outside docket: it moves a proposed
+// change straight to done with the external deliverable. Dependencies,
+// readiness, the stored deliverable, and hold are deliberately not consulted,
+// because the caller is saying the work is already finished. A recorded branch
+// or PR means the change was built through docket, so it is refused; a value
+// that cannot be read counts as recorded. updated: is left to the persisting
+// layer.
+func CloseExternal(c Change) (ActionResult, *PolicyFailure) {
+	if fail := requireStatus(c, "close-external", StatusProposed); fail != nil {
+		return ActionResult{}, fail
+	}
+	if recorded(c.Branch()) {
+		return ActionResult{}, newFailure(c, FailInvalidState, "branch-recorded", map[string]string{
+			"branch": c.Branch().Value,
+		})
+	}
+	if recorded(c.PR()) {
+		return ActionResult{}, newFailure(c, FailInvalidState, "pr-recorded", map[string]string{
+			"pr": c.PR().Value,
+		})
+	}
+	b := newChangeBuilder(c)
+	b.setStatus(StatusDone)
+	b.setDeliverable(DeliverableExternal)
+	return b.result(), nil
+}
+
+// recorded reports whether an optional text field holds something. It reads the
+// state, not only the value: a YAML null keeps its raw text beside FieldEmpty,
+// and a malformed field may carry no text at all.
+func recorded(f OptionalString) bool {
+	return f.State == FieldMalformed || (f.State == FieldPresent && f.Value != "")
+}
+
 // requireStatus refuses c unless its status is one of the legal source states,
 // naming the attempted action in the failure detail.
 func requireStatus(c Change, action string, legal ...Status) *PolicyFailure {
@@ -509,6 +543,14 @@ func (b *changeBuilder) setStatus(next Status) {
 	b.record("status", string(b.spec.Status), string(next))
 	b.spec.Status = next
 	b.spec.RawStatus = string(next)
+}
+
+// setDeliverable writes the deliverable, recording the stored text as the
+// before value so an absent key reads as empty rather than as pr.
+func (b *changeBuilder) setDeliverable(next Deliverable) {
+	b.record("deliverable", b.spec.RawDeliverable, string(next))
+	b.spec.Deliverable = next
+	b.spec.RawDeliverable = string(next)
 }
 
 func (b *changeBuilder) setBranch(name string) { b.setOptionalString("branch", &b.spec.Branch, name) }

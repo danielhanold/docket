@@ -340,3 +340,49 @@ func TestStackCyclesChainIntoCycleReportsOnlyTheCycle(t *testing.T) {
 		t.Fatalf("StackCycles = %v; want %v", got, want)
 	}
 }
+
+// TestDirectlyWaitingOn pins who counts as waiting on a change: a change that
+// is not final and names it directly in depends_on or stacked_on.
+func TestDirectlyWaitingOn(t *testing.T) {
+	waiter := func(id ChangeID, st Status, parent int, deps ...ChangeID) Change {
+		spec := ChangeSpec{ID: id, Status: st, DependsOn: deps}
+		if parent != 0 {
+			spec.StackedOn = OptionalInt{State: FieldPresent, Value: parent}
+		}
+		return NewChange(spec)
+	}
+	s := snapshotOf(
+		waiter(20, StatusProposed, 0, 1),       // depends_on
+		waiter(12, StatusInProgress, 1),        // stacked_on
+		waiter(15, StatusProposed, 1, 1, 1),    // both edges, and a repeated one
+		waiter(13, StatusDeferred, 0, 2, 1),    // among other dependencies
+		waiter(1, StatusProposed, 1, 1),        // the change itself
+		waiter(16, StatusDone, 0, 1),           // final
+		waiter(17, StatusKilled, 1),            // final
+		waiter(18, StatusProposed, 0, 20),      // further down the depends_on chain
+		waiter(19, StatusProposed, 12),         // further down the stack
+		waiter(2, StatusProposed, 0),           // unrelated
+		waiter(30, StatusImplemented, 0, 1, 2), // built, but still waiting
+	)
+
+	if got, want := DirectlyWaitingOn(s, 1), []ChangeID{12, 13, 15, 20, 30}; !slices.Equal(got, want) {
+		t.Errorf("DirectlyWaitingOn(1) = %v, want %v", got, want)
+	}
+	if got := DirectlyWaitingOn(s, 30); len(got) != 0 {
+		t.Errorf("DirectlyWaitingOn(30) = %v, want none", got)
+	}
+
+	// Two records claiming one ID are still waiting, and the ID is named once.
+	duplicated := snapshotOf(depChange(6, StatusProposed, 1), depChange(6, StatusProposed, 1))
+	if got, want := DirectlyWaitingOn(duplicated, 1), []ChangeID{6}; !slices.Equal(got, want) {
+		t.Errorf("duplicated waiting ID = %v, want %v", got, want)
+	}
+
+	// A malformed stacked_on names nothing, whatever value sits beside it.
+	malformed := snapshotOf(NewChange(ChangeSpec{
+		ID: 5, Status: StatusProposed, StackedOn: OptionalInt{State: FieldMalformed, Value: 1, Raw: "one"},
+	}))
+	if got := DirectlyWaitingOn(malformed, 1); len(got) != 0 {
+		t.Errorf("malformed stacked_on counted as waiting: %v", got)
+	}
+}
