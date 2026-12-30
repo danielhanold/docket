@@ -98,6 +98,6 @@ Unchanged against `8ce35a016` (main). The spec was groomed against this tip: the
 <!-- docket:build-evidence:start -->
 command:  go run ./cmd/docket development test
 result:   green
-head_sha: f426df9f6ef07347530a0617e9771f7256d0dc5c
-ran_at:   2026-12-30T00:57:06Z
+head_sha: 6c86d22573c79709fe7b975d7891b9a89b44e8cf
+ran_at:   2026-12-30T03:03:22Z
 <!-- docket:build-evidence:end -->
