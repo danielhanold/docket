@@ -256,3 +256,35 @@ func TestNoSchemaVocabularyHasBareAlready(t *testing.T) {
 		}
 	}
 }
+
+// TestRequestableDeliverablesVocabulary: requests draw their deliverable from
+// the subset a person may ask for, which is every stored value but external.
+func TestRequestableDeliverablesVocabulary(t *testing.T) {
+	v := SchemaVocabularies([]string{"noop"})
+	var want []string
+	for _, m := range v["deliverables"].Members {
+		if m != "external" {
+			want = append(want, m)
+		}
+	}
+	if len(want) != len(v["deliverables"].Members)-1 {
+		t.Fatalf("deliverables = %v, want external listed once", v["deliverables"].Members)
+	}
+	assertVocabMembers(t, v, "requestable_deliverables", want)
+
+	for _, id := range []string{"change.create", "change.groom"} {
+		found := false
+		for _, b := range OperationBindings() {
+			if b.ID != id {
+				continue
+			}
+			found = true
+			if got := fieldByKey(t, mustReflect(t, b.Request), "deliverable").Enum; got != "requestable_deliverables" {
+				t.Errorf("%s deliverable enum = %q, want requestable_deliverables", id, got)
+			}
+		}
+		if !found {
+			t.Errorf("no binding for %s", id)
+		}
+	}
+}

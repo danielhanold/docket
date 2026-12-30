@@ -6,6 +6,7 @@ package domain
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -105,29 +106,52 @@ func priorityRank(p Priority) int {
 }
 
 // Deliverable names how a change ends, drawn from a closed set: through a
-// merged pull request, or through a committed results artifact with no PR.
+// merged pull request, through a committed results artifact with no PR, or by
+// recording that its work was done outside docket.
 type Deliverable string
 
 // The closed set of deliverables.
 const (
 	DeliverablePR              Deliverable = "pr"
 	DeliverableResultsArtifact Deliverable = "results-artifact"
+	DeliverableExternal        Deliverable = "external"
 )
 
 // AllDeliverables is the closed deliverable set, exported for the
 // request/result schema surface's deliverables vocabulary. ParseDeliverable
 // is the membership oracle; this slice is its enumerated form.
-var AllDeliverables = []Deliverable{DeliverablePR, DeliverableResultsArtifact}
+var AllDeliverables = []Deliverable{DeliverablePR, DeliverableResultsArtifact, DeliverableExternal}
+
+// RequestableDeliverables is the subset of AllDeliverables a create or groom
+// request may name. DeliverableExternal is absent: only the operation that
+// closes a change whose work was done outside docket writes it.
+var RequestableDeliverables = []Deliverable{DeliverablePR, DeliverableResultsArtifact}
 
 // ParseDeliverable reports whether s is a member of the closed deliverable
 // set, returning the typed member when it is. Matching is exact; the empty
 // string is not a member (an absent key defaults at decode, not here).
 func ParseDeliverable(s string) (Deliverable, bool) {
 	switch Deliverable(s) {
-	case DeliverablePR, DeliverableResultsArtifact:
+	case DeliverablePR, DeliverableResultsArtifact, DeliverableExternal:
 		return Deliverable(s), true
 	}
 	return "", false
+}
+
+// ParseRequestableDeliverable is ParseDeliverable narrowed to
+// RequestableDeliverables.
+func ParseRequestableDeliverable(s string) (Deliverable, bool) {
+	if d := Deliverable(s); slices.Contains(RequestableDeliverables, d) {
+		return d, true
+	}
+	return "", false
+}
+
+// EndsWithoutPR reports whether a change with this deliverable closes with no
+// docket pull request, so a done one has none to verify, read, or clean up
+// after. An unknown value ("") reports false.
+func (d Deliverable) EndsWithoutPR() bool {
+	return d == DeliverableResultsArtifact || d == DeliverableExternal
 }
 
 // ADRStatusKind tags which of the four ADR statuses an ADRStatus carries.

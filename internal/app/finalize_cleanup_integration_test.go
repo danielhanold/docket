@@ -1288,3 +1288,22 @@ func TestIntegrationFinalizeLeftoverCleanupBranchFullSweep(t *testing.T) {
 		}
 	})
 }
+
+// TestIntegrationChangeRuntimeCleanupExternalNothingToClean: a change closed
+// outside docket has no docket pull request, so cleanup never asks GitHub about
+// the one its body names, and with no recorded branch there is nothing to remove.
+func TestIntegrationChangeRuntimeCleanupExternalNothingToClean(t *testing.T) {
+	requireRealGit(t)
+	repo := newWorkingRepo(t, nil)
+	f := newAssessFixture(t, []StatusBlob{externalDoneBlob(41, "outside", "")}, nil)
+	ws := &raWorkspace{}
+	deps := raDeps(ws, happyRAGit(t))
+	deps.Planning = PlanningDeps{Client: newGitClient(t), Reader: f.reader, Clock: testClock()}
+	res := FinalizeCleanup(context.Background(), deps, repo.invocation, 41)
+	if res.Result != ResultNoOp || res.Disposition != CleanupDispAlready {
+		t.Fatalf("cleanup = %q/%q (%s), want no-op/already-clean", res.Result, res.Disposition, res.Message)
+	}
+	if ws.calls != 0 {
+		t.Fatalf("workspace cleanup ran %d times, want 0", ws.calls)
+	}
+}

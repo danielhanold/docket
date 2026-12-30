@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -280,7 +281,7 @@ func FuzzNormalizeBranchPrefix(f *testing.F) {
 }
 
 func TestParseDeliverable(t *testing.T) {
-	for _, s := range []string{"pr", "results-artifact"} {
+	for _, s := range []string{"pr", "results-artifact", "external"} {
 		if d, ok := ParseDeliverable(s); !ok || string(d) != s {
 			t.Errorf("ParseDeliverable(%q) = %q,%v", s, d, ok)
 		}
@@ -288,6 +289,41 @@ func TestParseDeliverable(t *testing.T) {
 	for _, s := range []string{"", "PR", "results_artifact", " pr"} {
 		if _, ok := ParseDeliverable(s); ok {
 			t.Errorf("ParseDeliverable(%q) accepted", s)
+		}
+	}
+}
+
+// TestRequestableDeliverables: a request may ask for every deliverable except
+// external, which only the close-external operation writes.
+func TestRequestableDeliverables(t *testing.T) {
+	want := slices.DeleteFunc(slices.Clone(AllDeliverables), func(d Deliverable) bool { return d == DeliverableExternal })
+	if len(want) != len(AllDeliverables)-1 {
+		t.Fatalf("AllDeliverables = %v, want external listed once", AllDeliverables)
+	}
+	if !slices.Equal(RequestableDeliverables, want) {
+		t.Errorf("RequestableDeliverables = %v, want %v", RequestableDeliverables, want)
+	}
+	for _, d := range want {
+		if got, ok := ParseRequestableDeliverable(string(d)); !ok || got != d {
+			t.Errorf("ParseRequestableDeliverable(%q) = %q,%v", d, got, ok)
+		}
+	}
+	for _, s := range []string{"external", "", "PR", "research"} {
+		if got, ok := ParseRequestableDeliverable(s); ok || got != "" {
+			t.Errorf("ParseRequestableDeliverable(%q) = %q,%v, want refused", s, got, ok)
+		}
+	}
+}
+
+func TestEndsWithoutPR(t *testing.T) {
+	for d, want := range map[Deliverable]bool{
+		DeliverableResultsArtifact: true,
+		DeliverableExternal:        true,
+		DeliverablePR:              false,
+		"":                         false,
+	} {
+		if got := d.EndsWithoutPR(); got != want {
+			t.Errorf("Deliverable(%q).EndsWithoutPR() = %v, want %v", d, got, want)
 		}
 	}
 }

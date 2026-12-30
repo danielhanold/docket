@@ -2352,6 +2352,30 @@ func TestChangeGroomRefusesUnconfiguredType(t *testing.T) {
 	}
 }
 
+// TestChangeGroomRefusesExternalDeliverable: external is a stored value no
+// request may ask for, whichever outcome carries it.
+func TestChangeGroomRefusesExternalDeliverable(t *testing.T) {
+	for name, req := range map[string]ChangeGroomRequest{
+		"spec":      validGroomSpecRequest(),
+		"revise":    fieldOnlyReviseRequest(func(*ChangeGroomRequest) {}),
+		"re-enable": reEnableRequest(),
+	} {
+		t.Run(name, func(t *testing.T) {
+			req.Deliverable = "external"
+			engine := &recordingEngine{}
+			deps := PlanningDeps{Engine: engine, Reader: &fakeChangeReader{pin: mainModePin([]string{"inline"})}, Clock: testClock()}
+			res := ChangeGroom(context.Background(), deps, "", req)
+			if res.Result != ResultInvalidInput || len(engine.calls) != 0 {
+				t.Fatalf("result = %q engine calls %d, want invalid-input and 0", res.Result, len(engine.calls))
+			}
+			want := `unknown deliverable "external"; valid values are pr, results-artifact`
+			if len(res.Findings) != 1 || res.Findings[0].Code != string(FCUnknownDeliverable) || res.Findings[0].Message != want {
+				t.Errorf("findings = %+v, want one unknown-deliverable %q", res.Findings, want)
+			}
+		})
+	}
+}
+
 func TestChangeGroomRefusesUnknownDeliverable(t *testing.T) {
 	engine := &recordingEngine{}
 	deps := PlanningDeps{Engine: engine, Reader: &fakeChangeReader{pin: mainModePin([]string{"inline"})}, Clock: testClock()}

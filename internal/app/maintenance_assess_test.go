@@ -707,6 +707,45 @@ func TestSweepAssessCompletedResultsArtifact(t *testing.T) {
 	})
 }
 
+// externalDoneBlob is an archived done record closed outside docket: no branch,
+// and the outside pull request named only in its body. prRef optionally carries
+// a stray hand-typed PR value.
+func externalDoneBlob(id int, slug, prRef string) StatusBlob {
+	b := finalizeBlob(id, slug, "done", "high", prRef, "deliverable: external\n")
+	b.Location = repository.LocationArchive
+	b.Path = fmt.Sprintf("docs/changes/archive/2026-01-02-%04d-%s.md", id, slug)
+	b.Data = []byte(strings.Replace(string(b.Data), "branch: feat/"+slug+"\n", "", 1) +
+		"\n## Closed outside docket\n\nhttps://github.com/acme/api/pull/88\n")
+	return b
+}
+
+// TestSweepAssessExternal: a change closed outside docket has no docket pull
+// request, branch, or workspace, so the sweep finds no work and reads nothing
+// for it — even when someone hand-typed a pr: value.
+func TestSweepAssessExternal(t *testing.T) {
+	for name, prRef := range map[string]string{"no pr": "", "stray pr": prRefFor(41)} {
+		t.Run(name, func(t *testing.T) {
+			f := newAssessFixture(t, []StatusBlob{externalDoneBlob(41, "outside", prRef)}, nil)
+			ws := cleanWS()
+			entries, actionable := f.assess(t, ws, prShared(map[int]string{}), 41)
+			if len(actionable) != 0 {
+				t.Fatalf("an externally closed change must dispatch nothing; actionable=%v", actionable)
+			}
+			assertEntry(t, findEntry(entries, 41), SweepDispSkipped, ReasonSweepSnapshotNoWork)
+			if ws.inspectCall != 0 {
+				t.Fatalf("an externally closed change has no workspace to inspect")
+			}
+
+			batch := &fakeSweepBatchReader{}
+			deps := FinalizeDeps{Planning: PlanningDeps{Reader: f.reader, Clock: testClock()}, PRBatch: batch}
+			shared := gatherSweepSharedFacts(context.Background(), deps, "repo", f.pin.Layout, f.inv, []sweepWorkItem{{id: 41, kind: sweepKindCleanup}})
+			if batch.calls != 0 || len(shared.prBodiesUnknown) != 0 {
+				t.Fatalf("an externally closed change must gather no PR body: calls=%d unknown=%v", batch.calls, shared.prBodiesUnknown)
+			}
+		})
+	}
+}
+
 // withLocal returns s with a non-nil local-branch inventory holding refs, each at
 // a fixed object id.
 func withLocal(s sweepSharedFacts, refs ...gitcli.RefName) sweepSharedFacts {

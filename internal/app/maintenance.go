@@ -563,8 +563,8 @@ func gatherSweepSharedFacts(ctx context.Context, deps FinalizeDeps, repoDir stri
 		for _, it := range historical {
 			c, out := inv.snap.Change(domain.ChangeID(it.id))
 			if out != domain.LookupFound || c.Status() != domain.StatusDone ||
-				c.Deliverable() == domain.DeliverableResultsArtifact {
-				continue // a completed results-artifact change has no PR to read
+				c.Deliverable().EndsWithoutPR() {
+				continue // a results-artifact or external change has no docket PR to read
 			}
 			if n, ok := parsePRNumber(c.PR().Value); ok {
 				numbers = append(numbers, n)

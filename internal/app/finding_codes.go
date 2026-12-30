@@ -66,7 +66,7 @@ const (
 	FCInvalidSlug     FindingCode = "invalid-slug"
 	FCUnknownType     FindingCode = "unknown-type"
 	FCUnknownPriority FindingCode = "unknown-priority"
-	// FCUnknownDeliverable refuses a deliverable outside the closed vocabulary;
+	// FCUnknownDeliverable refuses a deliverable no request may name;
 	// FCResultsArtifactNotStackable refuses any stacking involving a
 	// results-artifact change (change 0559).
 	FCUnknownDeliverable          FindingCode = "unknown-deliverable"

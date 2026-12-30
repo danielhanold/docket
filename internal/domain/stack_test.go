@@ -407,3 +407,20 @@ func TestStackDescendantsParentFirstTerminatesOnCycle(t *testing.T) {
 		t.Fatalf("StackDescendantsParentFirst = %v; want %v", got, want)
 	}
 }
+
+// TestResolveEffectiveBaseExternallyClosedParent: a parent closed outside docket
+// is done, so its child resolves to the integration branch like any other child
+// of a done parent.
+func TestResolveEffectiveBaseExternallyClosedParent(t *testing.T) {
+	s := NewSnapshot(SnapshotSpec{
+		Policy: RepositoryPolicy{IntegrationBranch: "main"},
+		Changes: []Change{
+			NewChange(ChangeSpec{ID: 1, Status: StatusDone, Deliverable: DeliverableExternal, RawDeliverable: "external"}),
+			stackSpec{id: 2, status: StatusProposed, parent: parentEdge(1)}.build(),
+		},
+	})
+	want := EffectiveBase{Kind: BaseResolved, Branch: "main"}
+	if got := resolveOf(t, s, 2, remotes()); got != want {
+		t.Errorf("base = %+v, want %+v", got, want)
+	}
+}
