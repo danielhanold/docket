@@ -45,8 +45,8 @@ const (
 //   - Plan and Results of a legacy record (see legacyArtifactBranch), whose
 //     files stayed on the integration or feature branch because the change
 //     closed out before plan and results moved to the metadata branch. A
-//     results-artifact change is never legacy: it merges nothing, so its plan
-//     and results rows stay relative, done or not.
+//     results-artifact or external change is never legacy: docket merges
+//     nothing for it, so its plan and results rows stay relative, done or not.
 func ArtifactBlockContent(c domain.Change, snap domain.Snapshot, link LinkContext) (string, error) {
 	var rows []string
 	recPath := c.Path()

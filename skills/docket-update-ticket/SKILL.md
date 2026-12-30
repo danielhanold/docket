@@ -20,7 +20,7 @@ This skill makes no docket metadata write. Its reads are the `context.ticket` op
 ## 1. Work out the request
 
 - **The change.** Usually named (`#612`). When the request names only a ticket, find the changes whose record carries that ticket in the `records` array of the `status` operation run with `--json --records`. Exactly one: use it. Several (one ticket may be on several changes): ask the person which. None: say no change carries that ticket.
-- **The event.** Map the person's words to one event: spec written (`spec_written`), PR opened (`pr_opened`), PR merged (`pr_merged`), or results completed (`results_completed`). A material revision, a blocker or a decision that is needed, or a killed change has no event: run the read without `--event`.
+- **The event.** Map the person's words to one event: spec written (`spec_written`), PR opened (`pr_opened`), PR merged (`pr_merged`), or results completed (`results_completed`). A material revision, a blocker or a decision that is needed, a killed change, or a change closed as done outside docket has no event: run the read without `--event`.
 - **People to mention**, when the person names any (section 5).
 - **Creating a ticket** from a change is `docket-link-ticket`'s job; point the person there.
 
@@ -31,11 +31,11 @@ Post nothing and say why in one plain line when:
 - `ticket.state` is `not-linked`: say the change has no ticket (`#612 has no ticket`).
 - `ticket.state` is `partial`: the link is broken; point the person to `docket-link-ticket` to fix or remove it.
 - The request names a different ticket than `ticket.id`: say which ticket the change carries.
-- `event.happened` is false: name the missing fact from `event.reason`. `no-spec`: the change has no spec. `no-pr`: it has no PR. `not-results-artifact`: it does not end in a results file. `not-completed`: its results are not complete. `merge-not-recorded`: say docket has not recorded a merge for the change and that, if the PR has merged, refreshing with `docket-status` records it; never say the PR has not merged. `killed`: the change was killed, so there is no merge or results update to post; offer a kill update instead.
+- `event.happened` is false: name the missing fact from `event.reason`. `no-spec`: the change has no spec. `no-pr`: it has no PR. When the change was closed as done outside docket (`deliverable` is `external`), offer an outside-close update instead. `not-results-artifact`: it does not end in a results file. `not-completed`: its results are not complete. `merge-not-recorded`: say docket has not recorded a merge for the change and that, if the PR has merged, refreshing with `docket-status` records it; never say the PR has not merged. `killed`: the change was killed, so there is no merge or results update to post; offer a kill update instead.
 
 ## 3. Write the update
 
-Read what the update needs: each file in `artifacts` at its `path`, and the change record at `change.path` for `## Closeout notes` or `## Why killed`. Read each one as it stood at the pinned commit, from the metadata worktree (`metadata_worktree_path` from the startup check's `repository.prepare` context): `git -C <metadata_worktree_path> show <metadata_commit>:<path>`. The record is read, never linked. Plans never go out: no link to a plan and nothing from one.
+Read what the update needs: each file in `artifacts` at its `path`, and the change record at `change.path` for `## Closeout notes`, `## Why killed`, or `## Closed outside docket`. Read each one as it stood at the pinned commit, from the metadata worktree (`metadata_worktree_path` from the startup check's `repository.prepare` context): `git -C <metadata_worktree_path> show <metadata_commit>:<path>`. The record is read, never linked. Plans never go out: no link to a plan and nothing from one.
 
 | Update | It says | Goes with it |
 |---|---|---|
@@ -43,7 +43,7 @@ Read what the update needs: each file in `artifacts` at its `path`, and the chan
 | PR opened | the PR link, what was built, what the reviewer needs to know | the PR, the spec, and the results file |
 | PR merged | what merged and where (`facts.merge.destination_branch`; when it is empty, say it merged into its parent change's branch without naming the branch; when `in_integration` is false, say it is not yet in the integration branch), key outcomes, and anything left to do, from the results file's Outcome and Known issues and the record's `## Closeout notes`; never a claim of deployment or acceptance | the results file |
 | results completed | findings, conclusions, limits, and any action needed | the results file |
-| revision, blocker, or kill (no event) | what the person said, backed by the artifacts; for a kill, the record's `## Why killed` | the artifacts it discusses |
+| revision, blocker, kill, or outside close (no event) | what the person said, backed by the artifacts; for a kill, the record's `## Why killed`; for an outside close, the record's `## Closed outside docket`, and never say docket verified a merge when that section says it did not | the artifacts it discusses |
 
 The last column names what goes with the update: linked in a shared repository, attached in a private one.
 

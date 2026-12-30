@@ -293,7 +293,7 @@ func sweepAssessPRBacklinkLeg(shared sweepSharedFacts, c domain.Change, link ren
 // owned state is possible work. The one exception is a change that closed
 // without a docket PR (completed): one claimed but never prepared on this
 // machine, or cleaned on another, has no workspace here, so a proven-absent inspection is a no-op for
-// it — exactly as finalizeCleanupResultsArtifact reads it — while a foreign
+// it — exactly as finalizeCleanupWithoutPR reads it — while a foreign
 // leftover still blocks.
 //
 // It reports clear: true only when the leg recorded neither a blocker nor an

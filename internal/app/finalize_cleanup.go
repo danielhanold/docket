@@ -50,7 +50,7 @@ import (
 // already committed to (a leftover it cannot delete is reported as a
 // workspace-remnant warning, never a stop). A done results-artifact or
 // external change has no docket PR, so its cleanup
-// (finalizeCleanupResultsArtifact) skips every GitHub call and the remote ref,
+// (finalizeCleanupWithoutPR) skips every GitHub call and the remote ref,
 // removing only the workspace and a local branch whose tip the integration
 // branch already contains.
 //
@@ -303,7 +303,7 @@ func FinalizeCleanup(ctx context.Context, deps FinalizeDeps, repoDir string, id 
 	switch cc.change.Status() {
 	case domain.StatusDone:
 		if cc.change.Deliverable().EndsWithoutPR() {
-			return finalizeCleanupResultsArtifact(ctx, deps, cc)
+			return finalizeCleanupWithoutPR(ctx, deps, cc)
 		}
 		return finalizeCleanupDone(ctx, deps, cc)
 	case domain.StatusStackedMerged:
@@ -736,7 +736,7 @@ func finalizeCleanupLocalRef(ctx context.Context, deps FinalizeDeps, git Finaliz
 	return true, "local:" + featureBranch, nil
 }
 
-// finalizeCleanupResultsArtifact cleans up a done change that closed without a
+// finalizeCleanupWithoutPR cleans up a done change that closed without a
 // docket pull request — a results-artifact change, or an external one whose work
 // was done outside docket: it never calls GitHub and never touches a remote ref.
 // A change closed with no recorded branch has nothing to clean. Otherwise
@@ -744,7 +744,7 @@ func finalizeCleanupLocalRef(ctx context.Context, deps FinalizeDeps, git Finaliz
 // not clean retains the branch), then deletes the local feature branch only under
 // finalizeCleanupLocalRefNoPR's proofs. Any finding is pending; a removed
 // workspace or ref is cleaned; nothing removed is already-clean.
-func finalizeCleanupResultsArtifact(ctx context.Context, deps FinalizeDeps, cc *closeoutContext) CleanupOpResult {
+func finalizeCleanupWithoutPR(ctx context.Context, deps FinalizeDeps, cc *closeoutContext) CleanupOpResult {
 	id := int(cc.change.ID())
 	featureBranch, berr := recordedBranch(cc.change)
 	if errors.Is(berr, errBranchMissing) {

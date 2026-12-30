@@ -513,7 +513,7 @@ func raDeps(ws FinalizeWorkspace, git FinalizeCleanupGit) FinalizeDeps {
 
 func TestFinalizeCleanupResultsArtifactRemovesCleanWorkspaceAndOwnlessBranch(t *testing.T) {
 	git := happyRAGit(t)
-	res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+	res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 	if res.Result != ResultApplied || res.Disposition != CleanupDispCleaned {
 		t.Fatalf("cleanup = %q disp %q (%s)", res.Result, res.Disposition, res.Message)
 	}
@@ -527,7 +527,7 @@ func TestFinalizeCleanupResultsArtifactRemovesCleanWorkspaceAndOwnlessBranch(t *
 
 func TestFinalizeCleanupResultsArtifactKeepsDirtyWorkspace(t *testing.T) {
 	git := happyRAGit(t)
-	res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupBlocked}, git), raContext(t, true))
+	res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupBlocked}, git), raContext(t, true))
 	if res.Disposition != CleanupDispPending || res.Reason != ReasonCleanupWorkspaceBlocked {
 		t.Fatalf("a dirty workspace must be pending/workspace-blocked, got %q/%q", res.Disposition, res.Reason)
 	}
@@ -539,7 +539,7 @@ func TestFinalizeCleanupResultsArtifactKeepsDirtyWorkspace(t *testing.T) {
 func TestFinalizeCleanupResultsArtifactKeepsBranchWithOwnCommit(t *testing.T) {
 	git := happyRAGit(t)
 	git.ancestor = false
-	res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+	res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 	if res.Disposition != CleanupDispPending || res.Reason != ReasonCleanupUnreachable {
 		t.Fatalf("an own commit must be pending/%s, got %q/%q", ReasonCleanupUnreachable, res.Disposition, res.Reason)
 	}
@@ -550,7 +550,7 @@ func TestFinalizeCleanupResultsArtifactKeepsBranchWithOwnCommit(t *testing.T) {
 
 func TestFinalizeCleanupResultsArtifactNeverTouchesRemote(t *testing.T) {
 	git := happyRAGit(t)
-	_ = finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+	_ = finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 	if git.remoteCalls != 0 {
 		t.Fatalf("remote calls = %d, want 0", git.remoteCalls)
 	}
@@ -559,7 +559,7 @@ func TestFinalizeCleanupResultsArtifactNeverTouchesRemote(t *testing.T) {
 func TestFinalizeCleanupResultsArtifactAlreadyClean(t *testing.T) {
 	t.Run("no-branch", func(t *testing.T) {
 		ws := &raWorkspace{disp: workspace.CleanupCleaned}
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(ws, happyRAGit(t)), raContext(t, false))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(ws, happyRAGit(t)), raContext(t, false))
 		if res.Result != ResultNoOp || res.Disposition != CleanupDispAlready {
 			t.Fatalf("no branch: cleanup = %q disp %q (%s)", res.Result, res.Disposition, res.Message)
 		}
@@ -570,7 +570,7 @@ func TestFinalizeCleanupResultsArtifactAlreadyClean(t *testing.T) {
 	t.Run("workspace-and-ref-gone", func(t *testing.T) {
 		git := happyRAGit(t)
 		git.tip, git.resolveErr = "", &gitcli.Failure{Kind: gitcli.KindRefUnavailable}
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupAlreadyClean}, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupAlreadyClean}, git), raContext(t, true))
 		if res.Result != ResultNoOp || res.Disposition != CleanupDispAlready {
 			t.Fatalf("already clean: cleanup = %q disp %q (%s)", res.Result, res.Disposition, res.Message)
 		}
@@ -583,7 +583,7 @@ func TestFinalizeCleanupResultsArtifactAlreadyClean(t *testing.T) {
 		git := happyRAGit(t)
 		git.tip, git.resolveErr = "", &gitcli.Failure{Kind: gitcli.KindRefUnavailable}
 		ws := &raWorkspace{disp: workspace.CleanupBlocked, insp: workspace.Inspection{Kind: workspace.StateAbsent, NoManifest: true}}
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(ws, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(ws, git), raContext(t, true))
 		if res.Result != ResultNoOp || res.Disposition != CleanupDispAlready {
 			t.Fatalf("never prepared: cleanup = %q disp %q reason %q (%s)", res.Result, res.Disposition, res.Reason, res.Message)
 		}
@@ -595,14 +595,14 @@ func TestFinalizeCleanupResultsArtifactAlreadyClean(t *testing.T) {
 	// registration) inspects as foreign and stays blocked.
 	t.Run("foreign-leftover-stays-blocked", func(t *testing.T) {
 		ws := &raWorkspace{disp: workspace.CleanupBlocked, insp: workspace.Inspection{Kind: workspace.StateForeign, NoManifest: true}}
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(ws, happyRAGit(t)), raContext(t, true))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(ws, happyRAGit(t)), raContext(t, true))
 		if res.Disposition != CleanupDispPending || res.Reason != ReasonCleanupWorkspaceBlocked {
 			t.Fatalf("foreign leftover: got %q/%q, want pending/%s", res.Disposition, res.Reason, ReasonCleanupWorkspaceBlocked)
 		}
 	})
 	t.Run("inspect-error-is-not-absence", func(t *testing.T) {
 		ws := &raWorkspace{disp: workspace.CleanupBlocked, inspErr: errCleanupProbe}
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(ws, happyRAGit(t)), raContext(t, true))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(ws, happyRAGit(t)), raContext(t, true))
 		if res.Disposition != CleanupDispPending {
 			t.Fatalf("inspect error: got %q/%q, want pending", res.Disposition, res.Reason)
 		}
@@ -610,7 +610,7 @@ func TestFinalizeCleanupResultsArtifactAlreadyClean(t *testing.T) {
 	t.Run("ref-probe-error-is-not-absence", func(t *testing.T) {
 		git := happyRAGit(t)
 		git.resolveErr = errCleanupProbe
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupAlreadyClean}, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupAlreadyClean}, git), raContext(t, true))
 		if res.Disposition != CleanupDispPending || res.Reason != ReasonCleanupRefProbe {
 			t.Fatalf("probe error: got %q/%q, want pending/%s", res.Disposition, res.Reason, ReasonCleanupRefProbe)
 		}
@@ -620,7 +620,7 @@ func TestFinalizeCleanupResultsArtifactAlreadyClean(t *testing.T) {
 func TestFinalizeCleanupResultsArtifactBranchCheckedOutElsewhere(t *testing.T) {
 	git := happyRAGit(t)
 	git.worktrees = []gitcli.WorktreeInfo{{Path: "/primary", Branch: featureRefFor("research")}}
-	res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupAlreadyClean}, git), raContext(t, true))
+	res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupAlreadyClean}, git), raContext(t, true))
 	if res.Disposition != CleanupDispPending || res.Reason != ReasonCleanupCheckedOut {
 		t.Fatalf("checked out elsewhere: got %q/%q, want pending/%s", res.Disposition, res.Reason, ReasonCleanupCheckedOut)
 	}
@@ -632,7 +632,7 @@ func TestFinalizeCleanupResultsArtifactBranchCheckedOutElsewhere(t *testing.T) {
 func TestFinalizeCleanupResultsArtifactFetchFailureRetainsBranch(t *testing.T) {
 	git := happyRAGit(t)
 	git.fetchErr = errCleanupProbe
-	res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+	res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 	if res.Disposition != CleanupDispPending || res.Reason != ReasonCleanupAncestryProbe {
 		t.Fatalf("fetch failure: got %q/%q, want pending/%s", res.Disposition, res.Reason, ReasonCleanupAncestryProbe)
 	}
@@ -713,7 +713,7 @@ func TestKeptBranchWarningsNameBranchAndCommand(t *testing.T) {
 	t.Run("no-pr-unreachable", func(t *testing.T) {
 		git := happyRAGit(t)
 		git.ancestor = false
-		res := finalizeCleanupResultsArtifact(ctx, raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(ctx, raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 		f := soleFinding(t, res, ReasonCleanupUnreachable)
 		assertContainsAll(t, "unreachable", f.Message, "local branch feat/research was kept", "not on main", "(git branch -D feat/research)")
 		if !isKeptBranchFinding(f) {
@@ -723,7 +723,7 @@ func TestKeptBranchWarningsNameBranchAndCommand(t *testing.T) {
 	t.Run("no-pr-checked-out", func(t *testing.T) {
 		git := happyRAGit(t)
 		git.worktrees = []gitcli.WorktreeInfo{{Path: "/elsewhere", Branch: featureRefFor("research")}}
-		res := finalizeCleanupResultsArtifact(ctx, raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(ctx, raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 		f := soleFinding(t, res, ReasonCleanupCheckedOut)
 		assertContainsAll(t, "checked-out", f.Message, "local branch feat/research was kept", "checked out in another worktree", "git branch -D feat/research")
 		if !isKeptBranchFinding(f) {
@@ -780,7 +780,7 @@ func TestQuietCleanupReasonsCarryNoDeleteAdvice(t *testing.T) {
 	ctx := context.Background()
 	drive := func(t *testing.T, git FinalizeCleanupGit, code string) {
 		t.Helper()
-		res := finalizeCleanupResultsArtifact(ctx, raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(ctx, raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 		f := soleFinding(t, res, code)
 		if strings.Contains(f.Message, "git branch -D") || strings.Contains(f.Message, "--delete") {
 			t.Errorf("%s message carries delete advice: %q", code, f.Message)
@@ -828,7 +828,7 @@ func TestKeptBranchWarningReusedName(t *testing.T) {
 		cc := raContextCorpus(t, []StatusBlob{ra, other("in-progress")})
 		git := happyRAGit(t)
 		git.ancestor = false
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), cc)
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), cc)
 		f := soleFinding(t, res, ReasonCleanupUnreachable)
 		if !strings.Contains(f.Message, "change #50 is now using it") || strings.Contains(f.Message, "git branch -D") {
 			t.Errorf("reused name: got %q", f.Message)
@@ -851,7 +851,7 @@ func TestCleanupHumanTextNamesKeptBranch(t *testing.T) {
 	t.Run("pending", func(t *testing.T) {
 		git := happyRAGit(t)
 		git.ancestor = false
-		res := finalizeCleanupResultsArtifact(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
+		res := finalizeCleanupWithoutPR(context.Background(), raDeps(&raWorkspace{disp: workspace.CleanupCleaned}, git), raContext(t, true))
 		if res.Result != ResultBlocked {
 			t.Fatalf("result = %q, want %q", res.Result, ResultBlocked)
 		}
