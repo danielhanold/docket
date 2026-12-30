@@ -14,7 +14,7 @@ related: [559, 583, 587]
 discovered_from: []
 adrs: [151]
 spec: 'docs/superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md'
-plan:
+plan: 'docs/superpowers/plans/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket.md'
 results:
 auto_groomable:
 hold:
@@ -34,6 +34,7 @@ reconciled: true
 | Artifact | Link |
 |---|---|
 | Spec | [2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md](../../superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md) |
+| Plan | [2026-12-29-close-out-a-change-whose-work-was-done-outside-docket.md](../../superpowers/plans/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket.md) |
 | ADRs | [ADR-0151](../../adrs/0151-a-change-s-deliverable-decides-how-it-reaches-done-done-no-l.md) |
 <!-- docket:artifacts:end -->
 
