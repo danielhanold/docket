@@ -218,6 +218,21 @@ func TestChangeCompletePlanRefusals(t *testing.T) {
 			if !hasDomainFindingCode(opRes.Findings, c.reason) {
 				t.Errorf("missing refusal %q; got %v", c.reason, opRes.Findings)
 			}
+			// Typed by hand, without --json, a refusal still says why.
+			res := changeCompleteResultFromOutcome(transaction.Result{
+				Disposition: transaction.DispositionRefused, Findings: opRes.Findings,
+			}, nil)
+			want := "change complete: invalid-state\n  " + res.Findings[0].Message
+			got := res.HumanText()
+			if res.Findings[0].Message == "" || got != want {
+				t.Errorf("HumanText = %q, want %q", got, want)
+			}
+			if c.reason == "illegal-source-status" && got != "change complete: invalid-state\n  change 0003 is "+c.name+", so it cannot be completed." {
+				t.Errorf("HumanText = %q, want the plain sentence", got)
+			}
+			if strings.Contains(got, "message=") {
+				t.Errorf("HumanText leaks the code-plus-detail fallback: %q", got)
+			}
 		})
 	}
 }

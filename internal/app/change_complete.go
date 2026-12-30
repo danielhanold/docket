@@ -78,7 +78,8 @@ type ChangeCompleteResult struct {
 	Findings    []StatusFinding `json:"findings"`
 }
 
-// HumanText renders the one-line human summary of a completion outcome.
+// HumanText renders the human summary of a completion outcome: one line when the
+// change is completed, otherwise the result and each finding's message.
 func (r ChangeCompleteResult) HumanText() string {
 	switch {
 	case r.Result == ResultApplied:
@@ -86,7 +87,7 @@ func (r ChangeCompleteResult) HumanText() string {
 	case r.Disposition == CompleteDispAlreadyCompleted:
 		return fmt.Sprintf("change %04d already completed (%s)", r.ID, r.ArchivePath)
 	default:
-		return fmt.Sprintf("change complete: %s", r.Result)
+		return unappliedText("change complete", r.Result, r.Findings)
 	}
 }
 
@@ -210,6 +211,12 @@ func completeReplay(ctx context.Context, deps PlanningDeps, pin StatusPin, eff c
 func changeCompleteResultFromOutcome(res transaction.Result, execErr error) ChangeCompleteResult {
 	result, _ := mapOutcome(res, execErr, ResultInvalidState)
 	out := ChangeCompleteResult{Findings: findingsToStatus(res.Findings)}
+	for i, f := range res.Findings {
+		// A refusal carries its own sentence, as in changeKillResultFromOutcome.
+		if msg := f.Detail["message"]; msg != "" {
+			out.Findings[i].Message = msg
+		}
+	}
 	switch {
 	case result == ResultApplied:
 		out.Disposition = CompleteDispCompleted
