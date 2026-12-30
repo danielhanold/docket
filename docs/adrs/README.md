@@ -149,6 +149,7 @@ Immutable, numbered record of *why*. ADRs are never archived or rewritten; once 
 - [ADR-0166](0166-config-keys-may-be-renamed-behind-an-obsolete-tombstone.md) — Config keys may be renamed behind an obsolete tombstone (Accepted) ← change #595 · relates to ADR-0129, ADR-0041
 - [ADR-0167](0167-memory-harvest-at-fresh-closeout-and-workflow-kills-run-by-c.md) — Memory harvest at fresh closeout and workflow kills, run by cheap reader and writer agents (Accepted) ← change #597 → supersedes ADR-0005 · relates to ADR-0041, ADR-0045, ADR-0012
 - [ADR-0168](0168-a-parent-may-end-its-turn-to-wait-for-a-child-agent-a-dispat.md) — A parent may end its turn to wait for a child agent; a dispatched agent never does so to wait for a command (Accepted) ← change #601 · relates to ADR-0024, ADR-0085, ADR-0167
+- [ADR-0169](0169-work-finished-outside-docket-closes-as-done-through-its-own.md) — Work finished outside docket closes as done through its own external deliverable, on a verified merge or a person's confirmation (Accepted) ← change #606 · relates to ADR-0151
 
 ## Superseded / Reversed
 

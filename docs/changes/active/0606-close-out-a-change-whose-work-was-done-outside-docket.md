@@ -12,7 +12,7 @@ depends_on: []
 stacked_on:
 related: [559, 583, 587]
 discovered_from: []
-adrs: [151]
+adrs: [151, 169]
 spec: 'docs/superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md'
 plan: 'docs/superpowers/plans/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket.md'
 results: 'docs/results/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-results.md'
@@ -36,7 +36,7 @@ reconciled: true
 | Spec | [2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md](../../superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md) |
 | Plan | [2026-12-29-close-out-a-change-whose-work-was-done-outside-docket.md](../../superpowers/plans/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket.md) |
 | Results | [2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-results.md](../../results/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-results.md) |
-| ADRs | [ADR-0151](../../adrs/0151-a-change-s-deliverable-decides-how-it-reaches-done-done-no-l.md) |
+| ADRs | [ADR-0151](../../adrs/0151-a-change-s-deliverable-decides-how-it-reaches-done-done-no-l.md), [ADR-0169](../../adrs/0169-work-finished-outside-docket-closes-as-done-through-its-own.md) |
 <!-- docket:artifacts:end -->
 
 ## Why
