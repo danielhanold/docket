@@ -551,6 +551,8 @@ func illegalSourceVerb(action string) string {
 		return "revived"
 	case "kill":
 		return "killed"
+	case "close-external":
+		return "closed as done outside docket"
 	}
 	return "moved by " + action
 }

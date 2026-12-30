@@ -1092,3 +1092,106 @@ func TestDeferRefusesInProgressAsNotDeferrable(t *testing.T) {
 		}
 	}
 }
+
+// TestCloseExternalMatrix pins the outside-docket ending: a proposed change
+// that never had a branch or a PR closes as done with the external
+// deliverable, and nothing else on the record moves. Whatever the record says
+// about the work itself (its deliverable, dependencies, spec, or hold) does
+// not matter.
+func TestCloseExternalMatrix(t *testing.T) {
+	str := func(v string) OptionalString { return OptionalString{State: FieldPresent, Value: v} }
+	base := func() ChangeSpec {
+		return ChangeSpec{ID: 9, Slug: "s", Title: "T", Status: StatusProposed, RawStatus: "proposed", Type: "feat"}
+	}
+
+	closes := []struct {
+		name            string
+		edit            func(*ChangeSpec)
+		fromDeliverable string
+	}{
+		{"absent deliverable", func(*ChangeSpec) {}, ""},
+		{"pr deliverable", func(s *ChangeSpec) { s.Deliverable, s.RawDeliverable = DeliverablePR, "pr" }, "pr"},
+		{"results-artifact deliverable", func(s *ChangeSpec) {
+			s.Deliverable, s.RawDeliverable = DeliverableResultsArtifact, "results-artifact"
+		}, "results-artifact"},
+		{"unknown deliverable", func(s *ChangeSpec) { s.RawDeliverable = "research" }, "research"},
+		{"unmet dependency", func(s *ChangeSpec) { s.DependsOn = []ChangeID{404} }, ""},
+		{"linked spec", func(s *ChangeSpec) { s.Spec = str("docs/spec.md") }, ""},
+		{"on hold", func(s *ChangeSpec) { s.Hold = OptionalBool{State: FieldPresent, Value: true, Raw: "true"} }, ""},
+		{"valueless branch and pr", func(s *ChangeSpec) {
+			// The decoder keeps the raw text of a YAML null beside FieldEmpty.
+			s.Branch = OptionalString{State: FieldEmpty, Value: "null"}
+			s.PR = OptionalString{State: FieldEmpty, Value: "~"}
+		}, ""},
+	}
+	for _, tc := range closes {
+		t.Run(tc.name, func(t *testing.T) {
+			spec := base()
+			tc.edit(&spec)
+
+			got, fail := CloseExternal(NewChange(spec))
+
+			if fail != nil {
+				t.Fatalf("CloseExternal failed: %v", fail)
+			}
+			wantChanged := []FieldChange{
+				{Field: "status", From: "proposed", To: "done"},
+				{Field: "deliverable", From: tc.fromDeliverable, To: "external"},
+			}
+			if !reflect.DeepEqual(got.Changed, wantChanged) {
+				t.Fatalf("Changed = %+v, want %+v", got.Changed, wantChanged)
+			}
+			want := spec
+			want.Status, want.RawStatus = StatusDone, "done"
+			want.Deliverable, want.RawDeliverable = DeliverableExternal, "external"
+			if !reflect.DeepEqual(got.Change, NewChange(want)) {
+				t.Fatalf("Change = %+v\nwant     %+v", got.Change, NewChange(want))
+			}
+			if len(got.OwnedRemovals) != 0 {
+				t.Fatalf("OwnedRemovals = %v, want none", got.OwnedRemovals)
+			}
+		})
+	}
+
+	for _, st := range allStatuses {
+		if st == StatusProposed {
+			continue
+		}
+		t.Run("from "+string(st), func(t *testing.T) {
+			spec := base()
+			spec.Status, spec.RawStatus = st, string(st)
+			_, fail := CloseExternal(NewChange(spec))
+			if fail == nil || fail.Kind != FailInvalidState || fail.Reason != "illegal-source-status" {
+				t.Fatalf("failure = %+v, want invalid-state/illegal-source-status", fail)
+			}
+			if fail.Detail["action"] != "close-external" {
+				t.Fatalf("Detail = %v, want action close-external", fail.Detail)
+			}
+		})
+	}
+
+	refusals := []struct {
+		name   string
+		edit   func(*ChangeSpec)
+		reason string
+		detail map[string]string
+	}{
+		{"branch recorded", func(s *ChangeSpec) { s.Branch = str("feat/s") }, "branch-recorded", map[string]string{"branch": "feat/s"}},
+		{"pr recorded", func(s *ChangeSpec) { s.PR = str("https://x/a/b/pull/1") }, "pr-recorded", map[string]string{"pr": "https://x/a/b/pull/1"}},
+		{"malformed branch", func(s *ChangeSpec) { s.Branch = OptionalString{State: FieldMalformed} }, "branch-recorded", map[string]string{"branch": ""}},
+		{"malformed pr", func(s *ChangeSpec) { s.PR = OptionalString{State: FieldMalformed} }, "pr-recorded", map[string]string{"pr": ""}},
+	}
+	for _, tc := range refusals {
+		t.Run(tc.name, func(t *testing.T) {
+			spec := base()
+			tc.edit(&spec)
+			_, fail := CloseExternal(NewChange(spec))
+			if fail == nil || fail.Kind != FailInvalidState || fail.Reason != tc.reason {
+				t.Fatalf("failure = %+v, want invalid-state/%s", fail, tc.reason)
+			}
+			if !reflect.DeepEqual(fail.Detail, tc.detail) {
+				t.Fatalf("Detail = %v, want %v", fail.Detail, tc.detail)
+			}
+		})
+	}
+}

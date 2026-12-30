@@ -74,6 +74,27 @@ func EvaluateDependencies(s Snapshot, c Change) DependencyEvaluation {
 	return eval
 }
 
+// DirectlyWaitingOn returns the changes waiting on id, in ascending order
+// without repeats: every change that is not final and names id in depends_on or
+// stacked_on. A change further down the chain waits on those, not on id. A
+// waiting change whose own ID is ambiguous still counts, so a caller warning
+// about what a close would unblock never leaves one out.
+func DirectlyWaitingOn(s Snapshot, id ChangeID) []ChangeID {
+	var waiting []ChangeID
+	for _, c := range s.Changes() {
+		if c.ID() == id || c.Status().Final() {
+			continue
+		}
+		parent := c.StackedOn()
+		stacked := parent.State == FieldPresent && ChangeID(parent.Value) == id
+		if stacked || slices.Contains(c.DependsOn(), id) {
+			waiting = append(waiting, c.ID())
+		}
+	}
+	slices.Sort(waiting)
+	return slices.Compact(waiting)
+}
+
 // Cycle is one elementary cycle over a change graph. Members are rotation-
 // normalized to start at the cycle's smallest ID and then follow the edges
 // back to it; a self-cycle has a single member.

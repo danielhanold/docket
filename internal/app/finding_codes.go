@@ -224,6 +224,22 @@ const (
 	// field is left out of that harness's agent file. A warning only: the
 	// configuration never blocks.
 	FCAgentCacheTTLDropped FindingCode = "agent-cache-ttl-dropped"
+
+	// Outside-close outcomes: why docket could not verify on its own that a
+	// change's outside work is finished, so a person has to answer.
+	FCNoPR                FindingCode = "no-pr"
+	FCPRClosedUnmerged    FindingCode = "pr-closed-unmerged"
+	FCPRMergedElsewhere   FindingCode = "pr-merged-elsewhere"
+	FCPRMergedOtherRepo   FindingCode = "pr-merged-other-repo"
+	FCPRMergedRepoUnknown FindingCode = "pr-merged-repo-unknown"
+	FCPROpen              FindingCode = "pr-open"
+	FCPRUnverified        FindingCode = "pr-unverified"
+
+	// Outside-close refusals: a recorded branch (mirrors the reason
+	// domain.CloseExternal gives), and the two optional request fields.
+	FCBranchRecorded FindingCode = "branch-recorded"
+	FCInvalidNote    FindingCode = "invalid-note"
+	FCInvalidPRURL   FindingCode = "invalid-pr_url"
 )
 
 // AllFindingCodes is the authoritative, sorted, deduplicated vocabulary of every
@@ -271,6 +287,7 @@ var AllFindingCodes = []FindingCode{
 	FCBinaryAliasMissing,
 	FCBranchLeftBehind,
 	FCBranchMalformed,
+	FCBranchRecorded,
 	FCBuiltStackDescendants,
 	FCCollectionPending,
 	FCDanglingReference,
@@ -341,9 +358,11 @@ var AllFindingCodes = []FindingCode{
 	FCInvalidHook,
 	FCInvalidID,
 	FindingCode(ReasonStatusInvalidInput),
+	FCInvalidNote,
 	FCInvalidNoteEntry,
 	FCInvalidOutcome,
 	FCInvalidPRNumber,
+	FCInvalidPRURL,
 	FCInvalidPriority,
 	FCInvalidPromotionState,
 	FCInvalidRelated,
@@ -372,6 +391,7 @@ var AllFindingCodes = []FindingCode{
 	FCMetadataRootUnresolved,
 	FCMetadataWorktreeDirty,
 	FCMigrationIncomplete,
+	FCNoPR,
 	FCNotDeferrable,
 	FCNotFound,
 	FindingCode(ReasonImplementedNotPRDeliverable),
@@ -382,7 +402,13 @@ var AllFindingCodes = []FindingCode{
 	FCParseFailed,
 	FCPartialTicket,
 	FCPathMismatch,
+	FCPRClosedUnmerged,
+	FCPRMergedElsewhere,
+	FCPRMergedOtherRepo,
+	FCPRMergedRepoUnknown,
+	FCPROpen,
 	FindingCode("pr-recorded"),
+	FCPRUnverified,
 	FCPrepareLocalStateUnknown,
 	FCPrepareTopologyUnresolved,
 	FCRepositoryFresh,
