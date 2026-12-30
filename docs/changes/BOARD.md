@@ -1,12 +1,12 @@
 # Backlog
 
-**606 changes** — 🟢 1 in progress · 🟣 2 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
+**606 changes** — 🔵 1 built · 🟣 2 groomed · 🟡 4 proposed · ⚪ 15 deferred · ✅ 438 done · 🗑️ 146 killed
 
-## 🟢 In progress (1)
+## 🔵 Built (1)
 
-| # | Title | Priority | Type | Spec | Branch | State |
-|---|-------|----------|------|------|--------|-------|
-| [0606](active/0606-close-out-a-change-whose-work-was-done-outside-docket.md) | Close out a change whose work was done outside docket | `medium` | `feat` | [spec](../superpowers/specs/2026-12-29-close-out-a-change-whose-work-was-done-outside-docket-design.md) | `feat/close-out-a-change-whose-work-was-done-outside-docket` | building |
+| # | Title | Priority | Type | PR | State |
+|---|-------|----------|------|----|-------|
+| [0606](active/0606-close-out-a-change-whose-work-was-done-outside-docket.md) | Close out a change whose work was done outside docket | `medium` | `feat` | [#468](https://github.com/danielhanold/docket/pull/468) | awaiting merge |
 
 ## 🟣 Groomed (2)
 

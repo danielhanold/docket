@@ -2,7 +2,7 @@
 id: 606
 slug: 'close-out-a-change-whose-work-was-done-outside-docket'
 title: 'Close out a change whose work was done outside docket'
-status: 'in-progress'
+status: 'implemented'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -20,7 +20,7 @@ auto_groomable:
 hold:
 branch_prefix:
 branch: 'feat/close-out-a-change-whose-work-was-done-outside-docket'
-pr:
+pr: 'https://github.com/danielhanold/docket/pull/468'
 ticket_provider:
 ticket_id:
 ticket_url:
@@ -92,3 +92,12 @@ The change gets a third deliverable value, `external`, which only this command s
 ### 2026-12-30
 
 Unchanged against `8ce35a016` (main). The spec was groomed against this tip: the deliverable readers it names (cleanup, the sweep's PR read and assessment, the legacy-row rule, run verification, the `results_completed` ticket event), `ViewPullRequest`, `parsePRRef`, `TestVocabularyConstCompleteness`, and `change.complete` are all present as described. ADR-0151 is still Accepted, and related changes 559, 583, and 587 are done.
+
+## Build evidence
+
+<!-- docket:build-evidence:start -->
+command:  go run ./cmd/docket development test
+result:   green
+head_sha: f426df9f6ef07347530a0617e9771f7256d0dc5c
+ran_at:   2026-12-30T00:57:06Z
+<!-- docket:build-evidence:end -->
