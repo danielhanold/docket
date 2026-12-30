@@ -2,7 +2,7 @@
 id: 606
 slug: 'close-out-a-change-whose-work-was-done-outside-docket'
 title: 'Close out a change whose work was done outside docket'
-status: 'proposed'
+status: 'in-progress'
 priority: 'medium'
 type: 'feat'
 deliverable: 'pr'
@@ -19,7 +19,7 @@ results:
 auto_groomable:
 hold:
 branch_prefix:
-branch:
+branch: 'feat/close-out-a-change-whose-work-was-done-outside-docket'
 pr:
 ticket_provider:
 ticket_id:
