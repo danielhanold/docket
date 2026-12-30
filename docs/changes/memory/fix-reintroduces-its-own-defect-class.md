@@ -2,9 +2,9 @@
 slug: fix-reintroduces-its-own-defect-class
 hook: "New code added by a change that fixes a defect class is the likeliest place for that class to reappear — audit the change's OWN additions against its thesis before review, and check the twin it did not touch."
 topics: [review, refactoring, contracts]
-changes: [135, 173, 113, 212, 220, 228, 259, 254, 200, 246, 277]
+changes: [135, 173, 113, 212, 220, 228, 259, 254, 200, 246, 277, 606]
 created: 2026-07-28
-updated: 2026-08-11
+updated: '2026-12-30'
 promotion_state: candidate
 promoted_to:
 ---
@@ -32,6 +32,7 @@ Related: [[escape-ere-metacharacters-in-key]] (the un-fixed twin of a duplicated
 [[correspondence-guard-runs-one-way]], [[verify-the-claim]].
 
 ## War story
+
 - 2026-07-28 (#135, PR #127) — The change existed because docket emitted Claude-shaped wrappers for
   Cursor, silently pinning one thing while the harness honored another. The branch's **new**
   `scripts/runners/cursor.sh` adapter did not normalize docket's `inherit` model sentinel, though
@@ -180,3 +181,4 @@ Related: [[escape-ere-metacharacters-in-key]] (the un-fixed twin of a duplicated
   by it — two correct-looking predicates over the same value, one counting bytes and one counting
   content, is a defect the thesis-over-the-diff sweep only finds if it compares the *definitions*
   rather than confirming a check exists. Related: [[assert-pins-outcome-not-mechanism]].
+- 2026-12-30 — #606: the new close-external refuses a request whose path names a different change than its change_id, but change kill and change complete take the same id and path pair and compare nothing, and this change did not touch them. The gap went into the results file as a known issue and was captured as #607; whether later validation stops a bad write was never tested, so both existing lifecycle writes stay unguarded until #607 ships.
