@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "asset_protocol": 1,
-  "asset_set_id": "sha256:1d7788bc20370aa06bcb91aecbb6dec6b621a4f74b70cc91101a45fe38fdc206",
+  "asset_set_id": "sha256:daf1534466e2ee91891c5080f652a0f86499808fa00af7c8e490040a8bc680fc",
   "entries": [
     {
       "path": ".docket.example.yml",
@@ -476,8 +476,8 @@
       "path": "skills/docket-update-ticket/SKILL.md",
       "role": "skill",
       "mode": 420,
-      "size": 10738,
-      "sha256": "0a1826e15bad20472e9d6e60852ac917ea663978f035762680018a94136a7ed9"
+      "size": 11078,
+      "sha256": "771f59f95bc70289bec1439419f99e9b9aef91dc435a75bdd970983a8de8086d"
     },
     {
       "path": "skills/docket-update-ticket/references/automatic.md",
