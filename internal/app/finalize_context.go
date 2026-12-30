@@ -439,8 +439,14 @@ func finalizeExplicitGuard(snap domain.Snapshot, id int, policy FinalizePolicy) 
 		return &r
 	}
 	if !finalizeInPopulation(c) {
-		r := newFinalizeContextResult(ResultInvalidState, ReasonFinalizeNotFinalizable,
-			fmt.Sprintf("change %04d is not in finalize's population (final or without a PR reference)", id), policy, nil, nil)
+		msg := fmt.Sprintf("change %04d is not in finalize's population (final or without a PR reference)", id)
+		if c.Status() == domain.StatusProposed && c.PR().State != domain.FieldMalformed {
+			// The reader may not have loaded the rule that a person answers the
+			// outside close's warning, so this names the skill, never the operation.
+			msg = fmt.Sprintf("change %04d is proposed and has no recorded pull request, so there is nothing to finalize. "+
+				"If its work was done outside docket, ask for it to be closed as done outside docket; docket-new-change handles that.", id)
+		}
+		r := newFinalizeContextResult(ResultInvalidState, ReasonFinalizeNotFinalizable, msg, policy, nil, nil)
 		return &r
 	}
 	return nil

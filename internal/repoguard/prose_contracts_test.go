@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -1904,6 +1905,29 @@ var alignmentContracts = []proseContract{
 		present: []string{
 			"Verify only once the plan-writer has returned or failed (convention, *Waiting for a dispatched agent*); one that has not reported yet is waited for.",
 		}},
+	// Closing a change whose work was done outside docket: only a person answers
+	// the warning, only docket-new-change drives it, and finalize points at it
+	// without naming the operation.
+	{sentinel: "external_close", file: "skills/docket-new-change/SKILL.md",
+		present: []string{
+			"send the warning's token only after the person answers that warning in this conversation",
+			"The request to close is not an answer to a warning you have not shown yet",
+			"With no person in the conversation, stop and report the warning",
+			"Never show the person the token or ask them to type it",
+		}},
+	{sentinel: "external_close", file: "skills/docket-finalize-change/SKILL.md",
+		present: []string{
+			"they can ask for it to be closed as done outside docket, which `docket-new-change` handles",
+			"Never propose switching the deliverable and writing a results file to get it closed",
+		},
+		absent: []string{"change.close-external"}},
+	{sentinel: "external_close", file: "skills/docket-groom-next/SKILL.md",
+		present: []string{"follow the outside-close sub-path in `docket-new-change`"}},
+	{sentinel: "external_close", file: "skills/docket-convention/references/close-out.md",
+		present: []string{
+			"No autonomous workflow calls it",
+			"No automatic ticket update runs",
+		}},
 }
 
 // oneLayoutAbsent are the retired metadata-layout spellings.
@@ -1938,6 +1962,62 @@ func TestAlignmentContracts(t *testing.T) {
 		}
 		if got := scanProse("x.md", doc, []string{collapseWS("wrapped\nclause")}, nil); len(got) != 0 {
 			t.Errorf("a wrapped present phrase was not matched: %v", got)
+		}
+	})
+}
+
+// externalCloseOperation is the operation that closes a change whose work was
+// done outside docket, and externalCloseFiles are the only skill and agent files
+// that may name it: its one caller and the shared contract. Any other file that
+// names it could lead an agent to call it without the rule that a person answers
+// the warning.
+const externalCloseOperation = "change.close-external"
+
+var externalCloseFiles = []string{
+	"skills/docket-new-change/SKILL.md",
+	"skills/docket-convention/SKILL.md",
+	"skills/docket-convention/references/close-out.md",
+	"skills/docket-convention/references/memory.md",
+}
+
+// externalCloseStrays returns the files in bodies that name the operation
+// without being allowed to, sorted.
+func externalCloseStrays(bodies map[string]string) []string {
+	var out []string
+	for rel, body := range bodies {
+		if strings.Contains(body, externalCloseOperation) && !slices.Contains(externalCloseFiles, rel) {
+			out = append(out, rel)
+		}
+	}
+	slices.Sort(out)
+	return out
+}
+
+func TestExternalCloseNamedOnlyByItsCaller(t *testing.T) {
+	root := guardRoot(t)
+	bodies := map[string]string{}
+	for _, rel := range maintainedPop(t, root) {
+		if strings.HasPrefix(rel, "skills/") || strings.HasPrefix(rel, "agents/") {
+			bodies[rel] = readMaintained(t, root, rel)
+		}
+	}
+	if len(bodies) < 40 {
+		t.Fatalf("population floor: only %d skill and agent files found (expected >= 40)", len(bodies))
+	}
+	for _, rel := range externalCloseStrays(bodies) {
+		t.Errorf("%s names %s; only docket-new-change and the convention may", rel, externalCloseOperation)
+	}
+	if !strings.Contains(bodies["skills/docket-new-change/SKILL.md"], externalCloseOperation) {
+		t.Errorf("skills/docket-new-change/SKILL.md must name %s, the operation it drives", externalCloseOperation)
+	}
+	t.Run("non_vacuity", func(t *testing.T) {
+		got := externalCloseStrays(map[string]string{
+			"skills/docket-finalize-change/SKILL.md": "run `change.close-external`",
+			"skills/docket-new-change/SKILL.md":      "run `change.close-external`",
+			"agents/docket-status.md":                "nothing here",
+		})
+		if !slices.Equal(got, []string{"skills/docket-finalize-change/SKILL.md"}) {
+			t.Errorf("strays = %v, want only the finalize skill", got)
 		}
 	})
 }
