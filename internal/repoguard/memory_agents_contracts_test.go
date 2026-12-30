@@ -36,6 +36,7 @@ var memoryContracts = []memoryContract{
 			"neither agent is dispatched",
 			"and the memory switch (`memory.enabled`)",
 			"a results-artifact change completed through `change.complete` adds no memory",
+			"Nothing else is harvested: any other outside close",
 		},
 		absent: []string{
 			"never mints a change, issue, ADR, or memory automatically",
@@ -51,6 +52,7 @@ var memoryContracts = []memoryContract{
 			"each element is submitted on its own",
 			"Dispatch the writer with that payload, then wait by the convention's *Waiting for a dispatched agent*",
 			"nothing below starts before its final report has reached you",
+			"the PR is the result's `pr_url`, never `pr:`",
 		},
 		absent: []string{
 			"kills are not recorded",
@@ -63,6 +65,8 @@ var memoryContracts = []memoryContract{
 		}},
 	{file: "skills/docket-new-change/SKILL.md",
 		present: []string{
+			"dispatch `docket-memory-writer` with outcome `merged`",
+			"only when the disposition is `closed` and both `verified` and `pr_in_this_repository` are true",
 			"dispatch `docket-memory-writer` with outcome `killed`",
 			"returned `applied`",
 		}},

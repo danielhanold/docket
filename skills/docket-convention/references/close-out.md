@@ -2,8 +2,9 @@
 
 > Single source for the close-out sequence a final transition (`done` or `killed`) runs:
 > archive → re-render `## Artifacts` → cleanup → board. Every driver routes through this file:
-> `docket-finalize-change`'s per-change close-out, `docket-status`'s merge sweep, and
-> `change.complete` for a `results-artifact` change (the three `done` drivers), plus the kill
+> `docket-finalize-change`'s per-change close-out, `docket-status`'s merge sweep,
+> `change.complete` for a `results-artifact` change, and `change.close-external` for a change whose
+> work was done outside docket (the four `done` drivers), plus the kill
 > callers — `docket-implement-next`'s reconcile-kill and `docket-new-change`'s proposed-kill. The
 > sequence is one; only the failure posture differs per caller (table below). This file owns
 > ordering and posture. `schema` gives request-file and result shapes; the capability catalog
@@ -19,8 +20,9 @@ immediately.
 
 1. **Archive on `docket` first.** The final outcomes split here: a merged `done` runs the Go
    `finalize.closeout` transaction; a completed `results-artifact` change runs the Go
-   `change.complete` transaction; `killed` runs the Go `change.kill` transaction (`finalize.closeout`
-   covers neither of the other two).
+   `change.complete` transaction; a change whose work was done outside docket runs the Go
+   `change.close-external` transaction; `killed` runs the Go `change.kill` transaction
+   (`finalize.closeout` covers none of the other three).
 
    **Done drivers** (`docket-finalize-change`'s close-out, the `docket-status` merge sweep) archive
    through the typed transaction. There is **no caller-supplied date**: it derives the UTC archive
@@ -84,9 +86,41 @@ immediately.
    board render — so steps 2 and 4 carry nothing for this path either. It touches no branch,
    worktree, or GitHub; cleanup (step 3) follows it.
 
+   **External driver** (a `proposed` change whose work was done outside docket) drives the typed
+   `change.close-external` operation transaction. Only `docket-new-change` calls it, with a person
+   in the conversation. No autonomous workflow calls it. Pin the record from the `status` operation
+   (with `--json`) into a bounded JSON request file (`-` for stdin):
+
+   ```
+   # request-file: { "change_id": <id>, "path": "<record path>", "revision": "<revision>",
+   #                 "pr_url": "<outside PR link>", "note": "<one line>", "confirmed": "<token>" }
+   change.close-external  --repo-dir <metadata_worktree_path> --request <request-file> --json   # resolve argv from the capability catalog
+   ```
+
+   `pr_url` (a full `http(s)` link), `note` (one line), and `confirmed` are optional; leave out what
+   you do not have. It refuses, writing nothing, unless the change is `proposed` with no recorded
+   `branch:` or `pr:`. Hold, readiness, and unmet dependencies do not matter. Route on
+   `disposition`:
+
+   - `closed` — done and archived, dated by the transaction's own UTC clock. `verified` says whether
+     docket verified the merge, `pr_in_this_repository` whether that PR is in this repository.
+   - `already-closed` — an earlier call already did it; nothing was written.
+   - `confirmation-required` — nothing was written, and `confirmation` holds a warning a person must
+     answer. After their yes, send the same request with `confirmation.token` as `confirmed`. A
+     token fits only the warning it came with. The result's PR fields describe the PR that was
+     read; they do not mean the change closed.
+   - `contended` — a lost race. Re-run `repository.prepare`, re-read `path` and `revision`, and send
+     the request again without the old token.
+   - `failed`, or a refusal with no disposition — surface it and stop.
+
+   The one metadata commit owns the archive move, `deliverable: external`, the
+   `## Closed outside docket` section, the `## Artifacts` re-render, a linked spec's retargeted
+   back-link, and the inline board render — so steps 2 and 4 carry nothing for this path either.
+   `pr:` stays empty: the outside PR is named only in that section. No automatic ticket update runs.
+
 2. **Artifact block + back-links — owned atomically by step 1, no separate caller commit.**
-   Every close-out transaction — `finalize.closeout` (done), `change.kill` (kill), or
-   `change.complete` (complete) — re-renders the archived record's `## Artifacts` block (relative
+   Every close-out transaction — `finalize.closeout` (done), `change.kill` (kill),
+   `change.complete` (complete), or `change.close-external` (external) — re-renders the archived record's `## Artifacts` block (relative
    same-branch rows, plus an absolute `Spec (merged)` row for a merged change) **and** retargets
    every metadata-resident `docket:backlink` block — spec, plan, and results — to the
    now-**archived** change path, **in the same step-1 metadata commit** as the archive.
@@ -128,6 +162,9 @@ immediately.
    retries cleanup while its worktree or local branch is still there, unless a live change now
    uses that branch or the workspace is blocked or unknown.
 
+   **External path:** the change has no branch, so there is nothing to clean up and the caller runs
+   no cleanup. A cleanup that runs anyway finds nothing and never looks up the outside PR.
+
    **Kill path:** cleanup removes only a merged `done` change's resources. On a `killed` change it
    removes nothing and returns `no-op` with disposition `retained` and reason `killed-retained` —
    a success, not a failure, so the kill caller continues. Any feature worktree or branch a
@@ -152,6 +189,7 @@ step 1):
 | `docket-status` merge sweep (bulk janitor) | **log-and-continue** — abandon the remainder of this change's close-out, move to the next change; the next sweep self-heals idempotently |
 | `docket-implement-next` reconcile-kill | trust each exit code; a failure aborts the kill and is surfaced before returning to selection |
 | `docket-new-change` proposed-kill | same as reconcile-kill — surface and stop; nothing else is in flight |
+| `docket-new-change` outside close | surface and stop; a refusal wrote nothing |
 | `docket-implement-next` results-artifact ending | a `change.complete` refusal halts the run; a `pending` cleanup goes into the run report and never halts it |
 
 **Step-failure propagation:** step 1's atomic transaction commits all of it **together** or

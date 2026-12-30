@@ -168,7 +168,7 @@ docket's workflow steps are **roles**, each done by one fixed skill:
   <YYYY-MM-DD>-<slug>-results.md
 ```
 
-The `archive/` filename date prefix is **UTC**: the merge date for a merged change, and the transaction date for a completed results artifact and for a killed change.
+The `archive/` filename date prefix is **UTC**: the merge date for a merged change, and the transaction date for a completed results artifact, a change closed as done outside docket, and a killed change.
 
 All of the above lives on the metadata branch, written through the persistent **metadata worktree**: `<primary>/.docket/` in a shared repository (gitignored, deliberately not under `.worktrees/` — slug collisions, prune blast radius), or a checkout outside the clone in a private one; skills always use `metadata_worktree_path` (see *Branch model*).
 
@@ -186,7 +186,7 @@ title: Quick Look interactions — external links + local images
 status: proposed          # proposed | in-progress | blocked | deferred | implemented | stacked-merged | done | killed
 priority: medium          # low | medium | high | critical   (default: medium)
 type: feat                # a configured change_type; `all`/`untyped` are reserved
-deliverable: pr           # pr (default; ends in a merged PR) | results-artifact (ends when change.complete archives it with its results attached); absent reads as pr
+deliverable: pr           # pr (default; ends in a merged PR) | results-artifact (ends when change.complete archives it with its results attached) | external (set only by change.close-external; never requested); absent reads as pr
 created: 2026-05-30
 updated: 2026-05-30
 depends_on: [4]           # change ids that must reach `done` first
@@ -246,6 +246,7 @@ change, never in the frozen artifact.
 - `## Open questions` — unknowns to resolve during reconcile/design.
 - `## Reconcile log` — dated entries appended by the implementer's reconcile pass.
 - `## Closeout notes` — final-only, **optional**, and the **final authored body section** of an archived record. Written solely by the `finalize.closeout` operation from its structured request (`verification_outcomes` / `late_findings`, rendered as `### Verification` / `### Late findings` bullet lists); never hand-edited, copied to a stacked descendant, or a link-bearing artifact. The closed-out `results:` file stays a frozen build record — the freeze rule above is unchanged.
+- `## Closed outside docket` — how a change whose work was done outside docket was closed: the PR when one was given, and whether docket verified the merge or a person confirmed it. Written only by `change.close-external`; never hand-edited.
 - `## Auto-groom blocked` — dated abstain record written by `change.groom` `outcome: abstain`; contents and lifecycle (including removal by `outcome: re-enable`) are defined by the *Autonomous grooming* shared definition below.
 - `## Finalize blocked` — dated record appended by `docket-finalize-change` when a gate failure leaves a change needing a human; presence drives the board's `finalize blocked — needs you` cell. It is a visible note that never stops finalize selection or merge, so the next finalize run retries the change. The clearing rule is owned by `docket-finalize-change` and not restated here.
 - `## Run halted` — written by the `change.halt` operation when an autonomous run stops needing a human (the `halted` disposition); the heading is **bare**, never dated — the reader is a whole-line match, so the date sits inside the body. **Marker-section state**, in the same family as `## Auto-groom blocked` and `## Finalize blocked`: while the section is present the `run.verify` operation reports `run-halted`, which is what makes a `halted` disposition verifiable in git rather than a claim in a completion report. It is removed by the `change.resume-halted` operation, and by the claim when a halted change is claimed again.
@@ -288,6 +289,7 @@ An `Accepted` ADR is immutable except its `status:` line; a non-reversing contex
      │                    ├──results attached + change.complete (results-artifact; also from proposed)──▶ done
      │                    │                              └──into stack parent──▶ stacked-merged ──root lands──▶ done
      │                    └──blocker──▶ blocked ──clears──▶ in-progress
+     ├──── work done outside docket + change.close-external ──▶ done (→ archive/)
      ├──── deferred (shelved; revive → proposed)
      └──── killed (obsolete — from proposed, or from in-progress via reconcile; → archive/) ────▶
 ```
@@ -300,7 +302,7 @@ An `Accepted` ADR is immutable except its `status:` line; a non-reversing contex
 | `deferred` | consciously shelved, may revive | `active/` |
 | `implemented` | built, PR open — **PR handoff** | `active/` |
 | `stacked-merged` | merged into its stack parent — awaiting the stack root | `active/` |
-| `done` | PR merged, or results artifact completed (`change.complete`); filed away (happy final status) | `archive/` |
+| `done` | PR merged, results artifact completed (`change.complete`), or work done outside docket (`change.close-external`); filed away (happy final status) | `archive/` |
 | `killed` | abandoned — obsolete or never shipped (sad final status) | `archive/` |
 
 **Rules.** `active/` holds every non-final status; `archive/` holds the two final outcomes. `stacked-merged` is non-final for that reason: merged into its stack parent, not the integration branch, so it stays in `active/` until the stack close-out promotes it when the stack root lands. The single physical move (`active/ → archive/`, date-prefixed) happens once on the final transition and is **idempotent**: re-pull, re-read `status` on the metadata branch, no-op if already final. `deferred` is entered only from `proposed` (add `## Why deferred`; a change being built is blocked or killed instead) and revived to `proposed`; clear a blocker with `change.unblock` (`blocked` → `in-progress`, clearing `blocked_by`) and revive with `change.revive` (`deferred` → `proposed`) — typed operations, no file move. A change whose `depends_on` is unsatisfied is *implicitly* blocked — the selector skips it and the board shows it **waiting on #N**. A dependency is **satisfied when it reaches `done`**; if `#N` is still `implemented` the board flags **waiting on #N — needs your merge**, distinct from **waiting on #N — not yet built**. Reserve explicit `blocked` for external blockers the system can't infer.
@@ -347,7 +349,7 @@ on the metadata branch only, never published to the integration branch. The memo
 off-switch — are in [references/memory.md](references/memory.md); read it before
 recording, promoting, or curating memories.**
 
-**Readers** dispatch `docket-memory-reader` once per piece of work and use its digest: `docket-implement-next` before planning (the digest is reused at review), `docket-groom-next` and `docket-auto-groom` before brainstorming. No other agent reads the store to select memories; the writer and the harvest parent read it only to dedup and extend. **Writers:** the `memory.record` operation creates a memory and the `memory.update` operation extends one, both gated on `memory.enabled`; neither merges two distinct memories. `docket-memory-writer` proposes them after a fresh finalize closeout and after an applied `change.kill` by a docket agent; the parent submits them per the reference's *Harvest*. Nothing else is harvested: a hand-merged PR the sweep closes, a kill typed at the shell, or a results-artifact change completed through `change.complete` adds no memory.
+**Readers** dispatch `docket-memory-reader` once per piece of work and use its digest: `docket-implement-next` before planning (the digest is reused at review), `docket-groom-next` and `docket-auto-groom` before brainstorming. No other agent reads the store to select memories; the writer and the harvest parent read it only to dedup and extend. **Writers:** the `memory.record` operation creates a memory and the `memory.update` operation extends one, both gated on `memory.enabled`; neither merges two distinct memories. `docket-memory-writer` proposes them after a fresh finalize closeout, after an applied `change.kill` by a docket agent, and after `docket-new-change` closes a change on an outside merge docket verified in this repository; the parent submits them per the reference's *Harvest*. Nothing else is harvested: any other outside close, a hand-merged PR the sweep closes, a kill typed at the shell, or a results-artifact change completed through `change.complete` adds no memory.
 
 **Best-effort rule.** When the prepared context's `memory.enabled` is `false`, neither agent is dispatched and nothing more is said. Otherwise an unavailable dispatch (per *Dispatch-capability resolution*), a reply that does not parse, or a refused submission costs one report line — `Memory not read: <reason>` or `Memory not written for #<id>: <reason>` — and the run carries on: never a prompt, a wait beyond the child's own reply, a retry loop, a halt, a blocked marker, or a changed disposition.
 

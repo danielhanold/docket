@@ -289,6 +289,47 @@ func TestContextFinalizeExplicitID(t *testing.T) {
 	}
 }
 
+// TestContextFinalizeProposedWithoutPR: a named change that is still proposed
+// with no PR keeps the not-finalizable refusal and points at the outside close,
+// without naming the operation or its confirmation field: the session that
+// reads this message may not have loaded the rule about waiting for a person.
+// Every other change outside the population keeps the general message.
+func TestContextFinalizeProposedWithoutPR(t *testing.T) {
+	corpus := []StatusBlob{
+		finalizeBlob(650, "outside", "proposed", "medium", "", ""),
+		finalizeBlob(651, "building", "in-progress", "medium", "", ""),
+		finalizeBlob(652, "finished", "done", "medium", prRefFor(652), ""),
+		finalizeBlob(653, "unreadable", "proposed", "medium", "", ""),
+	}
+	// A pr: value docket cannot read is not "no recorded pull request".
+	corpus[3].Data = bytes.Replace(corpus[3].Data, []byte(`pr: ""`), []byte("pr: [7]"), 1)
+	general := "change %04d is not in finalize's population (final or without a PR reference)"
+	for id, want := range map[int]string{
+		650: "change 0650 is proposed and has no recorded pull request, so there is nothing to finalize. " +
+			"If its work was done outside docket, ask for it to be closed as done outside docket; docket-new-change handles that.",
+		651: fmt.Sprintf(general, 651),
+		652: fmt.Sprintf(general, 652),
+		653: fmt.Sprintf(general, 653),
+	} {
+		prober := &fakeFinalizeProber{}
+		got := ContextFinalize(context.Background(), finalizeDeps(&fakeReader{pin: docketPin(t), corpus: corpus}, prober, &recordingEngine{}), "", FinalizeContextRequest{ID: id})
+		if got.Result != ResultInvalidState || got.Reason != ReasonFinalizeNotFinalizable {
+			t.Errorf("change %d: result=%q reason=%q, want invalid-state/%s", id, got.Result, got.Reason, ReasonFinalizeNotFinalizable)
+		}
+		if got.Message != want {
+			t.Errorf("change %d: message = %q, want %q", id, got.Message, want)
+		}
+		for _, banned := range []string{"close-external", "confirmed"} {
+			if strings.Contains(got.Message, banned) {
+				t.Errorf("change %d: message names %q: %q", id, banned, got.Message)
+			}
+		}
+		if prober.calls != 0 {
+			t.Errorf("change %d: a refused id was probed %d times", id, prober.calls)
+		}
+	}
+}
+
 // TestContextFinalizeProbeErrorIsUnknown: a GitHub probe error surfaces the
 // candidate with unknown PR facts and the pr-unknown skip token — never a clean
 // absence (the change stays surfaced, not omitted).

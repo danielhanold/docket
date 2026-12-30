@@ -1,6 +1,6 @@
 ---
 name: docket-new-change
-description: Use when capturing a new unit of planned work (a change, roughly one PR) into the docket backlog — turning an idea into a tracked, build-ready change through up-front design brainstorming, or (opt-in) scanning a project for candidate work into proposed stubs. Interactive; the entry point a human runs to propose work before it is implemented. Writes markdown only — never branches, worktrees, or code.
+description: Use when capturing a new unit of planned work (a change, roughly one PR) into the docket backlog — turning an idea into a tracked, build-ready change through up-front design brainstorming, or (opt-in) scanning a project for candidate work into proposed stubs, or closing a proposed change as done because its work was finished outside docket. Interactive; the entry point a human runs to propose work before it is implemented. Writes markdown only — never branches, worktrees, or code.
 ---
 
 # docket-new-change — the producer (interactive)
@@ -14,6 +14,7 @@ description: Use when capturing a new unit of planned work (a change, roughly on
 - You have a new idea, feature request, or known gap you want to track and eventually build.
 - You want to brainstorm and spec out a change before handing it to `docket-implement-next`.
 - You want to quickly stub several `proposed` candidates without brainstorming yet (scan mode — opt-in).
+- A `proposed` change's work was finished outside docket and you want it closed as done.
 
 ## Convention (load first — blocking)
 
@@ -46,3 +47,12 @@ When a `proposed` change is abandoned (obsolete, decided against, a duplicate) t
 Follow `../docket-convention/references/close-out.md`'s **kill path** — one atomic `change.kill` operation transaction that archives the record on `docket`, re-renders its `## Artifacts` block, retargets the linked spec's back-link, and re-renders the inline board in one metadata commit (mechanics and ordering live there — do not restate them here). Trust the typed outcome; a refusal aborts the kill and is surfaced, writing nothing. A `proposed` change never had a feature branch or open PR — the reference's cleanup step is a no-op here — and usually no plan/results. The kill copies nothing onto the integration branch: the archived change file, plus its `spec:`/`adrs:` if set, stays on `docket`. The archive date matches `origin/<integration_branch>`. After `change.kill` returned `applied`, dispatch `docket-memory-writer` with outcome `killed` under the convention's *Docket memory* best-effort rule, reading the archived record; read `../docket-convention/references/memory.md` *Harvest* now (blocking). A kill that did not apply dispatches nothing; groom-next's kill exit delegates here, so this site covers both.
 
 Because the `change.kill` operation renders the inline board **atomically inside its own metadata commit**, the killed change leaves the board as part of that same commit — there is **no separate Board pass**, and the skill never hand-renders or double-commits the board. `BOARD.md` is the live planning view and is never published to the integration branch.
+
+## Outside-close sub-path
+
+When a person says the work of a `proposed` change was finished outside docket (a PR docket did not open, work in another repository, or no PR at all), close it as `done` with the `change.close-external` operation. Read `../docket-convention/references/close-out.md`'s **external path** now (blocking): it owns the request and the outcomes. Never switch the deliverable or write a results file to get a change closed.
+
+1. **Send it.** Pin the change's `path` and `revision` from the `status` operation (with `--json`). Add `pr_url` and `note` when the person gave them; do not ask for either.
+2. **`closed` or `already-closed`:** report it and ask nothing. Surface any refusal; it wrote nothing.
+3. **`confirmation-required`:** show the person `confirmation.message`, the `confirmation.waiting` changes by number and title, and `confirmation.checklist` when there is one. Then wait: send the warning's token only after the person answers that warning in this conversation, as `confirmed` in the same request. The request to close is not an answer to a warning you have not shown yet, and you never answer for the person. Another `confirmation-required` is a new warning and needs a new answer. If the person says no, stop; if they give another link, start again at 1. With no person in the conversation, stop and report the warning. Never show the person the token or ask them to type it.
+4. **Memory.** After the close, only when the disposition is `closed` and both `verified` and `pr_in_this_repository` are true, dispatch `docket-memory-writer` with outcome `merged` under the convention's *Docket memory* best-effort rule; read `../docket-convention/references/memory.md` *Harvest* now (blocking). Every other close harvests nothing, and you say nothing about it.
