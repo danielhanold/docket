@@ -25,7 +25,7 @@ ticket_provider:
 ticket_id:
 ticket_url:
 blocked_by:
-reconciled: false
+reconciled: true
 ---
 
 ## Artifacts
@@ -84,3 +84,9 @@ The change gets a third deliverable value, `external`, which only this command s
 - Changing the status of the linked ticket, or posting to it automatically.
 - Closing in-progress, blocked, or deferred changes this way.
 - Showing on the board how a change ended.
+
+## Reconcile log
+
+### 2026-12-30
+
+Unchanged against `8ce35a016` (main). The spec was groomed against this tip: the deliverable readers it names (cleanup, the sweep's PR read and assessment, the legacy-row rule, run verification, the `results_completed` ticket event), `ViewPullRequest`, `parsePRRef`, `TestVocabularyConstCompleteness`, and `change.complete` are all present as described. ADR-0151 is still Accepted, and related changes 559, 583, and 587 are done.
